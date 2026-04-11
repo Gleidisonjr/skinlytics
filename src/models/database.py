@@ -93,98 +93,37 @@ class Skin(Base):
                        comment="Data da última atualização")
     
     # Relacionamentos
-    listings = relationship('Listing', back_populates='skin', cascade='all, delete-orphan',
-                           doc="Todos os listings desta skin")
-    alerts = relationship('Alert', back_populates='skin', cascade='all, delete-orphan',
-                         doc="Alertas configurados para esta skin")
+    prices = relationship('Price', back_populates='skin', cascade='all, delete-orphan')
+    alerts = relationship('Alert', back_populates='skin', cascade='all, delete-orphan')
 
-class Listing(Base):
-    __tablename__ = 'listings'
-    
-    id = Column(String(50), primary_key=True)  # CSFloat listing ID
-    skin_id = Column(Integer, ForeignKey('skins.id'))
-    created_at_csfloat = Column(DateTime)
-    type = Column(String(20))  # 'buy_now' or 'auction'
-    price = Column(Integer)  # Price in cents
-    state = Column(String(20))  # 'listed', 'sold', etc.
-    
-    # Item details
-    asset_id = Column(String(50))
-    paint_seed = Column(Integer)
-    float_value = Column(Float)
-    tradable = Column(Integer)
-    inspect_link = Column(Text)
-    has_screenshot = Column(Boolean, default=False)
-    
-    # Seller info
-    seller_steam_id = Column(String(50))
-    seller_username = Column(String(100))
-    seller_avatar = Column(String(500))
-    seller_online = Column(Boolean, default=False)
-    
-    # Market data
-    min_offer_price = Column(Integer)
-    max_offer_discount = Column(Integer)
-    watchers = Column(Integer, default=0)
-    is_watchlisted = Column(Boolean, default=False)
-    
-    # Seller statistics (expandido)
-    seller_total_trades = Column(Integer)
-    seller_verified_trades = Column(Integer)
-    seller_median_trade_time = Column(Integer)
-    seller_failed_trades = Column(Integer)
-    
-    # Our tracking
-    collected_at = Column(DateTime, default=datetime.utcnow)
-    
-    # Relationships
-    skin = relationship('Skin', back_populates='listings')
-    stickers = relationship('StickerApplication', back_populates='listing', cascade='all, delete-orphan')
+class Price(Base):
+    """Histórico de preços coletados do Steam Market (e futuramente de outros marketplaces)."""
+    __tablename__ = 'prices'
 
-class StickerApplication(Base):
-    __tablename__ = 'sticker_applications'
-    
     id = Column(Integer, primary_key=True)
-    listing_id = Column(String(50), ForeignKey('listings.id'))
-    sticker_id = Column(Integer)
-    slot = Column(Integer)
-    wear = Column(Float)
-    icon_url = Column(String(500))
-    name = Column(String(200))
-    scm_price = Column(Integer)  # Steam Community Market price
-    scm_volume = Column(Integer)
-    
-    # Relationships
-    listing = relationship('Listing', back_populates='stickers')
+    skin_id = Column(Integer, ForeignKey('skins.id'), nullable=False)
+    source = Column(String(50), nullable=False, default='steam')  # 'steam', 'csfloat', 'pricempire'
+    price_median = Column(Float)
+    price_min = Column(Float)
+    price_max = Column(Float)
+    volume = Column(Integer)
+    currency = Column(String(10), default='USD')
+    collected_at = Column(DateTime, default=datetime.utcnow)
+
+    skin = relationship('Skin', back_populates='prices')
 
 class Alert(Base):
     __tablename__ = 'alerts'
-    
+
     id = Column(Integer, primary_key=True)
     skin_id = Column(Integer, ForeignKey('skins.id'))
-    user_id = Column(Integer, ForeignKey('users.id'))
     alert_type = Column(String(50))  # 'price_drop', 'price_rise', 'volume_spike'
     threshold_value = Column(Float)
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)
-    
-    # Relationships
-    skin = relationship('Skin', back_populates='alerts')
-    user = relationship('User', back_populates='alerts')
 
-class User(Base):
-    __tablename__ = 'users'
-    
-    id = Column(Integer, primary_key=True)
-    email = Column(String(255), unique=True, nullable=False)
-    username = Column(String(100), unique=True)
-    password_hash = Column(String(255))
-    is_active = Column(Boolean, default=True)
-    is_premium = Column(Boolean, default=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
-    
-    # Relationships
-    alerts = relationship('Alert', back_populates='user')
+    skin = relationship('Skin', back_populates='alerts')
+
 
 # Database configuration
 def get_database_url():

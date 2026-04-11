@@ -73,3 +73,12 @@ performance_benchmark_*.txt
 
 # Backup files
 backup_info.txt
+
+# Dados coletados (gerados em runtime)
+data/steam_collection_*.json
+data/*.log
+data/*.db
+
+# Imagens geradas
+*.png
+*.jpg
