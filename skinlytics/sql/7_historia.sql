@@ -20,3 +20,12 @@ with recursive fortes as (
 )
 select f.dia, f.variacao, f.variacao_vendas, f.itens from fortes f
 where list_contains((select dias from escolha order by posicao desc limit 1), f.dia) order by dia;
+
+-- Datas conhecidas, com a variação medida na semana seguinte. A coincidência de datas não prova a causa.
+create or replace view eventos as
+select e.dia, e.titulo, e.texto, e.fonte, s.variacao, s.itens,
+  (select variacao from historia_semanal o where o.grupo = 'Covert' and o.dia = e.medir_em) as ocultas,
+  (select variacao from historia_semanal m where m.grupo = 'Mil-Spec Grade' and m.dia = e.medir_em) as militares
+from read_csv('{pacote}/eventos.csv', header = true) e
+join historia_semanal s on s.grupo = 'Todas' and s.dia = e.medir_em
+order by e.dia;

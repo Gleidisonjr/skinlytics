@@ -12,3 +12,9 @@ select ordem_desgaste, centesimo, median(tipico / meio) as razao, quantile_cont(
   count(*) as itens, sum(anuncios) as anuncios
 from itens_float where total >= 50 and meio >= 200 and anuncios >= 2
 group by all having count(*) >= 50 order by ordem_desgaste, centesimo;
+
+-- A curva inteira de 0 a 1: a variação dentro do desgaste vezes o preço do desgaste, com Testada em Campo valendo 1.
+create or replace view float_total as
+with por_desgaste as (select ordem_desgaste, median(razao) as nivel from desgaste group by 1)
+select f.centesimo, f.ordem_desgaste, f.razao * d.nivel as razao, f.q1 * d.nivel as q1, f.q3 * d.nivel as q3, f.itens, f.anuncios
+from float_curva f join por_desgaste d using (ordem_desgaste) order by f.centesimo;

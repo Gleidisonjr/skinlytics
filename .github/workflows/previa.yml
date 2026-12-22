@@ -1,0 +1,19 @@
+name: Prévia
+on: {push: {branches: [visual], paths: [.github/workflows/previa.yml, site/**, telas.py]}}
+permissions: {contents: write}
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: dados, path: dados}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt playwright
+      - run: python -m skinlytics.exporta
+      - run: python telas.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin sonda-dados; V=$(git rev-parse FETCH_HEAD); git checkout -q --orphan t; git rm -rfq --cached .; git add -f telas; git commit -qm "Imagens do projeto"
+          git push -q --force-with-lease=sonda-dados:$V origin t:sonda-dados

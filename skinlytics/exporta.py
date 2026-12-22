@@ -24,23 +24,27 @@ def escreve(destino, conteudo):
     destino.write_text(json.dumps(conteudo, ensure_ascii=False, separators=(",", ":"), default=str), encoding="utf-8")
 
 
+LOJAS = ("skinport", "csfloat", "market_csgo", "waxpeer", "lis_skins")
+
+
 def resumo(con):
     um = lambda sql: con.execute(sql).fetchone()
     lista = lambda sql: [list(l) for l in con.execute(sql).fetchall()]
-    q = lambda v: f"round(quantile_cont({v}, .25), 4), round(median({v}), 4), round(quantile_cont({v}, .75), 4)"
     return {
         "dia": um("select max(dia) from skinport_dia")[0],
         "dolar": list(um("select dia, reais from dolar order by dia desc limit 1")),
         "itens": um("select count(*) from itens where preco is not null")[0],
-        "vendas_90d": um("select sum(vendas_90d) from itens")[0],
-        "dias_ruins": [str(d) for d, in con.execute("select dia from dias_ruins order by dia").fetchall()],
-        "coletas": um("select count(distinct dia) from skinport_dia")[0],
-        "movimento": lista("select grupo, itens, round(semana, 4), round(mes, 4), round(em_queda, 4) from movimento where itens >= 30"),
-        "indice": lista("select grupo, dia, round(indice, 1), itens from indice order by grupo, dia"),
-        "desgaste": lista(f"select ordem_desgaste, {q('razao')}, count(*) from desgaste group by 1 order by 1"),
-        "stattrak": [*um(f"select {q('razao')}, count(*), round(avg((razao < 1)::int), 4) from stattrak")],
-        "lojas": [*um(f"select {q('razao')}, count(*), round(avg((razao < 1)::int), 4) from lojas")],
-        "lojas_pontos": lista("select nome, steam::int, menor_anuncio::int from lojas order by nome"),
+        "precos": um("select count(*) from lojas_dia")[0],
+        "lojas": lista("select loja, itens, round(acima_do_menor, 4), round(vezes_menor, 4) from ranking_lojas"),
+        "comparadas": um("select count(distinct nome) from comparador")[0],
+        "desgaste": lista("select ordem_desgaste, round(median(razao), 4), count(*) from desgaste group by 1 order by 1"),
+        "stattrak": list(um("select round(median(razao), 4), round(avg((razao < 1)::int), 4), count(*) from stattrak")),
+        "float": lista("select centesimo, ordem_desgaste, round(razao, 4), round(q1, 4), round(q3, 4) from float_total"),
+        "float_anuncios": um("select sum(anuncios) from float_total")[0],
+        "lancamento": lista("select grupo, semana, round(razao, 4), round(q1, 4), round(q3, 4), itens from historia_lancamento order by grupo, semana"),
+        "indice": lista("select grupo, strftime(mes, '%Y-%m'), round(indice, 1), itens from historia_indice order by grupo, mes"),
+        "anos": lista("select ano, vendas, dolares from historia_ano order by ano"),
+        "eventos": lista("select dia, titulo, texto, fonte, round(variacao, 4), round(ocultas, 4), round(militares, 4) from eventos"),
     }
 
 
@@ -49,17 +53,34 @@ def familias(con):
     linhas = con.execute(f"""
         select skin_id, arma, pintura, categoria, grupo, float_min, float_max, coalesce(caixa, colecao) as origem,
           ordem_desgaste, {VERSAO} as versao, preco::int, janela, vendas_90d::int, round(variacao, 3),
-          menor_anuncio::int, a_venda::int, steam::int, steam_dia, imagem, nome
-        from itens order by arma, pintura, skin_id, versao, ordem_desgaste""").fetchall()
+          coalesce(preco, l.meio)::int as referencia, coalesce(a_venda_total, 0)::int, steam::int, steam_dia, imagem, nome
+        from itens left join (select nome, median(centavos) as meio from lojas_dia group by nome) l using (nome)
+        order by arma, pintura, skin_id, versao, ordem_desgaste""").fetchall()
     fam, imagens, nomes = {}, collections.defaultdict(dict), {}
     for l in linhas:
         if l[0] not in fam:
-            fam[l[0]] = {"i": len(fam), "a": l[1], "p": l[2] or "Vanilla", "c": l[3], "g": l[4], "f": [l[5], l[6]], "o": l[7], "v": []}
+            fam[l[0]] = {"i": len(fam), "a": l[1], "p": l[2], "c": l[3], "g": l[4], "f": [l[5], l[6]], "o": l[7], "v": []}
         f = fam[l[0]]
         f["v"].append([l[8], l[9], *l[10:18]])
         imagens[slug(l[1])].setdefault(f["i"], {}).setdefault(l[8] or 0, l[18])
         nomes[l[19]] = (slug(l[1]), f["i"], f"{l[9]}.{l[8] or 0}")
     return list(fam.values()), imagens, nomes
+
+
+def caixas(con, lista):
+    """As caixas com conta completa e, dentro de cada raridade, os números das skins em skins.json."""
+    numero = {}
+    for f in lista:
+        numero.setdefault(f"{f['a']} | {f['p']}" if f["p"] else f["a"], f["i"])
+    conteudo = collections.defaultdict(lambda: collections.defaultdict(list))
+    for caixa, grupo, skin in con.execute("select caixa, grupo, skin from caixa_skins where comum is not null order by all").fetchall():
+        if skin in numero:
+            conteudo[caixa][grupo].append(numero[skin])
+    return [{"n": n, "ano": ano, "img": img, "preco": round(p), "custo": round(c), "volta": round(r), "devolve": round(d, 4),
+             "chance": round(ch, 4), "tem": conteudo[n]}
+            for n, ano, img, p, c, r, d, ch in con.execute("""
+                select caixa, year(c.lancamento::date), o.imagem, caixa_centavos, custo, retorno, devolve, chance_de_lucro
+                from caixas c join caixas_chance using (caixa) join outros o on o.nome = caixa order by devolve desc""").fetchall()]
 
 
 def exporta(dados="dados", site="site/dados"):
@@ -75,7 +96,20 @@ def exporta(dados="dados", site="site/dados"):
     # miniatura: a versão mais nova que existe de cada skin
     escreve(site / "miniaturas.json", [m[min(m)] for _, m in sorted((i, m) for arma in imagens.values() for i, m in arma.items())])
 
-    armas = {a: {"imagens": m, "steam": {}, "skinport": {}} for a, m in imagens.items()}
+    escreve(site / "caixas.json", caixas(con, lista))
+
+    # um arquivo por arma, lido só quando a skin é aberta: imagens, preço em cada loja e as três séries
+    armas = {a: {"imagens": m, "lojas": {}, "longo": {}, "steam": {}, "skinport": {}} for a, m in imagens.items()}
+    for nome, *precos in con.execute(f"""
+            pivot (select nome, loja, centavos::int as c from lojas_dia) on loja in {LOJAS} using first(c)""").fetchall():
+        if nome in nomes:
+            arma, i, versao = nomes[nome]
+            armas[arma]["lojas"].setdefault(i, {})[versao] = precos
+    for nome, serie in con.execute("""
+            select nome, list([datediff('month', date '2013-08-01', mes), centavos::int] order by mes) from historia_mensal group by nome""").fetchall():
+        if nome in nomes:
+            arma, i, versao = nomes[nome]
+            armas[arma]["longo"].setdefault(i, {})[versao] = serie
     for tabela, valor, chave in (("steam_dia", "centavos", "steam"), ("skinport_dia", "mediana_7d", "skinport")):
         for nome, serie in con.execute(f"""
             select nome, list([datediff('day', date '2026-10-01', dia), {valor}::int] order by dia)
