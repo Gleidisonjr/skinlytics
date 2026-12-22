@@ -80,7 +80,10 @@ def test_so_leituras_recentes_da_steam_entram_no_historico(tmp_path, monkeypatch
     venda = {"nome": "a", "vendas_90d": 9}
     monkeypatch.setattr(fontes, "catalogo", lambda: [{"nome": "a"}])
     monkeypatch.setattr(fontes, "vendas_skinport", lambda: [venda, {"nome": "adesivo", "vendas_90d": 99}])
-    monkeypatch.setattr(fontes, "anuncios_skinport", lambda: [{"nome": "a"}])
+    monkeypatch.setattr(fontes, "outros_itens", lambda: ([{"nome": "caixa"}], [{"caixa": "caixa", "skin": "a"}]))
+    monkeypatch.setattr(fontes, "anuncios", lambda: ([{"nome": "a", "loja": "csfloat", "centavos": 3, "a_venda": 1}], []))
+    monkeypatch.setattr(fontes, "noticias", lambda: [{"id": "1"}])
+    monkeypatch.setattr(fontes, "jogadores", lambda: 5)
     monkeypatch.setattr(fontes, "dolar", lambda: [{"dia": "2026-12-22", "reais": 5.0}])
     monkeypatch.setattr(fontes, "precos_steam", lambda: [{"nome": "a", "dia": "2026-12-04", "centavos": 5}])
     pedidas = []
@@ -89,3 +92,27 @@ def test_so_leituras_recentes_da_steam_entram_no_historico(tmp_path, monkeypatch
     assert pedidas == ["a"]
     assert not (tmp_path / "steam").exists() and (tmp_path / "steam_lista.parquet").exists()
     assert pq.read_table(tmp_path / "skinport" / "2026-12-22.parquet").num_rows == 1
+
+
+def test_loja_fora_do_ar_nao_derruba_as_outras():
+    def quebra():
+        raise TimeoutError
+    linhas, falhas = fontes.anuncios({"a": lambda: [("x", 150.4, 2), ("x", 90, 1), ("y", 0, 5)], "b": quebra})
+    assert linhas == [{"nome": "x", "loja": "a", "centavos": 90, "a_venda": 1}] and falhas == ["b"]
+
+
+def test_unidades_de_cada_loja_viram_centavos(monkeypatch):
+    respostas = {"csfloat": [{"market_hash_name": "x", "min_price": 250, "quantity": 1}],
+                 "waxpeer": {"items": [{"name": "x", "min": 2500, "count": 1}]},
+                 "market.csgo": {"items": [{"market_hash_name": "x", "price": "2.5", "volume": 1}]},
+                 "lis-skins": [{"name": "x", "price": 2.5, "count": 1}],
+                 "skinport": [{"market_hash_name": "x", "version": None, "min_price": 2.5, "quantity": 1}]}
+    monkeypatch.setattr(fontes, "baixa", lambda u: next(v for k, v in respostas.items() if k in u))
+    linhas, falhas = fontes.anuncios()
+    assert falhas == [] and {l["centavos"] for l in linhas} == {250} and len(linhas) == 5
+
+
+def test_float_ignora_unidade_com_adesivo(monkeypatch):
+    i = {"name": "x", "item_float": "0.071", "price": 2.5, "stickers": [], "name_tag": None}
+    monkeypatch.setattr(fontes, "baixa", lambda u: {"items": [i, {**i, "stickers": [{"name": "z"}]}, {**i, "name_tag": "oi"}]})
+    assert list(fontes.anuncios_com_float()) == [("x", .071, 250)]

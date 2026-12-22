@@ -1,0 +1,27 @@
+name: Coleta diária
+on:
+  schedule:
+    - cron: "23 9 * * *" # 6h23 em Brasília
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: coleta, cancel-in-progress: false}
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: dados, path: dados}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python -m skinlytics.coleta
+      - name: Preço por float, aos domingos
+        run: if [ "$(date +%u)" = 7 ] || [ ! -f dados/floats.parquet ]; then python -m skinlytics.coleta --floats; fi
+      - name: Guarda a coleta
+        working-directory: dados
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f anuncios.parquet; git add -A
+          git diff --cached --quiet || { git commit -qm "Coleta de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"; git push -q; }

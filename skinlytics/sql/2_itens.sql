@@ -10,11 +10,12 @@ with
 select c.*,
   case when vendas_7d >= 3 then mediana_7d when vendas_30d >= 3 then mediana_30d when vendas_90d >= 3 then mediana_90d end as preco,
   case when vendas_7d >= 3 then 7 when vendas_30d >= 3 then 30 when vendas_90d >= 3 then 90 end as janela,
-  v.* exclude (nome), round(a.menor_anuncio * 100) as menor_anuncio, a.a_venda, s.steam, s.steam_dia,
+  v.* exclude (nome), a.centavos as menor_anuncio, o.skinport_n as a_venda, o.a_venda as a_venda_total, s.steam, s.steam_dia,
   -- variação: última semana contra os 90 dias, só com amostra razoável nas duas pontas
   case when vendas_7d >= 3 and vendas_90d >= 20 then mediana_7d / mediana_90d - 1 end as variacao
 from catalogo c
 left join vendas v using (nome)
-left join '{dados}/anuncios.parquet' a using (nome)
+left join (from lojas_dia where loja = 'skinport') a using (nome)
+left join lojas_oferta o using (nome)
 left join steam s using (nome)
-where v.vendas_90d > 0 or a.a_venda > 0 or s.steam is not null;
+where v.vendas_90d > 0 or o.a_venda > 0 or s.steam is not null;

@@ -14,6 +14,7 @@ TASTYROCK = "https://tastyrock.com/api/public"
 SKINPORT = "https://api.skinport.com/v1"
 CATALOGO = "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en"
 STEAM = "https://steamcommunity.com/market/priceoverview/"
+STEAM_WEB = "https://api.steampowered.com"
 BANCO_CENTRAL = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados"
 
 
@@ -77,13 +78,82 @@ def steam_agora(nomes, pausa=4):
     return linhas
 
 
-def anuncios_skinport():
-    """Menor anúncio e quantidade à venda na Skinport agora. Só a versão comum de cada item."""
-    return [
-        {"nome": i["market_hash_name"], "menor_anuncio": i["min_price"], "a_venda": i["quantity"]}
-        for i in baixa(f"{SKINPORT}/items?app_id=730&currency=USD&tradable=0")
-        if i["version"] is None and i["quantity"]
-    ]
+def anuncios_com_float():
+    """Cada unidade à venda na LIS-SKINS, com preço e float exato. São 200 MB, por isso só uma vez por semana.
+
+    Unidades com adesivo ou nome próprio ficam fora, porque isso muda o preço por outro motivo.
+    """
+    for i in baixa("https://lis-skins.com/market_export_json/api_csgo_full.json")["items"]:
+        if i.get("item_float") and i.get("price") and not i.get("stickers") and not i.get("name_tag"):
+            yield i["name"], float(i["item_float"]), round(float(i["price"]) * 100)
+
+
+def _loja(loja, linhas):
+    return [{"nome": n, "loja": loja, "centavos": round(float(c)), "a_venda": int(q or 0)} for n, c, q in linhas if n and c and float(c) > 0]
+
+
+# Cada loja publica um arquivo com o menor anúncio de cada item. As unidades mudam: dólar, centavo ou milésimo de dólar.
+LOJAS = {
+    "skinport": lambda: ((i["market_hash_name"], (i["min_price"] or 0) * 100, i["quantity"])
+                         for i in baixa(f"{SKINPORT}/items?app_id=730&currency=USD&tradable=0") if i["version"] is None),
+    "csfloat": lambda: ((i["market_hash_name"], i["min_price"], i["quantity"])
+                        for i in baixa("https://csfloat.com/api/v1/listings/price-list")),
+    "market_csgo": lambda: ((i["market_hash_name"], float(i["price"]) * 100, i["volume"])
+                            for i in baixa("https://market.csgo.com/api/v2/prices/USD.json")["items"]),
+    "waxpeer": lambda: ((i["name"], i["min"] / 10, i["count"])
+                        for i in baixa("https://api.waxpeer.com/v1/prices?game=csgo&minified=0")["items"]),
+    "lis_skins": lambda: ((i["name"], float(i["price"]) * 100, i["count"])
+                          for i in baixa("https://lis-skins.com/market_export_json/csgo.json")),
+}
+
+
+def anuncios(lojas=None):
+    """Menor anúncio e quantidade à venda em cada loja agora. Uma loja fora do ar não derruba as outras."""
+    linhas, falhas = [], []
+    for loja, le in (lojas or LOJAS).items():
+        try:
+            melhores = {}
+            for l in _loja(loja, le()):
+                if l["nome"] not in melhores or l["centavos"] < melhores[l["nome"]]["centavos"]:
+                    melhores[l["nome"]] = l
+            linhas += melhores.values()
+        except Exception as erro:
+            falhas.append(loja)
+            print(f"{loja} não respondeu: {type(erro).__name__}: {str(erro)[:120]}")
+    return linhas, falhas
+
+
+def jogadores():
+    """Pessoas jogando Counter-Strike 2 neste momento, segundo a Steam."""
+    return baixa(f"{STEAM_WEB}/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=730")["response"]["player_count"]
+
+
+def noticias():
+    """Comunicados oficiais do jogo desde 2012. O texto vem cortado em 3.000 caracteres."""
+    d = baixa(f"{STEAM_WEB}/ISteamNews/GetNewsForApp/v2/?appid=730&count=2000&maxlength=3000&feeds=steam_community_announcements")
+    return [{"id": i["gid"], "dia": f"{datetime.datetime.fromtimestamp(i['date'], datetime.UTC):%Y-%m-%d}",
+             "titulo": i["title"], "texto": i["contents"], "link": i["url"]} for i in d["appnews"]["newsitems"]]
+
+
+TIPOS = {"crates": "Caixa", "stickers": "Adesivo", "agents": "Agente", "keychains": "Chaveiro", "music_kits": "Kit de música",
+         "patches": "Emblema", "graffiti": "Grafite", "collectibles": "Colecionável", "highlights": "Chaveiro de lance",
+         "sticker_slabs": "Adesivo em chaveiro", "keys": "Chave"}
+
+
+def outros_itens():
+    """Tudo o que se vende no jogo além das skins, e o conteúdo de cada caixa."""
+    itens, conteudo = {}, []
+    for arquivo, tipo in TIPOS.items():
+        for i in baixa(f"{CATALOGO}/{arquivo}.json"):
+            nome = i.get("market_hash_name")
+            if nome and nome not in itens:
+                itens[nome] = {"nome": nome, "tipo": tipo, "subtipo": i["type"] if isinstance(i.get("type"), str) else None,
+                               "raridade": (i.get("rarity") or {}).get("name"), "lancamento": i.get("first_sale_date"), "imagem": i.get("image")}
+            if arquivo == "crates" and i.get("type") == "Case":
+                for chave, rara in (("contains", False), ("contains_rare", True)):
+                    conteudo += [{"caixa": nome, "skin": c["name"], "raridade": (c.get("rarity") or {}).get("name"), "rara": rara,
+                                  "fase": c.get("phase")} for c in i.get(chave) or []]
+    return list(itens.values()), conteudo
 
 
 def historico_steam(nome):
