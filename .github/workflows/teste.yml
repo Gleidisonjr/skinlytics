@@ -10,15 +10,13 @@ jobs:
           mkdir -p sonda; cd sonda
           g(){ curl -sS -m 120 --compressed -D "$1.h" -o "$1" -w "$1 %{http_code} %{size_download}\n" "$2" || true; }
           {
-          g tr_openapi.json https://tastyrock.com/openapi.json
-          g tr_precos.json https://tastyrock.com/api/public/prices/730
-          g tr_hist.json "https://tastyrock.com/api/public/items/730/AK-47%20%7C%20Redline%20%28Field-Tested%29/history?days=0"
-          g tr_hist2.json "https://tastyrock.com/api/public/items/730/Kilowatt%20Case/history?days=0"
-          g tr_robots.txt https://tastyrock.com/robots.txt
-          g sp_itens.json "https://api.skinport.com/v1/items?app_id=730&currency=USD&tradable=0"
-          g sp_vendas.json "https://api.skinport.com/v1/sales/history?app_id=730&currency=USD"
-          g steam.json "https://steamcommunity.com/market/priceoverview/?appid=730&currency=1&market_hash_name=AK-47%20%7C%20Redline%20%28Field-Tested%29"
-          g ptax.json "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/5?formato=json"
+          g st_robots.txt https://steamcommunity.com/robots.txt
+          g st_pagina.html "https://steamcommunity.com/market/listings/730/AK-47%20%7C%20Redline%20%28Field-Tested%29"
+          sleep 5
+          g st_caixa.html "https://steamcommunity.com/market/listings/730/Kilowatt%20Case"
+          g tr_termos.html https://tastyrock.com/legal/terms
+          g sp_robots.txt https://api.skinport.com/robots.txt
+          g sp_docs.html https://docs.skinport.com
           } | tee resumo.txt
           cd ..; git config user.name bot; git config user.email bot@users.noreply.github.com
-          git checkout -b sonda-dados; git add sonda; git commit -qm sonda; git push -q origin sonda-dados
+          git fetch -q origin sonda-dados; git checkout -b sonda-dados; git add sonda; git commit -qm sonda; git push -q --force-with-lease=sonda-dados:$(git rev-parse FETCH_HEAD) origin sonda-dados
