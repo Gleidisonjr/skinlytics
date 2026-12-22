@@ -16,7 +16,7 @@ import pyarrow.parquet as pq
 from . import fontes
 
 DADOS = pathlib.Path("dados")
-NA_STEAM = 150  # skins consultadas uma a uma na Steam, com pausa de 4 segundos
+NA_STEAM = 80  # skins consultadas uma a uma na Steam, que pediu pausa depois de 85
 MINIMO = {"steam": 12_000, "anuncios": 8_000, "skinport": 8_000, "catalogo": 15_000, "dolar": 40}
 
 
