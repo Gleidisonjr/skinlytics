@@ -16,7 +16,8 @@ import pyarrow.parquet as pq
 from . import fontes
 
 DADOS = pathlib.Path("dados")
-MINIMO = {"steam": 25_000, "skinport": 8_000, "catalogo": 15_000, "dolar": 40}
+NA_STEAM = 150  # skins consultadas uma a uma na Steam, com pausa de 4 segundos
+MINIMO = {"steam": 12_000, "anuncios": 8_000, "skinport": 8_000, "catalogo": 15_000, "dolar": 40}
 
 
 def grava(linhas, destino, minimo=1):
@@ -32,19 +33,35 @@ def grava(linhas, destino, minimo=1):
 
 def coleta_do_dia(dados=DADOS, hoje=None):
     hoje = hoje or datetime.datetime.now(zoneinfo.ZoneInfo("America/Sao_Paulo")).date()
-    grava(fontes.precos_steam(), dados / "steam" / f"{hoje}.parquet", MINIMO["steam"])
-    grava(fontes.vendas_skinport(), dados / "skinport" / f"{hoje}.parquet", MINIMO["skinport"])
-    grava(fontes.catalogo(), dados / "catalogo.parquet", MINIMO["catalogo"])
+    itens = fontes.catalogo()
+    grava(itens, dados / "catalogo.parquet", MINIMO["catalogo"])
+    skins = {i["nome"] for i in itens}
+    so_skins = lambda linhas: [l for l in linhas if l["nome"] in skins]
+
+    vendas = so_skins(fontes.vendas_skinport())
+    grava(vendas, dados / "skinport" / f"{hoje}.parquet", MINIMO["skinport"])
+    grava(so_skins(fontes.anuncios_skinport()), dados / "anuncios.parquet", MINIMO["anuncios"])
     grava(fontes.dolar(), dados / "dolar.parquet", MINIMO["dolar"])
+
+    # a lista inteira fica em um arquivo só, e o que foi lido nos últimos três dias entra no histórico
+    steam = so_skins(fontes.precos_steam())
+    grava(steam, dados / "steam_lista.parquet", MINIMO["steam"])
+    recentes = [l for l in steam if l["dia"] >= str(hoje - datetime.timedelta(days=3))]
+    if recentes:
+        grava(recentes, dados / "steam" / f"{hoje}.parquet")
+
+    mais_vendidas = sorted(vendas, key=lambda l: (-l["vendas_90d"], l["nome"]))[:NA_STEAM]
+    agora = fontes.steam_agora([l["nome"] for l in mais_vendidas])
+    if agora:
+        grava(agora, dados / "steam_agora" / f"{hoje}.parquet")
 
 
 def historico(dados=DADOS, quantos=2400, por_minuto=50):
     """Busca o passado das skins mais vendidas na Skinport em 90 dias que custam pelo menos US$ 1."""
-    ultimo = lambda pasta: max((dados / pasta).glob("*.parquet"))
-    nomes = [n for n, in duckdb.sql(f"""
+    nomes = [n for n, in duckdb.connect().execute(f"""
         select c.nome from '{dados}/catalogo.parquet' c
-        join '{ultimo("skinport")}' v using (nome) join '{ultimo("steam")}' s using (nome)
-        where s.centavos >= 100 and not c.souvenir
+        join '{max((dados / "skinport").glob("*.parquet"))}' v using (nome)
+        where v.mediana_90d >= 1 and not c.souvenir
         order by v.vendas_90d desc, c.nome limit {quantos}""").fetchall()]
     linhas, falhas = [], 0
     for n, nome in enumerate(nomes, 1):

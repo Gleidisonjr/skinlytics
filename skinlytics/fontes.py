@@ -13,6 +13,7 @@ AGENTE = "skinlytics/3"
 TASTYROCK = "https://tastyrock.com/api/public"
 SKINPORT = "https://api.skinport.com/v1"
 CATALOGO = "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en"
+STEAM = "https://steamcommunity.com/market/priceoverview/"
 BANCO_CENTRAL = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados"
 
 
@@ -39,11 +40,49 @@ def baixa(url, tentativas=4, espera=5, abre=urllib.request.urlopen):
 
 
 def precos_steam():
-    """Menor preço à venda na Steam hoje, em centavos de dólar, para todos os itens."""
+    """Menor preço à venda na Steam, em centavos de dólar, com o dia em que a TastyRock o leu.
+
+    A data importa: em dezembro de 2026 a lista trazia preços de 18 dias antes como se fossem atuais.
+    """
     return [
-        {"nome": i["market_hash_name"], "centavos": i["price_cents"], "volume": i.get("volume")}
+        {"nome": i["market_hash_name"], "dia": f"{datetime.datetime.fromtimestamp(i['updated_at'], datetime.UTC):%Y-%m-%d}",
+         "centavos": i["price_cents"], "anuncios": i.get("volume")}
         for i in baixa(f"{TASTYROCK}/prices/730")["items"]
-        if i.get("price_cents")
+        if i.get("price_cents") and i.get("updated_at")
+    ]
+
+
+def _em_centavos(texto):
+    return round(float(texto.replace("$", "").replace(",", "")) * 100) if texto else None
+
+
+def steam_agora(nomes, pausa=4):
+    """Preço do momento direto na Steam, uma skin por vez. Ao primeiro sinal de limite, para e fica com o que tem."""
+    linhas = []
+    for nome in nomes:
+        try:
+            d = baixa(f"{STEAM}?appid=730&currency=1&market_hash_name={urllib.parse.quote(nome, safe='')}", tentativas=1)
+        except urllib.error.HTTPError as erro:
+            if erro.code == 429:
+                print(f"a Steam pediu pausa depois de {len(linhas)} skins")
+                break
+            d = None
+        except (urllib.error.URLError, TimeoutError):
+            d = None
+        if d and d.get("success") and d.get("lowest_price"):
+            linhas.append({"nome": nome, "centavos": _em_centavos(d["lowest_price"]),
+                           "mediana": _em_centavos(d.get("median_price")),
+                           "vendas_24h": int(d["volume"].replace(",", "")) if d.get("volume") else None})
+        time.sleep(pausa)
+    return linhas
+
+
+def anuncios_skinport():
+    """Menor anúncio e quantidade à venda na Skinport agora. Só a versão comum de cada item."""
+    return [
+        {"nome": i["market_hash_name"], "menor_anuncio": i["min_price"], "a_venda": i["quantity"]}
+        for i in baixa(f"{SKINPORT}/items?app_id=730&currency=USD&tradable=0")
+        if i["version"] is None and i["quantity"]
     ]
 
 

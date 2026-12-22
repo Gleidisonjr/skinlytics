@@ -1,0 +1,27 @@
+name: Prévia
+on:
+  push: {branches: [construcao], paths: [.github/workflows/previa.yml]}
+permissions: {contents: write}
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: dados, path: dados}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt playwright
+      - run: rm -f dados/steam/2026-12-22.parquet && python -m skinlytics.coleta
+      - name: Guarda a coleta
+        working-directory: dados
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -qm "Coleta de $(TZ=America/Sao_Paulo date +%d/%m/%Y)" || true; git push -q
+      - run: python -m skinlytics.exporta
+      - run: python telas.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin sonda-dados; V=$(git rev-parse FETCH_HEAD); git checkout -q --orphan t; git rm -rfq --cached .; git add -f telas; git commit -qm "Telas de conferência"
+          git push -q --force-with-lease=sonda-dados:$V origin t:sonda-dados
