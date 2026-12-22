@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skinlytics: quanto valem as skins de Counter-Strike 2</title>
+<meta name="description" content="Preços de skins de CS2 a partir de vendas reais, coletados todo dia. Veja quanto o desgaste muda o preço, como o mercado andou e a diferença entre lojas.">
+<meta name="theme-color" content="#d92f3c">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Skinlytics: quanto valem as skins de Counter-Strike 2">
+<meta property="og:description" content="Preços a partir de vendas reais, coletados todo dia, com o código aberto.">
+<meta property="og:url" content="https://gleidisonjr.github.io/skinlytics/">
+<meta property="og:image" content="https://gleidisonjr.github.io/skinlytics/previa.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dados/skins.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#busca">Pular para a busca</a>
+<div class="palco" id="palco">
+  <header class="topo larg">
+    <a class="marca" href="./">Skinlytics</a>
+    <nav aria-label="Seções"><a href="#mercado">Mercado</a><a href="#desgaste">Desgaste</a><a href="#lojas">Lojas</a><a href="#skins">Todas as skins</a><a href="#metodo">Como foi feito</a></nav>
+    <div class="moeda" role="group" aria-label="Moeda"><button type="button" data-moeda="usd" aria-pressed="true">US$</button><button type="button" data-moeda="brl" aria-pressed="false">R$</button></div>
+  </header>
+
+  <main class="larg vitrine">
+    <div class="chamada">
+      <h1>Quanto cada risco tira do preço de uma skin</h1>
+      <form class="busca" role="search" autocomplete="off">
+        <label for="busca">Busque uma skin de Counter-Strike 2</label>
+        <input id="busca" type="search" placeholder="Ex.: AK-47 Asiimov" role="combobox" aria-expanded="false" aria-controls="achados" aria-autocomplete="list" spellcheck="false">
+        <ul id="achados" role="listbox" aria-label="Skins encontradas" hidden></ul>
+      </form>
+    </div>
+
+    <section class="peca" aria-labelledby="nome">
+      <div class="peca-txt">
+        <p class="rar" id="rar"></p>
+        <h2 id="nome">Carregando</h2>
+        <div class="versoes" id="versoes" role="group" aria-label="Versão"></div>
+        <p class="preco" id="preco" aria-live="polite"></p>
+        <p class="apoio" id="apoio"></p>
+      </div>
+      <div class="foto"><img id="foto" alt="" width="512" height="384"></div>
+    </section>
+
+    <section class="regua" aria-label="Preço por desgaste">
+      <div class="degraus" id="degraus"></div>
+      <input type="range" id="float" min="0" max="1" step="0.005" value="0.2" aria-label="Desgaste (float), de 0 a 1">
+      <div class="faixas" id="faixas" role="group" aria-label="Desgaste"></div>
+    </section>
+  </main>
+</div>
+
+<section class="ficha larg" aria-labelledby="t-ficha">
+  <h2 id="t-ficha" class="t3">Preços desta versão</h2>
+  <dl id="numeros"></dl>
+  <figure><figcaption id="t-serie"></figcaption><div class="grafico" id="serie" tabindex="0" role="application" aria-label="Preços ao longo do tempo. Use as setas para percorrer."></div><p class="nota" id="n-serie"></p></figure>
+</section>
+
+<section class="bloco" id="mercado" aria-labelledby="t-mercado">
+  <div class="larg">
+    <h2 id="t-mercado"></h2>
+    <p class="intro" id="p-mercado"></p>
+    <div class="escolhas" id="grupos" role="group" aria-label="Raridade"></div>
+    <div class="dois">
+      <figure><figcaption>Anúncios na Steam, início de outubro = 100</figcaption><div class="grafico" id="indice" tabindex="0" role="application" aria-label="Índice de preços na Steam. Use as setas para percorrer."></div><p class="nota" id="n-indice"></p></figure>
+      <figure><figcaption>Vendas da última semana contra a mediana de 90 dias</figcaption><div id="movimento" class="barras"></div><p class="nota">Vendas concluídas na Skinport, item por item. O número é a mediana do grupo.</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloco escuro" id="desgaste" aria-labelledby="t-desgaste">
+  <div class="larg dois">
+    <div><h2 id="t-desgaste"></h2><p class="intro" id="p-desgaste"></p><p class="intro" id="p-stattrak"></p></div>
+    <figure><figcaption>Preço de cada desgaste, com Testada em Campo valendo 1</figcaption><div class="intervalos" id="intervalos"></div><p class="nota">A barra cobre a metade central das skins e a marca é a mediana. Compara versões da mesma skin, com pelo menos três vendas de cada uma em 30 dias.</p></figure>
+  </div>
+</section>
+
+<section class="bloco" id="lojas" aria-labelledby="t-lojas">
+  <div class="larg dois">
+    <figure><figcaption>Menor anúncio da Skinport como parte do menor anúncio da Steam</figcaption><div class="grafico" id="histo"></div><p class="nota" id="n-lojas"></p></figure>
+    <div><h2 id="t-lojas"></h2><p class="intro" id="p-lojas"></p></div>
+  </div>
+</section>
+
+<section class="bloco" id="skins" aria-labelledby="t-skins">
+  <div class="larg">
+    <h2 id="t-skins">Todas as skins</h2>
+    <form class="filtros" id="filtros">
+      <label>Nome<input type="search" id="f-nome" placeholder="Ex.: Printstream" spellcheck="false"></label>
+      <label>Tipo<select id="f-cat"></select></label>
+      <label>Raridade<select id="f-grupo"></select></label>
+      <label>Preço<select id="f-preco"><option value="">Qualquer</option><option value="0-500">Até US$ 5</option><option value="500-2500">US$ 5 a 25</option><option value="2500-10000">US$ 25 a 100</option><option value="10000-1e12">Acima de US$ 100</option></select></label>
+      <p id="conta" aria-live="polite"></p>
+    </form>
+    <div class="rolagem"><table><thead><tr id="cab"></tr></thead><tbody id="corpo"></tbody></table></div>
+    <p class="vazio" id="vazio" hidden>Nenhuma skin com esses filtros. Troque o nome, a raridade ou a faixa de preço.</p>
+    <button type="button" class="botao" id="mais">Mostrar mais 20</button>
+    <p class="nota">Cada linha usa a versão mais vendida da skin. Toque em uma para abrir todas as versões.</p>
+  </div>
+</section>
+
+<section class="bloco escuro" id="metodo" aria-labelledby="t-metodo">
+  <div class="larg">
+    <h2 id="t-metodo">Como foi feito</h2>
+    <ol class="etapas">
+      <li><h3>Coleta diária</h3><p>Todo dia o GitHub Actions busca vendas, anúncios, catálogo e dólar em fontes públicas e guarda tudo em Parquet.</p><a href="https://github.com/Gleidisonjr/skinlytics/blob/main/skinlytics/fontes.py">Ver a coleta</a></li>
+      <li><h3>Modelos em SQL</h3><p>O DuckDB junta as fontes, escolhe um preço confiável por item e calcula as comparações, só com medianas.</p><a href="https://github.com/Gleidisonjr/skinlytics/tree/main/skinlytics/sql">Ver os modelos</a></li>
+      <li><h3>Checagens</h3><p>Onze regras conferem preços, datas e amostras. Se uma falha, o site continua com os dados do dia anterior.</p><a href="https://github.com/Gleidisonjr/skinlytics/blob/main/skinlytics/qualidade.py">Ver as checagens</a></li>
+      <li><h3>Painel</h3><p>Uma página em HTML, CSS e JavaScript, sem framework, que lê os arquivos prontos.</p><a href="https://github.com/Gleidisonjr/skinlytics/tree/main/site">Ver o painel</a></li>
+    </ol>
+    <div class="limites">
+      <h3>O que estes números não dizem</h3>
+      <p>Preço de venda é a mediana na Skinport e muda com adesivos, padrão de pintura e float exato. O histórico da Steam é o menor anúncio, não uma venda, e tem dias sem leitura. <span id="ruins"></span> As lojas cobram taxas diferentes, que não entram na conta. Nada aqui é previsão ou recomendação de compra.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="larg rodape">
+  <div><p class="autor">Gleidison Jr</p><p>Analista de dados sênior e cientista de dados. Estudante de Ciências Econômicas na UFMT.</p><p><a href="https://www.linkedin.com/in/gleidisonjr/">LinkedIn</a> <a href="https://github.com/Gleidisonjr">GitHub</a> <a href="https://github.com/Gleidisonjr/skinlytics">Código deste projeto</a></p></div>
+  <div><p>Vendas e anúncios: <a href="https://skinport.com">Skinport</a>. Histórico da Steam: <a href="https://tastyrock.com">Data by TastyRock</a>. Catálogo: <a href="https://github.com/ByMykel/CSGO-API">CSGO-API</a>. Dólar: Banco Central do Brasil.</p><p>Projeto de estudo, sem vínculo com a Valve. Counter-Strike, Steam e as imagens das skins pertencem à Valve Corporation.</p></div>
+</footer>
+<script src="painel.js"></script>
+</body>
+</html>
