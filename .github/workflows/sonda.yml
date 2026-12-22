@@ -1,0 +1,19 @@
+name: Sonda
+on:
+  push:
+    branches: [sonda]
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="skinlytics/3.0 (+https://github.com/Gleidisonjr/skinlytics)"
+          for i in 1 2 3; do
+            curl -s -o o.json -w "po %{http_code}\n" -A "$UA" "https://steamcommunity.com/market/priceoverview/?appid=730&currency=1&market_hash_name=AK-47%20%7C%20Redline%20%28Field-Tested%29"; head -c 300 o.json; echo; sleep 3
+          done
+          for s in 0 100; do
+            curl -s -o s.json -w "search %{http_code} %{size_download}\n" -A "$UA" "https://steamcommunity.com/market/search/render/?appid=730&norender=1&count=100&start=$s&sort_column=popular&sort_dir=desc"; python3 -c "import json;d=json.load(open('s.json'));print(d.get('success'),d.get('total_count'),len(d.get('results',[])));print(json.dumps(d['results'][0])[:1500])"; sleep 5
+          done
+          curl -s -o h.json -w "hist %{http_code}\n" -A "$UA" "https://steamcommunity.com/market/pricehistory/?appid=730&market_hash_name=AK-47%20%7C%20Redline%20%28Field-Tested%29"; head -c 300 h.json; echo
+          curl -s -o l.html -w "listing %{http_code} %{size_download}\n" -A "$UA" "https://steamcommunity.com/market/listings/730/AK-47%20%7C%20Redline%20%28Field-Tested%29"; grep -o "var line1=.\{0,400\}" l.html | head -c 600; echo
+          curl -s -o f.json -w "fx %{http_code}\n" "https://economia.awesomeapi.com.br/json/last/USD-BRL"; head -c 300 f.json
