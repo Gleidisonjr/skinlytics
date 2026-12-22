@@ -129,8 +129,8 @@ def jogadores():
 
 
 def noticias():
-    """Comunicados oficiais do jogo desde 2012. O texto vem cortado em 600 caracteres."""
-    d = baixa(f"{STEAM_WEB}/ISteamNews/GetNewsForApp/v2/?appid=730&count=2000&maxlength=600&feeds=steam_community_announcements")
+    """Comunicados oficiais do jogo desde 2012. O texto vem cortado em 3.000 caracteres."""
+    d = baixa(f"{STEAM_WEB}/ISteamNews/GetNewsForApp/v2/?appid=730&count=2000&maxlength=3000&feeds=steam_community_announcements")
     return [{"id": i["gid"], "dia": f"{datetime.datetime.fromtimestamp(i['date'], datetime.UTC):%Y-%m-%d}",
              "titulo": i["title"], "texto": i["contents"], "link": i["url"]} for i in d["appnews"]["newsitems"]]
 
@@ -151,7 +151,7 @@ def outros_itens():
                                "raridade": (i.get("rarity") or {}).get("name"), "lancamento": i.get("first_sale_date"), "imagem": i.get("image")}
             if arquivo == "crates" and i.get("type") == "Case":
                 for chave, rara in (("contains", False), ("contains_rare", True)):
-                    conteudo += [{"caixa": nome, "skin_id": c["id"], "raridade": (c.get("rarity") or {}).get("name"), "rara": rara,
+                    conteudo += [{"caixa": nome, "skin": c["name"], "raridade": (c.get("rarity") or {}).get("name"), "rara": rara,
                                   "fase": c.get("phase")} for c in i.get(chave) or []]
     return list(itens.values()), conteudo
 

@@ -3,7 +3,6 @@ on:
   schedule:
     - cron: "23 9 * * *" # 6h23 em Brasília
   workflow_dispatch:
-  push: {branches: [fontes-novas], paths: [.github/workflows/coleta.yml]}
 permissions: {contents: write}
 concurrency: {group: coleta, cancel-in-progress: false}
 jobs:

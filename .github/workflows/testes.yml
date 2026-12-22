@@ -1,6 +1,6 @@
 name: Testes
 on:
-  push: {branches: [main, construcao]}
+  push: {branches: [main]}
   pull_request:
 permissions: {contents: read}
 jobs:

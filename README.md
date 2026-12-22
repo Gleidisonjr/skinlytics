@@ -1,7 +1,7 @@
 # Skinlytics
 
 [![Testes](https://github.com/Gleidisonjr/skinlytics/actions/workflows/testes.yml/badge.svg)](https://github.com/Gleidisonjr/skinlytics/actions/workflows/testes.yml)
-[![Coleta e publicação](https://github.com/Gleidisonjr/skinlytics/actions/workflows/diario.yml/badge.svg)](https://github.com/Gleidisonjr/skinlytics/actions/workflows/diario.yml)
+[![Coleta diária](https://github.com/Gleidisonjr/skinlytics/actions/workflows/coleta.yml/badge.svg)](https://github.com/Gleidisonjr/skinlytics/actions/workflows/coleta.yml)
 
 **[Abrir o painel](https://gleidisonjr.github.io/skinlytics/)** · [Dados coletados](https://github.com/Gleidisonjr/skinlytics/tree/dados) · [Modelos SQL](skinlytics/sql/)
 
@@ -35,7 +35,7 @@ flowchart LR
   C[Catálogo do jogo] --> E
   D[Banco Central: dólar] --> E
   E -->|Parquet, branch dados| F[(DuckDB)]
-  F -->|SQL e 11 checagens| G[Painel<br>GitHub Pages]
+  F -->|SQL e 17 checagens| G[Painel<br>GitHub Pages]
 ```
 
 | Etapa | Onde | O que faz |
@@ -43,7 +43,7 @@ flowchart LR
 | Fontes | [`fontes.py`](skinlytics/fontes.py) | Lê cada API e respeita o limite de cada uma |
 | Coleta | [`coleta.py`](skinlytics/coleta.py) | Grava um arquivo por dia. Uma resposta incompleta não apaga a anterior |
 | Modelos | [`sql/`](skinlytics/sql/) | Quatro arquivos SQL: preparo, itens, mercado e comparações |
-| Checagens | [`qualidade.py`](skinlytics/qualidade.py) | Onze regras. Se uma falha, nada é publicado |
+| Checagens | [`qualidade.py`](skinlytics/qualidade.py) | Dezessete regras. Se uma falha, nada é publicado |
 | Painel | [`site/`](site/) | HTML, CSS e JavaScript, sem framework |
 
 ## Decisões que mudaram o resultado
@@ -77,9 +77,22 @@ python -m http.server -d site      # abra http://localhost:8000
 
 `python -m skinlytics.coleta` busca os preços de hoje (cerca de 7 minutos, por causa das pausas entre consultas à Steam).
 
+## Dados coletados
+
+| Dado | Cobertura | Fonte |
+|---|---|---|
+| Vendas na Steam por dia | 4.342 itens, de 2013 a 15/06/2026, 1,29 bilhão de vendas | [Conjunto aberto](https://github.com/open-data-benchmarks/cs2-skin-market-price-history-2013-2026), aqui só em resumo |
+| Vendas concluídas | 21 mil itens por dia, desde 22/12/2026 | Skinport |
+| Menor anúncio em cinco lojas | 33 mil itens por dia, desde 22/12/2026 | Skinport, CSFloat, Market.CSGO, Waxpeer e LIS-SKINS |
+| Preço por float exato | Uma vez por semana | LIS-SKINS |
+| Conteúdo das 42 caixas, adesivos e agentes | Catálogo atual | CSGO-API |
+| Atualizações do jogo e jogadores online | Notícias desde 2012, jogadores desde 22/12/2026 | Steam |
+
+O histórico de 2013 a 2026 cobre 521 das 1.452 skins de armas, sem facas nem luvas. Entre 15/06 e 6/10/2026 não há dados.
+
 ## Fontes e créditos
 
-[Skinport](https://docs.skinport.com) (vendas e anúncios), [Data by TastyRock](https://tastyrock.com) (histórico da Steam), Steam (anúncios das mais vendidas),
+[Skinport](https://docs.skinport.com) (vendas e anúncios), CSFloat, Market.CSGO, Waxpeer e LIS-SKINS (anúncios), [Data by TastyRock](https://tastyrock.com) (histórico da Steam), Steam (anúncios das mais vendidas),
 [CSGO-API](https://github.com/ByMykel/CSGO-API) (catálogo, licença MIT) e Banco Central do Brasil (dólar). Fonte Saira sob a [licença OFL](site/fontes/LICENCA.txt).
 
 Projeto de estudo, sem vínculo com a Valve. Counter-Strike, Steam e as imagens das skins pertencem à Valve Corporation.

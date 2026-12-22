@@ -26,7 +26,19 @@ def con(tmp_path):
     g([skin("x ft", "x", FT), skin("x fn", "x", FN), skin("st x ft", "x", FT, True), skin("faca", "k", FT, categoria="Knives")], "catalogo.parquet")
     g([venda("x ft", 9.0, 5, 10.0, 20, 12.0, 60), venda("x fn", 50.0, 2, 30.0, 8, 31.0, 25), venda("st x ft", None, 0, 15.0, 3, 15.0, 4),
        venda("faca", None, 0, None, 0, 200.0, 2)], f"skinport/{HOJE}.parquet")
-    g([{"nome": "x ft", "menor_anuncio": 8.0, "a_venda": 3}], "anuncios.parquet")
+    lojas = lambda nome, *p: {"nome": nome, **{k: v for loja, c in zip(("skinport", "csfloat", "market_csgo", "waxpeer", "lis_skins"), p)
+                                                for k, v in ((loja, c), (f"{loja}_n", 3 if c else None))}}
+    g([lojas("x ft", 800, 700, 1000, 900, 100), lojas("faca", None, 20000, None, None, None), lojas("caixa", 50, 50, 50, 50, 50)], f"lojas/{HOJE}.parquet")
+    g([{"nome": "caixa", "tipo": "Caixa", "subtipo": "Case", "raridade": None, "lancamento": "2024-01-01", "imagem": None}], "outros_itens.parquet")
+    g([{"caixa": "caixa", "skin": "AK-47 | x", "raridade": "Covert", "rara": False}, {"caixa": "caixa", "skin": "★ AK-47 | k", "raridade": "Covert", "rara": True}], "caixas_conteudo.parquet")
+    g([{"nome": "x ft", "centesimo": 20, "anuncios": 60, "menor": 800, "tipico": 900}], "floats.parquet")
+    g([{"id": "1", "dia": "2026-12-01", "titulo": "t", "texto": "x", "link": "l"}], "noticias.parquet")
+    dia = datetime.date(2026, 1, 1)
+    g([{"ano": 2026, "itens": 1, "vendas": 1, "dolares": 1}], "historia_ano.parquet")
+    g([{"grupo": "Todas", "mes": dia, "variacao": 0.0, "indice": 100.0, "itens": 30}], "historia_indice_longo.parquet")
+    g([{"nome": "x ft", "mes": dia, "centavos": 900.0, "vendas": 5}], "historia_mensal.parquet")
+    g([{"grupo": None, "semana": 0, "razao": 1.0, "q1": 1.0, "q3": 1.0, "itens": 20}], "historia_lancamento.parquet")
+    g([{"grupo": "Todas", "dia": dia + datetime.timedelta(d), "variacao": v, "variacao_vendas": 0.0, "itens": 400} for d, v in ((0, -.2), (10, -.3), (90, .1))], "historia_semanal.parquet")
     g([{"dia": "2026-12-22", "reais": 5.0}], "dolar.parquet")
     g([{"nome": "x ft", "dia": "2026-12-04", "centavos": 900, "anuncios": 1}], "steam_lista.parquet")
     g([{"nome": "x ft", "dia": "2026-12-22", "centavos": 1100}], f"steam/{HOJE}.parquet")
@@ -83,3 +95,19 @@ def test_dia_com_parte_dos_precos_errados_e_descartado(tmp_path, con):
     assert novo.execute("select dia::varchar from dias_ruins").fetchall() == [("2026-11-27",)]
     assert valor(novo, "select count(*) from steam_dia where dia = '2026-11-26'") == (120,)
     assert valor(novo, "select count(*) from steam_dia where dia = '2026-11-27'") == (0,)
+
+
+def test_comparador_descarta_anuncio_absurdo(con):
+    # a loja que pede US$ 1 por um item de US$ 8 sai da conta, e a mais barata passa a ser a de US$ 7
+    assert con.execute("select loja from comparador where e_a_menor").fetchall() == [("csfloat",)]
+    assert valor(con, "select count(*) from comparador") == (4,)
+
+
+def test_preco_na_caixa_mistura_versao_comum_e_com_contador(con):
+    comum = valor(con, "select comum from caixa_skins where skin = 'AK-47 | x'")
+    assert comum == (900,)
+    assert valor(con, "select comum from caixa_skins where rara") == (20000,)
+
+
+def test_viradas_nao_repetem_o_mesmo_episodio(con):
+    assert [l[0] for l in con.execute("select variacao from viradas order by dia").fetchall()] == [-.3, .1]

@@ -1,0 +1,22 @@
+-- Treze anos de mercado, já resumidos por historico_longo.py.
+create or replace view historia_ano as from '{dados}/historia_ano.parquet';
+create or replace view historia_indice as from '{dados}/historia_indice_longo.parquet';
+create or replace view historia_mensal as from '{dados}/historia_mensal.parquet';
+create or replace view historia_lancamento as select coalesce(grupo, 'Todas') as grupo, * exclude (grupo) from '{dados}/historia_lancamento.parquet';
+create or replace view historia_semanal as from '{dados}/historia_semanal.parquet';
+
+create or replace table noticias as select dia::date as dia, titulo, texto, link from '{dados}/noticias.parquet';
+
+-- As maiores viradas: o dia mais forte de cada episódio, com ao menos 45 dias entre um e outro.
+create or replace table viradas as
+with recursive fortes as (
+  select dia, variacao, variacao_vendas, itens, row_number() over (order by abs(ln(1 + variacao)) desc) as posicao
+  from historia_semanal where grupo = 'Todas' and itens >= 300
+), escolha as (
+  select posicao, [dia] as dias from fortes where posicao = 1
+  union all
+  select f.posicao, case when len(list_filter(e.dias, lambda d: abs(datediff('day', d, f.dia)) < 45)) = 0 then list_append(e.dias, f.dia) else e.dias end
+  from escolha e join fortes f on f.posicao = e.posicao + 1 where f.posicao <= 600 and len(e.dias) < 14
+)
+select f.dia, f.variacao, f.variacao_vendas, f.itens from fortes f
+where list_contains((select dias from escolha order by posicao desc limit 1), f.dia) order by dia;

@@ -47,4 +47,20 @@ select parse_filename(filename, true)::date as dia, nome,
   round(mediana_1d * 100) as mediana_1d, vendas_1d, round(mediana_7d * 100) as mediana_7d, vendas_7d,
   round(mediana_30d * 100) as mediana_30d, vendas_30d, round(mediana_90d * 100) as mediana_90d, vendas_90d
 from read_parquet('{dados}/skinport/*.parquet', filename = true)
-semi join catalogo using (nome);
+semi join (select nome from catalogo union select nome from '{dados}/outros_itens.parquet') using (nome);
+
+-- Menor anúncio de cada item em cada loja, na coleta mais recente.
+create or replace table lojas_dia as
+with dia as (select * from read_parquet('{dados}/lojas/*.parquet', filename = true, union_by_name = true)
+  qualify filename = max(filename) over ())
+unpivot (select nome, skinport, csfloat, market_csgo, waxpeer, lis_skins from dia)
+on skinport, csfloat, market_csgo, waxpeer, lis_skins into name loja value centavos;
+
+create or replace table lojas_oferta as
+with dia as (select * from read_parquet('{dados}/lojas/*.parquet', filename = true, union_by_name = true)
+  qualify filename = max(filename) over ())
+select nome, coalesce(skinport_n, 0) as skinport_n,
+  coalesce(skinport_n, 0) + coalesce(csfloat_n, 0) + coalesce(market_csgo_n, 0) + coalesce(waxpeer_n, 0) + coalesce(lis_skins_n, 0) as a_venda
+from dia;
+
+create or replace table outros as select * from '{dados}/outros_itens.parquet';
