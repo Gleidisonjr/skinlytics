@@ -267,9 +267,10 @@ Promise.all([json('skins'), json('resumo'), document.fonts.ready]).then(([skins,
   $('f-cat').innerHTML = '<option value="">Todos</option>' + [...new Set(S.map(s => s.c))].filter(Boolean).map(c => [c, TIPO[c] ?? c]).sort((a, b) => a[1].localeCompare(b[1])).map(([c, r]) => `<option value="${c}">${r}</option>`).join('');
   $('f-grupo').innerHTML = '<option value="">Todas</option>' + Object.entries(RARIDADE).map(([g, r]) => `<option value="${g}">${r[0]}</option>`).join('');
   trocaMoeda(); eventos(); comparacoes(); mercado(); tabela();
-  // abre a skin do endereço ou a mais vendida que tem preço nos cinco desgastes
-  const completa = s => [1, 2, 3, 4, 5].every(d => s.v.some(v => v[D] === d && !v[V] && v[PRECO]));
+  // abre a skin do endereço ou a mais vendida entre as ocultas em que o preço cai a cada nível de desgaste
+  const completa = s => { const ps = [1, 2, 3, 4, 5].map(d => s.v.find(v => v[D] === d && !v[V])?.[PRECO]); return s.g === 'Covert' && ps.every((x, i) => x && (!i || x < ps[i - 1])); };
   const pedida = S.find(s => slug(nome(s)) === p.get('skin'));
-  abre(pedida ?? S.filter(completa).reduce((a, b) => b.vendas > a.vendas ? b : a), {desgaste: +p.get('d') || undefined, versao: p.has('v') ? +p.get('v') : undefined});
+  const completas = S.filter(completa), maisVendida = l => l.reduce((a, b) => b.vendas > a.vendas ? b : a);
+  abre(pedida ?? maisVendida(completas.length ? completas : S), {desgaste: +p.get('d') || undefined, versao: p.has('v') ? +p.get('v') : undefined});
   json('miniaturas').then(m => { mini = m; tabela(); foto(estado.skin, atual()?.[D] ?? 0); });
 }).catch(erro => { console.error(erro); $('nome').textContent = 'Os preços não carregaram'; $('apoio').textContent = 'Verifique a conexão e recarregue a página.'; });

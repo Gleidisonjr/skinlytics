@@ -17,5 +17,5 @@ jobs:
       - run: python telas.py
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch -q origin sonda-dados; V=$(git rev-parse FETCH_HEAD); git checkout -q --orphan t; git rm -rfq --cached .; git add -f telas; git commit -qm "Telas de conferência"
+          git fetch -q origin sonda-dados; V=$(git rev-parse FETCH_HEAD); git checkout -q --orphan t; git rm -rfq --cached .; git add -f telas; git commit -qm "Imagens do projeto"
           git push -q --force-with-lease=sonda-dados:$V origin t:sonda-dados
