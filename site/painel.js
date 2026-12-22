@@ -112,6 +112,7 @@ function ajustaNome() {
   const s = $('nome').querySelector('span'), L = $('cena').clientWidth, celular = innerWidth <= 700;
   s.style.fontSize = '200px';
   s.style.fontSize = Math.min(celular ? 104 : Math.min(250, innerHeight * .27), (celular ? L : L * .57) / s.offsetWidth * 200) + 'px';
+  s.style.marginBottom = /[gjpqyQÇç,]/.test(s.textContent) ? '.13em' : ''; // letras que descem não encostam no preço
 }
 function abre(s, {versao, desgaste, rola, de} = {}) {
   const antes = estado.skin; estado.skin = s;

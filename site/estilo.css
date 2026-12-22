@@ -90,7 +90,7 @@ figcaption{font-weight:600;margin-bottom:10px;font-size:18px}
 
 /* ---------- caixas ---------- */
 .caixas{background:var(--noite);color:#fff;padding:112px 0 104px;--bola:var(--noite)}
-.cx-topo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 64px;align-items:end}.caixas .intro{color:var(--claro)}
+.cx-topo{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:20px 48px;align-items:end}.caixas .intro{color:var(--claro)}
 .rolo{position:relative;height:236px;margin:52px 0 34px;overflow:hidden;background:#090b0e}
 .trilho{display:flex;gap:6px;height:100%;padding:14px 0;will-change:transform}
 .carta{flex:0 0 206px;position:relative;background:var(--c);color:var(--ct);overflow:hidden;padding:12px;line-height:1.15}
