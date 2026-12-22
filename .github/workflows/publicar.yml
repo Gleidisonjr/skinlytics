@@ -1,9 +1,13 @@
 name: Publicar o painel
-on: {workflow_dispatch: }
+on:
+  workflow_dispatch:
+  push: {branches: [main], paths: [site/**, skinlytics/**]}
+  workflow_run: {workflows: [Coleta diária], types: [completed], branches: [main]}
 permissions: {contents: read, pages: write, id-token: write}
 concurrency: {group: pages, cancel-in-progress: true}
 jobs:
   publica:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment: {name: github-pages, url: "${{ steps.pagina.outputs.page_url }}"}
     steps:
