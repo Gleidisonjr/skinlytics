@@ -5,36 +5,39 @@
 
 **[Abrir o painel](https://gleidisonjr.github.io/skinlytics/)** · [Dados coletados](https://github.com/Gleidisonjr/skinlytics/tree/dados) · [Modelos SQL](skinlytics/sql/)
 
-Quanto valem as skins de Counter-Strike 2, a partir de vendas reais. Um pipeline coleta preços todo dia, confere a qualidade
-e publica um painel com 1.972 skins, sem servidor e sem API paga.
+Quanto valem as skins de Counter-Strike 2. Um pipeline reúne 13 anos de vendas e coleta preços de cinco lojas todo dia, confere a
+qualidade e alimenta um painel interativo com 1.974 skins, sem servidor e sem API paga.
 
-[![Painel aberto em uma skin, com o preço em cada nível de desgaste](site/painel.png)](https://gleidisonjr.github.io/skinlytics/)
+[![Painel aberto na AK-47 Inheritance, com o preço em cada nível de desgaste](site/painel.png)](https://gleidisonjr.github.io/skinlytics/)
 
 ## O que os dados mostram
 
-Retrato de 22/12/2026. O painel é atualizado todo dia, então os números de lá podem ser mais novos.
+Retrato de 22/12/2026. O painel pode ter números mais novos.
 
-- **Nova de Fábrica custa 3,2 vezes Testada em Campo**, na mesma skin. Daí para Veterana de Guerra, o preço cai só 15%.
-- **O mercado caiu 18%** na Steam entre o início de outubro e 5 de dezembro de 2026, na mediana de 2.163 skins.
-- **Na Skinport, a mesma skin é anunciada por 16% menos** que na Steam. Em 92% das 103 skins comparadas ela está mais barata lá.
-- **StatTrak acrescenta 55%** ao preço, mas em 17% dos casos a versão com contador é a mais barata das duas.
+- **Nenhuma das 42 caixas se paga.** Na mediana, voltam 52 centavos de cada dólar, e em 95% das vezes a skin vale menos que a abertura.
+- **Skin nova despenca.** Um item comprado na semana do lançamento vale 55% do preço depois de 4 semanas e 27% depois de um ano.
+- **O preço mora nas pontas do float.** A skin quase sem uso (abaixo de 0,01) custa 5,4 vezes a Testada em Campo. No pior float possível, volta a custar 1,5 vez.
+- **Uma atualização separou o mercado.** Na semana em que cinco skins Ocultas passaram a virar faca, em outubro de 2025, elas subiram 36% e as de Nível Militar caíram 14%.
+- **CSFloat tem o menor preço em 44%** das 10.668 skins comparadas entre lojas.
 
 ## O que dá para fazer no painel
 
-- **Deslizar pelo desgaste** de uma skin e ver o preço mudar em degraus. A página assume a cor de raridade dela.
-- **Comparar** a versão comum com a StatTrak, e a Skinport com a Steam.
-- **Acompanhar o mercado** por raridade.
-- **Buscar, filtrar e ordenar** todas as skins, em dólar ou em real. O endereço guarda a skin aberta.
+- **Desgastar a página.** Arraste o float: o preço muda em degraus e a tela fica riscada como a skin. A cor é a da raridade dela.
+- **Abrir mil caixas de mentira** e ver o saldo cair. O sorteio usa as chances publicadas pela Valve e preços reais.
+- **Percorrer 13 anos de mercado**, com dez acontecimentos medidos semana a semana.
+- **Ver quanto sobra** de uma skin comprada no lançamento.
+- **Comparar cinco lojas** em cada skin, com histórico mensal, em dólar ou em real.
 
 ## Como funciona
 
 ```mermaid
 flowchart LR
-  A[Skinport: vendas e anúncios] --> E[Coleta diária<br>GitHub Actions]
-  B[Steam: anúncios] --> E
+  A[Cinco lojas: vendas e anúncios] --> E[Coleta diária<br>GitHub Actions]
+  B[Steam: anúncios, notícias e jogadores] --> E
   C[Catálogo do jogo] --> E
   D[Banco Central: dólar] --> E
   E -->|Parquet, branch dados| F[(DuckDB)]
+  H[13 anos de vendas na Steam] -->|resumo, uma vez| F
   F -->|SQL e 17 checagens| G[Painel<br>GitHub Pages]
 ```
 
@@ -42,9 +45,9 @@ flowchart LR
 |---|---|---|
 | Fontes | [`fontes.py`](skinlytics/fontes.py) | Lê cada API e respeita o limite de cada uma |
 | Coleta | [`coleta.py`](skinlytics/coleta.py) | Grava um arquivo por dia. Uma resposta incompleta não apaga a anterior |
-| Modelos | [`sql/`](skinlytics/sql/) | Quatro arquivos SQL: preparo, itens, mercado e comparações |
+| Modelos | [`sql/`](skinlytics/sql/) | Oito arquivos: preparo, itens, mercado, comparações, lojas, caixas, história e float |
 | Checagens | [`qualidade.py`](skinlytics/qualidade.py) | Dezessete regras. Se uma falha, nada é publicado |
-| Painel | [`site/`](site/) | HTML, CSS e JavaScript, sem framework |
+| Painel | [`site/`](site/) | HTML, CSS e JavaScript, sem framework nem biblioteca de gráficos |
 
 ## Decisões que mudaram o resultado
 
@@ -53,6 +56,7 @@ flowchart LR
 - **Uma queda que não existiu.** A primeira versão do índice mostrava uma queda de mais de 30% até 3/12 e uma recuperação súbita no dia seguinte.
   Eram preços errados na fonte: parte das skins aparecia a um quarto do valor. Uma regra agora descarta os dias em que as skins
   deixam de andar juntas ([modelo](skinlytics/sql/1_preparo.sql)), e um teste garante que uma queda real do mercado não é descartada.
+- **O simulador e o SQL precisam concordar.** O valor esperado de cada caixa é calculado no banco e o sorteio roda no navegador. Em 60 mil aberturas simuladas, os dois chegaram a resultados próximos.
 - **Mediana, não média.** Uma única faca cara muda a média de um grupo inteiro.
 - **Sem amostra, sem preço.** Item com menos de três vendas em 90 dias aparece como "poucas vendas".
 - **Comparação só entre iguais.** O efeito do desgaste compara versões da mesma skin, nunca o conjunto das novas com o das gastas.
