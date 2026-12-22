@@ -70,3 +70,16 @@ def test_checagem_encontra_o_erro(con):
     assert qualidade.confere(con, regra) == []
     con.execute("update itens set preco = 0 where nome = 'x ft'")
     assert qualidade.confere(con, regra) == ["preço zerado ou negativo: 1"]
+
+
+def test_dia_com_parte_dos_precos_errados_e_descartado(tmp_path, con):
+    nomes = [f"s{i}" for i in range(120)]
+    coleta.grava([skin(n, n, FT) for n in nomes] + [skin("x ft", "x", FT)], tmp_path / "catalogo.parquet")
+    # no dia 26 todas caem 10%, o que é mercado. No dia 27, quatro em cada dez aparecem a um quarto do preço, o que é erro
+    preco = lambda i, dia: {26: 900, 27: 250 if i % 10 < 4 else 1000}.get(dia, 1000)
+    coleta.grava([{"nome": n, "dia": f"2026-11-{d}", "centavos": preco(i, d)} for i, n in enumerate(nomes) for d in range(20, 29)],
+                 tmp_path / "historico_steam.parquet")
+    novo = modelos.monta(tmp_path)
+    assert novo.execute("select dia::varchar from dias_ruins").fetchall() == [("2026-11-27",)]
+    assert valor(novo, "select count(*) from steam_dia where dia = '2026-11-26'") == (120,)
+    assert valor(novo, "select count(*) from steam_dia where dia = '2026-11-27'") == (0,)

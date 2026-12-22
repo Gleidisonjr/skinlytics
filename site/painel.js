@@ -195,6 +195,7 @@ function comparacoes() {
   $('t-lojas').textContent = m < 1 ? `Na Skinport, a mesma skin é anunciada por ${pct(1 - m)} menos que na Steam` : `Na Skinport, a mesma skin é anunciada por ${pct(m - 1)} mais que na Steam`;
   $('p-lojas').textContent = `Entre ${num(n)} das skins mais vendidas, ${pct(menos)} estão mais baratas na Skinport. Parte da diferença tem explicação: o saldo da Steam não vira dinheiro, enquanto na Skinport o vendedor recebe na conta.`;
   $('n-lojas').textContent = `Metade das skins fica entre ${pct(a)} e ${pct(b)}. Os dois preços foram lidos em ${data(R.dia, true)}.`;
+  const dr = R.dias_ruins; if (dr.length) $('ruins').textContent = `Descartamos ${dr.length} dias, entre ${data(dr[0])} e ${data(dr.at(-1))}, em que a fonte trazia parte dos preços errada.`;
   histograma();
 }
 function histograma() {

@@ -33,6 +33,7 @@ def resumo(con):
         "dolar": list(um("select dia, reais from dolar order by dia desc limit 1")),
         "itens": um("select count(*) from itens where preco is not null")[0],
         "vendas_90d": um("select sum(vendas_90d) from itens")[0],
+        "dias_ruins": [str(d) for d, in con.execute("select dia from dias_ruins order by dia").fetchall()],
         "coletas": um("select count(distinct dia) from skinport_dia")[0],
         "movimento": lista("select grupo, itens, round(semana, 4), round(mes, 4), round(em_queda, 4) from movimento where itens >= 30"),
         "indice": lista("select grupo, dia, round(indice, 1), itens from indice order by grupo, dia"),
