@@ -43,11 +43,11 @@ h1{font-size:clamp(20px,1.75vw,26px);font-weight:600;line-height:1.2;text-wrap:b
 #nome{font-size:inherit;line-height:.8;letter-spacing:-.035em;margin:6px 0 10px;position:relative;z-index:1}
 #nome small{display:block;font-size:clamp(28px,3.4vw,50px);font-weight:500;font-stretch:88%;letter-spacing:-.02em;line-height:1.05;margin-bottom:.18em}
 #nome span{display:inline-block;white-space:nowrap;font-weight:900;font-stretch:62%;transform-origin:0 100%}
-.foto{position:absolute;z-index:2;right:-3%;top:0;bottom:0;width:58%;display:grid;place-items:center;perspective:900px;pointer-events:none}
+.foto{position:absolute;z-index:2;right:-3%;top:0;bottom:0;width:55%;display:grid;place-items:center;perspective:900px;pointer-events:none}
 .foto img{width:100%;height:auto;max-height:118%;object-fit:contain;filter:drop-shadow(0 34px 26px rgba(10,12,16,.45));transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.12);transition:transform .25s ease-out,opacity .18s}
 .foto img.saiu{opacity:0;transform:translateX(60px) scale(1.05)}
 
-.valor{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;position:relative;z-index:3}
+.valor{display:flex;justify-content:flex-start;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;position:relative;z-index:3}
 .preco{font-size:clamp(40px,4.4vw,64px);font-weight:800;font-stretch:88%;line-height:1;letter-spacing:-.025em}
 .apoio{margin-top:6px;max-width:40em}
 .versoes{display:flex;gap:6px 20px;flex-wrap:wrap}.versoes button{font-weight:500;font-size:18px;min-height:40px;border-bottom:4px solid transparent}
@@ -174,7 +174,7 @@ figcaption{font-weight:600;margin-bottom:10px;font-size:18px}
 @media (max-width:700px){
   body{font-size:16px}.larg{width:calc(100% - 32px)}.topo{height:60px}.chamada{grid-template-columns:minmax(0,1fr);gap:10px}h1{font-size:18px}
   .palco{min-height:0}.cena{min-height:0;padding-top:200px}.foto{left:-6%;right:-6%;width:auto;top:4px;bottom:auto;height:216px}.foto img{max-height:216px;width:auto}.rar{max-width:none;font-size:16px}#nome{margin-bottom:12px}
-  .degraus{height:84px}.faixas{gap:4px}.faixas button{padding:8px 6px}.faixas b{font-size:15.5px;letter-spacing:-.025em;line-height:1.1}.faixas i{display:block;font-size:12px;font-weight:500;margin-bottom:-1.15em}.faixas span{font-size:12.5px;line-height:1.15;display:block;margin-top:2px}
+  .degraus{height:84px}.faixas{gap:4px}.faixas button{padding:9px 6px}.faixas b{font-size:15.5px;letter-spacing:-.025em;line-height:1.1}.faixas i{display:none}.faixas span{font-size:13px;font-stretch:76%;line-height:1.15;display:block;margin-top:2px}
   .fita button{flex-basis:138px;height:128px}.fita img{height:92px}
   .ficha{padding:56px 0 68px}.caixas,.historia,.lancamento,.floats,.lojas,.arsenal,.metodo{padding:76px 0 68px}
   .rolo{height:190px;margin:34px 0 24px}.carta{flex-basis:158px}.carta img{height:100px}

@@ -97,12 +97,12 @@ function riscos() {
   if (daVersao().some(v => v[D] == null)) return;
   const f = estado.float, r = sorteio(7), claro = corTexto(estado.skin.g) === '#fff' ? '255,255,255' : '20,23,28';
   g.lineCap = 'round';
-  for (let i = 0, n = Math.round(420 * f ** .85 * Math.min(1, L / 1100 + .25)); i < n; i++) {
-    const x = r() * L, y = r() * A, a = -.42 + (r() - .5) * (r() < .16 ? 3 : .55), t = 20 + r() ** 3 * 460 * (.5 + f), e = (r() - .5) * 26, o = .07 + r() ** 2 * .3;
+  for (let i = 0, n = Math.round(620 * f ** .85 * Math.min(1, L / 1100 + .25)); i < n; i++) {
+    const x = r() * L, y = r() * A, a = -.42 + (r() - .5) * (r() < .16 ? 3 : .55), t = 20 + r() ** 3 * 460 * (.5 + f), e = (r() - .5) * 26, o = .08 + r() ** 2 * (.25 + f * .4);
     g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * t / 2 + e, y + Math.sin(a) * t / 2 - e, x + Math.cos(a) * t, y + Math.sin(a) * t);
     g.strokeStyle = `rgba(${claro},${o})`; g.lineWidth = .5 + r() ** 4 * 3.4; g.stroke();
   }
-  for (let i = 0, n = Math.round(90 * Math.max(0, f - .3) ** 1.1); i < n; i++) { // lascas
+  for (let i = 0, n = Math.round(150 * Math.max(0, f - .3) ** 1.1); i < n; i++) { // lascas
     const x = r() * L, y = r() * A, t = 3 + r() ** 3 * 30, a0 = r() * 6.3;
     g.beginPath(); for (let j = 0; j < 7; j++) { const a = a0 + j / 7 * 6.283, q = t * (.35 + r() * .75); g.lineTo(x + Math.cos(a) * q * 1.7, y + Math.sin(a) * q); }
     g.fillStyle = `rgba(20,23,28,${.12 + r() * .2})`; g.fill();
@@ -111,7 +111,7 @@ function riscos() {
 function ajustaNome() {
   const s = $('nome').querySelector('span'), L = $('cena').clientWidth, celular = innerWidth <= 700;
   s.style.fontSize = '200px';
-  s.style.fontSize = Math.min(celular ? 104 : Math.min(250, innerHeight * .27), (celular ? L : L * .66) / s.offsetWidth * 200) + 'px';
+  s.style.fontSize = Math.min(celular ? 104 : Math.min(250, innerHeight * .27), (celular ? L : L * .57) / s.offsetWidth * 200) + 'px';
 }
 function abre(s, {versao, desgaste, rola, de} = {}) {
   const antes = estado.skin; estado.skin = s;
@@ -153,7 +153,7 @@ function pinta() {
       return `<rect data-d="${i}" class="${i === d ? 'on' : ''} ${x[PRECO] ? '' : 'sem'}" x="${LIMITES[i - 1] * 1000}" y="${100 - h}" width="${w}" height="${h}" vector-effect="non-scaling-stroke"/>`;
     }).join('')}</svg>`;
     $('float').value = estado.float; $('float').setAttribute('aria-valuetext', `Float ${num(estado.float, 2)}, ${DESGASTE[d]}`);
-    $('faixas').innerHTML = [1, 2, 3, 4, 5].map(i => { const x = vs.find(y => y[D] === i); return `<button type="button" data-d="${i}" aria-pressed="${i === d}" ${x ? '' : 'disabled'}><b>${x ? x[PRECO] ? dinheiro(x[PRECO]).replace('\u00a0', '</i>&nbsp;').replace(/^/, '<i>') : 'Poucas vendas' : 'Não existe'}</b><span>${DESGASTE[i]}</span></button>`; }).join('');
+    $('faixas').innerHTML = [1, 2, 3, 4, 5].map(i => { const x = vs.find(y => y[D] === i); return `<button type="button" data-d="${i}" aria-pressed="${i === d}" ${x ? '' : 'disabled'}><b>${x ? x[PRECO] ? dinheiro(x[PRECO]).replace('\u00a0', '&nbsp;</i>').replace(/^/, '<i>') : 'Poucas vendas' : 'Não existe'}</b><span>${DESGASTE[i]}</span></button>`; }).join('');
   }
   riscos();
   $('t-ficha').textContent = `${nome(s)}${estado.versao ? ' ' + VERSAO[estado.versao] : ''}${d ? ', ' + DESGASTE[d] : ''}`;
