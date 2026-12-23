@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Arsenal · o mercado de skins de CS2, arma por arma</title>
+<meta name="description" content="Tabela interativa do mercado de skins de Counter-Strike 2: 1.973 skins em 63 armas, 20 perguntas respondidas com dados. Por Gleidison Jr.">
+<link rel="preload" href="fontes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/arsenal.css">
+</head>
+<body>
+<div id="app" class="carregando">
+  <header id="topo">
+    <a class="marca" href="#" id="marca" aria-label="O Arsenal: voltar ao início">
+      <span class="selo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="nome">O Arsenal</span>
+      <span class="sub">o mercado de skins de CS2, arma por arma</span>
+    </a>
+    <div class="busca">
+      <input id="busca" type="search" placeholder="Buscar skin: Asiimov, Dragon Lore…" autocomplete="off" aria-label="Buscar skin pelo nome" aria-controls="sugestoes" role="combobox" aria-expanded="false">
+      <ul id="sugestoes" role="listbox" hidden></ul>
+    </div>
+    <nav class="acoes">
+      <button id="btTour" type="button">Tour</button>
+      <button id="btSobre" type="button">Sobre os dados</button>
+    </nav>
+  </header>
+
+  <section id="faixa" aria-label="Pergunta ativa">
+    <div class="pergunta">
+      <div class="tema"><span id="temaNome">Preço</span><span id="temaPos">1 de 20</span></div>
+      <div class="linhaq">
+        <button id="btAnt" type="button" class="seta" aria-label="Pergunta anterior">‹</button>
+        <button id="btLentes" type="button" aria-haspopup="dialog" aria-expanded="false"><span id="qTexto">…</span><span class="cx" aria-hidden="true">20 perguntas ▾</span></button>
+        <button id="btProx" type="button" class="seta" aria-label="Próxima pergunta">›</button>
+      </div>
+    </div>
+    <div class="controles">
+      <nav id="trilha" aria-label="Nível de zoom"></nav>
+      <label class="ctl">Colunas
+        <select id="selDim" aria-label="Dimensão das colunas"></select>
+      </label>
+      <div class="seg" role="group" aria-label="Modo das células">
+        <button id="mPontos" type="button" aria-pressed="true">Skins</button>
+        <button id="mNumeros" type="button" aria-pressed="false">Números</button>
+      </div>
+      <label class="ctl fil"><span class="vh">Raridade</span>
+        <select id="selRar" aria-label="Filtrar por raridade"></select>
+      </label>
+      <label class="ctl fil"><span class="vh">Preço</span>
+        <select id="selFaixa" aria-label="Filtrar por faixa de preço"></select>
+      </label>
+      <button id="btLimpa" type="button" class="limpa" hidden>Limpar ✕</button>
+    </div>
+  </section>
+
+  <main id="palco">
+    <div id="matriz" aria-label="Matriz de armas por colunas">
+      <div id="cabecas"></div>
+      <div id="rotulos"></div>
+      <canvas id="tela" tabindex="0" role="img" aria-label="Matriz das skins. Use as setas para percorrer e Enter para abrir a ficha."></canvas>
+      <div id="dica" role="tooltip" hidden></div>
+      <div id="vazio" hidden>Nenhuma skin com esses filtros.</div>
+    </div>
+    <section id="pagina" hidden aria-label="Página da arma"></section>
+  </main>
+
+  <aside id="painel" aria-label="Resposta e legenda">
+    <button id="puxa" type="button" aria-label="Abrir ou fechar o painel"><i></i></button>
+    <div class="bloco resposta">
+      <h2>Resposta</h2>
+      <p id="achado" aria-live="polite"></p>
+    </div>
+    <div class="bloco">
+      <h2 id="legTit">Legenda</h2>
+      <div id="legenda"></div>
+    </div>
+    <div class="bloco">
+      <h2 id="miniTit">Resumo</h2>
+      <div id="mini"></div>
+    </div>
+    <ul class="ler" aria-label="Como ler"><li><b>Clique numa skin</b> para abrir a ficha</li><li><b>No nome da arma</b> para a página dela</li><li><b>No título da coluna</b> para ordenar as armas</li></ul>
+    <p id="fonte" class="fonte"></p>
+  </aside>
+
+  <aside id="ficha" hidden aria-label="Ficha da skin" tabindex="-1"></aside>
+
+  <div id="lentes" class="folha" hidden role="dialog" aria-modal="true" aria-label="Escolher pergunta"></div>
+  <div id="sobre" class="folha" hidden role="dialog" aria-modal="true" aria-label="Sobre os dados"></div>
+  <div id="tour" hidden role="dialog" aria-label="Tour guiado"></div>
+  <div id="veu" hidden></div>
+</div>
+<noscript>Esta peça precisa de JavaScript.</noscript>
+<script src="js/arsenal.js" defer></script>
+</body>
+</html>
