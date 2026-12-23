@@ -2,7 +2,7 @@ name: Histórico oficial da Steam
 on:
   workflow_dispatch:
     inputs:
-      modo: {description: O que fazer, type: choice, options: [coleta, repescagem], default: coleta}
+      modo: {description: O que fazer, type: choice, options: [skins, coleta, repescagem], default: skins}
 permissions: {contents: write}
 concurrency: {group: historico, cancel-in-progress: false}
 jobs:
@@ -15,7 +15,7 @@ jobs:
         with: {ref: dados, path: dados}
       - run: pip install -q duckdb pyarrow numpy
       - name: Coleta e guarda a cada lote
-        env: {MODO: "${{ inputs.modo == 'repescagem' && '--repescagem' || '' }}"}
+        env: {MODO: "${{ inputs.modo == 'repescagem' && '--repescagem' || inputs.modo == 'coleta' && '' || '--skins' }}"}
         run: |
           git config --global user.name "github-actions[bot]"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"

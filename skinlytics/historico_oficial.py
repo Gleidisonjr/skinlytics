@@ -2,17 +2,18 @@
 
     python -m skinlytics.historico_oficial dados saida
     python -m skinlytics.historico_oficial dados saida --repescagem
+    python -m skinlytics.historico_oficial dados saida --skins         (só skins: coleta e, em seguida, repescagem)
 
 A página pública de cada skin traz a mediana e as vendas de todos os desgastes e versões, na moeda que a Steam escolher
 (ver skinlytics.moeda, que acha o fator para dólar).
-Lê uma página por vez, com pausa, e para se a Steam pedir. Rodar de novo continua de onde parou.
+Lê uma página por vez, com 12 s de pausa. Se a Steam limita (429), espera 20 minutos; depois de seis esperas seguidas, para. Rodar de novo continua de onde parou.
 A repescagem relê, pelo nome, só o que faltou ou ficou com 0 pontos, e anota o resultado em situacao.json:
 "vazia" (a página traz a série, sem vendas), "ausente" (a página do próprio item não traz a série) ou "sem página" (404).
 """
 import gzip, http.client, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request, zlib
 import duckdb, pyarrow as pa, pyarrow.parquet as pq
 
-PAGINA, PAUSA, LOTE, LIMITE = "https://steamcommunity.com/market/listings/730/", 5, 50, 5.4 * 3600
+PAGINA, PAUSA, LOTE, LIMITE = "https://steamcommunity.com/market/listings/730/", 12, 25, 5.4 * 3600
 SERIE = re.compile(r'"prices":\[([^\]]*)\](?:(?!"prices":|"queryKey":).)*"queryKey":\["market","pricehistory",730,"((?:[^"\\]|\\.)*)"\]', re.S)
 PONTO = re.compile(r'"time":(\d+),"price_median":([\d.eE+-]+),"purchases":(\d+)')
 
@@ -32,7 +33,7 @@ def baixa(nome):
                 return r.geturl(), (gzip.decompress(corpo) if r.headers.get("Content-Encoding") == "gzip" else corpo).decode("utf8", "replace")
         except urllib.error.HTTPError as e:
             if e.code in (404, 410): return None, ""
-            espera = espera_pedida(e.headers.get("Retry-After"), 60 * n)
+            espera = max(espera_pedida(e.headers.get("Retry-After"), 0), 1200 if e.code == 429 else 60 * n)
         except (OSError, EOFError, zlib.error, http.client.HTTPException): espera = 20 * n
         print(f"  espera de {espera}s", flush=True); time.sleep(espera)
     raise SystemExit("a Steam pediu para parar")
@@ -157,8 +158,10 @@ def repescagem(todos, caderno):
         caderno.passo()
 
 def principal(dados, saida, modo=""):
-    todos, caderno = fila(dados, modo != "--repescagem"), Caderno(saida); print(len(todos), "skins e itens na fila", flush=True)
-    try: (repescagem if modo == "--repescagem" else coleta)(todos, caderno)
+    todos, caderno = fila(dados, not modo), Caderno(saida); print(len(todos), "skins e itens na fila", flush=True)
+    try:
+        if modo != "--repescagem": coleta(todos, caderno)
+        if modo: repescagem(todos, caderno)
     finally: caderno.grava()
 
 if __name__ == "__main__": principal(*sys.argv[1:4])
