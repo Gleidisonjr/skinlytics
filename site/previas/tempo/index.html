@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skinlytics · a máquina do tempo do mercado de skins de CS2</title>
+<meta name="description" content="13 anos do mercado de skins de Counter-Strike em um gráfico animado: cada bolha é uma skin, de 2013 a 2026. Projeto de dados de Gleidison Jr.">
+<link rel="preload" href="fontes/saira-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2713%27 fill=%27%23FFC21A%27 stroke=%27%2314181F%27 stroke-width=%274%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%2314181F%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div id="app" class="carregando">
+  <header id="topo">
+    <div class="marca"><span class="logo" aria-hidden="true"></span><strong>Skinlytics</strong><span class="sub">a máquina do tempo do mercado de skins</span></div>
+    <div class="busca">
+      <label class="so-leitor" for="busca">Buscar skin</label>
+      <input id="busca" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar skin: Vulcan, Asiimov, Printstream" role="combobox" aria-expanded="false" aria-controls="achou">
+      <ul id="achou" role="listbox" hidden></ul>
+    </div>
+    <button id="btFiltros" class="bt" aria-expanded="false" aria-controls="filtros">Filtros<span id="nFiltros" hidden></span></button>
+    <div class="moeda" role="group" aria-label="Moeda dos preços">
+      <button data-m="usd" aria-pressed="true">US$</button><button data-m="brl" aria-pressed="false">R$</button>
+    </div>
+    <button id="btTour" class="bt">Tour</button>
+    <button id="btDados" class="bt">Sobre os dados</button>
+  </header>
+
+  <nav id="lentes" aria-label="Lentes: escolha a pergunta"></nav>
+
+  <main id="palco">
+    <canvas id="tela" tabindex="0" role="img" aria-label="Gráfico animado do mercado de skins"></canvas>
+    <div id="fixadas" aria-label="Skins fixadas"></div>
+    <div id="dica" hidden></div>
+    <div id="episodio" hidden></div>
+    <button id="fimHist" hidden>O histórico da Steam termina em maio de 2026. <b>Ver onde o mercado está agora</b></button>
+    <div id="vazio" hidden></div>
+    <section id="tour" hidden aria-live="polite"></section>
+    <div id="carga">Montando 13 anos de mercado…</div>
+  </main>
+
+  <aside id="painel" aria-live="polite">
+    <button id="puxador" aria-label="Abrir ou fechar o painel"><span></span></button>
+    <div id="pLente"></div>
+    <div id="pFicha" hidden></div>
+  </aside>
+
+  <footer id="tempo">
+    <div class="controles">
+      <button id="play" aria-label="Tocar a linha do tempo"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icoPlay" d="M8 5v14l11-7z"/></svg></button>
+      <button id="vel" class="bt" aria-label="Velocidade">1×</button>
+      <div id="relogio" aria-live="off"><b>ago</b><span>2013</span></div>
+    </div>
+    <div id="trilhoBox">
+      <div id="bandeiras"></div>
+      <div id="trilho" role="slider" tabindex="0" aria-label="Mês" aria-valuemin="0" aria-valuemax="153" aria-valuenow="0">
+        <svg id="trilhoSvg" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="cabeca"><i></i></div>
+      </div>
+      <div id="anosT" aria-hidden="true"></div>
+    </div>
+    <div id="lacuna" title="Entre junho e dezembro de 2026 não há histórico diário"><span>sem dados</span></div>
+    <button id="btHoje" aria-pressed="false"><b>Hoje</b><span>22 dez 2026</span></button>
+  </footer>
+</div>
+
+<div id="filtros" hidden role="dialog" aria-label="Filtros">
+  <div class="f-linha"><label for="fArma">Arma</label><select id="fArma"><option value="-1">Todas</option></select></div>
+  <div class="f-linha"><span class="f-rot">Raridade</span><div id="fRar" class="chips"></div></div>
+  <div class="f-linha"><span class="f-rot">Versão</span><div id="fVer" class="chips"><button data-v="-1" aria-pressed="true">Todas</button><button data-v="0" aria-pressed="false">Normal</button><button data-v="1" aria-pressed="false">StatTrak</button></div></div>
+  <div class="f-linha"><span class="f-rot">Preço no mês</span><div id="fPre" class="chips"><button data-p="" aria-pressed="true">Todos</button><button data-p="0,1" aria-pressed="false">até US$ 1</button><button data-p="1,10" aria-pressed="false">1 a 10</button><button data-p="10,100" aria-pressed="false">10 a 100</button><button data-p="100,1e9" aria-pressed="false">100 ou mais</button></div></div>
+  <div class="f-pe"><span id="fConta"></span><button id="fLimpa" class="bt">Limpar filtros</button></div>
+</div>
+
+<dialog id="dados" aria-labelledby="dadosT">
+  <form method="dialog"><button class="fecha" aria-label="Fechar">×</button></form>
+  <h2 id="dadosT">Sobre os dados</h2>
+  <div id="dadosCorpo"></div>
+</dialog>
+
+<script src="js/dados.js"></script>
+<script src="js/lentes.js"></script>
+<script src="js/palco.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
