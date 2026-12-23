@@ -4,14 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skinlytics: o mercado de skins de CS2 em dados</title>
-<meta name="description" content="42 de 42 caixas de Counter-Strike 2 devolvem menos do que custam. Seis achados sobre o mercado de skins, com 13 anos de vendas e preços de cinco lojas.">
+<meta name="description" content="42 de 42 caixas de Counter-Strike 2 devolvem menos do que custam. Um estudo em capítulos sobre o mercado de skins: caixas, preço, desgaste, tempo, retorno em reais, ciclos, liquidez e lojas, com 13 anos de vendas.">
+<meta name="author" content="Gleidison Jr">
 <meta name="theme-color" content="#0D0F13">
-<meta property="og:title" content="42 de 42 caixas de CS2 devolvem menos do que custam">
-<meta property="og:description" content="Seis achados sobre o mercado de skins de Counter-Strike 2, com 13 anos de vendas. Por Gleidison Jr.">
+<link rel="canonical" href="https://gleidisonjr.github.io/skinlytics/">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Skinlytics">
+<meta property="og:url" content="https://gleidisonjr.github.io/skinlytics/">
+<meta property="og:title" content="42 de 42 caixas de CS2 devolvem menos do que custam">
+<meta property="og:description" content="O mercado de skins de Counter-Strike 2 em dados: caixas, preço, desgaste, tempo, retorno em reais, ciclos, liquidez e lojas, com 13 anos de vendas. Por Gleidison Jr.">
+<meta property="og:image" content="https://gleidisonjr.github.io/skinlytics/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gráfico de 42 colunas, uma por caixa de CS2, todas abaixo da linha do empate. A caixa mediana devolve 52 centavos por dólar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="42 de 42 caixas de CS2 devolvem menos do que custam">
+<meta name="twitter:description" content="O mercado de skins de Counter-Strike 2 em dados, com 13 anos de vendas. Por Gleidison Jr.">
+<meta name="twitter:image" content="https://gleidisonjr.github.io/skinlytics/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fontes/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/geist-mono-num.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dados/dados.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
@@ -60,192 +74,437 @@
   </defs>
 </svg>
 
-<a class="pula" href="#caixas">Pular para o conteúdo</a>
+<a class="pula" href="#fig-caixas">Pular para o conteúdo</a>
 
 <header class="topo">
-  <a class="marca" href="#caixas" aria-label="Skinlytics, início"><b>SKINLYTICS</b><span>o mercado de skins de CS2 em dados</span></a>
-  <div class="leitura" aria-hidden="true">
-    <span class="leitura-r">FLOAT DA LEITURA</span>
-    <div class="fbar fbar-topo" id="leitura"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
-    <span class="leitura-v mono" id="leitura-v">0,00</span>
-  </div>
+  <a class="marca" href="#topo" aria-label="Skinlytics, início"><b>SKINLYTICS</b><span>o mercado de skins de CS2 em dados</span></a>
+  <nav class="caps" aria-label="Capítulos">
+    <ol>
+      <li><a href="#cap-caixas" data-cap="caixas"><span class="mono">01</span> Caixas</a></li>
+      <li><a href="#cap-preco" data-cap="preco"><span class="mono">02</span> Preço</a></li>
+      <li><a href="#cap-desgaste" data-cap="desgaste"><span class="mono">03</span> Desgaste</a></li>
+      <li><a href="#cap-tempo" data-cap="tempo"><span class="mono">04</span> Tempo</a></li>
+      <li><a href="#cap-retorno" data-cap="retorno"><span class="mono">05</span> Retorno</a></li>
+      <li><a href="#cap-ciclos" data-cap="ciclos"><span class="mono">06</span> Ciclos</a></li>
+      <li><a href="#cap-liquidez" data-cap="liquidez"><span class="mono">07</span> Liquidez</a></li>
+      <li><a href="#cap-lojas" data-cap="lojas"><span class="mono">08</span> Lojas</a></li>
+      <li><a href="#cap-modelos" data-cap="modelos"><span class="mono">09</span> Modelos</a></li>
+      <li><a href="#cap-metodo" data-cap="metodo"><span class="mono">10</span> Método</a></li>
+    </ol>
+  </nav>
   <p class="autor">por <b>Gleidison Jr</b> <a href="https://github.com/Gleidisonjr/skinlytics" rel="noopener">código&nbsp;↗</a></p>
+  <div class="fbar fbar-topo" id="leitura" role="progressbar" aria-label="Progresso de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
 </header>
 
-<main>
+<main id="topo">
 
 <!-- ================= 01 · CAIXAS (herói) ================= -->
-<section class="heroi" id="caixas" aria-labelledby="t-caixas">
-  <div class="heroi-cab">
-    <div>
-      <p class="olho"><span class="mono">01</span> Caixas</p>
-      <h1 id="t-caixas"><em>42 de 42</em> caixas devolvem menos do que custam</h1>
+<section class="cap heroi" id="cap-caixas" data-cap="caixas" aria-labelledby="t-caixas">
+  <figure class="figura n-heroi fig-heroi" id="fig-caixas" data-cap="caixas" data-curto="42 caixas, nenhuma se paga">
+    <div class="heroi-cab">
+      <div>
+        <p class="olho olho-h"><span class="mono">01</span> Caixas <a class="fg-num mono" href="#fig-caixas"></a></p>
+        <h1 id="t-caixas"><em>42 de 42</em> caixas devolvem menos do que custam</h1>
+      </div>
+      <p class="lede">Abrir custa o preço da caixa mais a chave de US$&nbsp;2,49. Pesando tudo que pode sair pelas chances oficiais, a caixa mediana devolve <b class="mono">52</b> centavos por dólar. A cor mostra de qual raridade vem esse retorno:
+        <span class="leg"><i style="--c:var(--militar)"></i>Nível Militar</span> <span class="leg"><i style="--c:var(--restrito)"></i>Restrito</span> <span class="leg"><i style="--c:var(--secreto)"></i>Secreto</span> <span class="leg"><i style="--c:var(--oculto)"></i>Oculto</span> <span class="leg"><i style="--c:var(--rara)"></i>★ faca ou luva</span></p>
     </div>
-    <p class="lede">Abrir custa o preço da caixa mais a chave de US$&nbsp;2,49. Pesando tudo que pode sair pelas chances oficiais, a caixa mediana devolve <b class="mono">52</b> centavos por dólar. A cor mostra de qual raridade vem esse retorno:
-      <span class="leg"><i style="--c:var(--militar)"></i>Nível Militar</span> <span class="leg"><i style="--c:var(--restrito)"></i>Restrito</span> <span class="leg"><i style="--c:var(--secreto)"></i>Secreto</span> <span class="leg"><i style="--c:var(--oculto)"></i>Oculto</span> <span class="leg"><i style="--c:var(--rara)"></i>★ faca ou luva</span></p>
-  </div>
-  <figure class="fig fig-heroi">
-    <div class="plot" id="hero-plot" tabindex="0" role="group" aria-label="Quanto cada uma das 42 caixas devolve por dólar gasto. Use as setas para trocar de caixa."></div>
-    <div class="ficha" id="hero-ficha" aria-live="polite"></div>
-    <figcaption class="nota">Valor esperado de uma abertura: chances de 79,92% / 15,98% / 3,20% / 0,64% / 0,26% por raridade, StatTrak em 1 de cada 10, desgaste na proporção do que há à venda, preços de 22/12/2026. As taxas de venda ficam de fora, então a conta real é pior. <span class="mono">n = 42</span> caixas e <span class="mono">18.678</span> resultados possíveis.</figcaption>
+    <div class="palco">
+      <div class="ficha" id="hero-ficha" aria-live="polite"></div>
+      <div class="plot" id="hero-plot" tabindex="0" role="group" aria-label="Quanto cada uma das 42 caixas devolve por dólar gasto. Use as setas para trocar de caixa."></div>
+    </div>
+    <footer class="fg-pe" data-cod="analises/python/base/calcula.py">
+      <p class="fg-fonte"><span><b class="n">n</b> = <span class="mono">42</span> caixas, <span class="mono">18.678</span> resultados possíveis</span><span><b>Fonte</b> chances publicadas pela Valve; preços de 22/12/2026</span><span><b>Fora da conta</b> taxas de venda, então o retorno real é menor</span></p>
+      <div class="fg-met" hidden>
+        <p>Valor esperado de uma abertura dividido pelo custo (caixa + chave de US$ 2,49). Chances por raridade: 79,92% / 15,98% / 3,20% / 0,64% / 0,26%; StatTrak em 1 de cada 10; desgaste na proporção do que há à venda.</p>
+        <p class="eq">retorno = Σ<sub>r</sub> P(r) × preço médio(r) ÷ (preço da caixa + 2,49)</p>
+        <p><b>Limite:</b> preços de um único dia; quem vende paga taxa, que não entra aqui.</p>
+      </div>
+    </footer>
   </figure>
 </section>
 
-<!-- ================= Simulador ================= -->
-<section class="sec sim" id="abrir" aria-labelledby="t-sim">
-  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.125"></b></div>
-  <div class="sim-lado">
-    <p class="olho"><span class="mono">01</span> Abra você mesmo</p>
-    <h2 id="t-sim" aria-live="polite">1.000 caixas abertas</h2>
-    <p class="texto">Cada quadrado é uma abertura, na ordem em que saiu, pintado com a raridade do item. A linha mostra quantos centavos já voltaram por dólar gasto: ela pula quando sai algo raro e depois escorrega de volta para a média.</p>
-    <div class="controles">
-      <label class="campo"><span>Caixa</span><select id="sim-caixa"></select></label>
-      <button type="button" class="botao" id="sim-vai">Abrir outras 1.000</button>
-    </div>
-    <dl class="placar" id="sim-placar"></dl>
-    <div class="drops">
-      <p class="rot">Os três melhores itens desta rodada</p>
-      <div class="drops-l" id="sim-drops"></div>
-    </div>
+<!-- ================= Como ler + sumário ================= -->
+<section class="guia" id="sumario" aria-labelledby="t-sumario">
+  <div class="guia-ler">
+    <h2 class="rot" id="t-ler">Como ler</h2>
+    <ul class="ler">
+      <li><span class="ler-i ler-rar" aria-hidden="true"><i style="--c:var(--consumidor)"></i><i style="--c:var(--industrial)"></i><i style="--c:var(--militar)"></i><i style="--c:var(--restrito)"></i><i style="--c:var(--secreto)"></i><i style="--c:var(--oculto)"></i><i style="--c:var(--rara)"></i></span><p><b>Cor é raridade.</b> Do Consumidor (cinza-azulado) à faca ★ (amarelo), sempre com o mesmo significado. Nunca é enfeite.</p></li>
+      <li><span class="ler-i ler-amb" aria-hidden="true"></span><p><b>Âmbar é a conclusão.</b> O número do título, a linha do empate ou o ponto que sustenta a frase.</p></li>
+      <li><span class="ler-i" aria-hidden="true"><span class="fbar"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:.3"></b></span></span><p><b>A barra de float</b> é a régua de desgaste do jogo, de 0 (nova) a 1 (destruída), em cinco faixas. No topo da página ela marca onde você está.</p></li>
+      <li><span class="ler-i ler-ic" aria-hidden="true"></span><p><b>Faixa ou traço fino</b> é o intervalo de 95%. Embaixo de cada figura: <span class="mono">n</span>, fonte, <em>Método</em> e o link para o código.</p></li>
+    </ul>
   </div>
-  <figure class="fig sim-fig">
-    <div class="plot" id="sim-linha" role="img" aria-label="Centavos de volta por dólar gasto ao longo das 1.000 aberturas, sempre abaixo da linha do empate."></div>
-    <div class="plot" id="sim-mosaico"></div>
-    <p class="sim-conta" id="sim-conta"></p>
-    <figcaption class="nota">Sorteio feito no seu navegador, com as mesmas chances e os mesmos preços do gráfico acima. A linha tracejada é a média teórica da caixa: é para ela que qualquer sequência longa converge. A rodada que abre a página é uma rodada típica, a 1% da mediana de 4.000 rodadas. Ninguém gasta nem ganha nada aqui.</figcaption>
-  </figure>
+  <div class="guia-sum">
+    <h2 class="rot" id="t-sumario">Neste estudo <span id="sum-total"></span></h2>
+    <ol class="sum">
+      <li><a href="#cap-caixas" data-cap="caixas"><span class="sum-n mono">01</span><span class="sum-t">Caixas</span><b class="sum-k">52¢</b><span class="sum-d">voltam de cada dólar na caixa mediana</span><span class="sum-q"></span></a></li>
+      <li><a href="#cap-preco" data-cap="preco"><span class="sum-n mono">02</span><span class="sum-t">Preço</span><b class="sum-k">49%</b><span class="sum-d">do preço de uma skin vem da raridade</span><span class="sum-q"></span></a></li>
+      <li><a href="#cap-desgaste" data-cap="desgaste"><span class="sum-n mono">03</span><span class="sum-t">Desgaste</span><b class="sum-k">5,4×</b><span class="sum-d">vale o float abaixo de 0,01</span><span class="sum-q"></span></a></li>
+      <li><a href="#cap-tempo" data-cap="tempo"><span class="sum-n mono">04</span><span class="sum-t">Tempo</span><b class="sum-k">2,4×</b><span class="sum-d">subiu a skin mediana em 11 anos; a média, 4,0×</span><span class="sum-q"></span></a></li>
+      <li><a href="#cap-retorno" data-cap="retorno"><span class="sum-n mono">05</span><span class="sum-t">Retorno</span><b class="sum-k">13,6%</b><span class="sum-d">ao ano em reais; em dólar, 7,4%</span><span class="sum-q"></span></a></li>
+      <li><a href="#cap-ciclos" data-cap="ciclos"><span class="sum-n mono">06</span><span class="sum-t">Ciclos</span><b class="sum-k">−8%</b><span class="sum-d">na semana em que começa a liquidação de verão</span><span class="sum-q"></span></a></li>
+      <li><a href="#cap-liquidez" data-cap="liquidez"><span class="sum-n mono">07</span><span class="sum-t">Liquidez</span><b class="sum-k">61%</b><span class="sum-d">do dinheiro gira em facas e luvas</span><span class="sum-q"></span></a></li>
+      <li><a href="#cap-lojas" data-cap="lojas"><span class="sum-n mono">08</span><span class="sum-t">Lojas</span><b class="sum-k">9,7%</b><span class="sum-d">a mais pela mesma skin na loja mais cara</span><span class="sum-q"></span></a></li>
+      <li><a href="#cap-modelos" data-cap="modelos"><span class="sum-n mono">09</span><span class="sum-t">Modelos</span><b class="sum-k"></b><span class="sum-d"></span><span class="sum-q"></span></a></li>
+      <li><a href="#cap-metodo" data-cap="metodo"><span class="sum-n mono">10</span><span class="sum-t">Método</span><b class="sum-k">13 anos</b><span class="sum-d">de vendas, cinco lojas, código aberto</span><span class="sum-q"></span></a></li>
+    </ol>
+  </div>
 </section>
 
-<!-- ================= 02 · LANÇAMENTO ================= -->
-<section class="sec duas" id="lancamento" aria-labelledby="t-safra">
-  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.250"></b></div>
-  <div class="lado">
-    <p class="olho"><span class="mono">02</span> Lançamento</p>
-    <h2 id="t-safra">US$ 100 em skin recém-lançada viram <em>US$ 54</em> em quatro semanas e <em>US$ 28</em> em um ano</h2>
-    <p class="texto">Coleção nova estreia cara porque quase ninguém tem o item. Conforme as caixas são abertas, a oferta chega e o preço cede. O desenho se repete em 12 safras seguidas. Só a de 2025 fugiu: voltou a subir depois de seis meses.</p>
-    <div id="safra-item"></div>
-  </div>
-  <figure class="fig">
-    <div class="plot" id="safra-plot" role="img" aria-label="Doze curvas, uma por safra de 2014 a 2025, caindo de 100 dólares na estreia para uma mediana de 54 em quatro semanas e 28 em um ano."></div>
-    <figcaption class="nota">Preço mediano de cada semana dividido pelo da semana de estreia; depois, a mediana entre os itens de cada safra. O eixo do tempo é comprimido para dar espaço ao primeiro mês. <span class="mono">n = 3.678</span> versões de skin lançadas entre 2014 e maio de 2025, vendas no Mercado da Steam.</figcaption>
+<!-- ================= 01 · CAIXAS (continua) ================= -->
+<section class="cap cont" id="cap-caixas-2" data-cap="caixas" aria-label="Caixas, continuação">
+  <figure class="figura n-principal sim" id="fig-simulador" data-cap="caixas" data-curto="Simulador: abra 1.000">
+    <div class="sim-lado">
+      <p class="olho"><a class="fg-num mono" href="#fig-simulador"></a> Abra você mesmo</p>
+      <h3 class="fg-t" id="t-sim" aria-live="polite">1.000 caixas abertas</h3>
+      <p class="texto">Cada quadrado é uma abertura, na ordem em que saiu, pintado com a raridade do item. A linha mostra quantos centavos já voltaram por dólar gasto: ela pula quando sai algo raro e depois escorrega de volta para a média.</p>
+      <div class="controles">
+        <label class="campo"><span>Caixa</span><select id="sim-caixa"></select></label>
+        <button type="button" class="botao" id="sim-vai">Abrir outras 1.000</button>
+      </div>
+      <dl class="placar" id="sim-placar"></dl>
+      <div class="drops">
+        <p class="rot">Os três melhores itens desta rodada</p>
+        <div class="drops-l" id="sim-drops"></div>
+      </div>
+    </div>
+    <div class="fg-corpo sim-fig">
+      <div class="plot" id="sim-linha" role="img" aria-label="Centavos de volta por dólar gasto ao longo das 1.000 aberturas, sempre abaixo da linha do empate."></div>
+      <div class="plot" id="sim-mosaico"></div>
+      <p class="sim-conta" id="sim-conta"></p>
+      <footer class="fg-pe" data-cod="analises/python/base/calcula.py">
+        <p class="fg-fonte"><span><b class="n">n</b> = <span class="mono">1.000</span> aberturas por rodada, sorteadas no seu navegador</span><span><b>Fonte</b> mesmas chances e preços da figura anterior</span><span><b>Referência</b> a linha tracejada é a média teórica da caixa</span></p>
+        <div class="fg-met" hidden>
+          <p>Cada abertura sorteia um item pelas chances oficiais (raridade, StatTrak, desgaste) com um gerador pseudoaleatório. A rodada que abre a página é uma rodada típica: fica a 1% da mediana de 4.000 rodadas da mesma caixa. Qualquer sequência longa converge para a média teórica.</p>
+          <p><b>Limite:</b> é uma simulação. Ninguém gasta nem ganha nada aqui.</p>
+        </div>
+      </footer>
+    </div>
   </figure>
+  <div class="apoios" data-apoios="caixas"></div>
 </section>
 
-<!-- ================= 03 · FLOAT ================= -->
-<section class="sec" id="float" aria-labelledby="t-float">
-  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.375"></b></div>
-  <div class="cab">
-    <div>
-      <p class="olho"><span class="mono">03</span> Float</p>
-      <h2 id="t-float">Os primeiros 0,01 de float valem <em>5,4×</em> o preço. Depois de 0,45, tanto faz</h2>
-    </div>
-    <p class="texto">Float é o número de 0 a 1 que diz o quanto a skin está gasta. O jogo o divide em cinco faixas, mas o preço não desce em degraus iguais: despenca dentro da Nova de Fábrica, perde 35% ao cruzar 0,07 e fica parado a partir de 0,45. No finzinho há um gancho: as mais destruídas viram item de colecionador.</p>
-  </div>
-  <figure class="fig">
-    <div class="vitrine" id="float-itens"></div>
-    <div class="plot" id="float-plot" role="img" aria-label="Cem colunas, uma por centésimo de float: 5,4 vezes abaixo de 0,01, queda de 35% em 0,07, 0,85 vez de 0,45 a 0,98 e 1,5 vez acima de 0,99."></div>
-    <figcaption class="nota">Cada coluna é um centésimo de float: mediana do preço anunciado em relação ao preço típico do mesmo item, com Testada em Campo = 1×. O traço fino cobre a metade central dos itens. <span class="mono">n = 487.050</span> anúncios com float exato, sem adesivos; de 96 a 981 itens por coluna.</figcaption>
-  </figure>
-</section>
-
-<!-- ================= 04 · RARIDADE ================= -->
-<section class="sec" id="raridade" aria-labelledby="t-hed">
-  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.500"></b></div>
-  <div class="cab">
-    <div>
-      <p class="olho"><span class="mono">04</span> Raridade</p>
-      <h2 id="t-hed">A raridade sozinha explica <em>57%</em> do preço: uma Oculta custa <em>85×</em> uma Nível Militar igual</h2>
-    </div>
-    <p class="texto">Uma regressão sobre 6.831 itens separa o que cada característica acrescenta ao preço, mantendo as outras iguais. Raridade, desgaste, StatTrak e arma explicam juntos 71%. O que sobra não cabe em tabela: é a pintura.</p>
-  </div>
-  <div class="hed">
-    <figure class="fig">
-      <div class="plot" id="hed-r2" role="img" aria-label="Raridade explica 57% do preço; com desgaste, StatTrak e arma, o modelo chega a 71%."></div>
+<!-- ================= 02 · PREÇO ================= -->
+<section class="cap" id="cap-preco" data-cap="preco" aria-labelledby="h-preco">
+  <header class="cap-cab">
+    <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
+    <p class="cap-n"><span class="mono"></span> Capítulo</p>
+    <h2 class="cap-t" id="h-preco">Preço</h2>
+    <p class="cap-tese">O que faz uma skin custar o que custa. A raridade responde por metade; arma e coleção, por mais um terço.</p>
+    <ol class="cap-figs"></ol>
+  </header>
+  <div class="par par-hed">
+    <figure class="figura n-principal" id="fig-raridade" data-cap="preco" data-curto="Raridade: 49% do preço">
+      <header class="fg-cab">
+        <p class="olho"><a class="fg-num mono" href="#fig-raridade"></a> Regressão hedônica</p>
+        <h3 class="fg-t">A raridade responde por <em>49%</em> do preço; uma Oculta custa <em>85×</em> uma Nível Militar igual</h3>
+        <p class="texto">Um modelo com 7.378 itens divide o que faz o preço variar entre as características da skin. A raridade fica com 49% (de 47% a 51%), a coleção com 21% e a arma com 13%. Com tudo junto o modelo explica 91% e acerta 90% em itens que não viu. Comparando dentro da mesma coleção, a Oculta chega a 96× (de 83 a 112).</p>
+      </header>
+      <p class="rot rot-p">De tudo o que faz o preço variar de uma skin para outra</p>
+      <div class="plot" id="hed-r2" role="img" aria-label="Raridade responde por 49% da variação de preço, coleção por 21%, arma por 13%; o modelo completo explica 91%."></div>
+      <p class="rot rot-p">Quantas vezes cada característica multiplica o preço (escala logarítmica)</p>
       <div class="plot" id="hed-regua" role="img" aria-label="Multiplicadores de preço: Oculto 85 vezes, Secreto 19, Restrito 4, Nova de Fábrica 3,7, AK-47 2,8, StatTrak 1,16."></div>
-      <figcaption class="nota">Mínimos quadrados sobre o logaritmo do preço mediano de 90 dias. Base: P250 Nível Militar, Testada em Campo, sem StatTrak. Traços: intervalo de 95%, com erro agrupado por skin. <span class="mono">n = 6.831</span> itens de <span class="mono">1.315</span> skins, sem facas, luvas e Souvenir.</figcaption>
+      <footer class="fg-pe" data-cod="analises/r/R/01_hedonica.R" data-dados="dados/analises/r_hedonica.json">
+        <p class="fg-fonte"><span><b class="n">n</b> = <span class="mono">7.378</span> itens de <span class="mono">1.333</span> skins (decomposição); régua: <span class="mono">6.831</span> itens, sem Souvenir</span><span><b>Fonte</b> preço mediano de 90 dias, Skinport, até 22/12/2026</span><span><b>Incerteza</b> parte da raridade de 47% a 51%; traços da régua = intervalo de 95%</span></p>
+        <div class="fg-met" hidden>
+          <p><b>Método:</b> mínimos quadrados sobre o logaritmo do preço, com erro agrupado por skin. A parte de cada característica é a decomposição de Shapley do R²: a média do que ela acrescenta em todas as ordens de entrada possíveis. Régua: multiplicador = exponencial do coeficiente; item-base P250 Nível Militar, Testada em Campo, sem StatTrak.</p>
+          <p class="eq">ln(preço) = α + β<sub>raridade</sub> + β<sub>desgaste</sub> + β<sub>StatTrak/Souvenir</sub> + μ<sub>arma</sub> + λ<sub>coleção</sub> + ε</p>
+          <p><b>O que muda em relação à versão anterior:</b> a página dizia 57%. Esse é o R² com a raridade entrando sozinha (o teto: 56% nesta amostra); entrando por último, ela acrescenta 41%. A parte que cabe a ela, descontada a sobreposição com arma e coleção, é 49%. O 85× se repete na mesma amostra e sobe para 96× com efeito fixo de coleção.</p>
+          <p><b>Limite:</b> um dia, uma loja. O modelo descreve, não prova causa: a Valve escolhe em que arma e raridade põe as pinturas mais desejadas.</p>
+          <details class="tab-c" data-src="dados/tabelas/01_hedonica.html"><summary>Tabela completa: Tabela 1. Regressão hedônica do log do preço (mediana de 90 dias, Skinport)</summary><div class="tb-r"></div></details>
+          <details class="tab-c" data-src="dados/tabelas/01_hedonica_interacoes.html"><summary>Tabela completa: Tabela 1b. Interações desgaste x raridade (coluna 6)</summary><div class="tb-r"></div></details>
+          <details class="tab-c" data-src="dados/tabelas/01_hedonica_robustez.html"><summary>Tabela completa: Tabela 1c. Robustez da coluna (5)</summary><div class="tb-r"></div></details>
+        </div>
+      </footer>
     </figure>
-    <figure class="fig hed-ak">
-      <h3>Mesma arma, mesma raridade, mesmo desgaste: o modelo prevê <em>US$ 314</em> para todas</h3>
+    <figure class="figura n-principal menor" id="fig-aks" data-cap="preco" data-curto="19 AK-47 contra o modelo">
+      <header class="fg-cab">
+        <p class="olho"><a class="fg-num mono" href="#fig-aks"></a> O que o modelo não vê</p>
+        <h3 class="fg-t">Mesma arma, mesma raridade, mesmo desgaste: o modelo prevê <em>US$ 314</em> para todas</h3>
+      </header>
       <div class="plot" id="hed-aks" role="img" aria-label="Dezenove AK-47 Ocultas Novas de Fábrica, de 43 a 1.732 dólares, contra a previsão única de 314 dólares."></div>
-      <figcaption class="nota">As 19 AK-47 Ocultas, Novas de Fábrica, sem StatTrak, no preço mediano de 90 dias. No conjunto todo, o modelo erra por um fator de 2 na mediana.</figcaption>
+      <footer class="fg-pe" data-cod="analises/python/base/calcula.py">
+        <p class="fg-fonte"><span><b class="n">n</b> = <span class="mono">19</span> AK-47 Ocultas, Novas de Fábrica, sem StatTrak</span><span><b>Fonte</b> preço mediano de 90 dias</span><span><b>Erro</b> no conjunto todo, o modelo erra por um fator de 2 na mediana</span></p>
+        <div class="fg-met" hidden>
+          <p>O traço liga a previsão única do modelo ao preço real de cada skin, em escala logarítmica. Quanto mais longo o traço, mais a pintura pesa.</p>
+        </div>
+      </footer>
     </figure>
   </div>
+  <div class="principais" data-principais="preco"></div>
+  <div class="apoios" data-apoios="preco"></div>
+  <details class="apendice" data-apendice="preco"><summary><span>Apêndice do capítulo</span> <b></b></summary><div class="apoios"></div></details>
 </section>
 
-<!-- ================= 05 · ÍNDICE ================= -->
-<section class="sec" id="indice" aria-labelledby="t-ind">
-  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.625"></b></div>
-  <div class="cab">
-    <div>
-      <p class="olho"><span class="mono">05</span> Índice</p>
-      <h2 id="t-ind">Em 11 anos as skins ficaram <em>2,4×</em> mais caras, e uma única atualização partiu o mercado em dois</h2>
+<!-- ================= 04 · DESGASTE ================= -->
+<section class="cap" id="cap-desgaste" data-cap="desgaste" aria-labelledby="h-desgaste">
+  <header class="cap-cab">
+    <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
+    <p class="cap-n"><span class="mono"></span> Capítulo</p>
+    <h2 class="cap-t" id="h-desgaste">Desgaste</h2>
+    <p class="cap-tese">O float vai de 0 a 1, mas quase todo o prêmio mora nos primeiros centésimos.</p>
+    <ol class="cap-figs"></ol>
+  </header>
+  <figure class="figura n-principal" id="fig-float" data-cap="desgaste" data-curto="Float: rampa, não escada">
+    <header class="fg-cab cab">
+      <div>
+        <p class="olho"><a class="fg-num mono" href="#fig-float"></a> Float</p>
+        <h3 class="fg-t">O float é uma rampa, não uma escada: abaixo de 0,01 a skin vale <em>5,4×</em>; na fronteira de 0,07 o preço pedido cai só <em>14% a 18%</em></h3>
+      </div>
+      <p class="texto">Float é o número de 0 a 1 que diz o quanto a skin está gasta. O jogo o divide em cinco faixas, mas o preço cai sobretudo dentro de cada faixa: despenca na Nova de Fábrica e fica parado a partir de 0,45, com um gancho no fim (as mais destruídas viram item de colecionador). Os degraus que a curva mostra em 0,07 e 0,15 vêm de como ela é montada, não do mercado: medido direto na fronteira, o preço pedido cai 14% a 18% em 0,07 (contra 54% entre os dois desgastes inteiros) e em 0,38 até sobe.</p>
+    </header>
+    <div class="vitrine" id="float-itens"></div>
+    <div class="plot" id="float-plot" role="img" aria-label="Cem colunas, uma por centésimo de float: 5,4 vezes abaixo de 0,01, 0,85 vez de 0,45 a 0,98 e 1,5 vez acima de 0,99."></div>
+    <footer class="fg-pe" data-cod="analises/python/base/calcula.py">
+      <p class="fg-fonte"><span><b class="n">n</b> = <span class="mono">487.050</span> anúncios com float exato, sem adesivos; de 96 a 981 itens por coluna</span><span><b>Dispersão</b> o traço fino cobre a metade central dos itens</span></p>
+      <div class="fg-met" hidden>
+        <p><b>Método:</b> cada coluna é um centésimo de float: mediana do preço anunciado dividido pelo preço típico do mesmo item dentro do seu desgaste; depois, cada desgaste é posto no nível do seu preço de venda, com Testada em Campo = 1×.</p>
+        <p class="eq">m(f) = mediana [ preço do anúncio ÷ preço típico do item no desgaste ] × nível de venda do desgaste</p>
+        <p><b>O que muda em relação à versão anterior:</b> a página dizia que o preço "perde 35% ao cruzar 0,07" e 14% em 0,15. Esses degraus são criados pela montagem (forma de cada desgaste × nível de venda). A figura seguinte mede o salto direto na fronteira, com os mesmos anúncios.</p>
+        <p><b>Limite:</b> preço pedido, não preço de venda; os extremos (abaixo de 0,01 e acima de 0,99) têm menos itens.</p>
+      </div>
+    </footer>
+  </figure>
+  <div class="principais" data-principais="desgaste"></div>
+  <div class="apoios" data-apoios="desgaste"></div>
+  <details class="apendice" data-apendice="desgaste"><summary><span>Apêndice do capítulo</span> <b></b></summary><div class="apoios"></div></details>
+</section>
+
+<!-- ================= 03 · TEMPO ================= -->
+<section class="cap" id="cap-tempo" data-cap="tempo" aria-labelledby="h-tempo">
+  <header class="cap-cab">
+    <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
+    <p class="cap-n"><span class="mono"></span> Capítulo</p>
+    <h2 class="cap-t" id="h-tempo">Tempo</h2>
+    <p class="cap-tese">Como o preço anda: derrete depois da estreia, sobe devagar ao longo de uma década e tropeça nas datas da Valve.</p>
+    <ol class="cap-figs"></ol>
+  </header>
+  <figure class="figura n-principal duas" id="fig-lancamento" data-cap="tempo" data-curto="Skin nova derrete">
+    <div class="lado">
+      <p class="olho"><a class="fg-num mono" href="#fig-lancamento"></a> Lançamento</p>
+      <h3 class="fg-t">US$ 100 em skin recém-lançada viram <em>US$ 56</em> em quatro semanas e <em>US$ 29</em> em um ano</h3>
+      <p class="texto">Coleção nova estreia cara porque quase ninguém tem o item. Conforme as caixas são abertas, a oferta chega e o preço cede. O desenho se repete nas 35 caixas lançadas de 2014 a 2025. As exceções são as caixas de operação, que eram recompensa de passe e quase não derretem.</p>
+      <div id="safra-item"></div>
     </div>
-    <p class="texto">O índice acompanha a mesma skin mês a mês, então a chegada de itens novos não o engana. Sete dos dez eventos marcados estão entre as 3% piores semanas da série: em liquidação da Steam e em operação nova, o dinheiro vai para outro lugar.</p>
-  </div>
-  <div class="ind">
-    <figure class="fig">
-      <div class="plot" id="ind-plot" role="img" aria-label="Índice de preços de 2015 a 2026, de 100 para 238, com dez eventos marcados."></div>
-      <figcaption class="nota">Vendas repetidas: mediana da variação mensal de cada item contra ele mesmo, encadeada; fevereiro de 2015 = 100, escala logarítmica. Hachura: intervalo de 95% reamostrando skins inteiras (de 194 a 285 no fim). <span class="mono">n = 3.434</span> itens em maio de 2026. Os números dos eventos são a variação do índice na semana.</figcaption>
+    <div class="fg-corpo">
+      <div class="plot" id="safra-plot" role="img" aria-label="35 curvas, uma por caixa lançada de 2014 a 2025, caindo de 100 dólares na estreia para uma média de 56 em quatro semanas e 29 em um ano."></div>
+      <footer class="fg-pe" data-cod="analises/r/R/03_lancamento.R" data-dados="dados/analises/r_lancamento.json">
+        <p class="fg-fonte"><span><b class="n">n</b> = <span class="mono">3.617</span> versões de skin de <span class="mono">35</span> caixas, 2014 a abril de 2025</span><span><b>Fonte</b> vendas no Mercado da Steam</span><span><b>Dispersão</b> uma linha por caixa; em âmbar, a média geométrica de todas</span></p>
+        <div class="fg-met" hidden>
+          <p><b>Método:</b> preço de cada semana dividido pela mediana da semana de estreia; depois, média geométrica entre os itens (de cada caixa, nas linhas finas; de todos, na linha âmbar). O eixo do tempo é comprimido (raiz quadrada) para dar espaço ao primeiro mês. A curva ajustada é uma exponencial esticada com piso.</p>
+          <p class="eq">r(t) = f + (1 − f) · exp( −(λt)<sup>k</sup> )</p>
+          <p><b>O que muda em relação à versão anterior:</b> a página dizia US$ 54 e US$ 28. Era a mediana entre 12 safras anuais (3.678 itens). Agora a unidade é a caixa (35 caixas, 3.617 itens que estreiam junto com ela) e a média é geométrica: US$ 56 e US$ 29. A análise de idade (figura seguinte) mede outra coisa: compara o item com ele mesmo a partir do 7º mês, depois do derretimento.</p>
+          <p><b>Limite:</b> sem facas nem luvas; a primeira semana já é uma mediana de 7 dias, abaixo do pico do primeiro dia; a unidade independente é a caixa, então o n efetivo é 35.</p>
+          <details class="tab-c" data-src="dados/tabelas/03_lancamento.html"><summary>Tabela completa: Tabela 3. Decaimento do preço de lançamento: r(t) = f + (1 − f)·exp(−(λt)^k)</summary><div class="tb-r"></div></details>
+          <details class="tab-c" data-src="dados/tabelas/03_lancamento_cox.html"><summary>Tabela completa: Tabela 3c. Modelo de Cox: risco de o preço cair à metade do valor de estreia em até 52 semanas</summary><div class="tb-r"></div></details>
+          <details class="tab-c" data-src="dados/tabelas/03_lancamento_tendencia.html"><summary>Tabela completa: Tabela 3b. Tendência entre coortes de lançamento (uma observação por caixa)</summary><div class="tb-r"></div></details>
+        </div>
+      </footer>
+    </div>
+  </figure>
+  <div class="par par-ind">
+    <figure class="figura n-principal" id="fig-indice" data-cap="tempo" data-curto="Índice: mediana e média">
+      <header class="fg-cab">
+        <p class="olho"><a class="fg-num mono" href="#fig-indice"></a> Índice de vendas repetidas</p>
+        <h3 class="fg-t">Em 11 anos a skin mediana ficou <em>2,4×</em> mais cara e a média, <em>4,0×</em>; uma única atualização partiu o mercado em dois</h3>
+        <p class="texto">O índice acompanha a mesma skin mês a mês, então a chegada de itens novos não o engana. A linha clara é a skin mediana (2,4×); a âmbar é a média de todas, por regressão de vendas repetidas (4,0×, de 3,3 a 4,7). A diferença é a cauda de poucas skins que dispararam. As quedas nos eventos marcados são reais, mas passageiras: os dez foram escolhidos olhando o gráfico e nenhum, sozinho, passa da correção para testes múltiplos (capítulo Ciclos).</p>
+      </header>
+      <div class="plot" id="ind-plot" role="img" aria-label="Índice de preços de 2015 a 2026: a skin mediana vai de 100 para 238 e a média por regressão para 397, com dez eventos marcados."></div>
+      <footer class="fg-pe" data-cod="analises/r/R/08_vendas_repetidas.R" data-dados="dados/analises/r_indice.json">
+        <p class="fg-fonte"><span><b class="n">n</b> = <span class="mono">3.434</span> itens em maio de 2026; <span class="mono">235.996</span> pares de meses na regressão</span><span><b>Fonte</b> Mercado da Steam, fev/2015 a mai/2026</span><span><b>Incerteza</b> mediana: hachura de 95% (de 194 a 285 no fim); média: faixa de 3,3× a 4,7×</span></p>
+        <div class="fg-met" hidden>
+          <p><b>Método:</b> mediana encadeada: mediana da variação mensal de cada item contra ele mesmo; fevereiro de 2015 = 100, escala logarítmica. Média: regressão de vendas repetidas (Bailey, Muth e Nourse), que estima a média do logaritmo da variação; janeiro de 2015 = 100. Os dois intervalos reamostram ou agrupam por skin. Os números dos eventos são a variação do índice na semana.</p>
+          <p class="eq">mediana: I(t) = I(t−1) × mediana<sub>i</sub> [ p<sub>i</sub>(t) ÷ p<sub>i</sub>(t−1) ] · média: ln( p<sub>i,t1</sub> ÷ p<sub>i,t0</sub> ) = Σ<sub>t</sub> δ<sub>t</sub> D<sub>it</sub> + u<sub>i</sub></p>
+          <p><b>O que muda em relação à versão anterior:</b> a página dizia que "as skins ficaram 2,4× mais caras". Isso vale para a skin mediana. Nenhum dos dois números está errado: 2,4× é o que aconteceu com a skin típica; 4,0× é o retorno geométrico médio de comprar todas com peso igual. Os retornos mensais dos dois índices têm correlação de 0,98.</p>
+          <p><b>Limite:</b> em dólar, sem facas nem luvas e sem a taxa de venda; peso igual por item, não é uma carteira que alguém teve.</p>
+          <details class="tab-c" data-src="dados/tabelas/08_vendas_repetidas.html"><summary>Tabela completa: Tabela 8. Três formas de medir o mesmo índice de vendas repetidas</summary><div class="tb-r"></div></details>
+          <details class="tab-c" data-src="dados/tabelas/08_vendas_repetidas_raridade.html"><summary>Tabela completa: Tabela 8b. Nível final do índice por raridade (base 100 no mês anterior ao início de cada série publicada)</summary><div class="tb-r"></div></details>
+        </div>
+      </footer>
     </figure>
-    <figure class="fig ind-garfo">
-      <h3>23 de outubro de 2025: cinco Ocultas passam a valer uma faca. Em seis semanas, Ocultas <em class="alta">+89%</em>, Nível Militar <em class="queda">−5%</em></h3>
+    <figure class="figura n-principal menor" id="fig-garfo" data-cap="tempo" data-curto="Out/2025: o garfo">
+      <header class="fg-cab">
+        <p class="olho"><a class="fg-num mono" href="#fig-garfo"></a> 23 de outubro de 2025</p>
+        <h3 class="fg-t">Cinco Ocultas passam a valer uma faca. Em seis semanas, Ocultas <em class="alta">+89%</em>, Nível Militar <em class="queda">−5%</em></h3>
+      </header>
       <div class="plot" id="garfo-plot" role="img" aria-label="Depois de 23 de outubro de 2025, as Ocultas sobem 89% em 42 dias e as Nível Militar caem 5%."></div>
-      <figcaption class="nota">Preço diário de cada item contra a própria mediana dos 14 dias anteriores; mediana por raridade, com intervalo de 95%. No dia 42, <span class="mono">n = 385</span> Ocultas, <span class="mono">943</span> Nível Militar e <span class="mono">2.965</span> itens no total.</figcaption>
+      <footer class="fg-pe" data-cod="analises/python/base/calcula.py">
+        <p class="fg-fonte"><span><b class="n">n</b> no dia 42 = <span class="mono">385</span> Ocultas, <span class="mono">943</span> Nível Militar, <span class="mono">2.965</span> no total</span><span><b>Incerteza</b> faixa = intervalo de 95% da mediana</span></p>
+        <div class="fg-met" hidden>
+          <p>Preço diário de cada item contra a própria mediana dos 14 dias anteriores ao evento; depois, a mediana por raridade.</p>
+          <p class="eq">v<sub>i</sub>(d) = p<sub>i</sub>(d) ÷ mediana[ p<sub>i</sub>, 14 dias antes ] − 1</p>
+          <p><b>Limite:</b> um evento, sem grupo de controle. A coincidência no tempo é forte, mas não é experimento.</p>
+        </div>
+      </footer>
     </figure>
   </div>
+  <div class="principais" data-principais="tempo"></div>
+  <div class="apoios" data-apoios="tempo"></div>
+  <details class="apendice" data-apendice="tempo"><summary><span>Apêndice do capítulo</span> <b></b></summary><div class="apoios"></div></details>
 </section>
 
-<!-- ================= 06 · GIRO ================= -->
-<section class="sec" id="giro" aria-labelledby="t-giro">
-  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.750"></b></div>
-  <div class="cab">
-    <div>
-      <p class="olho"><span class="mono">06</span> Giro</p>
-      <h2 id="t-giro"><em>130 itens</em>, 1% do catálogo, movimentam <em>36%</em> do dinheiro</h2>
-    </div>
-    <p class="texto">Em 90 dias, as vendas somaram US$ 22 milhões. Mais de um terço passou pelos 130 itens do mosaico, 91 deles facas ou luvas: a área de cada um é o dinheiro que ele movimentou. No campo de pontos, cada ponto é um dos outros 12.929 itens, do que mais gira ao que menos gira.</p>
-  </div>
-  <figure class="fig">
+<!-- ================= RETORNO ================= -->
+<section class="cap" id="cap-retorno" data-cap="retorno" aria-labelledby="h-retorno">
+  <header class="cap-cab">
+    <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
+    <p class="cap-n"><span class="mono"></span> Capítulo</p>
+    <h2 class="cap-t" id="h-retorno">Retorno</h2>
+    <p class="cap-tese">Quanto rendeu e quanto doeu: em reais, o ganho quase dobra por causa do dólar; em qualquer moeda, as quedas demoram anos para se desfazer.</p>
+    <ol class="cap-figs"></ol>
+  </header>
+  <div class="principais" data-principais="retorno"></div>
+  <div class="apoios" data-apoios="retorno"></div>
+  <details class="apendice" data-apendice="retorno"><summary><span>Apêndice do capítulo</span> <b></b></summary><div class="apoios"></div></details>
+</section>
+
+<!-- ================= CICLOS ================= -->
+<section class="cap" id="cap-ciclos" data-cap="ciclos" aria-labelledby="h-ciclos">
+  <header class="cap-cab">
+    <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
+    <p class="cap-n"><span class="mono"></span> Capítulo</p>
+    <h2 class="cap-t" id="h-ciclos">Ciclos</h2>
+    <p class="cap-tese">O que se repete: janeiro, a liquidação de verão da Steam e o vaivém do número de jogadores. E o que não se repete, dito com a mesma clareza.</p>
+    <ol class="cap-figs"></ol>
+  </header>
+  <div class="principais" data-principais="ciclos"></div>
+  <div class="apoios" data-apoios="ciclos"></div>
+  <details class="apendice" data-apendice="ciclos"><summary><span>Apêndice do capítulo</span> <b></b></summary><div class="apoios"></div></details>
+</section>
+
+<!-- ================= 05 · LIQUIDEZ ================= -->
+<section class="cap" id="cap-liquidez" data-cap="liquidez" aria-labelledby="h-liquidez">
+  <header class="cap-cab">
+    <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
+    <p class="cap-n"><span class="mono"></span> Capítulo</p>
+    <h2 class="cap-t" id="h-liquidez">Liquidez</h2>
+    <p class="cap-tese">Onde o dinheiro realmente circula: em pouquíssimos itens, quase todos facas e luvas.</p>
+    <ol class="cap-figs"></ol>
+  </header>
+  <figure class="figura n-principal" id="fig-giro" data-cap="liquidez" data-curto="130 itens, 36% do giro">
+    <header class="fg-cab cab">
+      <div>
+        <p class="olho"><a class="fg-num mono" href="#fig-giro"></a> Giro</p>
+        <h3 class="fg-t"><em>130 itens</em>, 1% do catálogo, movimentam <em>36%</em> do dinheiro</h3>
+      </div>
+      <p class="texto">Em 90 dias, as vendas somaram US$ 22 milhões. Mais de um terço passou pelos 130 itens do mosaico, 91 deles facas ou luvas: a área de cada um é o dinheiro que ele movimentou. No campo de pontos, cada ponto é um dos outros 12.929 itens, do que mais gira ao que menos gira.</p>
+    </header>
     <div class="plot" id="giro-plot" role="group" aria-label="Mosaico dos 130 itens que mais giram, ao lado de um ponto para cada um dos outros 12.929 itens."></div>
-    <figcaption class="nota">Giro = vendas concluídas em 90 dias × preço mediano, por versão de item (desgaste e StatTrak contam separado). <span class="mono">n = 13.059</span> itens com venda, Skinport, até 22/12/2026. A metade menos vendida do catálogo soma 0,5% do total.</figcaption>
+    <footer class="fg-pe" data-cod="analises/python/base/calcula.py">
+      <p class="fg-fonte"><span><b class="n">n</b> = <span class="mono">13.059</span> itens com venda</span><span><b>Fonte</b> Skinport, 90 dias até 22/12/2026</span><span><b>Cauda</b> a metade menos vendida do catálogo soma 0,5% do total</span></p>
+      <div class="fg-met" hidden>
+        <p>Giro = vendas concluídas em 90 dias × preço mediano, por versão de item (desgaste e StatTrak contam separado). No mosaico, a área é proporcional ao giro.</p>
+        <p><b>Limite:</b> uma loja só; a Steam e a Buff163, maiores, não publicam vendas por item.</p>
+      </div>
+    </footer>
   </figure>
+  <div class="principais" data-principais="liquidez"></div>
+  <div class="apoios" data-apoios="liquidez"></div>
+  <details class="apendice" data-apendice="liquidez"><summary><span>Apêndice do capítulo</span> <b></b></summary><div class="apoios"></div></details>
 </section>
 
-<!-- ================= Apoio: lojas ================= -->
-<section class="sec apoio" id="lojas" aria-labelledby="t-lojas">
-  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.875"></b></div>
-  <div>
-    <p class="olho">Antes de comprar</p>
-    <h2 id="t-lojas" class="h-menor">A CSFloat tem o menor preço em <em>44%</em> das skins; na Market.CSGO o mesmo item sai <em>13,5%</em> mais caro</h2>
+<!-- ================= 06 · LOJAS ================= -->
+<section class="cap" id="cap-lojas" data-cap="lojas" aria-labelledby="h-lojas">
+  <header class="cap-cab">
+    <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
+    <p class="cap-n"><span class="mono"></span> Capítulo</p>
+    <h2 class="cap-t" id="h-lojas">Lojas</h2>
+    <p class="cap-tese">O mesmo item, no mesmo dia, em cinco vitrines: antes de comprar, vale abrir duas abas.</p>
+    <ol class="cap-figs"></ol>
+  </header>
+  <div class="principais" data-principais="lojas"></div>
+  <div class="apoios" data-apoios="lojas"></div>
+  <details class="apendice" data-apendice="lojas"><summary><span>Apêndice do capítulo</span> <b></b></summary><div class="apoios"></div></details>
+</section>
+
+<!-- ================= MODELOS (só aparece quando houver figura) ================= -->
+<section class="cap" id="cap-modelos" data-cap="modelos" aria-labelledby="h-modelos">
+  <header class="cap-cab">
+    <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
+    <p class="cap-n"><span class="mono"></span> Capítulo</p>
+    <h2 class="cap-t" id="h-modelos">Modelos</h2>
+    <p class="cap-tese">Modelos estatísticos que testam, com controles, as histórias dos capítulos anteriores.</p>
+    <ol class="cap-figs"></ol>
+  </header>
+  <div class="principais" data-principais="modelos"></div>
+  <div class="apoios" data-apoios="modelos"></div>
+  <details class="apendice" data-apendice="modelos"><summary><span>Apêndice do capítulo</span> <b></b></summary><div class="apoios"></div></details>
+</section>
+
+<!-- ================= 07 · MÉTODO ================= -->
+<section class="cap" id="cap-metodo" data-cap="metodo" aria-labelledby="h-metodo">
+  <header class="cap-cab">
+    <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
+    <p class="cap-n"><span class="mono"></span> Capítulo</p>
+    <h2 class="cap-t" id="h-metodo">Método</h2>
+    <p class="cap-tese">De onde vêm os números, como foram calculados e até onde dá para confiar neles.</p>
+  </header>
+  <div class="met">
+    <div class="met-b met-fontes">
+      <h3 class="rot">Fontes de dados</h3>
+      <div class="tb-r"><table class="tb">
+        <thead><tr><th scope="col" class="tx">Fonte</th><th scope="col" class="tx">O que traz</th><th scope="col" class="tx sec">Período</th><th scope="col" class="nu">Tamanho</th></tr></thead>
+        <tbody>
+          <tr><td class="tx"><b>Mercado da Steam</b></td><td class="tx">preço mediano e vendas por dia</td><td class="tx sec">ago/2013 a 15/jun/2026</td><td class="nu mono">4.342 itens</td></tr>
+          <tr><td class="tx"><b>Skinport</b></td><td class="tx">vendas concluídas em 90 dias</td><td class="tx sec">até 22/dez/2026</td><td class="nu mono">13.059 itens</td></tr>
+          <tr><td class="tx"><b>Cinco lojas</b></td><td class="tx">menor anúncio de cada skin (CSFloat, LIS-SKINS, Waxpeer, Skinport, Market.CSGO)</td><td class="tx sec">22/dez/2026</td><td class="nu mono">10.668 skins</td></tr>
+          <tr><td class="tx"><b>Anúncios com float</b></td><td class="tx">float exato e preço pedido, sem adesivos (LIS-SKINS)</td><td class="tx sec">22/dez/2026</td><td class="nu mono">487.050 anúncios</td></tr>
+          <tr><td class="tx"><b>Federal Reserve</b></td><td class="tx">câmbio R$/US$ (tabela H.10)</td><td class="tx sec">2015 a mai/2026</td><td class="nu mono">136 meses</td></tr>
+          <tr><td class="tx"><b>SteamCharts</b></td><td class="tx">jogadores simultâneos por mês; só correlações e médias são publicadas</td><td class="tx sec">2015 a mai/2026</td><td class="nu mono">136 meses</td></tr>
+          <tr><td class="tx"><b>Lista de eventos</b></td><td class="tx">operações, caixas, liquidações e Majors com data verificada</td><td class="tx sec">2014 a 2025</td><td class="nu mono">145 eventos</td></tr>
+          <tr><td class="tx"><b>Valve</b></td><td class="tx">conteúdo e chances oficiais das caixas</td><td class="tx sec">2013 a 2025</td><td class="nu mono">42 caixas</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota">O histórico da Steam é um conjunto aberto de terceiros, sem facas nem luvas: aqui só aparecem resultados calculados, nunca o arquivo. As imagens vêm do servidor de imagens da Steam.</p>
+    </div>
+    <div class="met-b">
+      <h3 class="rot">Como foi feito</h3>
+      <ol class="passos">
+        <li><b>Coleta diária</b> automática das lojas, uma partição por dia.</li>
+        <li><b>Modelos em SQL</b> (DuckDB) limpam e juntam catálogo, preços e caixas.</li>
+        <li><b>Checagens automáticas</b> travam a publicação se houver item repetido, preço zerado ou buraco no índice.</li>
+        <li><b>Análises descritivas</b> em Python e DuckDB e <b>modelos</b> em R, em scripts reproduzíveis: cada figura aponta para o seu.</li>
+        <li><b>Página estática</b>: os gráficos são desenhados no navegador a partir de arquivos JSON.</li>
+      </ol>
+    </div>
+    <div class="met-b">
+      <h3 class="rot">Regras da casa</h3>
+      <ul class="regras">
+        <li>Toda estimativa traz <span class="mono">n</span> e, quando cabe, intervalo de 95%.</li>
+        <li>Os intervalos reamostram skins inteiras, porque as versões da mesma skin andam juntas.</li>
+        <li>Correlação não é causa: quando a figura só mostra coincidência, o método diz.</li>
+        <li>Resultado nulo também é resultado: o que não deu sinal está nos apêndices, dito como tal.</li>
+        <li>Preços em dólar, sem taxas de venda. Nada aqui é recomendação de compra.</li>
+      </ul>
+    </div>
   </div>
-  <figure class="fig">
-    <div class="plot" id="lojas-plot" role="img" aria-label="CSFloat 1,2% acima do menor preço, LIS-SKINS 3,1%, Waxpeer 7,1%, Skinport 10,1%, Market.CSGO 13,5%."></div>
-    <figcaption class="nota">Quanto o menor anúncio de cada loja fica acima do mais barato entre as cinco (mediana). <span class="mono">n = 10.668</span> skins comparadas em 22/12/2026.</figcaption>
-  </figure>
+  <div class="autor-c">
+    <div>
+      <p class="rot">Quem fez</p>
+      <p class="assina">Gleidison Jr</p>
+      <p class="autor-d">Analista e cientista de dados. Este estudo é um projeto independente de portfólio: da coleta ao desenho dos gráficos.</p>
+    </div>
+    <ul class="autor-l">
+      <li><a href="https://github.com/Gleidisonjr/skinlytics" rel="noopener"><b>Código no GitHub</b><span>coleta, modelos, análises e esta página&nbsp;↗</span></a></li>
+      <li><a id="lk-relatorio" aria-disabled="true"><b>Relatório técnico</b><span>em preparação</span></a></li>
+      <li><a href="dados/figuras.json"><b>Dados das figuras</b><span>séries calculadas, em JSON&nbsp;↗</span></a></li>
+    </ul>
+  </div>
 </section>
 
 </main>
 
 <footer class="rodape">
-  <div class="rodape-a">
-    <p class="assina">Feito por <b>Gleidison Jr</b>, analista de dados.</p>
-    <p><a href="https://github.com/Gleidisonjr/skinlytics" rel="noopener">github.com/Gleidisonjr/skinlytics&nbsp;↗</a><br>Pipeline em Python e DuckDB, coleta diária, página sem servidor.</p>
-  </div>
-  <details class="metodo">
-    <summary>De onde vêm os números</summary>
-    <ul>
-      <li><b>Histórico:</b> vendas diárias no Mercado da Steam, de agosto de 2013 a 15 de junho de 2026, para 4.342 itens (sem facas nem luvas).</li>
-      <li><b>Preços de hoje:</b> vendas concluídas na Skinport e menor anúncio em cinco lojas (CSFloat, LIS-SKINS, Waxpeer, Skinport e Market.CSGO), coletados em 22 de dezembro de 2026.</li>
-      <li><b>Caixas:</b> conteúdo e chances publicados pela Valve; chave a US$ 2,49. A distribuição de 100 aberturas vem de 10.000 simulações por caixa.</li>
-      <li><b>Incerteza:</b> os intervalos reamostram skins inteiras, porque as versões da mesma skin andam juntas.</li>
-      <li><b>Imagens:</b> servidor de imagens da Steam. Counter-Strike e as skins pertencem à Valve; este é um projeto independente de estudo, não é recomendação de compra.</li>
-    </ul>
-  </details>
+  <p>Counter-Strike e as skins pertencem à Valve. Projeto independente de estudo, sem vínculo com a Valve nem com as lojas citadas.</p>
+  <p><a href="#topo">Voltar ao início ↑</a></p>
   <div class="fbar fbar-fim" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </footer>
 
 <div class="dica" id="dica" role="status" aria-live="polite" hidden></div>
 <noscript><p class="aviso">Os gráficos desta página são desenhados com JavaScript. Ative-o para ver.</p></noscript>
+<script src="js/base.js"></script>
+<script src="js/componentes.js"></script>
 <script src="js/inspect.js"></script>
+<script src="js/pagina.js"></script>
 </body>
 </html>

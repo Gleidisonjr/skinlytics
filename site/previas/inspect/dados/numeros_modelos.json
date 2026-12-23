@@ -1,0 +1,53 @@
+{
+ "hedonica": {
+  "shapley": "49%",
+  "shapley_lo": "47%",
+  "shapley_hi": "51%",
+  "primeiro": "56%",
+  "ultimo": "41%",
+  "r2": "91%",
+  "fora": "90%",
+  "oculta": "85",
+  "oculta_colecao": "96",
+  "oculta_lo": "83",
+  "oculta_hi": "112",
+  "fn_militar": "5,0×",
+  "fn_oculta": "2,4×",
+  "n": "7.378",
+  "skins": "1.333",
+  "colecao": "21%",
+  "arma": "13%"
+ },
+ "eventos": {
+  "op": "13%",
+  "liq": "12%",
+  "anuncio": "+39%",
+  "n145": "145",
+  "holm_min": "0,053"
+ },
+ "lancamento": {
+  "r4": "56",
+  "r52": "29",
+  "n": "3.617",
+  "caixas": "35"
+ },
+ "float": {
+  "lo": "14%",
+  "hi": "18%",
+  "inteiro": "54%",
+  "sobe38": "+6%",
+  "dens": "84%"
+ },
+ "lojas": {
+  "top": "9,7%",
+  "nome": "Market.CSGO"
+ },
+ "indice": {
+  "media": "4,0×",
+  "lo": "3,3",
+  "hi": "4,7",
+  "mediana": "2,4×",
+  "corr": "0,98",
+  "pares": "235.996"
+ }
+}

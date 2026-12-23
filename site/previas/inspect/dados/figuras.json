@@ -1,0 +1,1562 @@
+{
+ "_leia": "Gerado por ferramentas/integra.py: não edite à mão. Cada figura aponta para um JSON de análise (src) e diz que componente desenha que campos. Ver COMPONENTES.md.",
+ "repo": "https://github.com/Gleidisonjr/skinlytics",
+ "ramo": "main",
+ "relatorio": null,
+ "figuras": [
+  {
+   "id": "hed-shapley",
+   "alvo": "#hed-r2",
+   "src": "dados/analises/r_hedonica.json",
+   "tipo": "partes",
+   "dados": "series.shapley",
+   "linha": "medida",
+   "seg": "bloco",
+   "v": "parte",
+   "ordem": [
+    "Raridade",
+    "Coleção",
+    "Arma",
+    "Desgaste",
+    "StatTrak e Souvenir",
+    "Resto"
+   ],
+   "dest": [
+    "Raridade"
+   ],
+   "semRotulo": true,
+   "reserva": 110
+  },
+  {
+   "id": "caixas-100",
+   "cap": "caixas",
+   "nivel": "apoio",
+   "src": "dados/analises/caixas_100.json",
+   "olho": "E se eu abrir cem?",
+   "curto": "Cem aberturas por caixa",
+   "tipo": "escada",
+   "dados": "series.caixas",
+   "rotulo": "caixa",
+   "x": "p50",
+   "lo": "p5",
+   "hi": "p95",
+   "lo2": "p25",
+   "hi2": "p75",
+   "fmt": {
+    "x": "cent"
+   },
+   "ref": [
+    {
+     "x": 1,
+     "t": "empate",
+     "esq": true
+    }
+   ],
+   "limite": 12,
+   "dest": [
+    "Glove Case"
+   ],
+   "dicaT": "100 aberturas",
+   "dicaI": "de 5% a 95% das simulações",
+   "dicaMais": [
+    [
+     "lucro",
+     "chance de sair no lucro",
+     "pct1"
+    ]
+   ],
+   "eixo": "centavos de volta por dólar depois de 100 aberturas",
+   "reserva": 400,
+   "codigo": "analises/python/base/apoio.py"
+  },
+  {
+   "id": "caixas-preco-idade",
+   "cap": "caixas",
+   "nivel": "apoio",
+   "src": "dados/analises/caixas_idade.json",
+   "olho": "E quem não abre?",
+   "curto": "Caixa fechada, por idade",
+   "tipo": "dispersao",
+   "dados": "series.caixas",
+   "x": "idade",
+   "y": "preco",
+   "ylog": true,
+   "rotulo": "caixa",
+   "rotulos": [
+    "CS:GO Weapon Case",
+    "Kilowatt Case"
+   ],
+   "fmt": {
+    "x": "num",
+    "y": "usd",
+    "eixo": "usd"
+   },
+   "eixos": [
+    "idade da caixa, em anos",
+    "preço da caixa fechada (escala logarítmica)"
+   ],
+   "ref": [
+    {
+     "y": 2.49,
+     "t": "chave: US$ 2,49",
+     "cor": "mudo",
+     "traco": true
+    }
+   ],
+   "reserva": 360,
+   "texto": "20 das 42 caixas custam hoje mais do que a chave que as abre. É um retrato de um dia: não mede o retorno de quem guardou uma caixa."
+  },
+  {
+   "id": "stattrak",
+   "cap": "preco",
+   "nivel": "principal",
+   "src": "dados/analises/stattrak.json",
+   "olho": "O prêmio do StatTrak",
+   "curto": "StatTrak: de 4,8× a 1,4×",
+   "reserva": 420,
+   "texto": "StatTrak é a versão da skin com contador de abates. O gráfico compara a mesma skin, no mesmo desgaste, com e sem o contador. A média anual era de 4,8× em 2015 e 2,2× em 2025; a queda forte começa em outubro de 2025 e uma fonte independente (Skinport, dezembro de 2026) confirma o nível de hoje: 1,44×.",
+   "paineis": [
+    {
+     "tipo": "linha",
+     "dados": "series.mensal",
+     "larg": 1.7,
+     "rot": "StatTrak ÷ versão comum, mês a mês, no Steam (linha tracejada: 1× = mesmo preço)",
+     "x": "mes",
+     "xtipo": "mes",
+     "y": "razao",
+     "lo": "lo",
+     "hi": "hi",
+     "serie": "serie",
+     "destaque": "Todas",
+     "cores": {
+      "Todas": "osso",
+      "Nível Militar": "militar",
+      "Restrito": "restrito",
+      "Secreto": "secreto",
+      "Oculto": "oculto"
+     },
+     "fmt": {
+      "y": "vezes1",
+      "eixo": "{}×"
+     },
+     "ref": [
+      {
+       "y": 1,
+       "cor": "mudo",
+       "traco": true
+      },
+      {
+       "x": "2025-10",
+       "t": "out/2025"
+      }
+     ],
+     "notas": [
+      {
+       "x": "2015-07",
+       "y": 4.712,
+       "b": "4,8×",
+       "t": "na média de 2015",
+       "dx": 14,
+       "dy": -10
+      }
+     ],
+     "num": {
+      "v": "1,4×",
+      "t": "em mai/2026 (intervalo de 95%: 1,37 a 1,48)",
+      "pos": "sw"
+     },
+     "alt": [
+      400,
+      320
+     ],
+     "reserva": 400
+    },
+    {
+     "tipo": "escada",
+     "dados": "series.hoje",
+     "larg": 1,
+     "rot": "StatTrak hoje, por raridade (Skinport, dez/2026)",
+     "rotulo": "grupo",
+     "x": "razao",
+     "lo": "q1",
+     "hi": "q3",
+     "lo2": "ic_lo",
+     "hi2": "ic_hi",
+     "corCampo": "cor",
+     "fmt": {
+      "x": "vezes2",
+      "eixo": "vezes1"
+     },
+     "ref": [
+      {
+       "x": 1,
+       "t": "1×",
+       "cor": "mudo"
+      }
+     ],
+     "dicaI": "metade central dos pares",
+     "dicaMais": [
+      [
+       "ic_txt",
+       "intervalo de 95%",
+       "txt"
+      ],
+      [
+       "pares",
+       "pares comparados",
+       "num"
+      ],
+      [
+       "abaixo",
+       "pares em que custa menos que a comum",
+       "pct"
+      ]
+     ],
+     "eixo": "traço grosso: intervalo de 95% · traço fino: metade central dos pares",
+     "reserva": 300
+    }
+   ]
+  },
+  {
+   "id": "anatomia",
+   "cap": "preco",
+   "nivel": "apoio",
+   "src": "dados/analises/anatomia.json",
+   "olho": "O mercado inteiro numa régua de preço",
+   "curto": "Quanto custam os itens",
+   "larga": true,
+   "tipo": "distribuicao",
+   "dados": "series.hist",
+   "x": "x",
+   "y": "itens",
+   "serie": "raridade",
+   "empilha": true,
+   "passo": 0.15,
+   "ordem": [
+    "Consumidor",
+    "Industrial",
+    "Nível Militar",
+    "Restrito",
+    "Secreto",
+    "Oculto",
+    "Facas e luvas ★"
+   ],
+   "cores": {
+    "Consumidor": "consumidor",
+    "Industrial": "industrial",
+    "Nível Militar": "militar",
+    "Restrito": "restrito",
+    "Secreto": "secreto",
+    "Oculto": "oculto",
+    "Facas e luvas ★": "rara especial"
+   },
+   "fmt": {
+    "x": "log10usd",
+    "y": "num"
+   },
+   "marcasX": [
+    -1,
+    0,
+    1,
+    2,
+    3
+   ],
+   "ref": [
+    {
+     "x": 0,
+     "b": "34%",
+     "t": "dos itens custam menos de US$ 1",
+     "esq": true
+    },
+    {
+     "x": 0.5635,
+     "t": "mediana: US$ 3,66",
+     "traco": true,
+     "cor": "osso",
+     "dy": 24
+    }
+   ],
+   "eixo": "preço do item, em escala logarítmica; a altura é o número de itens",
+   "reserva": 380,
+   "texto": "Cada coluna é uma faixa de preço e as cores são as raridades. A média (US$ 58) fica muito acima da mediana porque 66 itens passam de US$ 1.000."
+  },
+  {
+   "id": "regressao-coef",
+   "cap": "preco",
+   "nivel": "apendice",
+   "src": "dados/analises/regressao_coef.json",
+   "olho": "Tabela completa da regressão",
+   "curto": "Todos os coeficientes",
+   "larga": true,
+   "tipo": "coeficientes",
+   "dados": "series.coef",
+   "rotulo": "termo",
+   "grupo": "grupo",
+   "x": "mult",
+   "lo": "lo",
+   "hi": "hi",
+   "corCampo": "termo",
+   "titulo": "Das 34 armas, só *11* têm preço diferente da P250 com 95% de confiança; raridade e desgaste nunca cruzam o 1×",
+   "equacao": "multiplicador = exp(β); ponto vazado = intervalo de 95% cruza 1×",
+   "reserva": 1300,
+   "codigo": "analises/python/base/apoio.py"
+  },
+  {
+   "id": "float-fronteira",
+   "cap": "desgaste",
+   "nivel": "principal",
+   "src": "dados/analises/r_float.json",
+   "olho": "O que acontece exatamente na fronteira",
+   "curto": "Na fronteira: rampa, não degrau",
+   "reserva": 380,
+   "titulo_gerado": true,
+   "titulo": "Na fronteira de 0,07 o preço pedido cai 14% a 18%, contra 54% entre os dois desgastes inteiros; em 0,38 ele até sobe",
+   "texto": "Cada ponto é um centésimo de float colado à fronteira; as retas são ajustadas de cada lado. Em 0,07 o preço pedido cai 14% a 18%, contra 54% entre os dois desgastes inteiros. Isto NÃO identifica causa: logo depois de 0,07 há 84% menos anúncios do que logo antes, sinal de que o vendedor escolhe o que deixa anunciado. Preço pedido, uma loja, uma coleta.",
+   "paineis": [
+    {
+     "tipo": "descontinuidade",
+     "dados": "series.pontos",
+     "retas": "series.retas",
+     "resumo": "series.resumo",
+     "painel": "corte",
+     "x": "x",
+     "y": "y",
+     "lado": "lado",
+     "peso": "anuncios",
+     "fmt": {
+      "y": "sinal"
+     },
+     "eixo": "centésimos de float a partir da fronteira (0 = a fronteira) · preço pedido em relação à média da mesma skin na janela",
+     "reserva": 320
+    }
+   ]
+  },
+  {
+   "id": "desgaste-raridade",
+   "cap": "desgaste",
+   "nivel": "apoio",
+   "src": "dados/analises/desgaste.json",
+   "olho": "O desgaste pesa igual em toda raridade?",
+   "curto": "Prêmio de desgaste por raridade",
+   "larga": true,
+   "reserva": 320,
+   "texto": "Quanto mais rara a skin, menos se paga pela Nova de Fábrica, Na conta direta, dentro da mesma skin, e no modelo com arma e coleção controladas, a direção é a mesma: 5,0× na Nível Militar e 2,4× na Oculta, pelo modelo. Só as pontas são firmes: a ordem entre as raridades do meio muda quando se tiram as skins de centavos.",
+   "nota": "O painel da direita vem do modelo hedônico em R (analises/r/R/01_hedonica.R): interação desgaste × raridade, com efeito fixo de arma e de coleção, 7.378 itens, erro agrupado por skin; teste conjunto das interações p < 0,001.",
+   "paineis": [
+    {
+     "tipo": "escada",
+     "rot": "Nova de Fábrica ÷ Testada em Campo, na mesma skin (mediana)",
+     "eixo": "traço grosso: intervalo de 95% · traço fino: metade central das skins",
+     "dados": "series.fn_ft",
+     "rotulo": "raridade",
+     "x": "razao",
+     "lo": "q1",
+     "hi": "q3",
+     "lo2": "ic_lo",
+     "hi2": "ic_hi",
+     "corCampo": "raridade",
+     "xlog": true,
+     "fmt": {
+      "x": "vezes1"
+     },
+     "ref": [
+      {
+       "x": 1,
+       "t": "1× = Testada em Campo",
+       "cor": "mudo"
+      }
+     ],
+     "dicaT": "Nova de Fábrica ÷ Testada em Campo",
+     "dicaI": "metade central das skins",
+     "dicaMais": [
+      [
+       "ic_txt",
+       "intervalo de 95%",
+       "txt"
+      ],
+      [
+       "skins",
+       "skins",
+       "num"
+      ]
+     ]
+    },
+    {
+     "tipo": "escada",
+     "src": "dados/analises/r_hedonica.json",
+     "dados": "series.fn_por_raridade",
+     "rot": "O mesmo prêmio no modelo com arma e coleção controladas",
+     "rotulo": "raridade",
+     "x": "mult",
+     "lo": "lo",
+     "hi": "hi",
+     "corCampo": "raridade",
+     "xlog": true,
+     "fmt": {
+      "x": "vezes1"
+     },
+     "ref": [
+      {
+       "x": 1,
+       "t": "1× = Testada em Campo",
+       "cor": "mudo"
+      }
+     ],
+     "dicaI": "intervalo de 95%",
+     "eixo": "traço: intervalo de 95%, erro agrupado por skin"
+    }
+   ]
+  },
+  {
+   "id": "float-oferta",
+   "cap": "desgaste",
+   "nivel": "apoio",
+   "src": "dados/analises/float_oferta.json",
+   "olho": "Onde está a oferta",
+   "curto": "Anúncios por float",
+   "tipo": "distribuicao",
+   "dados": "series.bins",
+   "x": "float",
+   "y": "anuncios",
+   "passo": 0.01,
+   "faixas": "float",
+   "dest": [
+    0,
+    0.15
+   ],
+   "fmt": {
+    "x": "float",
+    "y": "mil"
+   },
+   "dicaT": "float",
+   "dicaMais": [
+    [
+     "itens",
+     "itens diferentes",
+     "num"
+    ]
+   ],
+   "reserva": 300,
+   "codigo": "analises/python/base/apoio.py"
+  },
+  {
+   "id": "idade",
+   "cap": "tempo",
+   "nivel": "principal",
+   "src": "dados/analises/idade.json",
+   "olho": "Idade da skin",
+   "curto": "Skin velha: menos venda, mais preço",
+   "antes": ".par-ind",
+   "reserva": 420,
+   "texto": "Cada item é comparado com ele mesmo: a base (1×) é a média do próprio item entre o 7º e o 12º mês de vida. O volume cai pela metade em 4,8 anos, mas a skin não some: 99% dos itens lançados até 2016 ainda tiveram venda no último mês do histórico.",
+   "paineis": [
+    {
+     "tipo": "linha",
+     "dados": "series.curvas",
+     "larg": 1.7,
+     "rot": "Unidades vendidas e preço: mediana entre itens (1× = o próprio item no fim do 1º ano)",
+     "x": "ano",
+     "y": "v",
+     "lo": "lo",
+     "hi": "hi",
+     "serie": "serie",
+     "ylog": true,
+     "cores": {
+      "Preço": "ambar",
+      "Volume": "osso"
+     },
+     "fortes": true,
+     "fmt": {
+      "y": "vezes2",
+      "eixo": "vezesc",
+      "x": "ordinal"
+     },
+     "ref": [
+      {
+       "y": 1,
+       "cor": "mudo",
+       "traco": true
+      }
+     ],
+     "notas": [
+      {
+       "x": 10,
+       "y": 0.106,
+       "b": "11%",
+       "t": "do volume",
+       "dx": -12,
+       "dy": 22
+      },
+      {
+       "x": 10,
+       "y": 2.921,
+       "b": "2,9×",
+       "t": "o preço",
+       "dx": -12,
+       "dy": -14
+      }
+     ],
+     "eixo": "ano de vida da skin",
+     "alt": [
+      400,
+      320
+     ],
+     "reserva": 400
+    },
+    {
+     "tipo": "barras",
+     "dados": "series.todo_dia",
+     "larg": 1,
+     "rot": "Itens com venda em quase todos os dias do mês",
+     "x": "ano",
+     "y": "parte",
+     "fmt": {
+      "y": "pct",
+      "x": "ordinal"
+     },
+     "dest": [
+      10
+     ],
+     "rotulos": "dest",
+     "eixo": "ano de vida da skin",
+     "reserva": 300
+    }
+   ]
+  },
+  {
+   "id": "lancamento-raridade",
+   "cap": "tempo",
+   "nivel": "apoio",
+   "src": "dados/analises/r_lancamento.json",
+   "olho": "Quem derrete mais rápido",
+   "curto": "Meia-vida por raridade",
+   "antes_apoio": true,
+   "tipo": "barras",
+   "dados": "series.meia_vida",
+   "x": "raridade",
+   "y": "semanas",
+   "lo": "lo",
+   "hi": "hi",
+   "corCampo": "raridade",
+   "fmt": {
+    "y": "num",
+    "eixo": "num"
+   },
+   "rotulos": "todos",
+   "dest": [],
+   "titulo": "A Nível Militar perde metade do valor em 4 semanas; a Oculta, em 16",
+   "titulo_gerado": true,
+   "eixo": "semanas até o preço cair à metade do valor de estreia (mediana de Kaplan-Meier)",
+   "reserva": 300,
+   "texto": "Mesma amostra da figura de lançamento. As caixas de operação quase não derretem: eram recompensa de passe, com oferta limitada. O ritmo não mudou de forma robusta em 11 anos."
+  },
+  {
+   "id": "indice-raridade",
+   "cap": "tempo",
+   "nivel": "apoio",
+   "src": "dados/analises/indice_raridade.json",
+   "olho": "O índice, raridade por raridade",
+   "curto": "Índice por raridade",
+   "larga": true,
+   "tipo": "multiplos",
+   "dados": "series.indice",
+   "painel": "raridade",
+   "x": "mes",
+   "xtipo": "mes",
+   "y": "indice",
+   "lo": "lo",
+   "hi": "hi",
+   "ylog": true,
+   "fmt": {
+    "y": "ind"
+   },
+   "ref": [
+    {
+     "y": 100,
+     "cor": "mudo",
+     "traco": true
+    }
+   ],
+   "reserva": 230,
+   "codigo": "analises/python/base/apoio.py"
+  },
+  {
+   "id": "reais",
+   "cap": "retorno",
+   "nivel": "principal",
+   "src": "dados/analises/reais.json",
+   "olho": "Para quem comprou em reais",
+   "curto": "Em reais: 13,6% ao ano",
+   "reserva": 420,
+   "texto": "O índice vai de 100 a 224 em dólar e a 424 em reais, porque o dólar saiu de R$ 2,82 para R$ 4,98. A maior queda é quase igual nas duas moedas (32% e 33%): o câmbio não protegeu nem agravou. Valores nominais, sem inflação e sem taxas.",
+   "paineis": [
+    {
+     "tipo": "linha",
+     "dados": "series.mensal",
+     "larg": 1.7,
+     "rot": "Índice de skins, fev/2015 = 100 (escala logarítmica)",
+     "x": "mes",
+     "xtipo": "mes",
+     "y": "v",
+     "serie": "serie",
+     "destaque": "Em reais",
+     "ylog": true,
+     "cores": {
+      "Em reais": "ambar",
+      "Em dólar": "osso",
+      "Só o dólar": "mudo"
+     },
+     "tracejada": [
+      "Só o dólar"
+     ],
+     "fmt": {
+      "y": "ind"
+     },
+     "ref": [
+      {
+       "y": 100,
+       "cor": "mudo",
+       "traco": true
+      }
+     ],
+     "num": {
+      "v": "13,6%",
+      "t": "ao ano em reais; em dólar, 7,4%. O câmbio explica 44% do ganho",
+      "pos": "nw"
+     },
+     "alt": [
+      400,
+      320
+     ],
+     "reserva": 400
+    },
+    {
+     "tipo": "barras",
+     "dados": "series.por_ano",
+     "larg": 1,
+     "rot": "Retorno de cada ano",
+     "x": "ano",
+     "y": "r",
+     "serie": "serie",
+     "ordem": [
+      "Em dólar",
+      "Em reais"
+     ],
+     "cores": {
+      "Em reais": "ambar",
+      "Em dólar": "osso"
+     },
+     "fmt": {
+      "y": "sinal",
+      "x": "ano"
+     },
+     "rotulos": "nenhum",
+     "eixo": "2026 vai até maio",
+     "reserva": 300
+    }
+   ],
+   "nota": "O índice desta figura usa só itens com 1 ano ou mais de mercado e preço de US$ 0,50 ou mais. Por isso chega a 224 em maio de 2026, abaixo dos 238 da figura do índice de vendas repetidas, que inclui todos os itens."
+  },
+  {
+   "id": "quedas",
+   "cap": "retorno",
+   "nivel": "principal",
+   "src": "dados/analises/quedas.json",
+   "olho": "Quedas e tempo de recuperação",
+   "curto": "Quedas: 25 meses para voltar",
+   "reserva": 420,
+   "texto": "A área mostra quanto o índice está abaixo do seu topo anterior. Ele passa 80% dos meses abaixo do topo e 41% deles mais de 10% abaixo. A profundidade não distingue as raridades; a duração, sim.",
+   "paineis": [
+    {
+     "tipo": "linha",
+     "dados": "series.quedas",
+     "larg": 1.5,
+     "rot": "Distância do topo anterior, mês a mês",
+     "x": "mes",
+     "xtipo": "mes",
+     "y": "queda",
+     "serie": "serie",
+     "destaque": "Todas",
+     "area": "Todas",
+     "base": 0,
+     "semPonta": true,
+     "cores": {
+      "Nível Militar": "militar",
+      "Restrito": "restrito",
+      "Secreto": "secreto",
+      "Oculto": "oculto",
+      "Todas": "queda"
+     },
+     "fmt": {
+      "y": "sinal"
+     },
+     "ydom": [
+      -0.46,
+      0.02
+     ],
+     "notas": [
+      {
+       "x": "2021-11",
+       "y": -0.3235,
+       "b": "−32%",
+       "t": "em nov/2021; 25 meses até voltar ao topo",
+       "tc": "em nov/2021",
+       "dx": 12,
+       "dy": 20
+      }
+     ],
+     "alt": [
+      400,
+      320
+     ],
+     "reserva": 400
+    },
+    {
+     "tipo": "tabela",
+     "dados": "series.resumo",
+     "larg": 1,
+     "rot": "A maior queda de cada raridade",
+     "colunas": [
+      {
+       "c": "raridade",
+       "t": "Índice",
+       "tipo": "chip"
+      },
+      {
+       "c": "queda",
+       "t": "Maior queda",
+       "fmt": "sinal",
+       "tipo": "saldo"
+      },
+      {
+       "c": "periodo",
+       "t": "Do topo ao fundo",
+       "tipo": "texto",
+       "sec": true
+      },
+      {
+       "c": "meses",
+       "t": "Meses até voltar",
+       "fmt": "num",
+       "tipo": "barra"
+      }
+     ],
+     "reserva": 260
+    }
+   ],
+   "nota": "Índice com base 100 em dezembro de 2014 e só itens com 1 ano ou mais de mercado e preço de US$ 0,50 ou mais (termina em 270); o nível não é comparável ao da figura do índice de vendas repetidas, que parte de fevereiro de 2015 e termina em 238."
+  },
+  {
+   "id": "retornos",
+   "cap": "retorno",
+   "nivel": "apoio",
+   "src": "dados/analises/retornos.json",
+   "olho": "Movimentos extremos",
+   "curto": "Caudas gordas",
+   "tipo": "linha",
+   "dados": "series.densidade",
+   "x": "z",
+   "y": "d",
+   "serie": "serie",
+   "destaque": "Skins",
+   "ylog": true,
+   "ydom": [
+    2e-05,
+    0.9
+   ],
+   "semValor": true,
+   "cores": {
+    "Skins": "osso",
+    "Curva normal": "mudo"
+   },
+   "tracejada": [
+    "Curva normal"
+   ],
+   "fmt": {
+    "y": "dens",
+    "x": "defas"
+   },
+   "semPonta": true,
+   "notas": [
+    {
+     "x": 5.0,
+     "y": 0.0009501,
+     "b": "3.700×",
+     "t": "o que a normal prevê",
+     "tc": "o previsto",
+     "dx": 12,
+     "dy": -26
+    }
+   ],
+   "eixo": "retorno da semana, em desvios-padrão do próprio item · densidade em escala logarítmica",
+   "reserva": 380,
+   "texto": "Uma semana além de 5 desvios aparece 1 vez em 472; na curva normal seria 1 em 1,7 milhão."
+  },
+  {
+   "id": "volatilidade",
+   "cap": "retorno",
+   "nivel": "apoio",
+   "src": "dados/analises/r_volatilidade.json",
+   "olho": "Resultado nulo: o CS2 mudou o risco?",
+   "curto": "Volatilidade e o CS2",
+   "tipo": "linha",
+   "dados": "series.serie",
+   "x": "dia",
+   "xtipo": "dia",
+   "y": "vol",
+   "fmt": {
+    "y": "pct",
+    "eixo": "pct"
+   },
+   "cor": "osso",
+   "semPonta": true,
+   "zero": true,
+   "ref": [
+    {
+     "x": "2023-03-22"
+    },
+    {
+     "x": "2023-09-27"
+    }
+   ],
+   "num": {
+    "v": "23% → 21%",
+    "t": "ao ano: antes do anúncio e depois do lançamento",
+    "pos": "ne"
+   },
+   "eixo": "volatilidade anualizada do índice diário (modelo GARCH) · linhas âmbar: anúncio (mar/2023) e lançamento (set/2023) do CS2",
+   "reserva": 380,
+   "texto": "Registrado como resultado nulo. A volatilidade vem em ondas curtas (um choque perde metade da força em 5 dias), mas o nível não mudou: o teste rejeita estabilidade em quase todas as 91 datas testadas, e 2023 não se destaca."
+  },
+  {
+   "id": "comovimento",
+   "cap": "retorno",
+   "nivel": "apendice",
+   "src": "dados/analises/comovimento.json",
+   "olho": "Tudo sobe e cai junto?",
+   "curto": "Matriz de correlação",
+   "larga": true,
+   "tipo": "calor",
+   "dados": "series.matriz",
+   "x": "col",
+   "y": "lin",
+   "v": "r",
+   "divergente": false,
+   "max": 1,
+   "min": 0.2,
+   "fmt": {
+    "v": "r2"
+   },
+   "mL": [
+    214,
+    150
+   ],
+   "reserva": 420,
+   "dicaR": true,
+   "texto": "Correlação entre os retornos mensais de 13 fatias do mercado (raridade × tipo de arma). Os números das colunas seguem a ordem das linhas. A única fatia fora do bloco é a das submetralhadoras Ocultas."
+  },
+  {
+   "id": "sazonalidade",
+   "cap": "ciclos",
+   "nivel": "principal",
+   "src": "dados/analises/sazonalidade.json",
+   "olho": "Calendário",
+   "curto": "Janeiro e a liquidação de verão",
+   "reserva": 400,
+   "texto": "De 21 testes de calendário, corrigidos para comparações múltiplas (Holm), só dois efeitos grandes sobram: janeiro e a liquidação de verão da Steam, que caiu em 10 de 11 anos. As barras apagadas não se distinguem do acaso. A liquidação de inverno (+1,8%) também não.",
+   "paineis": [
+    {
+     "tipo": "barras",
+     "dados": "series.meses",
+     "larg": 1.25,
+     "rot": "Retorno do mês menos a média de todos os meses",
+     "x": "mes",
+     "y": "excesso",
+     "lo": "lo",
+     "hi": "hi",
+     "sig": "sig",
+     "dest": [
+      "jan"
+     ],
+     "fmt": {
+      "y": "pp1",
+      "eixo": "pp0"
+     },
+     "rotulos": "dest",
+     "dicaMais": [
+      [
+       "positivos",
+       "anos em que o mês subiu",
+       "num"
+      ],
+      [
+       "anos",
+       "anos observados",
+       "num"
+      ]
+     ],
+     "eixo": "traço: intervalo de 95% (bootstrap de anos)",
+     "reserva": 300
+    },
+    {
+     "tipo": "barras",
+     "dados": "series.verao",
+     "larg": 1,
+     "rot": "Liquidação de verão da Steam: os 7 dias a partir do início",
+     "x": "ano",
+     "y": "r",
+     "fmt": {
+      "y": "sinal",
+      "x": "ano"
+     },
+     "cor": "queda",
+     "rotulos": "nenhum",
+     "ref": [
+      {
+       "y": -0.08,
+       "t": "média: −8,0%",
+       "cor": "ambar",
+       "abaixo": true
+      }
+     ],
+     "eixo": "uma barra por ano",
+     "reserva": 300
+    }
+   ]
+  },
+  {
+   "id": "eventos",
+   "cap": "ciclos",
+   "nivel": "principal",
+   "src": "dados/analises/r_eventos.json",
+   "olho": "Estudo de eventos",
+   "curto": "Eventos: queda de uma semana",
+   "reserva": 420,
+   "texto": "A queda é real e passageira. Com 145 eventos verificados no lugar de 10, operação derruba o mercado em 9% na semana e liquidação em 5%, e tudo volta a zero em 28 dias. Caixa lançada sem operação quase não mexe (−1%). Os 10 eventos originais foram escolhidos olhando o gráfico e, um a um, nenhum passa da correção para testes múltiplos (Holm).",
+   "nota": "Os 10 eventos da tabela são os marcados na figura do índice. Só o anúncio do CS2 mudou o patamar: +39% em 28 dias. O achado dos Majors (+5% na semana, n = 22) é novo e não tem explicação testada. Com 145 eventos verificados no lugar de 10, o padrão se repete: operação derruba o mercado em 9% na semana (n = 7) e liquidação da Steam em 5% (n = 17), e as duas quedas somem em um mês; caixa lançada sem operação não mexe (-1%).",
+   "paineis": [
+    {
+     "tipo": "barras",
+     "dados": "series.categorias",
+     "larg": 1.25,
+     "rot": "145 eventos verificados, por categoria: retorno anormal acumulado",
+     "x": "categoria",
+     "y": "car",
+     "lo": "lo",
+     "hi": "hi",
+     "serie": "janela",
+     "ordem": [
+      "Na semana",
+      "Em 28 dias"
+     ],
+     "cores": {
+      "Na semana": "osso",
+      "Em 28 dias": "mudo"
+     },
+     "fmt": {
+      "y": "sinal",
+      "eixo": "sinal"
+     },
+     "rotulos": "nenhum",
+     "dicaMais": [
+      [
+       "eventos",
+       "eventos",
+       "num"
+      ],
+      [
+       "p",
+       "p (placebo)",
+       "num2"
+      ]
+     ],
+     "xcurto": {
+      "Liquidação da Steam": "Liquidação",
+      "Cápsula de adesivos": "Cápsula",
+      "Mudança de regra": "Regra",
+      "Início de Major": "Major",
+      "Marco do jogo": "Marco",
+      "Coleção nova": "Coleção",
+      "Caixa nova": "Caixa"
+     },
+     "eixo": "traço: intervalo de 95% (1,96 erro padrão entre eventos)",
+     "alt": [
+      340,
+      300
+     ],
+     "reserva": 340
+    },
+    {
+     "tipo": "tabela",
+     "dados": "series.dez",
+     "larg": 1,
+     "rot": "Os 10 eventos originais, um a um",
+     "colunas": [
+      {
+       "c": "evento",
+       "t": "Evento",
+       "tipo": "texto"
+      },
+      {
+       "c": "semana",
+       "t": "Semana",
+       "fmt": "sinal",
+       "tipo": "saldo"
+      },
+      {
+       "c": "longo",
+       "t": "28 dias",
+       "fmt": "sinal",
+       "tipo": "saldo"
+      },
+      {
+       "c": "holm",
+       "t": "p (Holm)",
+       "fmt": "num2",
+       "sec": true
+      }
+     ],
+     "reserva": 420
+    }
+   ]
+  },
+  {
+   "id": "jogadores",
+   "cap": "ciclos",
+   "nivel": "principal",
+   "src": "dados/analises/jogadores.json",
+   "olho": "Jogadores, volume e preço",
+   "curto": "Jogadores hoje, preço depois",
+   "reserva": 400,
+   "colunas": 2,
+   "texto": "Tudo medido em variações de um mês para o outro, porque as séries em nível têm tendência comum. O mês seguinte a uma queda de jogadores rende −3,0%; o mês seguinte a uma alta, +3,1%. É associação, não causa: uma atualização grande do jogo traz jogadores e mexe nos preços ao mesmo tempo.",
+   "tabelas": [
+    {
+     "src": "dados/tabelas/05_granger.html",
+     "t": "Tabela 5. Antecedência de Granger entre jogadores, volume e preço (VAR mensal em diferenças do log)"
+    },
+    {
+     "src": "dados/tabelas/05_raiz_unitaria.html",
+     "t": "Tabela 5b. Testes de raiz unitária"
+    }
+   ],
+   "nota": "O painel da resposta acumulada vem de um VAR mensal em R (analises/r/R/05_jogadores_volume_preco.R): um choque de 8% nos jogadores vem com preço +3,9% em 12 meses. Jogadores antecedem preço no sentido de Granger (F = 11,7; p de Holm = 0,005); preço não antecede jogadores (p = 0,36). Não há cointegração: nenhuma relação de equilíbrio de longo prazo entre jogadores, volume e preço. Antecedência estatística não é causa.",
+   "paineis": [
+    {
+     "tipo": "barras",
+     "dados": "series.volume",
+     "larg": 1,
+     "rot": "Jogadores × unidades vendidas",
+     "x": "k",
+     "y": "r",
+     "lo": "lo",
+     "hi": "hi",
+     "dest": [
+      0
+     ],
+     "fmt": {
+      "y": "r2",
+      "eixo": "r1",
+      "x": "defas"
+     },
+     "rotulos": "dest",
+     "eixo": "meses de defasagem (0 = mesmo mês)",
+     "alt": [
+      280,
+      240
+     ],
+     "reserva": 300
+    },
+    {
+     "tipo": "barras",
+     "dados": "series.preco",
+     "larg": 1,
+     "rot": "Jogadores × índice de preços",
+     "x": "k",
+     "y": "r",
+     "lo": "lo",
+     "hi": "hi",
+     "dest": [
+      1
+     ],
+     "fmt": {
+      "y": "r2",
+      "eixo": "r1",
+      "x": "defas"
+     },
+     "rotulos": "dest",
+     "eixo": "positivo = o preço vem depois dos jogadores",
+     "alt": [
+      280,
+      240
+     ],
+     "reserva": 300
+    },
+    {
+     "tipo": "escada",
+     "dados": "series.tercis",
+     "larg": 1.1,
+     "rot": "Retorno do índice no mês seguinte, pelo que os jogadores fizeram",
+     "rotulo": "grupo",
+     "x": "r",
+     "lo": "lo",
+     "hi": "hi",
+     "fmt": {
+      "x": "sinal1",
+      "eixo": "sinal"
+     },
+     "ref": [
+      {
+       "x": 0,
+       "t": "zero",
+       "cor": "mudo"
+      }
+     ],
+     "dicaI": "intervalo de 95%",
+     "dicaMais": [
+      [
+       "meses",
+       "meses no grupo",
+       "num"
+      ],
+      [
+       "positivos",
+       "meses com retorno positivo",
+       "pct"
+      ]
+     ],
+     "reserva": 200
+    },
+    {
+     "tipo": "linha",
+     "src": "dados/analises/r_jogadores.json",
+     "dados": "series.irf",
+     "rot": "Resposta acumulada do preço a um mês com 8% mais jogadores (VAR, em R)",
+     "x": "h",
+     "y": "r",
+     "lo": "lo",
+     "hi": "hi",
+     "cor": "ambar",
+     "fmt": {
+      "y": "sinal1",
+      "eixo": "sinal",
+      "x": "num"
+     },
+     "ref": [
+      {
+       "y": 0,
+       "cor": "mudo",
+       "traco": true
+      }
+     ],
+     "zero": true,
+     "eixo": "meses depois do choque · faixa: intervalo de 95% (bootstrap)",
+     "alt": [
+      260,
+      240
+     ],
+     "reserva": 280
+    }
+   ]
+  },
+  {
+   "id": "momento",
+   "cap": "ciclos",
+   "nivel": "apendice",
+   "src": "dados/analises/r_momento.json",
+   "olho": "Efeito pequeno: skin que caiu continua para trás?",
+   "curto": "Momento (Fama-MacBeth)",
+   "larga": true,
+   "reserva": 320,
+   "texto": "Efeito pequeno e que perde força depois de 2021: registrado no apêndice. Retornos brutos, sem a taxa de venda da Steam, então não é estratégia de compra e venda.",
+   "nota": "A análise de quintis em Python (analises/python/a13_momento.py) chega ao mesmo quadro por outro caminho: O passado quase não prevê o preço: as skins que mais caíram num mês rendem 0,9 ponto a menos no mês seguinte, e depois de dois meses o efeito some",
+   "paineis": [
+    {
+     "tipo": "barras",
+     "dados": "series.momento_12m",
+     "rot": "Ordenando pelo retorno dos 12 meses anteriores",
+     "x": "q",
+     "y": "r",
+     "fmt": {
+      "y": "pct1",
+      "eixo": "pct1"
+     },
+     "rotulos": "todos",
+     "dest": [
+      "1º · mais caíram"
+     ],
+     "eixo": "retorno médio no mês seguinte, por quinto dos itens",
+     "reserva": 280
+    },
+    {
+     "tipo": "barras",
+     "dados": "series.um_mes",
+     "rot": "Ordenando pelo retorno do último mês",
+     "x": "q",
+     "y": "r",
+     "fmt": {
+      "y": "pct1",
+      "eixo": "pct1"
+     },
+     "rotulos": "todos",
+     "eixo": "não há reversão: quem caiu no mês continua rendendo menos",
+     "reserva": 280
+    }
+   ]
+  },
+  {
+   "id": "volume-preco",
+   "cap": "ciclos",
+   "nivel": "apendice",
+   "src": "dados/analises/volume_preco.json",
+   "olho": "Resultado quase nulo: volume diz algo sobre o preço?",
+   "curto": "Volume e preço",
+   "larga": true,
+   "reserva": 320,
+   "texto": "Registrado como resultado nulo. A faixa hachurada (±0,08) é onde cairia a correlação de duas séries sem relação nenhuma: quase todas as barras ficam dentro ou encostadas nela.",
+   "paineis": [
+    {
+     "tipo": "barras",
+     "dados": "series.tamanho",
+     "rot": "Volume × tamanho do movimento de preço",
+     "x": "k",
+     "y": "r",
+     "lo": "lo",
+     "hi": "hi",
+     "faixa": [
+      -0.082,
+      0.082
+     ],
+     "dest": [
+      0
+     ],
+     "fmt": {
+      "y": "r2",
+      "x": "defas"
+     },
+     "rotulos": "dest",
+     "eixo": "semanas de defasagem (0 = mesma semana)",
+     "reserva": 280
+    },
+    {
+     "tipo": "barras",
+     "dados": "series.retorno",
+     "rot": "Volume × retorno",
+     "x": "k",
+     "y": "r",
+     "lo": "lo",
+     "hi": "hi",
+     "faixa": [
+      -0.082,
+      0.082
+     ],
+     "dest": [
+      0
+     ],
+     "fmt": {
+      "y": "r2",
+      "x": "defas"
+     },
+     "rotulos": "dest",
+     "eixo": "semanas de defasagem",
+     "reserva": 280
+    }
+   ]
+  },
+  {
+   "id": "armas",
+   "cap": "liquidez",
+   "nivel": "principal",
+   "src": "dados/analises/armas.json",
+   "olho": "Onde está o dinheiro",
+   "curto": "Facas e luvas: 61% do dinheiro",
+   "reserva": 400,
+   "texto": "7 armas somam metade do giro. A ordem entre a Butterfly e a AK-47 não é firme: os intervalos se sobrepõem. Dentro de uma arma de fogo o preço varia muito mais do que dentro de uma faca: na AK-47, o item caro (percentil 90) custa 120 vezes o barato (percentil 10); na Butterfly, 2,8 vezes.",
+   "paineis": [
+    {
+     "tipo": "partes",
+     "dados": "series.partes",
+     "larg": 1.25,
+     "rot": "Quanto cada tipo de item representa",
+     "linha": "medida",
+     "seg": "categoria",
+     "v": "parte",
+     "ordem": [
+      "Facas e luvas",
+      "Rifles",
+      "Pistolas",
+      "Submetralhadoras",
+      "Pesadas",
+      "Equipamento"
+     ],
+     "dest": [
+      "Facas e luvas"
+     ],
+     "cores": {
+      "Facas e luvas": "rara especial"
+     },
+     "reserva": 200
+    },
+    {
+     "tipo": "escada",
+     "dados": "series.armas",
+     "larg": 1,
+     "rot": "As 12 armas que mais giram (parte do dinheiro)",
+     "rotulo": "arma",
+     "x": "parte",
+     "lo": "lo",
+     "hi": "hi",
+     "corCampo": "cor",
+     "fmt": {
+      "x": "pct1",
+      "eixo": "pct"
+     },
+     "zero": true,
+     "dicaI": "intervalo de 95%",
+     "dicaMais": [
+      [
+       "vendas",
+       "parte das unidades vendidas",
+       "pct1"
+      ],
+      [
+       "preco",
+       "preço mediano (US$)",
+       "usd0"
+      ],
+      [
+       "dispersao",
+       "percentil 90 ÷ percentil 10",
+       "vezes1"
+      ]
+     ],
+     "eixo": "amarelo: facas e luvas (★) · traço: intervalo de 95%",
+     "reserva": 380
+    }
+   ]
+  },
+  {
+   "id": "lorenz",
+   "cap": "liquidez",
+   "nivel": "apoio",
+   "src": "dados/analises/lorenz.json",
+   "olho": "A curva inteira",
+   "curto": "Curva de concentração",
+   "tipo": "lorenz",
+   "dados": "series.curva",
+   "x": "itens",
+   "y": "giro",
+   "marcas": [
+    0.01,
+    0.1,
+    0.5
+   ],
+   "waffle": [
+    {
+     "v": 0.01,
+     "t": "itens"
+    },
+    {
+     "v": 0.3591,
+     "t": "dólares de giro"
+    }
+   ],
+   "eixos": [
+    "itens, do que mais gira ao que menos gira",
+    "giro acumulado"
+   ],
+   "igual": "se todo item girasse igual",
+   "reserva": 400,
+   "codigo": "analises/python/base/apoio.py"
+  },
+  {
+   "id": "concentracao-tempo",
+   "cap": "liquidez",
+   "nivel": "apoio",
+   "src": "dados/analises/concentracao_tempo.json",
+   "olho": "O dinheiro do Steam, por raridade",
+   "curto": "Giro por raridade, ano a ano",
+   "tipo": "barras",
+   "dados": "series.por_raridade",
+   "x": "ano",
+   "y": "parte",
+   "serie": "raridade",
+   "empilha": true,
+   "ordem": [
+    "Nível Militar",
+    "Restrito",
+    "Secreto",
+    "Oculto"
+   ],
+   "cores": {
+    "Nível Militar": "militar",
+    "Restrito": "restrito",
+    "Secreto": "secreto",
+    "Oculto": "oculto"
+   },
+   "rotSerie": "Oculto",
+   "dest": [
+    2015,
+    2025
+   ],
+   "fmt": {
+    "y": "pct",
+    "x": "ano"
+   },
+   "dicaMais": [
+    [
+     "itens",
+     "parte dos itens da base",
+     "pct"
+    ],
+    [
+     "giro",
+     "giro do ano (US$)",
+     "usdmi"
+    ]
+   ],
+   "reserva": 320,
+   "texto": "Parte do giro anual de cada raridade no Mercado da Steam. 2026 vai só até junho, e as Ocultas já recuaram. Sem facas nem luvas."
+  },
+  {
+   "id": "lojas",
+   "cap": "lojas",
+   "nivel": "principal",
+   "src": "dados/analises/r_lojas.json",
+   "olho": "A mesma skin em cinco vitrines",
+   "curto": "Cinco lojas, uma skin",
+   "reserva": 380,
+   "titulo_gerado": true,
+   "titulo": "A mesma skin custa 9,7% a mais na Market.CSGO e 8,7% a mais na Skinport do que na CSFloat",
+   "texto": "Para o mesmo item, no mesmo dia: a CSFloat é a referência (0%) e tem o menor anúncio em 42% dos itens. Mas a líder muda com o preço: nos itens de US$ 1 a 5 quem mais vezes tem o menor anúncio é a Skinport. Preço de vitrine, sem taxas de venda e de saque: não é o custo final para quem compra.",
+   "nota": "O painel da direita vem da análise em Python (analises/python/a11_lojas.py): Não existe loja sempre mais barata: em itens de US$ 1 a 5 a Skinport ganha em 41% dos casos; acima de US$ 100, a CSFloat ganha em 52% O número publicado antes, 13,5% na Market.CSGO, media outra coisa (a distância mediana ao menor anúncio entre as cinco); com efeito fixo de item a diferença média é de +9,7%. A dispersão entre lojas cai com o preço e com o número de anúncios (de 21% a 5%).",
+   "paineis": [
+    {
+     "tipo": "escada",
+     "dados": "series.lojas",
+     "larg": 1,
+     "rot": "Preço pedido em relação à CSFloat, para o mesmo item",
+     "rotulo": "loja",
+     "x": "dif",
+     "lo": "lo",
+     "hi": "hi",
+     "fmt": {
+      "x": "sinal1",
+      "eixo": "sinal"
+     },
+     "ref": [
+      {
+       "x": 0,
+       "t": "CSFloat",
+       "cor": "mudo"
+      }
+     ],
+     "dest": [
+      "Market.CSGO"
+     ],
+     "dicaI": "intervalo de 95%",
+     "dicaMais": [
+      [
+       "barata",
+       "itens em que é a mais barata",
+       "pct"
+      ]
+     ],
+     "eixo": "efeito fixo de item; erro agrupado por skin",
+     "reserva": 220
+    },
+    {
+     "larg": 1.15,
+     "rot": "Quem tem o menor anúncio, por faixa de preço do item",
+     "tipo": "calor",
+     "src": "dados/analises/lojas_faixa.json",
+     "dados": "series.por_faixa",
+     "x": "faixa",
+     "y": "loja",
+     "v": "barata",
+     "divergente": false,
+     "max": 0.55,
+     "destMax": true,
+     "fmt": {
+      "v": "pct"
+     },
+     "dicaR": true,
+     "xordem": [
+      "US$ 1 a 5",
+      "US$ 5 a 25",
+      "US$ 25 a 100",
+      "mais de US$ 100"
+     ],
+     "xcurto": {
+      "US$ 1 a 5": "1–5",
+      "US$ 5 a 25": "5–25",
+      "US$ 25 a 100": "25–100",
+      "mais de US$ 100": "100+"
+     },
+     "mL": [
+      100,
+      96
+     ],
+     "reserva": 260
+    }
+   ]
+  },
+  {
+   "id": "liquidez",
+   "cap": "lojas",
+   "nivel": "apoio",
+   "src": "dados/analises/liquidez.json",
+   "olho": "Item que vende pouco tem preço incerto",
+   "curto": "Liquidez e diferença entre lojas",
+   "larga": true,
+   "reserva": 320,
+   "texto": "26% dos itens anunciados não tiveram nenhuma venda em 90 dias e 91% vendem menos de uma vez por dia. Quanto menos um item vende, mais as lojas discordam sobre quanto ele vale. Diferença bruta, sem taxas.",
+   "paineis": [
+    {
+     "tipo": "barras",
+     "dados": "series.vendas",
+     "rot": "Vendas por item em 90 dias (Skinport)",
+     "x": "faixa",
+     "y": "parte",
+     "lo": "lo",
+     "hi": "hi",
+     "dest": [
+      "3 a 9"
+     ],
+     "fmt": {
+      "y": "pct"
+     },
+     "rotulos": "todos",
+     "eixo": "número de vendas em 90 dias · a mediana é 6",
+     "reserva": 280
+    },
+    {
+     "tipo": "barras",
+     "dados": "series.decimos",
+     "rot": "Anúncio mais caro ÷ mais barato − 1, por décimo de vendas",
+     "x": "decimo",
+     "y": "dif",
+     "lo": "lo",
+     "hi": "hi",
+     "dest": [
+      "1º",
+      "10º"
+     ],
+     "fmt": {
+      "y": "pct"
+     },
+     "rotulos": "dest",
+     "dicaMais": [
+      [
+       "vendas",
+       "vendas medianas em 90 dias",
+       "num"
+      ]
+     ],
+     "eixo": "décimos de vendas: 1º = os menos vendidos, 10º = os mais vendidos",
+     "reserva": 280
+    }
+   ]
+  }
+ ]
+}

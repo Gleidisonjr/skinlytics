@@ -1,54 +1,9 @@
 'use strict';
-/* Skinlytics · Inspect. Todos os gráficos são SVG/canvas desenhados aqui, a partir de dados/dados.json. */
-(async () => {
-let D;
-try { D = await fetch('dados/dados.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-catch (e) { document.querySelector('#hero-plot').innerHTML = '<p class="aviso">Não foi possível carregar os dados. Abra a página por um servidor web (por exemplo, GitHub Pages).</p>'; return; }
-const $ = (s, e = document) => e.querySelector(s);
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nf = (v, d = 0) => v.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
-const usd = (c, d) => { const v = c / 100, a = Math.abs(v); return (v < 0 ? '−' : '') + 'US$\u00a0' + nf(a, d ?? (a >= 1000 ? 0 : 2)); };
-const mil = c => { const v = c / 100; return 'US$\u00a0' + (v >= 1e6 ? nf(v / 1e6, 1) + ' mi' : nf(v / 1e3, 0) + ' mil'); };
-const pct = (v, d) => nf(v * 100, d ?? (v < .001 ? 2 : v < .1 ? 1 : 0)) + '%';
-const sinal = (v, d = 0) => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v) * 100, d) + '%';
-const vezes = (v, d) => nf(v, d ?? (v >= 10 ? 0 : v >= 2 ? 1 : 2)) + '×';
-const f1 = v => +v.toFixed(1);
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-
-const RAR = [
-  {n: 'Nível Consumidor', c: '#B0C3D9', t: '#B0C3D9'}, {n: 'Nível Industrial', c: '#5E98D9', t: '#7FB0E8'},
-  {n: 'Nível Militar', c: '#4B69FF', t: '#93A5FF'}, {n: 'Restrito', c: '#8847FF', t: '#B797FF'},
-  {n: 'Secreto', c: '#D32CE6', t: '#EC82F8'}, {n: 'Oculto', c: '#EB4B4B', t: '#FF8080'},
-  {n: 'Rara especial', c: '#FFE066', t: '#FFE066'}, {n: 'Contrabandeado', c: '#E4AE39', t: '#E4AE39'}];
-const DESG = [null, 'Nova de Fábrica', 'Pouco Usada', 'Testada em Campo', 'Bem Desgastada', 'Veterana de Guerra'];
-const ABR = [null, 'FN', 'MW', 'FT', 'WW', 'BS'];
-const LIM = [0, .07, .15, .38, .45, 1];
-const OSSO = '#EFECE4', MUDO = '#98A0AE', AMBAR = '#FF9F1C', FIO = '#2A2F3A', FIO2 = '#3A404D', BG = '#0D0F13';
-
-const SILA = {m4s: 'm4', aug: 'm4', usp: 'pistola', deagle: 'pistola', p90: 'smg'};
-const foto = (sil0, suf, tam = '256fx192f', extra = '', sil = SILA[sil0] || sil0) => `<span class="foto" ${extra}><svg class="sub" viewBox="${sil === 'caixa' ? '0 0 128 96' : '0 0 128 48'}" aria-hidden="true"><use href="#s-${sil}"/></svg>${suf ? `<img alt="" loading="lazy" decoding="async" src="${D.prefixo}${suf}/${tam}" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</span>`;
-const fbar = p => `<div class="fbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i>${p == null ? '' : `<b class="marc" style="--p:${p}"></b>`}</div>`;
-const nomeItem = (a, p, rara) => (rara ? '★ ' : '') + a + (p ? ' | ' + p : '');
-
-/* ---------- dica flutuante ---------- */
-const dicaEl = $('#dica');
-function dica(html, x, y, cor) {
-  if (!html) { dicaEl.hidden = true; return; }
-  dicaEl.innerHTML = html; dicaEl.style.setProperty('--r', cor || AMBAR); dicaEl.hidden = false;
-  const r = dicaEl.getBoundingClientRect(), vw = document.documentElement.clientWidth;
-  dicaEl.style.left = Math.max(8, Math.min(vw - r.width - 8, x + 14)) + 'px';
-  dicaEl.style.top = (y + 18 + r.height > innerHeight ? y - r.height - 12 : y + 18) + 'px';
-}
-addEventListener('scroll', () => dica(null), {passive: true});
-
-/* rótulos que não podem se sobrepor: empurra na vertical mantendo a ordem */
-function afasta(ys, min, lo, hi) {
-  const o = ys.map((y, i) => ({y, i})).sort((a, b) => a.y - b.y);
-  for (let k = 1; k < o.length; k++) if (o[k].y - o[k - 1].y < min) o[k].y = o[k - 1].y + min;
-  if (hi != null && o.length && o[o.length - 1].y > hi) { o[o.length - 1].y = hi; for (let k = o.length - 2; k >= 0; k--) if (o[k + 1].y - o[k].y < min) o[k].y = o[k + 1].y - min; }
-  if (lo != null && o.length && o[0].y < lo) { o[0].y = lo; for (let k = 1; k < o.length; k++) if (o[k].y - o[k - 1].y < min) o[k].y = o[k - 1].y + min; }
-  const r = []; o.forEach(e => r[e.i] = e.y); return r;
-}
+/* Skinlytics · Inspect · histórias sob medida (herói, simulador, lançamento, float, raridade, índice, giro, lojas).
+   SK.historias(D) devolve uma função de desenho por figura; pagina.js registra cada uma com SK.plota. */
+SK.historias = D => {
+const {$, nf, usd, mil, pct, sinal, vezes, f1, esc, RAR, DESG, ABR, LIM, foto, fbar, nomeItem, dica, afasta, calmo} = SK;
+const {OSSO, MUDO, AMBAR, FIO, FIO2, BG} = SK.K;
 
 /* =====================================================================
    01 · CAIXAS: colunas empilhadas por raridade sob a linha do empate
@@ -58,13 +13,13 @@ let selC = C.findIndex(c => c.n === 'Kilowatt Case');
 const curto = n => n.replace(/ Weapon Case/, '').replace(/ Case$/, '').replace(/^Operation /, 'Op. ').replace('CS:GO Weapon', 'CS:GO');
 function fichaCaixa() {
   const c = C[selC], el = $('#hero-ficha');
-  el.innerHTML = `${foto('caixa', c.img, '256fx192f')}<div>
-    <p class="ficha-t"><b>${esc(c.n)}</b><span>${c.ano}</span></p>
+  el.innerHTML = `${foto('caixa', c.img, '256fx192f')}<div class="ficha-c">
+    <p class="ficha-t"><b>${esc(c.n)}</b><span>${c.ano} · ${selC + 1}ª de ${C.length}</span></p>
     <p class="ficha-n"><b>${Math.round(c.dev * 100)}¢</b><span>voltam de cada dólar.<i class="ext"><br>Abrir custa ${usd(c.custo)}: ${usd(c.preco)} da caixa + US$&nbsp;2,49 da chave.</i></span></p>
     <div class="volta" aria-hidden="true">${c.parte.map((p, k) => `<i style="--c:${RAR[k + 2].c};width:${f1(p * 100)}%"></i>`).join('')}</div>
-    <p class="ficha-l">De quem abre 100 caixas, <b>${pct(c.c100)}</b> sai no lucro. Em <b>${pct(1 - c.c1)}</b> das aberturas o item vale menos que a abertura.</p>
+    <p class="ficha-l">De quem abre 100 caixas, <b>${pct(c.c100)}</b> sai no lucro.<span class="ext"> Em <b>${pct(1 - c.c1)}</b> das aberturas o item vale menos que a abertura.</span></p>
   </div>
-  <div class="ficha-nav"><button type="button" data-d="-1">‹ devolve mais</button><button type="button" data-d="1">devolve menos ›</button></div>`;
+  <div class="ficha-nav"><button type="button" data-d="-1" aria-label="Caixa anterior: devolve mais">▲</button><button type="button" data-d="1" aria-label="Próxima caixa: devolve menos">▼</button></div>`;
 }
 $('#hero-ficha').addEventListener('click', e => { const b = e.target.closest('button'); if (b) seleciona(selC + +b.dataset.d); });
 let heroGeo = null;
@@ -76,9 +31,9 @@ function seleciona(i) {
 }
 function hero() {
   const el = $('#hero-plot'), W = el.clientWidth, n = C.length, med = D.caixas_resumo.mediana;
-  const fig = el.parentNode, ficha = $('#hero-ficha');
+  const ficha = $('#hero-ficha'); fichaCaixa();
   if (matchMedia('(max-width: 800px)').matches) { // celular e tablet em pé: 42 linhas, a linha do empate fica na direita
-    const rh = W > 560 ? 15 : 12.7, bh = W > 560 ? 10 : 8.4, mT = 24, mB = 20, H = mT + n * rh + mB, xL = W - 1.5, x = v => v * xL;
+    const rh = W > 560 ? 15 : 12.4, bh = W > 560 ? 10 : 8.2, mT = 24, mB = 20, H = mT + n * rh + mB, xL = W - 1.5, x = v => v * xL;
     let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
     s += `<text class="r" x="0" y="11">Voltam, por dólar</text><text class="r" x="${xL}" y="11" text-anchor="end" fill="${AMBAR}">US$ 1,00 gasto: o empate ↓</text>`;
     for (const t of [.25, .5, .75]) s += `<line x1="${x(t)}" x2="${x(t)}" y1="${mT - 4}" y2="${H - mB + 2}" stroke="${FIO}" stroke-dasharray="1 4"/><text class="e" x="${x(t)}" y="${H - 5}" text-anchor="middle">${t * 100}¢</text>`;
@@ -90,12 +45,18 @@ function hero() {
       s += `<text class="cel" x="${f1(x(c.dev) + 5)}" y="${f1(y + bh - .2)}"><tspan class="tn">${Math.round(c.dev * 100)}</tspan> ${esc(curto(c.n))}</text></g>`;
     });
     s += `<line x1="${xL}" x2="${xL}" y1="${mT - 6}" y2="${H - mB + 2}" stroke="${AMBAR}" stroke-width="2"/></svg>`;
-    el.innerHTML = s; el.style.height = ''; ficha.style.cssText = ''; heroGeo = null;
+    el.innerHTML = s; el.style.height = ''; ficha.className = 'ficha'; ficha.style.cssText = ''; heroGeo = null;
     return;
   }
-  const H = el.clientHeight, mL = 50, mR = 2, mT = 32, mB = 46;
+  const mL = 50, mR = 2, mT = 32, mB = 46, band = (W - mL - mR) / n, bw = Math.min(band * .74, 30), cw = Math.min(band * 1.04, 38), ch = cw * .75, cx = i => mL + band * (i + .5);
+  // o cartão da caixa mora no triângulo vazio à direita. Se não couber inteiro, tenta o reduzido; se nem assim, sai do gráfico e vira uma faixa acima dele
+  const fw = Math.min(540, W * .42), i0 = Math.max(0, Math.floor((W - fw - mL) / band));
+  ficha.className = 'ficha'; el.style.height = ''; ficha.style.cssText = `right:0;top:${mT + 16}px;width:${fw}px`;
+  let H = el.clientHeight;
+  const sobra = () => { const yy = v => (H - mB) - v * (H - mB - mT); return Math.min(yy(C[i0].dev) - ch - 12, yy(med) - 10) - (mT + 16) - ficha.offsetHeight; };
+  if (sobra() < 0) { ficha.classList.add('mini'); if (sobra() < 0) { ficha.className = 'ficha doca'; ficha.style.cssText = ''; el.style.height = Math.max(340, H - ficha.offsetHeight - 12) + 'px'; H = el.clientHeight; } }
+  const doca = ficha.classList.contains('doca');
   const y0 = H - mB, yL = mT, y = v => y0 - v * (y0 - yL);
-  const band = (W - mL - mR) / n, bw = Math.min(band * .74, 30), cw = Math.min(band * 1.04, 38), ch = cw * .75, cx = i => mL + band * (i + .5);
   let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
   for (const t of [0, .25, .5, .75]) s += `<line x1="${mL}" x2="${W - mR}" y1="${y(t)}" y2="${y(t)}" stroke="${FIO}" ${t ? 'stroke-dasharray="1 5"' : ''}/><text class="e" x="${mL - 10}" y="${y(t) + 4}" text-anchor="end">${t ? t * 100 + '¢' : '0'}</text>`;
   s += `<text class="e" x="${mL - 10}" y="${yL + 4}" text-anchor="end" fill="${AMBAR}">100¢</text>`;
@@ -123,17 +84,14 @@ function hero() {
   s += `<path id="hero-liga" fill="none" stroke="${OSSO}" stroke-opacity=".6"/></svg>`;
   el.innerHTML = s;
   // cartão da caixa selecionada no triângulo vazio da direita
-  const fw = Math.min(540, W * .42), folga = y(med) - yL - 30;
-  ficha.style.cssText = `right:0;top:${yL + 16}px;width:${fw}px`;
-  ficha.classList.toggle('mini', folga < 200);
-  heroGeo = () => {
+  heroGeo = doca ? null : () => {
     const fr = ficha.getBoundingClientRect(), pr = el.getBoundingClientRect(), c = C[selC];
     const fx0 = fr.left - pr.left, fy1 = fr.bottom - pr.top, px = cx(selC), topo = y(c.dev) - ch - 5;
     const ax = Math.max(fx0 + 24, Math.min(fx0 + fr.width - 24, px));
     const p = $('#hero-liga'); if (!p) return;
     p.setAttribute('d', px >= fx0 - 4 ? (topo > fy1 + 6 ? `M${px} ${topo}V${fy1 + 1}` : '') : `M${px} ${topo}V${Math.min(topo - 10, fy1 - 30)}H${fx0}`);
   };
-  heroGeo();
+  if (heroGeo) heroGeo();
 }
 const heroEl = $('#hero-plot');
 heroEl.addEventListener('pointerover', e => { const g = e.target.closest('.col'); if (g && e.pointerType === 'mouse' && +g.dataset.i !== selC) seleciona(+g.dataset.i); });
@@ -176,7 +134,7 @@ function simLinha() {
   s += `<text class="an halo" x="0" y="${f1(y(c.dev) - 8)}">média teórica desta caixa: <tspan class="tn anb">${Math.round(c.dev * 100)}¢</tspan></text>`;
   if (ate) s += `<path d="${d}" fill="none" stroke="${OSSO}" stroke-width="1.8" stroke-linejoin="round"/>`;
   top.forEach((k, r) => { if (k < ate) { const sk = D.skins[o[k][0]]; s += `<circle cx="${f1(x(k + 1))}" cy="${f1(y(raz(k)))}" r="${r ? 4 : 5.5}" fill="${RAR[sk[2]].c}" stroke="${BG}" stroke-width="1.5"/>`; } });
-  if (ate === N && !cel) { const k = top[0], sk = D.skins[o[k][0]], px = x(k + 1), dir = px > W * .5, py = y(raz(k)) + 24;
+  if (ate === N && !cel) { const k = top[0], sk = D.skins[o[k][0]], px = x(k + 1), dir = px > W * .5, py = y(raz(k)) - 14 - (!dir && Math.abs(y(raz(k)) - y(c.dev)) < 34 ? 22 : 0);
     s += `<text class="an halo" x="${f1(px + (dir ? 6 : -6))}" y="${f1(py)}" text-anchor="${dir ? 'end' : 'start'}">${cel ? '' : 'o melhor item: '}<tspan class="anb" fill="${RAR[sk[2]].t}">${esc(nomeItem(sk[0], sk[1], sk[2] === 6))}</tspan>, <tspan class="tn">${usd(o[k][3], 0)}</tspan></text>`; }
   if (ate) { const r = raz(ate - 1), px = x(ate), b = bal[ate - 1]; s += `<circle cx="${f1(px)}" cy="${f1(y(r))}" r="4.5" fill="${OSSO}"/>`;
     if (ate === N) { const yb = y(1) + (cel ? 50 : 62);
@@ -194,7 +152,7 @@ function simMosaico() {
 function simTexto(fim) {
   const {c, o, bal, volta, top} = sim.r, ate = sim.ate, gasto = c.custo * ate, v = ate ? volta[ate - 1] : 0, b = v - gasto;
   $('#sim-placar').innerHTML = `<div><dt>Gastou</dt><dd>${usd(gasto, 0)}</dd></div><div><dt>Voltou</dt><dd>${usd(v, 0)}</dd></div><div><dt>Saldo</dt><dd class="${b < 0 ? 'neg' : 'pos'}">${usd(b, 0)}</dd></div>`;
-  $('#abrir').classList.toggle('rodando', !fim);
+  $('#fig-simulador').classList.toggle('rodando', !fim);
   if (!fim) return;
   $('#t-sim').innerHTML = `1.000 ${esc(c.n)} abertas: ${usd(gasto, 0)} gastos, <em>${usd(v, 0)}</em> de volta`;
   const cont = [0, 0, 0, 0, 0, 0, 0, 0]; let lucro = 0; o.forEach(s => { cont[D.skins[s[0]][2]]++; if (s[3] > c.custo) lucro++; });
@@ -208,7 +166,7 @@ function simAnima() {
   if (calmo) { sim.ate = N; simTudo(); return; }
   sim.ate = 0; simMosaico(); $('#t-sim').innerHTML = `Abrindo 1.000 ${esc(sim.r.c.n)}…`; const rects = $('#sim-mosaico').querySelectorAll('rect'), t0 = performance.now(), dur = 2400; let feito = 0;
   const passo = t => {
-    const u = Math.min(1, (t - t0) / dur), ate = Math.round(N * (1 - Math.pow(1 - u, 1.6)));
+    const u = Math.max(0, Math.min(1, (t - t0) / dur)), ate = Math.round(N * (1 - Math.pow(1 - u, 1.6)));
     for (; feito < ate; feito++) { const r = rects[feito]; r.setAttribute('fill', r.dataset.c); if (r.dataset.l) r.setAttribute('stroke', OSSO); }
     sim.ate = ate; simLinha(); simTexto(u === 1);
     if (u < 1) sim.anim = requestAnimationFrame(passo);
@@ -219,37 +177,38 @@ const selCx = $('#sim-caixa');
 selCx.innerHTML = C.map((c, i) => `<option value="${i}">${esc(c.n)} (${c.ano})</option>`).join(''); selCx.value = sim.ci;
 selCx.addEventListener('change', () => { sim.ci = +selCx.value; roda((Math.random() * 2 ** 31) | 0); simAnima(); });
 $('#sim-vai').addEventListener('click', () => { roda((Math.random() * 2 ** 31) | 0); simAnima(); });
-const mos = $('#sim-mosaico');
-mos.addEventListener('pointermove', e => {
-  const r = e.target.closest('rect[data-k]'); if (!r || +r.dataset.k >= sim.ate) return dica(null);
+SK.sonda($('#sim-mosaico'), 'rect[data-k]', r => { if (+r.dataset.k >= sim.ate) return null;
   const k = +r.dataset.k, s = sim.r.o[k], sk = D.skins[s[0]], c = sim.r.c;
-  dica(`<small>abertura nº ${k + 1} · ${RAR[sk[2]].n}</small><b>${esc(nomeItem(sk[0], sk[1], sk[2] === 6))}</b><small>${[s[1] ? DESG[s[1]] : '', s[2] ? 'StatTrak' : ''].filter(Boolean).join(' · ')}</small><span class="mono">${usd(s[3])}</span> ${s[3] > c.custo ? 'pagou a abertura' : `contra ${usd(c.custo)} da abertura`}`, e.clientX, e.clientY, RAR[sk[2]].c);
-});
-mos.addEventListener('pointerleave', () => dica(null));
+  return {h: `<small>abertura nº ${k + 1} · ${RAR[sk[2]].n}</small><b>${esc(nomeItem(sk[0], sk[1], sk[2] === 6))}</b><small>${[s[1] ? DESG[s[1]] : '', s[2] ? 'StatTrak' : ''].filter(Boolean).join(' · ')}</small><span class="mono">${usd(s[3])}</span> ${s[3] > c.custo ? 'pagou a abertura' : `contra ${usd(c.custo)} da abertura`}`, c: RAR[sk[2]].c}; });
 
 /* =====================================================================
    02 · LANÇAMENTO: curvas de safra alinhadas na estreia
    ===================================================================== */
-function safra() {
-  const el = $('#safra-plot'), W = el.clientWidth, cel = W < 720, H = cel ? 400 : 540, mL = cel ? 4 : 8, mR = cel ? 62 : 122, mT = 24, mB = 40;
-  const x = s => mL + Math.sqrt(s / 52) * (W - mL - mR), y = v => mT + (1.04 - v) / 1.04 * (H - mT - mB);
-  const por = {}; D.safra.forEach(([a, sm, r]) => (por[a] = por[a] || []).push([sm, r]));
+/* A: análise r_lancamento (35 caixas, média geométrica por semana). O caso da Chrome Cannon continua vindo de dados.json. */
+function safra(A) {
+  const el = $('#safra-plot'), W = el.clientWidth, cel = W < 720, H = cel ? 400 : 540, mL = cel ? 4 : 8, mR = cel ? 70 : 138, mT = 24, mB = 40;
+  const TOPO = 1.22, x = s => mL + Math.sqrt(s / 52) * (W - mL - mR), y = v => mT + (TOPO - Math.min(TOPO, v)) / TOPO * (H - mT - mB);
+  const por = {}; A.series.coortes.forEach(c => (por[c.caixa] = por[c.caixa] || []).push([c.semana, c.r]));
   let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
   for (const t of [0, .25, .5, .75, 1]) s += `<line x1="${mL}" x2="${W - mR}" y1="${y(t)}" y2="${y(t)}" stroke="${FIO}" ${t ? 'stroke-dasharray="1 5"' : ''}/>` ;
   for (const [sm, t] of (cel ? [[4, '4 sem.'], [13, '3 meses'], [26, '6 meses'], [52, '1 ano']] : [[1, '1 semana'], [4, '4 semanas'], [13, '3 meses'], [26, '6 meses'], [52, '1 ano']])) s += `<line x1="${x(sm)}" x2="${x(sm)}" y1="${y(0)}" y2="${y(0) + 5}" stroke="${FIO2}"/><text class="e" x="${x(sm)}" y="${H - 14}" text-anchor="${sm === 52 ? 'end' : 'middle'}">${t}</text>`;
   s += `<text class="e" x="${mL}" y="${H - 14}">estreia</text>`;
   const linha = pts => pts.map((p, i) => (i ? 'L' : 'M') + f1(x(p[0])) + ' ' + f1(y(p[1]))).join('');
-  const anos = Object.keys(por).map(Number), fim = [];
-  for (const a of anos) { const dif = a === 2025; s += `<path d="${linha(por[a])}" fill="none" stroke="${OSSO}" stroke-opacity="${dif ? .8 : .3}" stroke-width="${dif ? 1.6 : 1.2}"/>`; fim.push({t: String(a), v: por[a][por[a].length - 1][1], cor: dif ? OSSO : MUDO}); }
+  const caixas = Object.keys(por), fim = [];
+  for (const a of caixas) s += `<path d="${linha(por[a])}" fill="none" stroke="${OSSO}" stroke-opacity=".26" stroke-width="1.1"/>`;
+  const fins = caixas.map(a => ({a, v: por[a][por[a].length - 1][1]})).sort((p, q) => q.v - p.v);
+  { const pontas = [fins[0], fins[1], fins[fins.length - 1]], miolo = fins.slice(2, -1);
+    pontas.forEach(p => fim.push({t: curto(p.a).replace(/^Op\. /, ''), v: Math.min(TOPO, p.v), n: p.v, cor: MUDO}));
+    fim.push({t: `outras ${miolo.length}`, v: (miolo[0].v + miolo[miolo.length - 1].v) / 2, cor: MUDO, faixa: [miolo[miolo.length - 1].v, miolo[0].v]}); }
   const ex = D.safra_ex, corEx = RAR[ex.g].t;
   s += `<path d="${linha(ex.s)}" fill="none" stroke="${RAR[ex.g].c}" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round"/>`;
   fim.push({t: cel ? 'AWP' : 'Chrome Cannon', v: ex.s[ex.s.length - 1][1], cor: corEx});
-  const M = D.safra_med;
+  const SEM = new Set(por[caixas[0]].map(p => p[0])), M = A.series.geral.filter(g => SEM.has(g.semana)).map(g => [g.semana, g.r]);
   s += `<path d="${linha(M)}" fill="none" stroke="${BG}" stroke-width="7"/><path d="${linha(M)}" fill="none" stroke="${AMBAR}" stroke-width="3.2" stroke-linejoin="round"/>`;
   M.forEach(m => s += `<circle cx="${f1(x(m[0]))}" cy="${f1(y(m[1]))}" r="${m[0] === 4 || m[0] === 52 || !m[0] ? 5.5 : 2.6}" fill="${m[0] === 4 || m[0] === 52 || !m[0] ? AMBAR : BG}" stroke="${AMBAR}" stroke-width="1.6"/>`);
-  fim.push({t: 'mediana', v: M[M.length - 1][1], cor: AMBAR, b: 1});
-  const ys = afasta(fim.map(f => y(f.v)), 13.5, mT, H - mB);
-  fim.forEach((f, i) => { s += `<path d="M${W - mR + 3} ${f1(y(f.v))}L${W - mR + 12} ${f1(ys[i])}" stroke="${f.cor}" stroke-opacity=".5" fill="none"/><text x="${W - mR + 15}" y="${f1(ys[i] + 4)}" font-size="12" ${f.b ? 'font-weight="700"' : ''} fill="${f.cor}">${f.t}${cel ? '' : ` <tspan class="tn" fill-opacity=".8">${Math.round(f.v * 100)}</tspan>`}</text>`; });
+  fim.push({t: 'média', v: M[M.length - 1][1], cor: AMBAR, b: 1});
+  const ys = afasta(fim.map(f => y(f.v)), 16, mT, H - mB - 4);
+  fim.forEach((f, i) => { s += (f.faixa ? `<path d="M${W - mR + 5} ${f1(y(f.faixa[1]))}h4V${f1(y(f.faixa[0]))}h-4" stroke="${f.cor}" stroke-opacity=".7" fill="none"/>` : `<path d="M${W - mR + 3} ${f1(y(f.v))}L${W - mR + 12} ${f1(ys[i])}" stroke="${f.cor}" stroke-opacity=".5" fill="none"/>`) + `<text x="${W - mR + 15}" y="${f1(ys[i] + 4)}" font-size="${f.b ? 13.5 : 12.5}" font-stretch="88%" ${f.b ? 'font-weight="700"' : ''} fill="${f.cor}">${f.t}${cel ? '' : ` <tspan class="tn" fill-opacity=".85">${f.faixa ? Math.round(f.faixa[0] * 100) + ' a ' + Math.round(f.faixa[1] * 100) : Math.round((f.n ?? f.v) * 100)}</tspan>`}</text>`; });
   // números-herói dentro da área
   const m4 = M.find(m => m[0] === 4), m52 = M[M.length - 1], g = cel ? 36 : 54;
   s += `<text class="gn halo" x="${x(4) + 12}" y="${y(m4[1]) - 44}" font-size="${g}" fill="${AMBAR}">US$ ${Math.round(m4[1] * 100)}</text><text class="an halo" x="${x(4) + 14}" y="${y(m4[1]) - 24}">depois de 4 semanas</text>`;
@@ -258,8 +217,8 @@ function safra() {
   s += `<path d="M${x(52) - 14} ${y(m52[1]) + (cel ? 30 : 34)}L${x(52) - 3} ${y(m52[1]) + 9}" stroke="${AMBAR}" fill="none"/>`;
   for (const t of [.25, .5, .75]) s += `<text class="e halo" x="${mL}" y="${y(t) - 5}">US$ ${t * 100}</text>`;
   s += `<text class="an halo" x="${x(0) + 12}" y="${y(1) + 5}"><tspan class="tn anb">US$ 100</tspan> na semana de estreia</text>`;
-  const p25 = por[2025].find(p => p[0] === 39);
-  if (!cel) s += `<text class="an halo" x="${x(39) - 4}" y="${y(p25[1]) - 12}" text-anchor="end">2025: a única safra que voltou a subir</text>`;
+  { const op = fins.filter(f => /Shattered Web|Riptide|Hydra|Broken Fang/.test(f.a))[1], pt = op && por[op.a].find(p => p[0] === 26);
+    if (!cel && pt) s += `<text class="an halo" x="${x(52) - 8}" y="${y(1.08)}" text-anchor="end">caixas de operação quase não derretem</text>`; }
   el.innerHTML = s + '</svg>';
   const e4 = ex.s.find(p => p[0] === 4), e52 = ex.s[ex.s.length - 1];
   $('#safra-item').innerHTML = `<figure class="item" style="--r:${RAR[ex.g].c}">${foto('awp', ex.img)}<div><small>Um caso · AWP · Testada em Campo</small><b>Chrome Cannon</b><span class="chip" style="--rt:${corEx}">${RAR[ex.g].n} · estreou em 7 fev 2024</span></div>
@@ -271,8 +230,9 @@ function safra() {
    ===================================================================== */
 function float() {
   const ex = D.float_ex, ft = ex.v.find(v => v[0] === 3)[1];
-  $('#float-itens').innerHTML = ex.v.map(([d, p, im]) => { const a = Math.max(LIM[d - 1], ex.f[0]), b = Math.min(LIM[d], ex.f[1]);
-    return `<figure class="item" style="--r:${RAR[ex.g].c}">${foto('ak', im, '512fx384f', `data-d="${d}"`)}<small><span class="chip" style="--rt:${OSSO}">${ABR[d]}</span> <span class="nd">${DESG[d]}</span></small><small class="arma">${ex.a}</small><b>${ex.p}</b><span class="preco">${usd(p)}</span><span class="sub2">${d === 3 ? '1×<span class="nd"> (referência)</span>' : vezes(p / ft, 2) + '<span class="nd"> a FT</span>'}</span>${fbar((a + b) / 2)}</figure>`; }).join('');
+  $('#float-itens').innerHTML = `<figure class="item vit-f" style="--r:${RAR[ex.g].c}">${foto('ak', ex.v[0][2], '512fx384f')}<div><small>Um caso · ${esc(ex.a)}</small><b>${esc(ex.p)}</b><span class="chip" style="--rt:${RAR[ex.g].t}">${RAR[ex.g].n} · a mesma skin em cinco desgastes</span></div></figure><ol class="vit-d">` +
+    ex.v.map(([d, p]) => { const a = Math.max(LIM[d - 1], ex.f[0]), b = Math.min(LIM[d], ex.f[1]);
+      return `<li${d === 1 ? ' class="d"' : ''}><span class="chip" style="--rt:${OSSO}">${ABR[d]}</span><small class="nd">${DESG[d]}</small><b class="mono">${usd(p)}</b><span class="sub2">${d === 3 ? '1×<span class="nd"> (referência)</span>' : vezes(p / ft, 2) + '<span class="nd"> a FT</span>'}</span>${fbar((a + b) / 2)}</li>`; }).join('') + '</ol>';
   const el = $('#float-plot'), W = el.clientWidth, cel = W < 720, H = cel ? 330 : 400, mL = cel ? 30 : 46, mR = cel ? 2 : 8, mT = 26, mB = 66, F = D.float;
   const y0 = H - mB, l0 = Math.log(.72), l1 = Math.log(6.4), x = f => mL + f * (W - mL - mR), y = v => y0 - (Math.log(v) - l0) / (l1 - l0) * (y0 - mT), bw = (W - mL - mR) / 100, cw = Math.max(1.6, bw - (cel ? 1 : 2.5));
   let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
@@ -291,9 +251,8 @@ function float() {
   // anotações
   const f0 = F[0], f6 = F[6], f7 = F[7], f14 = F[14], f15 = F[15], f99 = F[99], q = (a, b) => sinal(b / a - 1);
   s += `<text class="gn" x="${x(.01) + 10}" y="${y(f0[2]) + (cel ? 24 : 34)}" font-size="${cel ? 38 : 58}" fill="${AMBAR}">${vezes(f0[2], 1)}</text><text class="an" x="${x(.01) + 12}" y="${y(f0[2]) + (cel ? 42 : 54)}">${cel ? 'abaixo de 0,01' : 'com float abaixo de 0,01'}</text>`;
-  const jx = x(.07), jy = y(f7[2]) - 2;
-  s += `<path d="M${jx + 3} ${y(f6[2])}h${cel ? 14 : 26}V${jy}h-${cel ? 8 : 18}" fill="none" stroke="${OSSO}" stroke-opacity=".8"/><text class="an halo" x="${jx + (cel ? 22 : 34)}" y="${(y(f6[2]) + jy) / 2 + 5}"><tspan class="tn anb">${q(f6[2], f7[2])}</tspan>${cel ? '' : ' ao cruzar 0,07'}</text>`;
-  if (!cel) s += `<text class="an halo" x="${x(.15) + 10}" y="${y(f14[2]) - 8}"><tspan class="tn anb">${q(f14[2], f15[2])}</tspan> ao cruzar 0,15</text>`;
+  // os degraus em 0,07 e 0,15 vêm de como a curva é montada (forma de cada desgaste × nível de preço de venda do desgaste), não de um salto medido na fronteira
+  if (!cel) s += `<path d="M${x(.07) + 4} ${y(f7[2]) - 30}V${y(f7[2]) - 60}H${x(.07) + 16}" fill="none" stroke="${MUDO}"/><text class="an halo" x="${x(.07) + 20}" y="${y(f7[2]) - 62}" fill="${MUDO}">os degraus em 0,07 e 0,15 são da montagem da curva:</text><text class="an halo" x="${x(.07) + 20}" y="${y(f7[2]) - 44}" fill="${MUDO}">medido na fronteira, o preço desce em rampa (figura seguinte)</text>`;
   const pm = F.filter(f => f[0] >= 45 && f[0] <= 98), pl = pm.reduce((a, f) => a + f[2], 0) / pm.length;
   s += cel ? `<text class="an" x="${x(.94)}" y="${y(1) - 10}" text-anchor="end">de 0,45 a 0,98, parado em <tspan class="tn anb">${vezes(pl, 2)}</tspan></text>`
     : `<text class="an" x="${x(.7)}" y="${y(1) - 34}" text-anchor="middle">de 0,45 a 0,98 o preço fica parado:</text><text class="an" x="${x(.7)}" y="${y(1) - 14}" text-anchor="middle"><tspan class="tn anb">${vezes(pl, 2)}</tspan> do começo ao fim da Veterana de Guerra</text>`;
@@ -305,10 +264,9 @@ function float() {
 /* =====================================================================
    04 · RARIDADE: régua de multiplicadores e itens reais contra o modelo
    ===================================================================== */
-function hedonica() {
-  const Hd = D.hedonica, co = Object.fromEntries(Hd.coef.map(c => [c[0], c]));
-  // (a) quanto do preço cada bloco explica, desenhado como barra de float
-  { const el = $('#hed-r2'), W = el.clientWidth, cel = W < 720, H = 96, r = Hd.r2.map(e => e[1]);
+const Hd = D.hedonica, co = Object.fromEntries(Hd.coef.map(c => [c[0], c]));
+// (a) quanto do preço cada bloco explica, desenhado como barra de float
+function hedR2() { const el = $('#hed-r2'), W = el.clientWidth, cel = W < 720, H = 96, r = Hd.r2.map(e => e[1]);
     const seg = [['Raridade', r[0], 1], ['+ desgaste', r[1] - r[0], .62], ['+ StatTrak e origem', r[2] - r[1], .42], ['+ arma', r[3] - r[2], .28]];
     let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`, acc = 0; const by = 40, bh = 16;
     seg.forEach(([t, v, o], i) => { const a = acc * W, b = (acc + v) * W; acc += v;
@@ -319,8 +277,8 @@ function hedonica() {
     s += `<line x1="${f1(xe - 1)}" x2="${f1(xe - 1)}" y1="${by - 6}" y2="${by + bh + 6}" stroke="${AMBAR}" stroke-width="3"/>`;
     s += `<text class="an" x="${f1(xe - 8)}" y="${by + bh + 22}" text-anchor="end">${cel ? '' : `+ StatTrak e origem <tspan class="tn">${Math.round((r[2] - r[1]) * 100)}</tspan> · + arma <tspan class="tn">${Math.round((r[3] - r[2]) * 100)}</tspan> · `}<tspan class="anb" fill="${AMBAR}">o modelo inteiro explica <tspan class="tn">${Math.round(r[3] * 100)}%</tspan></tspan></text>`;
     el.innerHTML = s + '</svg>'; }
-  // (b) régua logarítmica
-  { const el = $('#hed-regua'), W = el.clientWidth, cel = W < 720, mL = 2, mR = cel ? 22 : 30, l0 = Math.log(.44), l1 = Math.log(112);
+// (b) régua logarítmica
+function hedRegua() { const el = $('#hed-regua'), W = el.clientWidth, cel = W < 720, mL = 2, mR = cel ? 22 : 30, l0 = Math.log(.44), l1 = Math.log(112);
     const x = v => mL + (Math.log(v) - l0) / (l1 - l0) * (W - mL - mR);
     const A = 196, B = cel ? 118 : 84, Cc = 96, E = 62, H = 34 + A + B + Cc + E + 30, yA = 34, yB = yA + A, yC = yB + B, yE = yC + Cc, yF = yE + E;
     let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
@@ -362,35 +320,36 @@ function hedonica() {
       s += `<line x1="${f1(x(c[2]))}" x2="${f1(x(c[3]))}" y1="${ye}" y2="${ye}" stroke="${OSSO}" stroke-width="3" stroke-opacity=".4" stroke-linecap="round"/><circle cx="${f1(px)}" cy="${ye}" r="6" fill="${OSSO}" stroke="${BG}" stroke-width="2"/>`;
       s += `<text x="${f1(i ? x(c[3]) + 10 : px - 7)}" y="${i ? ye + 4 : ye - 14}" font-size="12.5" font-weight="600" fill="${OSSO}" font-stretch="86%">${t} <tspan class="tn" font-weight="400">${vezes(c[1], 2)}</tspan></text>`; });
     el.innerHTML = s + '</svg>'; }
-  // (c) as AK-47 reais contra a previsão única
-  { const el = $('#hed-aks'), W = el.clientWidth, cel = W < 720, Ak = Hd.aks, prev = Ak[0][3], H = cel ? 560 : 600, mT = 12, mB = 12, l0 = Math.log(36), l1 = Math.log(2100), ax = 46;
-    const y = v => mT + (l1 - Math.log(v * .01)) / (l1 - l0) * (H - mT - mB);
-    // a previsão entra na lista como uma linha própria, na posição que o preço dela manda
-    const L = Ak.map(a => ({a, v: a[1]})).concat([{v: prev}]).sort((p, q) => q.v - p.v), passo = Math.min(28, (H - mT - mB - 16) / L.length);
-    const ys = afasta(L.map(l => y(l.v)), passo, mT + 10, H - mB - 10);
-    let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
-    for (const t of [50, 100, 200, 500, 1000, 2000]) s += `<line x1="${ax - 5}" x2="${ax}" y1="${y(t * 100)}" y2="${y(t * 100)}" stroke="${MUDO}"/><text class="e" x="${ax - 9}" y="${y(t * 100) + 4}" text-anchor="end">${t === 2000 ? 'US$ ' : ''}${nf(t)}</text>`;
-    s += `<line x1="${ax}" x2="${ax}" y1="${mT}" y2="${H - mB}" stroke="${FIO2}"/>`;
-    let h = '';
-    L.forEach((l, i) => { const yy = f1(ys[i]);
-      if (!l.a) { s += `<path d="M${ax - 8} ${f1(y(prev))}H${ax + 8}L${ax + 22} ${yy}H${W}" fill="none" stroke="${AMBAR}" stroke-width="2"/>`;
-        h += `<p class="ak-p" style="top:${f1(ys[i] - 10)}px;left:${ax + 32}px"><span>${cel ? 'previsão do modelo' : 'o que o modelo prevê para todas'}</span><b class="mono">${usd(prev, 0)}</b></p>`; return; }
-      s += `<path d="M${ax} ${f1(y(l.v))}L${ax + 22} ${yy}H${ax + 30}" fill="none" stroke="${RAR[5].c}" stroke-opacity=".7"/><circle cx="${ax}" cy="${f1(y(l.v))}" r="4" fill="${RAR[5].c}" stroke="${BG}" stroke-width="1.5"/>`;
-      h += `<div class="ak-l" style="top:${f1(ys[i] - 13)}px;left:${ax + 32}px">${foto('ak', l.a[2])}<b>${esc(l.a[0])}</b><span class="mono">${usd(l.v, 0)}</span></div>`; });
-    el.innerHTML = s + '</svg>' + h; el.style.height = H + 'px'; }
+// (c) as AK-47 reais contra a previsão única: uma linha por skin, o traço é o erro do modelo
+function aks() {
+  const el = $('#hed-aks'), W = el.clientWidth, cel = W < 480, Ak = Hd.aks.slice().sort((a, b) => b[1] - a[1]), prev = Ak[0][3];
+  const rh = 28, mT = 46, mB = 28, nome = cel ? 150 : 176, x0 = nome + 10, x1 = W - 66, H = mT + Ak.length * rh + mB, l0 = Math.log(36), l1 = Math.log(2100);
+  const x = v => x0 + (Math.log(v * .01) - l0) / (l1 - l0) * (x1 - x0), xp = x(prev);
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`, h = '';
+  for (const t of (cel ? [50, 200, 1000] : [50, 100, 200, 500, 1000, 2000])) s += `<line x1="${f1(x(t * 100))}" x2="${f1(x(t * 100))}" y1="${mT - 6}" y2="${H - mB}" stroke="${FIO}" stroke-dasharray="1 5"/><text class="e" x="${f1(x(t * 100))}" y="${H - mB + 17}" text-anchor="middle">${t === 50 ? 'US$ ' : ''}${nf(t)}</text>`;
+  Ak.forEach((a, i) => { const cy = mT + i * rh + rh / 2, px = x(a[1]);
+    s += `<g data-dica="${esc(`<small>AK-47 · Oculto · Nova de Fábrica</small><b>${esc(a[0])}</b><span class="mono">${usd(a[1], 0)}</span> na loja<small>${vezes(a[1] / prev, a[1] / prev < 1 ? 2 : 1)} a previsão de ${usd(prev, 0)}</small>`)}" data-cor="${RAR[5].c}"><rect x="0" y="${cy - rh / 2}" width="${W}" height="${rh}" fill="transparent"/>`;
+    s += `<line x1="${f1(xp)}" x2="${f1(px)}" y1="${cy}" y2="${cy}" stroke="${RAR[5].c}" stroke-opacity=".55" stroke-width="2"/><circle cx="${f1(px)}" cy="${cy}" r="5" fill="${RAR[5].c}" stroke="${BG}" stroke-width="1.5"/>`;
+    s += `<text class="tn" x="${W}" y="${cy + 4}" text-anchor="end" font-size="12.5" fill="${OSSO}">${usd(a[1], 0)}</text></g>`;
+    h += `<div class="ak-l" style="top:${mT + i * rh + 1}px;width:${nome}px">${foto('ak', a[2])}<b>${esc(a[0])}</b></div>`; });
+  s += `<path d="M${W} 24H${f1(xp)}V${H - mB}" fill="none" stroke="${AMBAR}" stroke-width="2"/>`;
+  s += `<text class="r" x="${W}" y="14" text-anchor="end" fill="${AMBAR}">${cel ? 'previsão do modelo' : 'o que o modelo prevê para todas'}: <tspan class="tn" font-size="14">${usd(prev, 0)}</tspan></text>`;
+  el.innerHTML = s + '</svg>' + h; el.style.height = H + 'px';
 }
 
 /* =====================================================================
    05 · ÍNDICE: 11 anos em log, eventos escritos, e o garfo de out/2025
    ===================================================================== */
 const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-function indice() {
+/* B: análise r_indice (média geométrica por regressão de vendas repetidas, com intervalo); pode ser null se o arquivo faltar */
+function indice(B) {
   const el = $('#ind-plot'), W = el.clientWidth, cel = W < 720, I = D.indice, T = I.Todas, m0 = T[0][0];
   const im = m => (+m.slice(0, 4) - +m0.slice(0, 4)) * 12 + (+m.slice(5, 7) - +m0.slice(5, 7)), nM = im(T[T.length - 1][0]);
   const EV = D.eventos.map((e, i) => ({...e, i, k: im(e.dia.slice(0, 7)) + (+e.dia.slice(8, 10) - 1) / 30,
     t: ['Liquidação da Steam 2016', 'Liquidação 2017', 'Op. Shattered Web', 'Op. Broken Fang', 'Op. Riptide', 'Anúncio do CS2', 'Liquidação 2023', 'Lançamento do CS2', 'Arsenal', 'Ocultas viram faca'][i]}));
   const mL = cel ? 30 : 40, mR = cel ? 88 : 122, mB = 28, lanes = cel ? 0 : 4, mT = cel ? 26 : 30 + lanes * 17, H = cel ? 400 : 540;
   let lo = 1e9, hi = 0; Object.values(I).forEach(s => s.forEach(l => { lo = Math.min(lo, l[1]); hi = Math.max(hi, l[1]); })); T.forEach(l => { lo = Math.min(lo, l[2]); hi = Math.max(hi, l[3]); });
+  const BM = B ? B.series.todas.filter(r => r.mes >= m0).map(r => [r.mes, r.media, r.lo, r.hi]) : null; if (BM) BM.forEach(l => { hi = Math.max(hi, l[3]); });
   const l0 = Math.log(lo * .94), l1 = Math.log(hi * 1.04), x = k => mL + k / nM * (W - mL - mR), y = v => mT + (l1 - Math.log(v)) / (l1 - l0) * (H - mT - mB);
   let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
   for (const t of [100, 150, 200, 300, 400]) if (t < hi * 1.04) s += `<line x1="${mL}" x2="${W - mR}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 100 ? MUDO : FIO}" stroke-dasharray="${t === 100 ? '3 4' : '1 5'}"/><text class="e" x="${mL - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`;
@@ -400,8 +359,10 @@ function indice() {
   const linha = S => S.map((l, i) => (i ? 'L' : 'M') + f1(x(im(l[0]))) + ' ' + f1(y(l[1]))).join('');
   const fim = [];
   [['Mil-Spec Grade', 2], ['Restricted', 3], ['Classified', 4], ['Covert', 5]].forEach(([k, g]) => { s += `<path d="${linha(I[k])}" fill="none" stroke="${RAR[g].c}" stroke-width="1.3" stroke-opacity=".9" stroke-linejoin="round"/>`; fim.push({t: RAR[g].n.replace('Nível ', ''), v: I[k][I[k].length - 1][1], cor: RAR[g].t}); });
+  if (BM) { s += `<path d="${BM.map((l, i) => (i ? 'L' : 'M') + f1(x(im(l[0]))) + ' ' + f1(y(l[3]))).join('')}${BM.slice().reverse().map(l => 'L' + f1(x(im(l[0]))) + ' ' + f1(y(l[2]))).join('')}Z" fill="${AMBAR}" fill-opacity=".1"/><path d="${linha(BM)}" fill="none" stroke="${BG}" stroke-width="5" stroke-linejoin="round"/><path d="${linha(BM)}" fill="none" stroke="${AMBAR}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    fim.push({t: 'Média', v: BM[BM.length - 1][1], cor: AMBAR, b: 1}); }
   s += `<path d="${linha(T)}" fill="none" stroke="${BG}" stroke-width="6" stroke-linejoin="round"/><path d="${linha(T)}" fill="none" stroke="${OSSO}" stroke-width="2.8" stroke-linejoin="round"/>`;
-  fim.push({t: 'Todas', v: T[T.length - 1][1], cor: OSSO, b: 1});
+  fim.push({t: 'Mediana', v: T[T.length - 1][1], cor: OSSO, b: 1});
   const ys = afasta(fim.map(f => y(f.v)), 17, mT, H - mB);
   fim.forEach((f, i) => { s += `<path d="M${W - mR + 3} ${f1(y(f.v))}L${W - mR + 11} ${f1(ys[i])}" stroke="${f.cor}" stroke-opacity=".6" fill="none"/><text x="${W - mR + 14}" y="${f1(ys[i] + 4)}" font-size="${f.b ? 14 : 12.5}" font-weight="${f.b ? 700 : 600}" fill="${f.cor}" font-stretch="86%">${f.t} <tspan class="tn" font-weight="${f.b ? 600 : 400}">${Math.round(f.v)}</tspan></text>`; });
   s += `<text class="an" x="${mL + 6}" y="${y(100) + 17}" fill="${MUDO}">fev/2015 = 100</text>`;
@@ -417,17 +378,17 @@ function indice() {
   }
   // número-herói
   const ult = T[T.length - 1];
-  { const by = H - mB - (cel ? 34 : 32);
-    s += `<text class="gn halo" x="${W - mR - 6}" y="${by}" text-anchor="end" font-size="${cel ? 44 : 58}" fill="${OSSO}">${vezes(ult[1] / 100, 1)}</text><text class="an halo" x="${W - mR - 6}" y="${by + 20}" text-anchor="end">${cel ? 'em maio de 2026' : `o índice em maio de 2026 (intervalo de 95%: ${vezes(ult[2] / 100, 1)} a ${vezes(ult[3] / 100, 1)})`}</text>`; }
+  { const by = H - mB - (cel ? 52 : 50), ub = BM && BM[BM.length - 1];
+    s += `<text class="gn halo" x="${W - mR - 6}" y="${by}" text-anchor="end" font-size="${cel ? 44 : 58}" fill="${OSSO}">${vezes(ult[1] / 100, 1)}</text><text class="an halo" x="${W - mR - 6}" y="${by + 20}" text-anchor="end">${cel ? 'a skin mediana' : `a skin mediana em maio de 2026 (intervalo de 95%: ${vezes(ult[2] / 100, 1)} a ${vezes(ult[3] / 100, 1)})`}</text>`;
+    if (ub) s += `<text class="an halo" x="${W - mR - 6}" y="${by + 39}" text-anchor="end"><tspan class="tn anb" fill="${AMBAR}">${vezes(ub[1] / 100, 1)}</tspan> ${cel ? 'na média' : `na média de todas, por regressão (${vezes(ub[2] / 100, 1)} a ${vezes(ub[3] / 100, 1)})`}</text>`; }
   let h = s + '</svg>';
   if (cel) h += `<ol class="ev-l">${EV.map(e => `<li${e.i === 9 ? ' class="d"' : ''}><span>${e.t}</span> <b class="mono" style="color:${e.semana < 0 ? '#FF8370' : '#7BE0A6'}">${sinal(e.semana)}</b></li>`).join('')}</ol>`;
   el.innerHTML = h;
-
-  // garfo
-  { const el = $('#garfo-plot'), W = el.clientWidth, cel = W < 720, H = cel ? 330 : 392, G = D.garfo, mL = 38, mR = cel ? 92 : 104, mT = 18, mB = 30;
-    const x = d => mL + (d + 14) / 56 * (W - mL - mR), lo = -.24, hi = 1.82, y = v => mT + (hi - Math.min(hi, v)) / (hi - lo) * (H - mT - mB);
+}
+function garfo() { const el = $('#garfo-plot'), W = el.clientWidth, cel = W < 720, H = cel ? 330 : 392, G = D.garfo, mL = 38, mR = cel ? 92 : 104, mT = 18, mB = 30;
+    const x = d => mL + (d + 14) / 56 * (W - mL - mR), lo = -.24, hi = Math.max(...G.ocultas.map(p => p[3])) * 1.04, y = v => mT + (hi - Math.min(hi, v)) / (hi - lo) * (H - mT - mB);
     let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
-    for (const t of [.5, 1, 1.5]) s += `<line x1="${mL}" x2="${W - mR}" y1="${y(t)}" y2="${y(t)}" stroke="${FIO}" stroke-dasharray="1 5"/><text class="e" x="${mL - 6}" y="${y(t) + 4}" text-anchor="end">+${t * 100}%</text>`;
+    for (const t of [.5, 1, 1.5, 2]) if (t < hi) s += `<line x1="${mL}" x2="${W - mR}" y1="${y(t)}" y2="${y(t)}" stroke="${FIO}" stroke-dasharray="1 5"/><text class="e" x="${mL - 6}" y="${y(t) + 4}" text-anchor="end">+${t * 100}%</text>`;
     s += `<line x1="${mL}" x2="${W - mR}" y1="${y(0)}" y2="${y(0)}" stroke="${MUDO}"/><text class="e" x="${mL - 6}" y="${y(0) + 4}" text-anchor="end">0</text>`;
     s += `<line x1="${x(0)}" x2="${x(0)}" y1="${mT}" y2="${H - mB}" stroke="${AMBAR}"/><text class="r" x="${x(0) + 6}" y="${mT + 10}" fill="${AMBAR}">23/10</text>`;
     for (const d of (cel ? [-14, 14, 42] : [-14, 14, 28, 42])) s += `<text class="e" x="${x(d)}" y="${H - 8}" text-anchor="${d === 42 ? 'end' : d === -14 ? 'start' : 'middle'}">${d === -14 ? '−14 dias' : d === 42 ? '+42 dias' : '+' + d}</text>`;
@@ -442,7 +403,6 @@ function indice() {
     s += `<circle cx="${x(2)}" cy="${y(d2(G.ocultas))}" r="4" fill="${RAR[5].c}" stroke="${BG}" stroke-width="1.5"/><circle cx="${x(2)}" cy="${y(d2(G.militar))}" r="4" fill="${RAR[2].c}" stroke="${BG}" stroke-width="1.5"/>`;
     s += `<text class="an halo" x="${x(2) + 10}" y="${y(d2(G.ocultas)) + 16}">2 dias depois: <tspan class="tn anb">${sinal(d2(G.ocultas))}</tspan></text><text class="an halo" x="${x(2) + 9}" y="${y(d2(G.militar)) + 20}"><tspan class="tn anb">${sinal(d2(G.militar))}</tspan> no mesmo dia</text>`;
     el.innerHTML = s + '</svg>'; }
-}
 
 /* =====================================================================
    06 · GIRO: 130 itens com imagem ao lado de 12.929 pontos
@@ -472,26 +432,28 @@ function giro() {
   R.forEach(r => { const t = r.t, rr = RAR[t[2]], comT = r.w >= 74 && r.h >= 62, comF = r.w >= 17 && r.h >= 13;
     h += `<div class="tile${comT ? ' com-t' : ''}" tabindex="0" data-i="${r.i}" style="--r:${rr.c};left:${f1(r.x)}px;top:${f1(r.y)}px;width:${f1(r.w)}px;height:${f1(r.h)}px">${comF ? foto(t[3], t[8]) : ''}${comT ? `<p>${t[2] === 6 ? '★ ' : ''}${esc(t[1] || t[0])}<small>${mil(r.v)}</small></p>` : ''}</div>`; });
   h += `<canvas width="${dw * 2}" height="${dh * 2}" style="left:${dx}px;top:${dy}px;width:${dw}px;height:${dh}px" role="img" aria-label="Um ponto para cada um dos outros ${nf(G.n - G.k)} itens"></canvas>`;
-  el.innerHTML = h; el.style.height = H + 'px';
+  el.innerHTML = h; el.style.height = H + 'px'; SK.roda(el, '.tile');
   // pontos: um por item, na ordem do giro, coluna a coluna
   const cv = $('canvas', el), g = cv.getContext('2d'), nP = G.n - G.k, passo = Math.sqrt(dw * dh / nP), lin = Math.floor(dh / passo), cols = Math.ceil(nP / lin), px = dw / cols, py = dh / lin, rr = Math.max(1, Math.min(px, py) * .3);
   g.scale(2, 2);
   for (let k = 0; k < nP; k++) { const c = Math.floor(k / lin), l = k % lin, rg = +G.cauda[k]; g.globalAlpha = rg >= 3 ? .95 : .7; g.fillStyle = RAR[rg].c; g.beginPath(); g.arc(c * px + px / 2, l * py + py / 2, rr, 0, 6.2832); g.fill(); }
   g.globalAlpha = 1;
 }
-const giroEl = $('#giro-plot');
-const giroDica = (e, t) => { const i = D.conc.itens[+t.dataset.i], r = t.getBoundingClientRect();
-  dica(`<small>${RAR[i[2]].n}${i[4] ? ' · ' + DESG[i[4]] : ''}${i[5] === 1 ? ' · StatTrak' : ''}</small><b>${esc(nomeItem(i[0], i[1], i[2] === 6))}</b><span class="mono">${mil(i[6] * i[7])}</span> em 90 dias<small>${nf(i[7])} vendas a ${usd(i[6], 0)} (mediana)</small>`, e.clientX ?? r.left + r.width / 2, e.clientY ?? r.bottom - 10, RAR[i[2]].c); };
-giroEl.addEventListener('pointermove', e => { const t = e.target.closest('.tile'); t ? giroDica(e, t) : dica(null); });
-giroEl.addEventListener('pointerleave', () => dica(null));
-giroEl.addEventListener('focusin', e => { const t = e.target.closest('.tile'); if (t) giroDica({}, t); });
-giroEl.addEventListener('focusout', () => dica(null));
+SK.sonda($('#giro-plot'), '.tile', t => { const i = D.conc.itens[+t.dataset.i];
+  return {h: `<small>${RAR[i[2]].n}${i[4] ? ' · ' + DESG[i[4]] : ''}${i[5] === 1 ? ' · StatTrak' : ''}</small><b>${esc(nomeItem(i[0], i[1], i[2] === 6))}</b><span class="mono">${mil(i[6] * i[7])}</span> em 90 dias<small>${nf(i[7])} vendas a ${usd(i[6], 0)} (mediana)</small>`, c: RAR[i[2]].c}; });
 
 /* =====================================================================
    Apoio · lojas em uma linha
    ===================================================================== */
 function lojas() {
   const el = $('#lojas-plot'), W = el.clientWidth, cel = W < 560, H = 168, mL = 8, mR = 30, L = D.lojas, NOME = {csfloat: 'CSFloat', lis_skins: 'LIS-SKINS', waxpeer: 'Waxpeer', skinport: 'Skinport', market_csgo: 'Market.CSGO'};
+  if (cel) { const rh = 36, mT = 30, x0 = 104, x1 = W - 104, Hc = mT + L.length * rh + 28, xc = v => x0 + v / .15 * (x1 - x0);
+    let s = `<svg viewBox="0 0 ${W} ${Hc}" height="${Hc}" aria-hidden="true"><text class="r" x="${x0}" y="12">acima do menor</text><text class="r" x="${W}" y="12" text-anchor="end">mais barata</text>`;
+    for (const t of [0, .05, .1, .15]) s += `<line x1="${xc(t)}" x2="${xc(t)}" y1="${mT - 6}" y2="${Hc - 24}" stroke="${FIO}" stroke-dasharray="1 5"/><text class="e" x="${xc(t)}" y="${Hc - 6}" text-anchor="middle">${t ? '+' + Math.round(t * 100) + '%' : '0'}</text>`;
+    L.forEach((l, i) => { const cy = mT + i * rh + rh / 2, d = i === 0, cor = d ? AMBAR : OSSO;
+      s += `<text x="0" y="${cy + 4}" font-size="13" font-weight="700" font-stretch="86%" fill="${cor}">${NOME[l[0]]}</text><line x1="${xc(0)}" x2="${f1(xc(l[2]))}" y1="${cy}" y2="${cy}" stroke="${cor}" stroke-opacity=".5" stroke-width="2"/><circle cx="${f1(xc(l[2]))}" cy="${cy}" r="${f1(4 + Math.sqrt(l[3]) * 9)}" fill="${cor}" stroke="${BG}" stroke-width="2"/>`;
+      s += `<text class="tn" x="${W - 44}" y="${cy + 4}" text-anchor="end" font-size="13" fill="${cor}">+${nf(l[2] * 100, 1)}%</text><text class="tn" x="${W}" y="${cy + 4}" text-anchor="end" font-size="13" fill="${MUDO}">${pct(l[3], 0)}</text>`; });
+    el.innerHTML = s + '</svg>'; return; }
   const x = v => mL + v / .15 * (W - mL - mR), yy = 80;
   let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
   for (const t of [0, .05, .1, .15]) s += `<line x1="${x(t)}" x2="${x(t)}" y1="${yy - 6}" y2="${yy + 6}" stroke="${FIO2}"/><text class="e" x="${x(t)}" y="${H - 8}" text-anchor="middle">${t ? '+' + t * 100 + '%' : 'menor preço'}</text>`;
@@ -503,16 +465,6 @@ function lojas() {
   el.innerHTML = s + '</svg>';
 }
 
-/* ---------- progresso de leitura na barra de float ---------- */
-const marc = $('#leitura .marc'), lv = $('#leitura-v');
-function leitura() { const h = document.documentElement, p = Math.max(0, Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - innerHeight))); marc.style.setProperty('--p', p.toFixed(4)); lv.textContent = nf(p, 2); }
-addEventListener('scroll', leitura, {passive: true});
-
-/* ---------- desenha tudo; redesenha quando a largura muda ---------- */
-function tudo() { hero(); fichaCaixa(); if (heroGeo) heroGeo(); simTudo(); safra(); float(); hedonica(); indice(); giro(); lojas(); leitura(); }
 roda(149); // rodada inicial típica: retorno a 1% da mediana de 4.000 rodadas da Kilowatt Case
-tudo();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(tudo);
-let larg = innerWidth, alt = innerHeight, tm;
-addEventListener('resize', () => { if (innerWidth === larg && Math.abs(innerHeight - alt) < 120) return; larg = innerWidth; alt = innerHeight; clearTimeout(tm); tm = setTimeout(() => { cancelAnimationFrame(sim.anim); sim.ate = N; tudo(); }, 120); });
-})();
+return {hero, sim: () => { cancelAnimationFrame(sim.anim); sim.ate = N; simTudo(); }, safra, float, hedR2, hedRegua, aks, indice, garfo, giro, lojas};
+};
