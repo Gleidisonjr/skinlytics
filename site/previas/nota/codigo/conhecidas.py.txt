@@ -1,0 +1,8 @@
+"""Lista das 20 skins conhecidas usadas no exemplo de abertura e na Tabela 2 (escolha editorial: skins famosas, de várias faixas de preço)."""
+CONHECIDAS = [
+    'AK-47 | Redline (Field-Tested)', 'AWP | Asiimov (Field-Tested)', 'AK-47 | Asiimov (Field-Tested)', 'M4A4 | Asiimov (Field-Tested)',
+    'AWP | Dragon Lore (Field-Tested)', 'M4A4 | Howl (Field-Tested)', 'AK-47 | Fire Serpent (Field-Tested)', 'AK-47 | Vulcan (Field-Tested)',
+    'AK-47 | Case Hardened (Field-Tested)', 'M4A1-S | Printstream (Field-Tested)', 'Desert Eagle | Blaze (Factory New)', 'AWP | Lightning Strike (Factory New)',
+    'USP-S | Kill Confirmed (Field-Tested)', 'Glock-18 | Fade (Factory New)', 'AWP | Hyper Beast (Field-Tested)', 'AK-47 | Slate (Field-Tested)',
+    '★ Karambit | Fade (Factory New)', '★ Butterfly Knife | Fade (Factory New)', '★ Karambit | Tiger Tooth (Factory New)', '★ Sport Gloves | Vice (Minimal Wear)']
+DESGASTE_PT = {'Factory New': 'Nova de Fábrica', 'Minimal Wear': 'Pouco Usada', 'Field-Tested': 'Testada em Campo', 'Well-Worn': 'Bem Desgastada', 'Battle-Scarred': 'Veterana de Guerra'}

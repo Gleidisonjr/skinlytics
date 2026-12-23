@@ -1,0 +1,20 @@
+"""07 · Figura 8 e Tabela 1: quanto dá para economizar comparando, em dólares, e o que a taxa de venda faz com a conta de quem vende.
+Economia = preço típico das lojas (mediana das cinco) − menor preço. Taxas só de Skinport (8%) e Waxpeer (6%): as únicas conferidas em página pública."""
+from estilo import *
+b = base().copy(); p = painel(); p = p[p.base]
+b['econ_usd'] = b.tipico - b.menor; b['econ'] = 1 - b.menor / b.tipico
+t = b.groupby('faixa').agg(econ_usd=('econ_usd', 'median'), econ=('econ', 'median'), max_usd=('diferenca_usd', 'median'), n=('nome', 'size')).loc[FAIXAS]
+# quem vende: preço pedido × (1 − taxa). Skinport cobra 8% (6% em itens acima de 1.000 euros, raros: aqui usamos 8% para todos); Waxpeer 6%.
+TAXA = {'skinport': .08, 'waxpeer': .06}
+w = p.pivot(index='nome', columns='loja', values='preco')[['skinport', 'waxpeer']]
+bruto = w.skinport / w.waxpeer - 1; liquido = w.skinport * (1 - TAXA['skinport']) / (w.waxpeer * (1 - TAXA['waxpeer'])) - 1
+red = w.loc['AK-47 | Redline (Field-Tested)']
+res = {'n': len(b), 'econ_usd': float(b.econ_usd.median()), 'econ': float(b.econ.median()), 'faixas': [{'faixa': f, **{k: float(v) for k, v in t.loc[f].items()}} for f in FAIXAS],
+       'soma_tipico': float(b.tipico.sum()), 'soma_menor': float(b.menor.sum()), 'soma_maior': float(b.maior.sum()),
+       'taxas': {'skinport': .08, 'waxpeer': .06, 'bruto_mediana': float(bruto.median()), 'liquido_mediana': float(liquido.median()), 'skinport_pede_mais': float((bruto > 0).mean()), 'skinport_rende_mais': float((liquido > 0).mean()),
+                 'redline': {l: {'pedido': float(red[l]), 'taxa_usd': float(red[l] * TAXA[l]), 'liquido': float(red[l] * (1 - TAXA[l]))} for l in TAXA}}}
+grava('07_economia_e_taxas', res); print(t.round(3)); print(res['taxas'], res['econ_usd'], res['econ'])
+fig, ax = figura(8, 'Economia mediana ao comprar na loja mais barata em vez de pagar o preço típico das lojas, por faixa de preço (22/12/2026)', 8.4, 4.2)
+barras_h(ax, [f'{f}  ({num(n)})' for f, n in zip(FAIXAS, t.n)], t.econ_usd.tolist(), len(FAIXAS) - 1, lambda v: usd(v)); ax.set_xlabel('Economia por skin (US$, mediana)'); ax.xaxis.set_major_formatter(lambda v, _: f'{v:.0f}')
+fig.subplots_adjust(left=.27)
+salva(fig, 'fig8_economia', nota=f'{num(len(b))} skins de US$ 1 ou mais à venda nas cinco lojas (entre parênteses, quantas por faixa). Preço típico = mediana dos cinco menores anúncios. Não inclui taxas de depósito, saque nem câmbio; um único dia.')

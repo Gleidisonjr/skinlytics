@@ -1,0 +1,17 @@
+"""04 · Figura 5: a diferença entre lojas é maior em skin barata ou cara? E em skin com poucos ou muitos anúncios?
+Mediana da diferença (mais caro ÷ mais barato − 1) por faixa de preço, separando as skins em pouco e muito anunciadas (abaixo ou acima da mediana de anúncios)."""
+from estilo import *
+b = base().copy(); corte = b.anuncios.median()
+b['grupo'] = np.where(b.anuncios > corte, 'muito', 'pouco')
+t = b.groupby(['faixa', 'grupo']).agg(dif=('diferenca', 'median'), usd=('diferenca_usd', 'median'), n=('nome', 'size')).unstack().loc[FAIXAS]
+geral = b.groupby('faixa').agg(dif=('diferenca', 'median'), usd=('diferenca_usd', 'median'), n=('nome', 'size')).loc[FAIXAS]
+res = {'corte_anuncios': float(corte), 'n': len(b), 'pouco': float(b[b.grupo == 'pouco'].diferenca.median()), 'muito': float(b[b.grupo == 'muito'].diferenca.median()),
+       'faixas': [{'faixa': f, 'dif': geral.dif[f], 'usd': geral.usd[f], 'n': int(geral.n[f]), 'dif_pouco': t[('dif', 'pouco')][f], 'dif_muito': t[('dif', 'muito')][f], 'n_pouco': int(t[('n', 'pouco')][f]), 'n_muito': int(t[('n', 'muito')][f])} for f in FAIXAS]}
+grava('04_barata_ou_cara', res); print(pd.DataFrame(res['faixas']).round(3), res['pouco'], res['muito'], corte)
+fig, ax = figura(5, 'Diferença mediana entre a loja mais cara e a mais barata, por faixa de preço e quantidade de anúncios (22/12/2026)', 8.4, 4.6)
+x = np.arange(len(FAIXAS)); w = .38
+for k, (g, cor, rot) in enumerate([('pouco', CINZA, f'Skins com até {num(corte)} anúncios (pouco anunciadas)'), ('muito', DESTAQUE, f'Skins com mais de {num(corte)} anúncios (muito anunciadas)')]):
+    v = [r['dif_' + g] for r in res['faixas']]; ax.bar(x + (k - .5) * w, v, w * .94, color=cor, label=rot)
+    for xi, vi in zip(x, v): ax.text(xi + (k - .5) * w, vi + .005, pct(vi, 0), ha='center', fontsize=9.5, fontweight=700 if g == 'muito' else 400)
+ax.set_xticks(x, FAIXAS); ax.yaxis.set_major_formatter(lambda v, _: f'{v * 100:.0f}%'); ax.grid(axis='x', visible=False); ax.set_ylabel('Diferença mediana entre lojas'); ax.set_xlabel('Faixa de preço da skin')
+salva(fig, 'fig5_barata_ou_cara', leg=ax, ncols=1, nota=f'{num(len(b))} skins de US$ 1 ou mais à venda nas cinco lojas; "anúncios" é a soma das unidades à venda nas cinco lojas (metade das skins tem até {num(corte)}). Preço pedido, sem taxas; um único dia.')

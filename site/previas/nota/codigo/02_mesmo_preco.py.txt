@@ -1,0 +1,17 @@
+"""02 · Figura 2: a mesma skin custa o mesmo em toda loja? Para cada skin, quanto o anúncio mais caro passa do mais barato."""
+from estilo import *
+b = base(); d = b.diferenca
+q = d.quantile([.1, .25, .5, .75, .9])
+cortes = [0, .05, .1, .15, .2, .25, .3, .4, .5, .75, 1, np.inf]; rot = ['até 5%', '5 a 10%', '10 a 15%', '15 a 20%', '20 a 25%', '25 a 30%', '30 a 40%', '40 a 50%', '50 a 75%', '75 a 100%', 'mais de 100%']
+cont = pd.cut(d, cortes, right=False).value_counts(sort=False).values
+res = {'n': len(b), 'mediana': q[.5], 'p25': q[.25], 'p75': q[.75], 'p10': q[.1], 'p90': q[.9], 'menos_de_5': float((d < .05).mean()), 'menos_de_10': float((d < .10).mean()), 'mais_de_50': float((d > .5).mean()),
+       'usd_mediana': float(b.diferenca_usd.median()), 'faixas': [{'rot': r, 'n': int(c), 'parte': c / len(b)} for r, c in zip(rot, cont)]}
+grava('02_mesmo_preco', res); print({k: v for k, v in res.items() if k != 'faixas'})
+fig, ax = figura(2, 'Skins conforme a diferença entre o anúncio mais caro e o mais barato nas cinco lojas (22/12/2026)', 8.4, 4.4)
+dest = [rot.index('20 a 25%')]                                   # a faixa onde cai a mediana
+ax.bar(range(len(rot)), cont / len(b), color=[DESTAQUE if i in dest else CINZA for i in range(len(rot))], width=.78)
+for i, c in enumerate(cont): ax.text(i, c / len(b) + .004, pct(c / len(b), 0), ha='center', fontsize=9.5, fontweight=700 if i in dest else 400)
+ax.set_xticks(range(len(rot)), [r.replace(' a ', '–').replace('mais de ', '> ').replace('até ', '< ') for r in rot], fontsize=8.8); ax.yaxis.set_major_formatter(lambda v, _: f'{v * 100:.0f}%'); ax.grid(axis='x', visible=False); ax.set_yticks([0, .05, .1, .15, .2])
+ax.set_xlabel('Quanto o anúncio mais caro passa do mais barato'); ax.set_ylabel('Parte das skins')
+ax.annotate(f'Metade das skins tem\ndiferença acima de {pct(q[.5], 0)}', xy=(dest[-1], cont[dest[-1]] / len(b)), xytext=(7.6, .15), fontsize=9.5, ha='center', arrowprops=dict(arrowstyle='-', color=SEC, lw=.8))
+salva(fig, 'fig2_mesmo_preco', nota=f'{num(len(b))} skins de US$ 1 ou mais à venda nas cinco lojas. Ficaram de fora anúncios abaixo da metade ou acima do dobro do preço típico da skin. Preço pedido, sem taxas; um único dia.')

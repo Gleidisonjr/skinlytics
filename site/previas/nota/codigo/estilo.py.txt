@@ -1,5 +1,5 @@
-"""Folha de estilo única das figuras da nota (matplotlib): fundo branco, grade discreta, IBM Plex Sans.
-Todas as figuras usam `figura()` e `salva()` daqui, para ficarem coerentes entre si e com os gráficos do site."""
+"""Folha de estilo única das figuras (matplotlib): fundo branco, grade discreta, IBM Plex Sans.
+Regra visual: UMA cor de destaque por gráfico (azul) e o resto em cinza; rótulo direto nas barras; números com vírgula."""
 import json
 from pathlib import Path
 import numpy as np, pandas as pd, matplotlib
@@ -13,17 +13,17 @@ for f in (AQUI / 'fontes').glob('*.ttf'): fm.fontManager.addfont(str(f))
 
 TINTA, SEC, FIO, GRADE = '#1a1a1a', '#5f6368', '#c9cdd2', '#e6e8eb'
 DESTAQUE = '#0072B2'                       # única cor de destaque da nota
-CINZA = '#9aa0a6'
+CINZA = '#b9bdc3'                         # tudo o que não é o destaque
 # Lojas: Okabe-Ito, validada com dataviz/validate_palette.js (modo claro). Âmbar < 3:1 de contraste: sempre com rótulo direto.
 LOJAS = ['csfloat', 'lis_skins', 'waxpeer', 'skinport', 'market_csgo']
 NOME = {'csfloat': 'CSFloat', 'lis_skins': 'LIS-SKINS', 'waxpeer': 'Waxpeer', 'skinport': 'Skinport', 'market_csgo': 'Market.CSGO', 'steam': 'Steam'}
 COR = {'csfloat': '#0072B2', 'lis_skins': '#009E73', 'waxpeer': '#E69F00', 'skinport': '#D55E00', 'market_csgo': '#CC79A7', 'steam': '#1a1a1a'}
-FAIXAS = ['US$ 1 a 5', 'US$ 5 a 25', 'US$ 25 a 100', 'mais de US$ 100']
+FAIXAS = ['US$ 1 a 5', 'US$ 5 a 25', 'US$ 25 a 100', 'US$ 100 a 500', 'mais de US$ 500']
 RARIDADE_PT = {'Consumer Grade': 'Consumidor', 'Industrial Grade': 'Industrial', 'Mil-Spec Grade': 'Nível Militar', 'Restricted': 'Restrito',
                'Classified': 'Secreto', 'Covert': 'Oculto', 'Rara especial': 'Facas e luvas', 'Contraband': 'Contrabando'}
 RARIDADE_COR = {'Consumer Grade': '#B0C3D9', 'Industrial Grade': '#5E98D9', 'Mil-Spec Grade': '#4B69FF', 'Restricted': '#8847FF',
                 'Classified': '#D32CE6', 'Covert': '#EB4B4B', 'Rara especial': '#C9A227'}
-FONTE_LOJAS = 'Fonte: elaboração própria com dados coletados em 22/12/2026 nas lojas CSFloat, LIS-SKINS, Waxpeer, Skinport e Market.CSGO (Skinlytics).'
+FONTE_LOJAS = 'Fonte: elaboração própria com os menores anúncios de CSFloat, LIS-SKINS, Waxpeer, Skinport e Market.CSGO em 22/12/2026 (Skinlytics).'
 
 plt.rcParams.update({
     'font.family': 'IBM Plex Sans', 'font.size': 10.5, 'text.color': TINTA, 'axes.labelcolor': SEC, 'axes.labelsize': 10,
@@ -31,7 +31,7 @@ plt.rcParams.update({
     'axes.grid': True, 'grid.color': GRADE, 'grid.linewidth': .7, 'axes.axisbelow': True,
     'xtick.color': SEC, 'ytick.color': SEC, 'xtick.labelsize': 9.5, 'ytick.labelsize': 9.5, 'xtick.major.size': 0, 'ytick.major.size': 0,
     'legend.frameon': False, 'legend.fontsize': 9.5, 'figure.facecolor': 'white', 'axes.facecolor': 'white', 'savefig.facecolor': 'white',
-    'svg.fonttype': 'none', 'figure.dpi': 100, 'lines.linewidth': 2, 'lines.solid_capstyle': 'round'})
+    'svg.fonttype': 'none', 'text.parse_math': False, 'figure.dpi': 100, 'lines.linewidth': 2, 'lines.solid_capstyle': 'round'})
 
 def pct(x, d=1, sinal=False):
     s = f'{abs(x) * 100:.{d}f}'.replace('.', ',') + '%'
@@ -84,13 +84,15 @@ def le(slug): return json.loads((RES / f'{slug}.json').read_text())
 def painel(): return pd.read_parquet(DER / 'painel.parquet')
 def itens(): return pd.read_parquet(DER / 'itens.parquet')
 
-def ic_mediana(x, grupos=None, B=1000, seed=1, f=np.median):
-    """IC 95% por bootstrap; com `grupos`, reamostra grupos inteiros (skins), não itens."""
-    rng = np.random.default_rng(seed); x = np.asarray(x, float)
-    if grupos is None:
-        est = [f(x[rng.integers(0, len(x), len(x))]) for _ in range(B)]
-    else:
-        cod, _ = pd.factorize(np.asarray(grupos)); G = cod.max() + 1
-        idx = [np.flatnonzero(cod == k) for k in range(G)]
-        est = [f(x[np.concatenate([idx[k] for k in rng.integers(0, G, G)])]) for _ in range(B)]
-    return float(np.percentile(est, 2.5)), float(np.percentile(est, 97.5))
+def base():
+    """Skins de US$ 1 ou mais à venda nas cinco lojas (a base de quase todos os gráficos)."""
+    it = itens(); return it[it.base]
+
+def barras_h(ax, rotulos, valores, destaque, fmt, cor=None):
+    """Barras horizontais já na ordem recebida; `destaque` é o índice (ou lista de índices) que fica azul; rótulo direto em cada barra."""
+    dest = destaque if isinstance(destaque, (list, tuple, set)) else [destaque]
+    y = np.arange(len(valores))[::-1]
+    ax.barh(y, valores, color=[(cor or DESTAQUE) if i in dest else CINZA for i in range(len(valores))], height=.62)
+    for i, (yi, v) in enumerate(zip(y, valores)):
+        ax.text(v + max(valores) * .015, yi, fmt(v), va='center', fontsize=10.5, fontweight=700 if i in dest else 400)
+    ax.set_yticks(y, rotulos); ax.set_xlim(0, max(valores) * 1.16); ax.grid(axis='y', visible=False)

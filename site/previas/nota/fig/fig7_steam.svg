@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="604.8pt" height="309.6pt" viewBox="0 0 604.8 309.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-23T12:06:01.408156</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 309.6 
+L 604.8 309.6 
+L 604.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 181.44 200.16 
+L 544.32 200.16 
+L 544.32 60.48 
+L 181.44 60.48 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 181.44 200.16 
+L 181.44 60.48 
+" clip-path="url(#pf0a5403c57)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="181.44" y="213.3975" transform="rotate(-0 181.44 213.3975)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 227.115213 200.16 
+L 227.115213 60.48 
+" clip-path="url(#pf0a5403c57)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="227.115213" y="213.3975" transform="rotate(-0 227.115213 213.3975)">+5%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 272.790427 200.16 
+L 272.790427 60.48 
+" clip-path="url(#pf0a5403c57)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="272.790427" y="213.3975" transform="rotate(-0 272.790427 213.3975)">+10%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 318.46564 200.16 
+L 318.46564 60.48 
+" clip-path="url(#pf0a5403c57)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="318.46564" y="213.3975" transform="rotate(-0 318.46564 213.3975)">+15%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 364.140854 200.16 
+L 364.140854 60.48 
+" clip-path="url(#pf0a5403c57)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="364.140854" y="213.3975" transform="rotate(-0 364.140854 213.3975)">+20%</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 409.816067 200.16 
+L 409.816067 60.48 
+" clip-path="url(#pf0a5403c57)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="409.816067" y="213.3975" transform="rotate(-0 409.816067 213.3975)">+25%</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 455.491281 200.16 
+L 455.491281 60.48 
+" clip-path="url(#pf0a5403c57)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_7">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="455.491281" y="213.3975" transform="rotate(-0 455.491281 213.3975)">+30%</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15">
+      <path d="M 501.166494 200.16 
+L 501.166494 60.48 
+" clip-path="url(#pf0a5403c57)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_8">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="501.166494" y="213.3975" transform="rotate(-0 501.166494 213.3975)">+35%</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="362.88" y="230.26" transform="rotate(-0 362.88 230.26)">Steam acima do preço típico das lojas (mediana das skins)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_17"/>
+     <g id="text_10">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="177.94" y="78.702176" transform="rotate(-0 177.94 78.702176)">Todas as skins  (10.584)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_18"/>
+     <g id="text_11">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="177.94" y="101.296806" transform="rotate(-0 177.94 101.296806)">US$ 1 a 5  (2.672)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_19"/>
+     <g id="text_12">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="177.94" y="123.891435" transform="rotate(-0 177.94 123.891435)">US$ 5 a 25  (2.543)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_20"/>
+     <g id="text_13">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="177.94" y="146.486065" transform="rotate(-0 177.94 146.486065)">US$ 25 a 100  (2.797)</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_21"/>
+     <g id="text_14">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="177.94" y="169.080694" transform="rotate(-0 177.94 169.080694)">US$ 100 a 500  (2.174)</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_22"/>
+     <g id="text_15">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="177.94" y="191.675324" transform="rotate(-0 177.94 191.675324)">mais de US$ 500  (398)</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 181.44 80.837761 
+L 330.223009 80.837761 
+L 330.223009 66.829091 
+L 181.44 66.829091 
+z
+" clip-path="url(#pf0a5403c57)" style="fill: #1a1a1a"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 181.44 103.432391 
+L 301.914149 103.432391 
+L 301.914149 89.42372 
+L 181.44 89.42372 
+z
+" clip-path="url(#pf0a5403c57)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 181.44 126.02702 
+L 239.181761 126.02702 
+L 239.181761 112.01835 
+L 181.44 112.01835 
+z
+" clip-path="url(#pf0a5403c57)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 181.44 148.62165 
+L 346.595133 148.62165 
+L 346.595133 134.61298 
+L 181.44 134.61298 
+z
+" clip-path="url(#pf0a5403c57)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 181.44 171.21628 
+L 425.18829 171.21628 
+L 425.18829 157.207609 
+L 181.44 157.207609 
+z
+" clip-path="url(#pf0a5403c57)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 181.44 193.810909 
+L 488.965424 193.810909 
+L 488.965424 179.802239 
+L 181.44 179.802239 
+z
+" clip-path="url(#pf0a5403c57)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 181.44 200.16 
+L 544.32 200.16 
+" style="fill: none; stroke: #c9cdd2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="333.877026" y="77.770926" transform="rotate(-0 333.877026 77.770926)">+16%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="305.568166" y="100.365556" transform="rotate(-0 305.568166 100.365556)">+13%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="242.835778" y="122.960185" transform="rotate(-0 242.835778 122.960185)">+6%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="350.24915" y="145.554815" transform="rotate(-0 350.24915 145.554815)">+18%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="428.842307" y="168.149444" transform="rotate(-0 428.842307 168.149444)">+27%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="492.619441" y="190.744074" transform="rotate(-0 492.619441 190.744074)">+34%</text>
+   </g>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 11.5px; font-family: 'IBM Plex Sans'; fill: #1a1a1a" transform="translate(7.2576 20.016211)">Figura 7 – Quanto o menor anúncio na Steam fica acima do preço típico das lojas, por faixa</text>
+   <text style="font-weight: 700; font-size: 11.5px; font-family: 'IBM Plex Sans'; fill: #1a1a1a" transform="translate(7.2576 38.26707)">de preço</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 8.3px; font-family: 'IBM Plex Sans'; fill: #5f6368" transform="translate(7.2576 251.90293)">Fonte: elaboração própria com os menores anúncios das cinco lojas (22/12/2026) e a lista de preços do Mercado da Comunidade Steam (04 a</text>
+   <text style="font-size: 8.3px; font-family: 'IBM Plex Sans'; fill: #5f6368" transform="translate(7.2576 266.959)">07/12/2026) (Skinlytics).</text>
+   <text style="font-size: 8.3px; font-family: 'IBM Plex Sans'; fill: #5f6368" transform="translate(7.2576 282.11882)">Nota: 10.584 skins de US$ 1 ou mais (entre parênteses, quantas por faixa). O preço da Steam é de 15 a 18 dias antes do das lojas; em 85 itens</text>
+   <text style="font-size: 8.3px; font-family: 'IBM Plex Sans'; fill: #5f6368" transform="translate(7.2576 297.22093)">consultados na Steam no próprio dia 22/12, a Steam ficou 20% acima. Preço pedido, sem taxas.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf0a5403c57">
+   <rect x="181.44" y="60.48" width="362.88" height="139.68"/>
+  </clipPath>
+ </defs>
+</svg>

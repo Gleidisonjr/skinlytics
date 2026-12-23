@@ -1,0 +1,77 @@
+"""08 · Monta o site em ../site: dados.js (números dos gráficos), tabelas em HTML e index.html a partir de ../site_src/index.tmpl.html.
+Todo número do texto vem dos resultados por um marcador {{nome}}; se faltar algum, a montagem para."""
+import re, shutil, html as H
+from estilo import *
+SRC, SITE = AQUI.parent / 'site_src', AQUI.parent / 'site'
+ex, mp, lj, bc, oi, st, ec = [le(s) for s in ['01_exemplo_conhecidas', '02_mesmo_preco', '03_lojas', '04_barata_ou_cara', '05_outros_itens', '06_steam', '07_economia_e_taxas']]
+
+def arred(o):
+    if isinstance(o, float): return round(o, 4)
+    if isinstance(o, dict): return {k: arred(v) for k, v in o.items()}
+    if isinstance(o, list): return [arred(v) for v in o]
+    return o
+D = {'nomes': NOME, 'lojas': LOJAS, 'faixas': FAIXAS, 'conhecidas': ex['skins'], 'hist': mp['faixas'], 'mediana_dif': mp['mediana'], 'lojas_res': lj['lojas'], 'ordem': lj['ordem'], 'n_base': lj['n'],
+     'barata_faixa': lj['por_faixa'], 'faixa_anuncios': bc['faixas'], 'corte_anuncios': bc['corte_anuncios'], 'tipos': oi['tipos'], 'steam': {'geral': st['premio'], 'n': st['n'], 'faixas': st['faixas']}, 'economia': ec['faixas']}
+(SITE / 'dados.js').write_text('window.DADOS=' + json.dumps(arred(D), ensure_ascii=False, separators=(',', ':')) + ';')
+
+L = lj['lojas']
+def tabela_lojas():
+    o = ['<table class="t"><thead><tr><th>Loja</th><th>Costuma ficar acima<br>do menor preço em</th><th>Tem o menor<br>preço em</th><th>Skins à venda<br><small>(de 17.460)</small></th><th>Unidades por skin<br><small>(mediana)</small></th><th class="e">Taxa de venda conferida</th></tr></thead><tbody>']
+    for l in lj['ordem']:
+        taxa = {'skinport': '8% <small>(6% acima de € 1.000)</small>', 'waxpeer': '6% <small>(2% com o aplicativo)</small>'}.get(l, '<small>não conferida</small>')
+        o.append(f"<tr><td>{NOME[l]}</td><td><b>{pct(L[l]['mediana'], 1)}</b></td><td>{pct(L[l]['mais_barata'], 0)} <small>das skins</small></td><td>{num(L[l]['skins_anunciadas'])}</td><td>{num(L[l]['anuncios_por_skin'])}</td><td class=\"e\">{taxa}</td></tr>")
+    return '\n'.join(o) + '</tbody></table>'
+def tabela_conhecidas():
+    o = ['<table class="t skins"><thead><tr><th class="e" colspan="2">Skin</th><th>Mais barata<br><small>(loja)</small></th><th>Mais cara<br><small>(loja)</small></th><th>Diferença<br><small>(em US$)</small></th><th>Diferença<br><small>(em %)</small></th></tr></thead><tbody>']
+    for r in sorted(ex['skins'], key=lambda r: -r['menor']):
+        img = f'<img src="{H.escape(r["imagem"])}" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility=\'hidden\'">' if r['imagem'] else ''
+        o.append(f"<tr><td class=\"mini\">{img}</td><td class=\"e\"><b>{H.escape(r['skin'])}</b><br><small>{r['desgaste']}</small></td><td><b>{usd(r['menor'])}</b><br><small>{NOME[r['loja_menor']]}</small></td>"
+                 f"<td>{usd(r['maior'])}<br><small>{NOME[r['loja_maior']]}</small></td><td><b>{usd(r['diferenca_usd'])}</b></td><td>{pct(r['diferenca'], 0)}</td></tr>")
+    return '\n'.join(o) + '</tbody></table>'
+tx = ec['taxas']; rd = tx['redline']
+def tabela_taxas():
+    o = ['<table class="t"><thead><tr><th>Loja</th><th>Menor anúncio</th><th>Taxa de venda</th><th>Fica com a loja</th><th>Sobra para quem vende</th></tr></thead><tbody>']
+    for l in ['skinport', 'waxpeer']:
+        o.append(f"<tr><td>{NOME[l]}</td><td>{usd(rd[l]['pedido'])}</td><td>{pct(tx[l], 0)}</td><td>{usd(rd[l]['taxa_usd'])}</td><td><b>{usd(rd[l]['liquido'])}</b></td></tr>")
+    return '\n'.join(o) + '</tbody></table>'
+
+p0 = lambda v: pct(v, 0); p1 = lambda v: pct(v, 1)
+r = ex['skins'][0]; fx = {x['faixa']: x for x in lj['por_faixa']}; bf = {x['faixa']: x for x in bc['faixas']}; tp = {x['chave']: x for x in oi['tipos']}; sf = {x['faixa']: x for x in st['faixas']}; ef = {x['faixa']: x for x in ec['faixas']}
+ordp = sorted(LOJAS, key=lambda l: r['precos'][l]); sk = {x['nome']: x for x in ex['skins']}
+dl = sk['AWP | Dragon Lore (Field-Tested)']
+V = {
+ 'n_base': num(lj['n']), 'skins_total': num(lj['skins_total']),
+ 'red_menor': usd(r['menor']), 'red_loja_menor': NOME[r['loja_menor']], 'red_maior': usd(r['maior']), 'red_loja_maior': NOME[r['loja_maior']], 'red_dif_usd': usd(r['diferenca_usd']), 'red_dif': p0(r['diferenca']),
+ 'red_steam': usd(r['steam_22dez']), 'red_steam_mais': usd(r['steam_22dez'] - r['menor']), 'red_steam_pct': p0(r['steam_22dez'] / r['menor'] - 1), 'red_segunda': NOME[ordp[1]], 'red_segunda_preco': usd(r['precos'][ordp[1]]),
+ 'dl_menor': usd(dl['menor'], 0), 'dl_maior': usd(dl['maior'], 0), 'dl_dif_usd': usd(dl['diferenca_usd'], 0), 'dl_loja_menor': NOME[dl['loja_menor']], 'dl_loja_maior': NOME[dl['loja_maior']],
+ 'dif_mediana': p0(mp['mediana']), 'dif_p25': p0(mp['p25']), 'dif_p75': p0(mp['p75']), 'dif_menos10': p0(mp['menos_de_10']), 'dif_menos5': p1(mp['menos_de_5']), 'dif_mais50': p0(mp['mais_de_50']), 'dif_usd': usd(mp['usd_mediana']),
+ 'ac_csfloat': p1(L['csfloat']['mediana']), 'ac_lis': p1(L['lis_skins']['mediana']), 'ac_waxpeer': p1(L['waxpeer']['mediana']), 'ac_skinport': p1(L['skinport']['mediana']), 'ac_market': p1(L['market_csgo']['mediana']),
+ 'ac_market_p25': p0(L['market_csgo']['p25']), 'ac_market_p75': p0(L['market_csgo']['p75']), 'ac_skinport_p75': p0(L['skinport']['p75']), 'ac_csfloat_p75': p0(L['csfloat']['p75']),
+ 'mb_csfloat': p0(L['csfloat']['mais_barata']), 'mb_lis': p0(L['lis_skins']['mais_barata']), 'mb_skinport': p0(L['skinport']['mais_barata']), 'mb_waxpeer': p0(L['waxpeer']['mais_barata']), 'mb_market': p0(L['market_csgo']['mais_barata']),
+ 'mb_skinport_1a5': p0(fx['US$ 1 a 5']['skinport']), 'mb_csfloat_1a5': p0(fx['US$ 1 a 5']['csfloat']), 'mb_csfloat_500': p0(fx['mais de US$ 500']['csfloat']), 'mb_csfloat_perde': p0(1 - L['csfloat']['mais_barata']),
+ 'olha1': p0(lj['olhando']['Só a CSFloat']), 'olha2': p0(lj['olhando']['CSFloat e LIS-SKINS']), 'olha3': p0(lj['olhando']['CSFloat, LIS-SKINS e Skinport']),
+ 'un_skinport': num(L['skinport']['anuncios_por_skin']), 'un_lis': num(L['lis_skins']['anuncios_por_skin']),
+ 'fa_1a5': p0(bf['US$ 1 a 5']['dif']), 'fa_500': p0(bf['mais de US$ 500']['dif']), 'fa_pouco_1a5': p0(bf['US$ 1 a 5']['dif_pouco']), 'fa_muito_1a5': p0(bf['US$ 1 a 5']['dif_muito']), 'fa_pouco_500': p0(bf['mais de US$ 500']['dif_pouco']), 'fa_muito_500': p0(bf['mais de US$ 500']['dif_muito']),
+ 'fa_pouco': p0(bc['pouco']), 'fa_muito': p0(bc['muito']), 'fa_corte': num(bc['corte_anuncios']), 'fa_usd_1a5': usd(bf['US$ 1 a 5']['usd']), 'fa_usd_500': usd(bf['mais de US$ 500']['usd'], 0),
+ 'tp_skin': p0(tp['Skin']['dif']), 'tp_adesivo': p0(tp['Adesivo']['dif']), 'tp_caixa': p0(tp['Caixa']['dif']), 'tp_chaveiro': p0(tp['Chaveiro de lance']['dif']), 'tp_agente': p0(tp['Agente']['dif']), 'tp_adesivo_n': num(tp['Adesivo']['n']), 'tp_skin_n': num(tp['Skin']['n']),
+ 'tp_adesivo_p25': p0(tp['Adesivo']['p25']), 'tp_adesivo_p75': p0(tp['Adesivo']['p75']), 'tp_n': num(oi['n']),
+ 'st': p0(st['premio']), 'st_menor': p0(st['premio_menor']), 'st_n': num(st['n']), 'st_mais_cara': p0(st['mais_cara']), 'st_5a25': p0(sf['US$ 5 a 25']['premio']), 'st_500': p0(sf['mais de US$ 500']['premio']), 'st_desc': num(st['descartadas']),
+ 'st_dia': p0(st['mesmo_dia']['premio']), 'st_dia_n': num(st['mesmo_dia']['n']), 'st_dia_todas': p0(st['mesmo_dia']['acima_de_todas']), 'st_p25': p0(st['p25']), 'st_p75': p0(st['p75']),
+ 'ec_usd': usd(ec['econ_usd']), 'ec': p0(ec['econ']), 'ec_1a5': usd(ef['US$ 1 a 5']['econ_usd']), 'ec_100a500': usd(ef['US$ 100 a 500']['econ_usd']), 'ec_500': usd(ef['mais de US$ 500']['econ_usd']), 'ec_500_max': usd(ef['mais de US$ 500']['max_usd'], 0),
+ 'ec_soma_tipico': usd(ec['soma_tipico'], 0), 'ec_soma_menor': usd(ec['soma_menor'], 0), 'ec_soma_dif': usd(ec['soma_tipico'] - ec['soma_menor'], 0), 'ec_soma_pct': p0(1 - ec['soma_menor'] / ec['soma_tipico']),
+ 'c20_csfloat': str(ex['onde_menor'].get('csfloat', 0)), 'c20_skinport': str(ex['onde_menor'].get('skinport', 0)), 'c20_lis': str(ex['onde_menor'].get('lis_skins', 0)), 'c20_market_maior': str(ex['onde_maior'].get('market_csgo', 0)), 'c20_dif': p0(ex['diferenca_mediana']),
+ 'tx_bruto': p1(tx['bruto_mediana']), 'tx_pede_mais': p0(tx['skinport_pede_mais']), 'tx_rende_mais': p0(tx['skinport_rende_mais']),
+ 'tx_red_sp': usd(rd['skinport']['liquido']), 'tx_red_wx': usd(rd['waxpeer']['liquido']), 'tx_red_sp_pedido': usd(rd['skinport']['pedido']), 'tx_red_wx_pedido': usd(rd['waxpeer']['pedido']),
+ 'tabela_lojas': tabela_lojas(), 'tabela_conhecidas': tabela_conhecidas(), 'tabela_taxas': tabela_taxas(),
+}
+print('líquido mediano Skinport x Waxpeer:', tx['liquido_mediana'])
+tmpl = (SRC / 'index.tmpl.html').read_text()
+faltam = sorted(set(re.findall(r'\{\{(\w+)\}\}', tmpl)) - set(V)); assert not faltam, f'marcadores sem valor: {faltam}'
+(SITE / 'index.html').write_text(re.sub(r'\{\{(\w+)\}\}', lambda k: V[k.group(1)], tmpl))
+for f in ['nota.css', 'nota.js']: shutil.copy(SRC / f, SITE / f)
+for pasta in ['fig', 'codigo']: shutil.rmtree(SITE / pasta, ignore_errors=True); (SITE / pasta).mkdir()
+for f in FIG.glob('fig*.*'): shutil.copy(f, SITE / 'fig' / f.name)
+for f in list(AQUI.glob('*.py')) + [AQUI / 'README.md']:
+    if f.exists(): shutil.copy(f, SITE / 'codigo' / (f.name + '.txt' if f.suffix == '.py' else f.name))
+print(f'site montado: {len(V)} marcadores, {sum(f.stat().st_size for f in SITE.rglob("*") if f.is_file()) / 1e6:.2f} MB')
+

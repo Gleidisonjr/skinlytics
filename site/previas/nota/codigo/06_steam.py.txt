@@ -1,0 +1,21 @@
+"""06 · Figura 7: a Steam é mais cara que as lojas? Menor anúncio na Steam ÷ preço típico das lojas (mediana das cinco) − 1.
+Cuidado com as datas: a lista de preços da Steam foi lida entre 04 e 07/12/2026; as lojas, em 22/12. Por isso conferimos com 85 itens consultados na Steam no próprio dia 22/12."""
+from estilo import *
+it = itens(); s = it[(it.tipo == 'Skin') & (it.tipico >= 1) & (it.n_lojas >= 3) & it.steam.notna()].copy()
+s = s[s.steam_dia.astype(str).between('2026-12-04', '2026-12-07')]
+s['premio'] = s.steam / s.tipico - 1; s['premio_menor'] = s.steam / s.menor - 1
+n0 = len(s); s = s[(s.premio > -2 / 3) & (s.premio < 2)]                    # leituras absurdas (menos de um terço ou mais de três vezes o preço das lojas) ficam de fora
+t = s.groupby('faixa').agg(premio=('premio', 'median'), premio_menor=('premio_menor', 'median'), mais_cara=('premio', lambda x: (x > 0).mean()), n=('nome', 'size')).loc[FAIXAS]
+d = it[it.steam_22dez.notna() & (it.n_lojas >= 3)].copy(); d['premio'] = d.steam_22dez / d.tipico - 1
+res = {'n': len(s), 'descartadas': n0 - len(s), 'premio': float(s.premio.median()), 'premio_menor': float(s.premio_menor.median()), 'mais_cara': float((s.premio > 0).mean()), 'p25': float(s.premio.quantile(.25)), 'p75': float(s.premio.quantile(.75)),
+       'faixas': [{'faixa': f, **{k: float(v) for k, v in t.loc[f].items()}} for f in FAIXAS],
+       'mesmo_dia': {'n': len(d), 'premio': float(d.premio.median()), 'acima_de_todas': float((d.steam_22dez > d.maior).mean()), 'preco_tipico': float(d.tipico.median()), 'premio_menor': float((d.steam_22dez / d.menor - 1).median())}}
+grava('06_steam', res); print(t.round(3)); print({k: v for k, v in res.items() if k != 'faixas'})
+fig, ax = figura(7, 'Quanto o menor anúncio na Steam fica acima do preço típico das lojas, por faixa de preço', 8.4, 4.3)
+rot = ['Todas as skins'] + FAIXAS; val = [res['premio']] + t.premio.tolist(); y = np.arange(len(val))[::-1]
+ax.barh(y, val, color=[TINTA] + [DESTAQUE if v == max(t.premio) else CINZA for v in t.premio], height=.62)
+for yi, v in zip(y, val): ax.text(v + .004, yi, pct(v, 0, True), va='center', fontsize=10.5, fontweight=700)
+ax.set_yticks(y, [f'{r}  ({num(n)})' for r, n in zip(rot, [len(s)] + t.n.astype(int).tolist())]); ax.set_xlim(0, max(val) * 1.18); ax.grid(axis='y', visible=False)
+ax.xaxis.set_major_formatter(lambda v, _: pct(v, 0, True)); ax.set_xlabel('Steam acima do preço típico das lojas (mediana das skins)'); fig.subplots_adjust(left=.3)
+salva(fig, 'fig7_steam', fonte='Fonte: elaboração própria com os menores anúncios das cinco lojas (22/12/2026) e a lista de preços do Mercado da Comunidade Steam (04 a 07/12/2026) (Skinlytics).',
+      nota=f'{num(len(s))} skins de US$ 1 ou mais (entre parênteses, quantas por faixa). O preço da Steam é de 15 a 18 dias antes do das lojas; em {len(d)} itens consultados na Steam no próprio dia 22/12, a Steam ficou {pct(res["mesmo_dia"]["premio"], 0)} acima. Preço pedido, sem taxas.')

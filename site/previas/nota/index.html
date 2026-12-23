@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Um item, cinco preços: lojas de skins e a lei do preço único · Nota técnica Skinlytics</title>
-<meta name="description" content="A mesma skin de Counter-Strike 2 custa o mesmo em toda loja? Nota técnica com dados de cinco lojas e da Steam coletados em 22/12/2026.">
+<title>Um item, cinco preços: a mesma skin em cinco lojas e na Steam · Skinlytics</title>
+<meta name="description" content="A mesma skin de Counter-Strike 2 custa o mesmo em toda loja? Dez perguntas respondidas com os preços de cinco lojas e da Steam em 22/12/2026.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="nota.css">
 </head>
@@ -13,352 +13,273 @@
 
 <header class="topo">
   <div class="miolo">
-    <p class="selo">Skinlytics · Nota técnica nº 1 · Mercado de skins de Counter-Strike 2</p>
+    <p class="selo">Skinlytics · Mercado de skins de Counter-Strike 2 · Nota de dados</p>
     <h1>Um item, cinco preços</h1>
-    <p class="sub">A mesma skin custa o mesmo em toda loja? Comparamos o menor anúncio de 10.244 itens em cinco lojas e na Steam.</p>
+    <p class="sub">Uma AK-47 | Redline custava US$ 22,26 numa loja e US$ 25,49 em outra, no mesmo dia. Comparamos os preços de 7.665 skins em cinco lojas e na Steam para saber se isso é regra ou exceção.</p>
     <ul class="ficha">
       <li><b>Gleidison Jr</b>, analista e cientista de dados</li>
       <li>Publicada em <b>23/12/2026</b></li>
-      <li>Leitura: 8 minutos</li>
+      <li>Leitura: 7 minutos</li>
     </ul>
-    <p class="aviso"><b>Leia antes: os preços são de um único dia, 22/12/2026.</b> São preços pedidos (o menor anúncio de cada loja), não preços de venda, e estão brutos, antes de taxas. A nota descreve esse dia; não mede se as diferenças duram.</p>
+    <p class="aviso"><b>Antes de ler: os preços são de um único dia, 22/12/2026.</b> É o preço pedido (o anúncio mais barato de cada loja), não o preço de venda, e sem taxas. Só duas lojas, Skinport e Waxpeer, tinham a taxa de venda conferida.</p>
   </div>
 </header>
 
 <main id="conteudo" class="miolo">
 
-<section class="minuto" aria-labelledby="h-min">
-  <h2 id="h-min">Em 1 minuto</h2>
+<nav class="indice" aria-label="Perguntas desta nota">
+  <a href="#q1">1 Redline</a><a href="#q2">2 Mesmo preço?</a><a href="#q3">3 Qual loja</a><a href="#q4">4 Sempre a mesma?</a><a href="#q5">5 Barata ou cara</a><a href="#q6">6 Outros itens</a><a href="#q7">7 Steam</a><a href="#q8">8 Economia</a><a href="#q9">9 Vinte skins</a><a href="#q10">10 Taxas</a><a href="#aprendemos">O que aprendemos</a>
+</nav>
+
+<!-- ============ 1 ============ -->
+<section class="bloco primeiro" id="q1">
+  <p class="rot">Pergunta 1</p>
+  <h2>Onde uma AK-47 | Redline está mais barata hoje?</h2>
+  <p class="resposta">Na Skinport, por <b>US$ 22,26</b>. Na Waxpeer, a mesma skin saía por US$ 25,49: US$ 3,23 a mais (15%). Na Steam, US$ 28,57.</p>
+  <figure id="f1">
+    <figcaption class="tit">Figura 1 – Menor anúncio de uma skin conhecida em cada loja e na Steam (22/12/2026)</figcaption>
+    <div class="escolha">
+      <img id="mini" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="96" height="72" onerror="this.style.visibility='hidden'">
+      <div><label for="skin">Escolha a skin</label><select id="skin"></select><p id="frase1" class="frase" aria-live="polite"></p></div>
+    </div>
+    <div class="graf" id="g1"><noscript><img src="fig/fig1_exemplo_redline.png" alt="Menor anúncio da AK-47 | Redline em cada loja: Skinport US$ 22,26, Waxpeer US$ 25,49, Steam US$ 28,57."></noscript></div>
+    <div class="rodape-fig">
+      <p><b>Fonte:</b> menores anúncios de CSFloat, LIS-SKINS, Waxpeer, Skinport e Market.CSGO em 22/12/2026 (coleta do Skinlytics). <b>Itens:</b> 20 skins conhecidas, escolhidas à mão.</p>
+      <p><b>Ressalva:</b> cada unidade de uma skin tem seu próprio desgaste (o "float") e, em facas, seu próprio padrão; o anúncio mais barato de cada loja não é da mesma unidade. O preço da Steam só aparece nas skins consultadas na Steam no próprio dia 22/12.</p>
+      <p>Figura estática: <a href="fig/fig1_exemplo_redline.png">PNG</a> · <a href="fig/fig1_exemplo_redline.svg">SVG</a> · <a href="codigo/01_exemplo_conhecidas.py.txt">código</a></p>
+    </div>
+  </figure>
+  <p class="leitura"><b>Como ler.</b> Cada barra é o anúncio mais barato que a loja tinha para aquela skin no dia; a azul é a loja mais barata, a preta é a Steam. Troque a skin na caixa acima: a loja vencedora muda. Na AWP | Dragon Lore, por exemplo, a diferença entre lojas passa de US$ 1.087.</p>
+  <p class="ponte">Uma skin é só um exemplo. Isso se repete nas outras?</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="bloco" id="q2">
+  <p class="rot">Pergunta 2</p>
+  <h2>A mesma skin custa o mesmo em toda loja?</h2>
+  <p class="resposta">Não. Na skin típica, o anúncio mais caro fica <b>22%</b> acima do mais barato. Só 9% das skins têm menos de 10% de diferença.</p>
+  <figure id="f2">
+    <figcaption class="tit">Figura 2 – Skins conforme a diferença entre o anúncio mais caro e o mais barato nas cinco lojas (22/12/2026)</figcaption>
+    <div class="graf" id="g2"><noscript><img src="fig/fig2_mesmo_preco.png" alt="Distribuição das skins pela diferença entre a loja mais cara e a mais barata; a mediana é 22%."></noscript></div>
+    <div class="rodape-fig">
+      <p><b>Fonte:</b> menores anúncios das cinco lojas em 22/12/2026. <b>Itens:</b> 7.665 skins de US$ 1 ou mais à venda nas cinco lojas.</p>
+      <p><b>Ressalva:</b> anúncios muito fora do preço (menos da metade ou mais do dobro do preço típico da skin) ficaram de fora, porque ninguém compra por eles. Um único dia; preço pedido, sem taxas.</p>
+      <p>Figura estática: <a href="fig/fig2_mesmo_preco.png">PNG</a> · <a href="fig/fig2_mesmo_preco.svg">SVG</a> · <a href="codigo/02_mesmo_preco.py.txt">código</a></p>
+    </div>
+  </figure>
+  <p class="leitura"><b>O que chama atenção.</b> Para cada skin, dividimos o anúncio mais caro pelo mais barato. Metade das skins fica entre 14% e 40% de diferença, e em 17% delas a loja mais cara pede mais de 50% acima da mais barata. A barra azul marca onde está a skin do meio (a mediana). Em dólares, a diferença típica é de US$ 4,90 por skin.</p>
+  <p class="ponte">Se os preços não são iguais, alguma loja costuma ganhar?</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="bloco" id="q3">
+  <p class="rot">Pergunta 3</p>
+  <h2>Qual loja costuma ter o menor preço?</h2>
+  <p class="resposta">A CSFloat: na skin típica, ela fica só <b>1,1%</b> acima do menor preço do dia. A LIS-SKINS vem logo atrás (4,0%). A Market.CSGO é a mais distante (13,8%).</p>
+  <figure id="f3">
+    <figcaption class="tit">Figura 3 – Quanto cada loja costuma ficar acima do menor preço da skin (22/12/2026)</figcaption>
+    <div class="graf" id="g3"><noscript><img src="fig/fig3_lojas_acima_do_menor.png" alt="CSFloat 1,1%, LIS-SKINS 4,0%, Waxpeer 7,4%, Skinport 10,1%, Market.CSGO 13,8% acima do menor preço."></noscript></div>
+    <div class="rodape-fig">
+      <p><b>Fonte:</b> menores anúncios das cinco lojas em 22/12/2026. <b>Itens:</b> 7.665 skins de US$ 1 ou mais à venda nas cinco lojas.</p>
+      <p><b>Ressalva:</b> loja com muitas unidades à venda tende a ter um anúncio mais baixo só por ter mais vendedores disputando. Na skin típica, a LIS-SKINS tem 78 unidades e a Skinport, 9. Um único dia; sem taxas.</p>
+      <p>Figura estática: <a href="fig/fig3_lojas_acima_do_menor.png">PNG</a> · <a href="fig/fig3_lojas_acima_do_menor.svg">SVG</a> · <a href="codigo/03_lojas.py.txt">código</a></p>
+    </div>
+  </figure>
+  <p class="leitura"><b>Como ler.</b> Para cada skin, pegamos o menor preço entre as cinco lojas e vimos quanto cada loja estava acima dele. A barra é o valor do meio (a mediana) dessas 7.665 contas. Zero significaria "sempre a mais barata". Na Market.CSGO, metade das skins fica entre 9% e 21% acima do menor preço.</p>
+  <p class="ponte">Ficar perto do menor preço não é o mesmo que ter sempre o menor preço.</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="bloco" id="q4">
+  <p class="rot">Pergunta 4</p>
+  <h2>Existe uma loja sempre mais barata?</h2>
+  <p class="resposta">Não. A CSFloat tem o menor preço em <b>43%</b> das skins, ou seja, perde em 57%. Nas skins de US$ 1 a 5, quem mais vence é a Skinport (40%).</p>
+  <figure id="f4">
+    <figcaption class="tit">Figura 4 – Em quantas skins cada loja tem o menor preço, no total e por faixa de preço (22/12/2026)</figcaption>
+    <div class="ctrl"><div class="seg" id="c4" role="group" aria-label="Faixa de preço"></div></div>
+    <div class="graf" id="g4"><noscript><img src="fig/fig4_loja_mais_barata.png" alt="Parte das skins em que cada loja tem o menor preço: CSFloat 43%, LIS-SKINS 28%, Skinport 26%."></noscript></div>
+    <div class="rodape-fig">
+      <p><b>Fonte:</b> menores anúncios das cinco lojas em 22/12/2026. <b>Itens:</b> 7.665 skins de US$ 1 ou mais à venda nas cinco lojas.</p>
+      <p><b>Ressalva:</b> quando duas lojas empatam no menor preço, a skin conta meio a meio. Vale para este dia; não sabemos se a loja vencedora de hoje é a de amanhã.</p>
+      <p>Figura estática: <a href="fig/fig4_loja_mais_barata.png">PNG</a> · <a href="fig/fig4_loja_mais_barata.svg">SVG</a> · <a href="codigo/03_lojas.py.txt">código</a></p>
+    </div>
+  </figure>
+  <p class="leitura"><b>O que chama atenção.</b> Três lojas dividem quase todas as vitórias: CSFloat (43%), LIS-SKINS (28%) e Skinport (26%). A Skinport é curiosa: costuma estar longe do menor preço (Figura 3), mas quando está barata, é a mais barata. Use os botões para ver por faixa: acima de US$ 500 a CSFloat vence em 55%. Na prática, contando os empates, olhar só a CSFloat acha o menor preço em 44% das skins; CSFloat e LIS-SKINS, em 72%; somando a Skinport, em 97%.</p>
+
+  <figure class="tabela" id="tab1">
+    <figcaption class="tit">Tabela 1 – As cinco lojas lado a lado (22/12/2026)</figcaption>
+    <div class="rolagem" tabindex="0" role="region" aria-label="Tabela 1, as cinco lojas lado a lado"><table class="t"><thead><tr><th>Loja</th><th>Costuma ficar acima<br>do menor preço em</th><th>Tem o menor<br>preço em</th><th>Skins à venda<br><small>(de 17.460)</small></th><th>Unidades por skin<br><small>(mediana)</small></th><th class="e">Taxa de venda conferida</th></tr></thead><tbody>
+<tr><td>CSFloat</td><td><b>1,1%</b></td><td>43% <small>das skins</small></td><td>15.721</td><td>26</td><td class="e"><small>não conferida</small></td></tr>
+<tr><td>LIS-SKINS</td><td><b>4,0%</b></td><td>28% <small>das skins</small></td><td>13.946</td><td>78</td><td class="e"><small>não conferida</small></td></tr>
+<tr><td>Waxpeer</td><td><b>7,4%</b></td><td>2% <small>das skins</small></td><td>15.540</td><td>78</td><td class="e">6% <small>(2% com o aplicativo)</small></td></tr>
+<tr><td>Skinport</td><td><b>10,1%</b></td><td>26% <small>das skins</small></td><td>12.052</td><td>9</td><td class="e">8% <small>(6% acima de € 1.000)</small></td></tr>
+<tr><td>Market.CSGO</td><td><b>13,8%</b></td><td>1% <small>das skins</small></td><td>15.629</td><td>17</td><td class="e"><small>não conferida</small></td></tr></tbody></table></div>
+    <div class="rodape-fig">
+      <p><b>Fonte:</b> menores anúncios das cinco lojas em 22/12/2026; taxas lidas em 23/12/2026 nas páginas <a href="https://skinport.com/blog/lower-fees-for-everybody">da Skinport</a> e <a href="https://waxpeer.com/faq/fees-sell">da Waxpeer</a>. <b>Itens:</b> 7.665 skins nas duas primeiras colunas.</p>
+      <p><b>Ressalva:</b> "não conferida" quer dizer que a taxa não estava numa página pública que conseguimos ler; preferimos deixar em branco a citar número de memória.</p>
+    </div>
+  </figure>
+  <p class="ponte">A diferença entre lojas é igual para toda skin?</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="bloco" id="q5">
+  <p class="rot">Pergunta 5</p>
+  <h2>A diferença é maior em skin barata ou cara?</h2>
+  <p class="resposta">Em skin barata, mas o que mais pesa é a quantidade de anúncios. Skins pouco anunciadas de US$ 1 a 5 têm <b>39%</b> de diferença entre lojas; as muito anunciadas acima de US$ 500, <b>14%</b>.</p>
+  <figure id="f5">
+    <figcaption class="tit">Figura 5 – Diferença mediana entre a loja mais cara e a mais barata, por faixa de preço e quantidade de anúncios (22/12/2026)</figcaption>
+    <div class="leg"><span><i class="b" style="background:#b9bdc3"></i>Skins com até 220 anúncios (pouco anunciadas)</span><span><i class="b" style="background:#0072B2"></i>Skins com mais de 220 anúncios (muito anunciadas)</span></div>
+    <div class="graf" id="g5"><noscript><img src="fig/fig5_barata_ou_cara.png" alt="Diferença mediana entre lojas por faixa de preço, para skins pouco e muito anunciadas."></noscript></div>
+    <div class="rodape-fig">
+      <p><b>Fonte:</b> menores anúncios das cinco lojas em 22/12/2026. <b>Itens:</b> 7.665 skins de US$ 1 ou mais à venda nas cinco lojas.</p>
+      <p><b>Ressalva:</b> "anúncios" é a soma das unidades à venda nas cinco lojas; metade das skins tem até 220. Mais anúncios e diferença menor andam juntos, mas isso não prova que um causa o outro.</p>
+      <p>Figura estática: <a href="fig/fig5_barata_ou_cara.png">PNG</a> · <a href="fig/fig5_barata_ou_cara.svg">SVG</a> · <a href="codigo/04_barata_ou_cara.py.txt">código</a></p>
+    </div>
+  </figure>
+  <p class="leitura"><b>Como ler.</b> Cada par de barras é uma faixa de preço; a cinza são as skins com poucos anúncios, a azul as com muitos. A azul é sempre mais baixa: onde há muita gente vendendo, as lojas se alinham. No total, a diferença é de 28% nas pouco anunciadas e 18% nas muito anunciadas. Em percentual a skin cara tem diferença menor, mas em dólares é o contrário: US$ 0,52 na faixa de US$ 1 a 5 e US$ 146 acima de US$ 500.</p>
+  <p class="ponte">Até aqui só falamos de skins. E o resto do que se vende nessas lojas?</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="bloco" id="q6">
+  <p class="rot">Pergunta 6</p>
+  <h2>E em adesivos e outros itens?</h2>
+  <p class="resposta">A diferença é bem maior. Nos adesivos, o anúncio mais caro fica <b>59%</b> acima do mais barato, quase o triplo das skins (21%).</p>
+  <figure id="f6">
+    <figcaption class="tit">Figura 6 – Diferença mediana entre a loja mais cara e a mais barata, por tipo de item (22/12/2026)</figcaption>
+    <div class="graf" id="g6"><noscript><img src="fig/fig6_outros_itens.png" alt="Diferença mediana entre lojas por tipo de item: adesivos 59%, caixas e cápsulas 40%, skins 21%."></noscript></div>
+    <div class="rodape-fig">
+      <p><b>Fonte:</b> menores anúncios das cinco lojas em 22/12/2026. <b>Itens:</b> 16.489 itens de US$ 1 ou mais à venda em 3 ou mais lojas (entre parênteses, quantos de cada tipo).</p>
+      <p><b>Ressalva:</b> tipos com menos de 60 itens ficaram de fora. Aqui valem itens em 3 ou mais lojas, por isso o número das skins (21%) difere um pouco do da Figura 2 (22%, só skins nas cinco lojas).</p>
+      <p>Figura estática: <a href="fig/fig6_outros_itens.png">PNG</a> · <a href="fig/fig6_outros_itens.svg">SVG</a> · <a href="codigo/05_outros_itens.py.txt">código</a></p>
+    </div>
+  </figure>
+  <p class="leitura"><b>O que chama atenção.</b> Skins, agentes (os personagens) e kits de música têm os preços mais alinhados, perto de 20%. Adesivos (59%), chaveiros de lance (60%) e caixas e cápsulas (40%) variam muito mais de loja para loja. Nos adesivos, metade dos itens fica entre 31% e 95% de diferença.</p>
+  <p class="ponte">Falta a maior vitrine de todas: o mercado da própria Steam.</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="bloco" id="q7">
+  <p class="rot">Pergunta 7</p>
+  <h2>A Steam é mais cara que as lojas?</h2>
+  <p class="resposta">Sim. O anúncio mais barato na Steam fica <b>16%</b> acima do preço típico das lojas, e 34% nas skins de mais de US$ 500. Nos 85 itens consultados no mesmo dia, a diferença foi de 20%.</p>
+  <figure id="f7">
+    <figcaption class="tit">Figura 7 – Quanto o menor anúncio na Steam fica acima do preço típico das lojas, por faixa de preço</figcaption>
+    <div class="graf" id="g7"><noscript><img src="fig/fig7_steam.png" alt="Steam acima do preço típico das lojas: 16% no total, 6% de US$ 5 a 25 e 34% acima de US$ 500."></noscript></div>
+    <div class="rodape-fig">
+      <p><b>Fonte:</b> menores anúncios das cinco lojas (22/12/2026) e lista de preços do Mercado da Comunidade Steam (04 a 07/12/2026). <b>Itens:</b> 10.584 skins de US$ 1 ou mais (entre parênteses, quantas por faixa).</p>
+      <p><b>Ressalva:</b> o preço da Steam é de 15 a 18 dias antes do das lojas, então parte da diferença pode ser o mercado ter mexido. A conferência no mesmo dia tem só 85 itens, todos muito vendidos. 144 leituras absurdas da lista (menos de um terço ou mais de três vezes o preço das lojas) ficaram de fora.</p>
+      <p>Figura estática: <a href="fig/fig7_steam.png">PNG</a> · <a href="fig/fig7_steam.svg">SVG</a> · <a href="codigo/06_steam.py.txt">código</a></p>
+    </div>
+  </figure>
+  <p class="leitura"><b>Como ler.</b> "Preço típico das lojas" é o preço do meio entre as cinco. A Steam está acima dele em 79% das skins, e acima de <em>todas</em> as cinco lojas em 88% dos itens conferidos no dia. A diferença é menor nas skins de US$ 5 a 25 (6%) e cresce com o preço. Uma explicação possível, que estes dados não provam: o dinheiro de uma venda na Steam vira saldo da Carteira Steam, que não pode ser trocado por dinheiro (<a href="https://store.steampowered.com/subscriber_agreement/">Acordo de Assinatura do Steam, seção 3.C</a>). Dinheiro preso vale menos, e o vendedor pede mais.</p>
+  <p class="ponte">Somando tudo: quanto isso vale no bolso?</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="bloco" id="q8">
+  <p class="rot">Pergunta 8</p>
+  <h2>Quanto dá para economizar comparando?</h2>
+  <p class="resposta">Na skin típica, <b>7%</b> do preço: US$ 1,48. Parece pouco, mas cresce com o valor: nas skins de mais de US$ 500, a economia típica é de <b>US$ 49,49</b> por skin.</p>
+  <figure id="f8">
+    <figcaption class="tit">Figura 8 – Economia ao comprar na loja mais barata em vez de pagar o preço típico das lojas, por faixa de preço (22/12/2026)</figcaption>
+    <div class="graf" id="g8"><noscript><img src="fig/fig8_economia.png" alt="Economia mediana por skin: US$ 0,18 de US$ 1 a 5 até US$ 49,49 acima de US$ 500."></noscript></div>
+    <div class="rodape-fig">
+      <p><b>Fonte:</b> menores anúncios das cinco lojas em 22/12/2026. <b>Itens:</b> 7.665 skins de US$ 1 ou mais à venda nas cinco lojas (entre parênteses, quantas por faixa).</p>
+      <p><b>Ressalva:</b> a conta compara o menor anúncio com o preço do meio entre as cinco lojas. Não inclui taxa de depósito, de saque nem câmbio, que mudam de loja para loja e podem comer parte da economia.</p>
+      <p>Figura estática: <a href="fig/fig8_economia.png">PNG</a> · <a href="fig/fig8_economia.svg">SVG</a> · <a href="codigo/07_economia_e_taxas.py.txt">código</a></p>
+    </div>
+  </figure>
+  <p class="leitura"><b>O que chama atenção.</b> Comparar rende centavos numa skin de US$ 1 a 5 (US$ 0,18) e dezenas de dólares numa cara. Quem comprasse uma unidade de cada uma das 7.665 skins pagaria US$ 899.861 ao preço típico e US$ 835.564 escolhendo sempre a loja mais barata: 7% a menos. E contra a loja mais cara a distância é bem maior: acima de US$ 500, US$ 146 por skin.</p>
+  <p class="ponte">Para fechar o lado de quem compra, vinte skins que todo jogador conhece.</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="bloco" id="q9">
+  <p class="rot">Pergunta 9</p>
+  <h2>Onde 20 skins conhecidas estavam mais baratas?</h2>
+  <p class="resposta">Na CSFloat em <b>12</b> das 20, na Skinport em 7 e na LIS-SKINS em 1. A mais cara foi a Market.CSGO em 13 casos.</p>
+  <figure class="tabela" id="tab2">
+    <figcaption class="tit">Tabela 2 – Vinte skins conhecidas: onde estavam mais baratas e mais caras entre as cinco lojas (22/12/2026)</figcaption>
+    <div class="rolagem" tabindex="0" role="region" aria-label="Tabela 2, vinte skins conhecidas"><table class="t skins"><thead><tr><th class="e" colspan="2">Skin</th><th>Mais barata<br><small>(loja)</small></th><th>Mais cara<br><small>(loja)</small></th><th>Diferença<br><small>(em US$)</small></th><th>Diferença<br><small>(em %)</small></th></tr></thead><tbody>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwiYbf_jdk4veqYaF7IfysCnWRxuF4j-B-Xxa_nBovp3Pdwtj9cC_GaAd0DZdwQu9fuhS4kNy0NePntVTbjYpCyyT_3CgY5i9j_a9cBkcCWUKV" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>AWP | Dragon Lore</b><br><small>Testada em Campo</small></td><td><b>US$ 5.180,00</b><br><small>CSFloat</small></td><td>US$ 6.267,03<br><small>Skinport</small></td><td><b>US$ 1.087,03</b></td><td>21%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwiFO0P_6afVSKP-EAm6extF6ueZhW2exwkl2tmTXwt39eCiUPQR2DMN4TOVetUK8xoLgM-K341eM2otDnC6okGoXufBz_TAB" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>M4A4 | Howl</b><br><small>Testada em Campo</small></td><td><b>US$ 3.743,54</b><br><small>CSFloat</small></td><td>US$ 4.233,67<br><small>Market.CSGO</small></td><td><b>US$ 490,13</b></td><td>13%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Z-ua6bbZrLOmsD2avx-9ytd5lRi67gVNwsDvSwtqqc3iXZg4kCZYjReYLtRbum9XgYuvm5wbWjtgUzCn3iSsf8G81tFEeH9rw" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>★ Butterfly Knife | Fade</b><br><small>Nova de Fábrica</small></td><td><b>US$ 1.816,96</b><br><small>Skinport</small></td><td>US$ 2.070,01<br><small>Market.CSGO</small></td><td><b>US$ 253,05</b></td><td>14%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Q7uCvZaZkNM-SD1iWwOpzj-1gSCGn20tztm_UyIn_JHKUbgYlWMcmQ-ZcskSwldS0MOnntAfd3YlMzH35jntXrnE8SOGRGG8" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>★ Karambit | Fade</b><br><small>Nova de Fábrica</small></td><td><b>US$ 1.445,52</b><br><small>CSFloat</small></td><td>US$ 1.744,36<br><small>Market.CSGO</small></td><td><b>US$ 298,84</b></td><td>21%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL2kpnj9h1a7s2oaaBoH_yaCW-Ej-8u5bZvHnq1w0Vz62TUzNj4eCiVblMmXMAkROJeskLpkdXjMrzksVTAy9US8PY25So" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>Glock-18 | Fade</b><br><small>Nova de Fábrica</small></td><td><b>US$ 1.335,60</b><br><small>CSFloat</small></td><td>US$ 1.605,70<br><small>Market.CSGO</small></td><td><b>US$ 270,10</b></td><td>20%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Tk5UvzWCL2kpn2-DFk_OKherB0H_KfG2Kv0ed4u95lRi67gVNx4T-Bw434IHyVb1QlAsd1FOUDthG4xNznMu3m4QXXg90Wzn_33C1I8G81tLaDi_rK" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>★ Sport Gloves | Vice</b><br><small>Pouco Usada</small></td><td><b>US$ 1.041,92</b><br><small>CSFloat</small></td><td>US$ 1.177,25<br><small>Market.CSGO</small></td><td><b>US$ 135,33</b></td><td>13%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Q7uCvZaZkNM-SAFiEyOlzot5mXSi9khgYvzSCkpu3eC3BbwUmCcMlQbMD4xG_w9zkPu7gsQXe2YJFzHqqjixL5ylr4ukAWb1lpPNV9oeSnQ" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>★ Karambit | Tiger Tooth</b><br><small>Nova de Fábrica</small></td><td><b>US$ 717,31</b><br><small>CSFloat</small></td><td>US$ 818,46<br><small>Market.CSGO</small></td><td><b>US$ 101,15</b></td><td>14%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0PSneqF-JeKDC2mE_u995LZWTTuygxIYvzSCkpu3cnvFPQB2DpUkROFY4Rntw93lP7i241DbiI1BxSuviHlKunk_6-sHU71lpPMTRLyP4Q" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>AK-47 | Fire Serpent</b><br><small>Testada em Campo</small></td><td><b>US$ 576,16</b><br><small>Skinport</small></td><td>US$ 632,00<br><small>Market.CSGO</small></td><td><b>US$ 55,84</b></td><td>10%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL1m5fn8Sdk7vORbqhsLfWAMWuZxuZi_uI_TX6wxxkjsGXXnImsJ37COlUoWcByEOMOtxa5kdXmNu3htVPZjN1bjXKpkHLRfQU" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>Desert Eagle | Blaze</b><br><small>Nova de Fábrica</small></td><td><b>US$ 523,57</b><br><small>CSFloat</small></td><td>US$ 610,55<br><small>Market.CSGO</small></td><td><b>US$ 86,98</b></td><td>17%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwiYbf_C9k4_upYLBjKf6UMWaH0dF6ueZhW2frwU1_sW2EmNyvc32RZwMpCpcjQ-EJ4xbtmt3gYezk4wzb3tpAy3mrkGoXubsGIfVN" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>AWP | Lightning Strike</b><br><small>Nova de Fábrica</small></td><td><b>US$ 406,56</b><br><small>CSFloat</small></td><td>US$ 444,56<br><small>Waxpeer</small></td><td><b>US$ 38,00</b></td><td>9%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwiFO0P_6V6V-Kf2cGFidxOp_pewnTii3w0x_tmTRnt2qdHyWaFAjA5UlQOYI5BO5k9bhZunm41OI34NDnjK-0H3pAWw_Rw" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>M4A4 | Asiimov</b><br><small>Testada em Campo</small></td><td><b>US$ 282,84</b><br><small>LIS-SKINS</small></td><td>US$ 319,65<br><small>Market.CSGO</small></td><td><b>US$ 36,81</b></td><td>13%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiNK0P2nZKFpH_yaCW-Ej7sk5bE8Sn-2lEpz4zndzoyvdHuUPwFzWZYiE7EK4Bi4k9TlY-y24FbAy9USGSiZd5Q" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>AK-47 | Case Hardened</b><br><small>Testada em Campo</small></td><td><b>US$ 167,99</b><br><small>CSFloat</small></td><td>US$ 190,02<br><small>Market.CSGO</small></td><td><b>US$ 22,03</b></td><td>13%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0POlPPNSMuWRDGKC_uJ_t-l9AXCxxEh14zjTztivci2ePQZ2W8NzTecD4BKwloLiYeqxtAOIj9gUyyngznQeF7I6QE8" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>AK-47 | Vulcan</b><br><small>Testada em Campo</small></td><td><b>US$ 149,45</b><br><small>CSFloat</small></td><td>US$ 159,96<br><small>Market.CSGO</small></td><td><b>US$ 10,51</b></td><td>7%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwjFS4_ega6F_H_OGMWrEwL9lj_F7Rienhgk1tjyIpYPwJiPTcAAoCpsiEO5ZsUbpm9C2Zuni4VHW3o5EzSX62HxP7Sg96-hWVqYi_6TJz1aW0nxrkGs" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>M4A1-S | Printstream</b><br><small>Testada em Campo</small></td><td><b>US$ 136,83</b><br><small>Skinport</small></td><td>US$ 162,11<br><small>Market.CSGO</small></td><td><b>US$ 25,28</b></td><td>18%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwiYbf_jdk7uW-V6V-Kf2cGFidxOp_pewnF3nhxEt0sGnSzN76dH3GOg9xC8FyEORftRe-x9PuYurq71bW3d8UnjK-0H0YSTpMGQ" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>AWP | Asiimov</b><br><small>Testada em Campo</small></td><td><b>US$ 93,14</b><br><small>CSFloat</small></td><td>US$ 104,46<br><small>Skinport</small></td><td><b>US$ 11,32</b></td><td>12%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLkjYbf7itX6vytbbZSI-WsG3SA_uV_vO1WTCa9kxQ1vjiBpYPwJiPTcFB2Xpp5TO5cskG9lYCxZu_jsVCL3o4Xnij23ClO5ik9tegFA_It8qHJz1aWe-uc160" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>USP-S | Kill Confirmed</b><br><small>Testada em Campo</small></td><td><b>US$ 57,68</b><br><small>CSFloat</small></td><td>US$ 67,20<br><small>Market.CSGO</small></td><td><b>US$ 9,52</b></td><td>17%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0POlPPNSIeOaB2qf19F6ueZhW2e2wEt-t2jcytf6dymSO1JxA5oiRecLsRa5kIfkYr-241aLgotHz3-rkGoXuUp8oX57" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>AK-47 | Asiimov</b><br><small>Testada em Campo</small></td><td><b>US$ 33,92</b><br><small>Skinport</small></td><td>US$ 37,95<br><small>Waxpeer</small></td><td><b>US$ 4,03</b></td><td>12%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwiYbf_jdk7uW-V6x0MPWBMWWVwP1ij-1gSCGn20pxtm_WzNuoeHKeaFAnCZUiTe5bt0HqxofmZOrm5Q2IjoMQzS_5iShXrnE8NzWs__c" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>AWP | Hyper Beast</b><br><small>Testada em Campo</small></td><td><b>US$ 26,47</b><br><small>Skinport</small></td><td>US$ 30,19<br><small>Waxpeer</small></td><td><b>US$ 3,72</b></td><td>14%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0POlPPNSI_-RHGavzedxuPUnFniykEtzsWWBzoyuIiifaAchDZUjTOZe4RC_w4buM-6z7wzbgokUyzK-0H08hRGDMA" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>AK-47 | Redline</b><br><small>Testada em Campo</small></td><td><b>US$ 22,26</b><br><small>Skinport</small></td><td>US$ 25,49<br><small>Waxpeer</small></td><td><b>US$ 3,23</b></td><td>15%</td></tr>
+<tr><td class="mini"><img src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiVI0POlPPNSMOKcCGKD0ud5vuBlcCW6khUz_W3Sytb4cCqTOFUpWJtzTOUD5hPsw9a0Yrnrs1SK3ooXzy6shilM5311o7FVYrIufmI" alt="" width="64" height="48" loading="lazy" onerror="this.style.visibility='hidden'"></td><td class="e"><b>AK-47 | Slate</b><br><small>Testada em Campo</small></td><td><b>US$ 3,54</b><br><small>Skinport</small></td><td>US$ 3,97<br><small>Waxpeer</small></td><td><b>US$ 0,43</b></td><td>12%</td></tr></tbody></table></div>
+    <div class="rodape-fig">
+      <p><b>Fonte:</b> menores anúncios das cinco lojas em 22/12/2026. <b>Itens:</b> 20 skins escolhidas à mão por serem conhecidas, da mais cara à mais barata.</p>
+      <p><b>Ressalva: isto não é uma lista de oportunidades.</b> O nome da skin não fixa o desgaste exato nem o padrão; em facas, luvas e acabamentos como Fade e Case Hardened, duas unidades com o mesmo nome valem preços bem diferentes, e o anúncio mais barato pode ser só a pior unidade. Sem taxas; um único dia. <a href="codigo/01_exemplo_conhecidas.py.txt">Código</a>.</p>
+    </div>
+  </figure>
+  <p class="leitura"><b>Como ler.</b> Cada linha traz o menor e o maior dos cinco anúncios e a distância entre eles. A diferença típica dessas 20 é de 14%. Na AWP | Dragon Lore (Testada em Campo), vai de US$ 5.180 na CSFloat a US$ 6.267 na Skinport.</p>
+  <p class="ponte">E quem está do outro lado do balcão, vendendo?</p>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="bloco" id="q10">
+  <p class="rot">Pergunta 10</p>
+  <h2>E para quem vende: a taxa muda a conta?</h2>
+  <p class="resposta">Muda. Na skin típica, a Skinport pede <b>2,2%</b> a mais que a Waxpeer, mas cobra 8% de taxa contra 6%. Descontadas as taxas, o que sobra para o vendedor empata: a Skinport rende mais em 50% das skins.</p>
+  <figure class="tabela" id="tab3">
+    <figcaption class="tit">Tabela 3 – Exemplo: vender uma AK-47 | Redline (Testada em Campo) pelo menor anúncio de cada loja (22/12/2026)</figcaption>
+    <div class="rolagem" tabindex="0" role="region" aria-label="Tabela 3, exemplo de venda com taxa"><table class="t"><thead><tr><th>Loja</th><th>Menor anúncio</th><th>Taxa de venda</th><th>Fica com a loja</th><th>Sobra para quem vende</th></tr></thead><tbody>
+<tr><td>Skinport</td><td>US$ 22,26</td><td>8%</td><td>US$ 1,78</td><td><b>US$ 20,48</b></td></tr>
+<tr><td>Waxpeer</td><td>US$ 25,49</td><td>6%</td><td>US$ 1,53</td><td><b>US$ 23,96</b></td></tr></tbody></table></div>
+    <div class="rodape-fig">
+      <p><b>Fonte:</b> menores anúncios de Skinport e Waxpeer em 22/12/2026; taxas de venda publicadas pelas lojas (<a href="https://skinport.com/blog/lower-fees-for-everybody">Skinport</a>, <a href="https://waxpeer.com/faq/fees-sell">Waxpeer</a>), lidas em 23/12/2026. <b>Itens:</b> 7.665 skins na comparação geral.</p>
+      <p><b>Ressalva:</b> só estas duas lojas tinham taxa conferida; as outras três e a Steam ficaram de fora desta conta. A Waxpeer cobra 2% de quem usa o aplicativo dela, e a Skinport cobra 6% em itens acima de 1.000 euros. Supõe vender pelo menor anúncio; não diz quanto tempo a skin leva para sair.</p>
+    </div>
+  </figure>
+  <p class="leitura"><b>Como ler.</b> Nesta Redline o anúncio da Waxpeer era mais alto, e mesmo depois da taxa sobra mais lá (US$ 23,96 contra US$ 20,48). No conjunto das 7.665 skins não há vencedora: a Skinport pede mais em 55% delas, e os 2 pontos a mais de taxa devolvem a diferença. Preço de vitrine mais alto não quer dizer mais dinheiro no bolso.</p>
+</section>
+
+<!-- ============ O QUE APRENDEMOS ============ -->
+<section class="minuto" id="aprendemos" aria-labelledby="h-ap">
+  <h2 id="h-ap">O que aprendemos</h2>
   <ol>
-    <li><b>Não custa o mesmo.</b> Pelo mesmo item, no mesmo dia, a Market.CSGO pede em média <b>+9,7%</b> e a Skinport <b>+8,7%</b> em relação à CSFloat; a Waxpeer, +3,1%; a LIS-SKINS, −0,9%.</li>
-    <li><b>Não existe loja sempre mais barata.</b> A CSFloat tem o menor preço em 41% das skins e a LIS-SKINS em 30%; nas skins de US$ 1 a 5 quem mais ganha é a Skinport (35%).</li>
-    <li><b>A diferença encolhe onde há mercado.</b> Entre duas lojas quaisquer, a diferença típica é de 10%; vai de 27% nas skins de US$ 2 pouco anunciadas a 7% nas de US$ 500 muito anunciadas.</li>
-    <li><b>Skins são o tipo de item com preços mais alinhados.</b> Do anúncio mais barato ao mais caro vão 24% nas skins, 44% em caixas e cápsulas e 89% nos adesivos (medianas).</li>
-    <li><b>A Steam é mais cara.</b> O menor anúncio no Mercado da Comunidade fica 16% acima da mediana das lojas (20% nos 85 itens conferidos no mesmo dia), e o saldo da Steam não pode ser sacado.</li>
-    <li><b>Preço pedido maior não é receita maior.</b> A Skinport pede +2,0% em relação à Waxpeer; descontadas as taxas de venda publicadas (8% e 6%), quem vende recebe praticamente o mesmo (−0,2%).</li>
+    <li><b>A mesma skin não custa o mesmo.</b> Na skin típica, a loja mais cara pede 22% a mais que a mais barata.</li>
+    <li><b>CSFloat e LIS-SKINS costumam ser as mais baratas,</b> mas nenhuma vence sempre: a CSFloat tem o menor preço em 43% das skins. Olhar CSFloat, LIS-SKINS e Skinport acha o menor preço em 97%.</li>
+    <li><b>Onde há muitos anúncios, os preços se alinham.</b> A diferença cai de 39% (skin barata e pouco anunciada) para 14% (cara e muito anunciada). Em adesivos chega a 59%.</li>
+    <li><b>A Steam é a vitrine mais cara:</b> 16% a 20% acima do preço típico das lojas, e o saldo da Steam não vira dinheiro.</li>
+    <li><b>Comparar rende 7% na skin típica,</b> o que são centavos numa skin barata e US$ 49,49 numa de mais de US$ 500. Para quem vende, a taxa pesa tanto quanto o preço.</li>
   </ol>
 </section>
 
-<nav class="indice" aria-label="Seções da nota">
-  <a href="#a1">1 Lojas</a><a href="#a2">2 Mais barata</a><a href="#a3">3 Pares</a><a href="#tab1">Tabela 1</a><a href="#a4">4 Tipos de item</a><a href="#a5">5 Liquidez</a><a href="#a6">6 Cobertura</a><a href="#a7">7 Steam</a><a href="#a8">8 Taxas</a><a href="#tab2">Tabela 2</a><a href="#pratica">Na prática</a><a href="#metodo">Método</a><a href="#limites">Limitações</a>
-</nav>
-
-<!-- ===================== ACHADO 1 ===================== -->
-<section class="achado" id="a1">
-  <p class="rot">Achado 1</p>
-  <h2>A mesma skin custa até 9,7% a mais conforme a loja, e a ordem das lojas é nítida</h2>
-  <div class="texto">
-    <p>Se a lei do preço único valesse, o mesmo item teria o mesmo preço em qualquer vitrine. Para testar, comparamos cada item só com ele mesmo: um modelo com efeito fixo de item mede quanto cada loja pede a mais, em média, pela <em>mesma</em> skin, no mesmo desgaste e na mesma versão.</p>
+<!-- ============ COMO FOI FEITO ============ -->
+<section class="bloco" id="feito">
+  <p class="rot">Como foi feito</p>
+  <h2 class="menor">De onde vêm os números</h2>
+  <div class="texto metodo">
+    <p><b>Dados.</b> O anúncio mais barato e a quantidade de unidades à venda de cada item em cinco lojas (CSFloat, LIS-SKINS, Waxpeer, Skinport e Market.CSGO), coletados pelo Skinlytics em 22/12/2026. Preços da Steam: lista do Mercado da Comunidade (04 a 07/12/2026) e 85 consultas diretas em 22/12/2026.</p>
+    <p><b>Contas.</b> Só divisões, medianas e contagens: preço de cada loja dividido pelo menor preço da skin; o valor do meio (mediana) por loja, por faixa de preço e por tipo de item; em quantas skins cada loja é a mais barata. A base principal são 7.665 skins de US$ 1 ou mais à venda nas cinco lojas, de 17.460 com algum anúncio.</p>
+    <p><b>Ferramentas.</b> Python (pandas para as contas, matplotlib para as figuras estáticas) e JavaScript simples para os gráficos da página. <a href="codigo/README.md">Como reproduzir</a> · código no repositório <a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a>.</p>
+    <p><b>O que estes dados não dizem.</b> Se as diferenças duram mais de um dia; por quanto as skins de fato são vendidas; as taxas das outras três lojas e da Steam; e o desgaste exato de cada unidade anunciada.</p>
   </div>
-  <figure id="f1">
-    <figcaption class="tit">Figura 1 – Diferença de preço pedido pelo mesmo item em relação à CSFloat, por loja (22/12/2026)</figcaption>
-    <div class="ctrl"><div class="seg" id="c1" role="group" aria-label="Faixa de preço"></div></div>
-    <div class="graf" id="g1"><noscript><img src="fig/fig1_efeito_loja.png" alt="Efeito de loja: Market.CSGO +9,7%, Skinport +8,7%, Waxpeer +3,1%, LIS-SKINS −0,9% em relação à CSFloat."></noscript></div>
-    <div class="rodape-fig">
-      <p>Fonte: elaboração própria com dados coletados em 22/12/2026 nas lojas CSFloat, LIS-SKINS, Waxpeer, Skinport e Market.CSGO (Skinlytics).</p>
-      <p>Nota: n = 10.244 itens (1.783 skins) de US$ 1 ou mais, anunciados em 4 ou 5 lojas; menor anúncio de cada loja, entre metade e o dobro da mediana das lojas. Hastes: IC 95% com erro padrão agrupado por skin. Preço pedido bruto.</p>
-      <p>Figura estática: <a href="fig/fig1_efeito_loja.png">PNG</a> · <a href="fig/fig1_efeito_loja.svg">SVG</a> · código: <a href="codigo/01_modelo_lojas.R.txt">modelo em R</a>, <a href="codigo/02_fig_efeito_loja.py.txt">figura em Python</a></p>
-    </div>
-  </figure>
-  <div class="texto">
-    <p>A Market.CSGO pede +9,7% (IC 95%: +9,2% a +10,2%) e a Skinport +8,7% (+8,0% a +9,4%) em relação à CSFloat. A Waxpeer fica em +3,1% e a LIS-SKINS é a única abaixo da referência, por pouco: −0,9%. O quadro muda com o preço: nas skins de US$ 1 a 5 a Skinport quase empata com a CSFloat (+2,0%), e de US$ 25 a 100 é a mais cara das cinco (+11,6%).</p>
-    <p>Uma ressalva importante: parte do "efeito de loja" é tamanho de estoque. O menor de muitos anúncios tende a ser mais baixo que o menor de poucos; no modelo, dobrar as unidades anunciadas na loja reduz o menor preço dela em 4,1%. Com o estoque igualado, a Skinport cai para +2,7% e a Waxpeer sobe para +8,9%. A leitura segura é: <em>para quem procura o menor anúncio hoje</em>, a ordem é a da figura.</p>
-    <p class="conclusao">Conclusão: a lei do preço único não vale. A mesma skin tem até 9,7% de diferença média de preço pedido conforme a loja.</p>
-  </div>
-</section>
-
-<!-- ===================== ACHADO 2 ===================== -->
-<section class="achado" id="a2">
-  <p class="rot">Achado 2</p>
-  <h2>Nenhuma loja é sempre a mais barata: a CSFloat tem o menor preço em 41% das skins, a LIS-SKINS em 30% e a Skinport em 19%</h2>
-  <figure id="f2">
-    <figcaption class="tit">Figura 2 – Parte dos itens em que cada loja tem o menor anúncio, por faixa de preço e por tipo de item (22/12/2026)</figcaption>
-    <div class="ctrl"><div class="seg" id="c2" role="group" aria-label="Recorte"></div></div>
-    <div class="leg" id="l2"></div>
-    <div class="graf" id="g2"><noscript><img src="fig/fig2_loja_mais_barata.png" alt="Barras empilhadas: parte dos itens em que cada loja tem o menor anúncio, por faixa de preço e por tipo de item."></noscript></div>
-    <div class="rodape-fig">
-      <p>Fonte: elaboração própria com dados coletados em 22/12/2026 nas cinco lojas (Skinlytics).</p>
-      <p>Nota: itens de US$ 1 ou mais com anúncio em 3 ou mais lojas (anúncios entre metade e o dobro da mediana); empates divididos entre as lojas empatadas. Números dentro das barras em %. Preço pedido bruto.</p>
-      <p>Figura estática: <a href="fig/fig2_loja_mais_barata.png">PNG</a> · <a href="fig/fig2_loja_mais_barata.svg">SVG</a> · <a href="codigo/03_loja_mais_barata.py.txt">código</a></p>
-    </div>
-  </figure>
-  <div class="texto">
-    <p>A média do Achado 1 esconde muita troca de posição. Em 11.432 skins, a CSFloat tem o menor anúncio em 41% e a LIS-SKINS em 30%: juntas, 71%. Mas a Skinport, a segunda mais cara na média, ainda é a mais barata em 19% das skins, e lidera nas de US$ 1 a 5 com 35% (IC 95%: 32% a 37%). Acima de US$ 100 a CSFloat vence em 51% (49% a 53%).</p>
-    <p>Por tipo de item a liderança também muda. Em caixas e cápsulas, vistas aqui apenas como mais uma categoria de item à venda, a Skinport empata com a CSFloat (42% e 43%, n = 328); em kits de música a LIS-SKINS vence em 45%.</p>
-    <p class="conclusao">Conclusão: olhar só a loja "mais barata na média" faz perder o menor preço em mais da metade das skins; olhar CSFloat e LIS-SKINS cobre 71%.</p>
-  </div>
-</section>
-
-<!-- ===================== ACHADO 3 ===================== -->
-<section class="achado" id="a3">
-  <p class="rot">Achado 3</p>
-  <h2>As lojas formam dois blocos de preço: CSFloat e LIS-SKINS de um lado, Skinport e Market.CSGO do outro</h2>
-  <figure id="f3">
-    <figcaption class="tit">Figura 3 – Diferença mediana de preço pedido pelo mesmo item entre pares de lojas (22/12/2026)</figcaption>
-    <div class="ctrl"><div class="seg" id="c3" role="group" aria-label="Medida"></div></div>
-    <div class="graf" id="g3"><noscript><img src="fig/fig3_matriz_pares.png" alt="Matriz de pares de lojas com a diferença mediana de preço do mesmo item."></noscript></div>
-    <div class="rodape-fig">
-      <p>Fonte: elaboração própria com dados coletados em 22/12/2026 nas cinco lojas (Skinlytics).</p>
-      <p>Nota: cada célula compara as skins de US$ 1 ou mais anunciadas nas duas lojas (de 7.874 a 10.135 itens): mediana de preço da linha ÷ preço da coluna − 1. Azul: a loja da linha é mais barata; laranja: mais cara. Preço pedido bruto.</p>
-      <p>Figura estática: <a href="fig/fig3_matriz_pares.png">PNG</a> · <a href="fig/fig3_matriz_pares.svg">SVG</a> · <a href="codigo/04_matriz_pares.py.txt">código</a></p>
-    </div>
-  </figure>
-  <div class="texto">
-    <p>Comparando as lojas duas a duas, CSFloat e LIS-SKINS ficam a 1,2% uma da outra na mediana, e a CSFloat é a mais barata das duas em 55% dos itens: quase um cara ou coroa. Contra a Market.CSGO a distância sobe para 9,2%, e a CSFloat ganha em 80% dos itens. A Waxpeer fica no meio do caminho.</p>
-    <p>Estar perto na mediana não quer dizer estar perto em cada item. Mesmo entre CSFloat e LIS-SKINS, a diferença absoluta mediana por item é de 6,7%; entre CSFloat e Skinport, 12,4%. O par mais colado item a item é Market.CSGO e Waxpeer (5,1%).</p>
-    <p class="conclusao">Conclusão: há um bloco barato (CSFloat e LIS-SKINS, a 1,2% um do outro) e um bloco caro (Skinport e Market.CSGO, 6,8% e 9,2% acima da CSFloat).</p>
-  </div>
-</section>
-
-<!-- ===================== TABELA 1 ===================== -->
-<section class="peca" id="tab1">
-  <p class="rot">Peça central</p>
-  <h2>As cinco lojas lado a lado</h2>
-  <figure>
-    <figcaption class="tit">Tabela 1 – Comparação das cinco lojas: cobertura, preço relativo, liderança de preço e taxa de venda (22/12/2026)</figcaption>
-    <div class="rolagem" tabindex="0" role="region" aria-label="Tabela 1, comparação das lojas"><table class="t"><thead><tr><th>Loja</th><th>Skins anunciadas<br><small>(% das 17.460)</small></th><th>Preço do mesmo item<br>vs. CSFloat <small>[IC 95%]</small></th><th>Tem o menor<br>preço em</th><th>Posição no ranking<br><small>(prob. em 1.000 reamostras)</small></th><th>Anúncios por item<br><small>(mediana)</small></th><th class="e">Taxa de venda conferida</th></tr></thead><tbody>
-<tr><td><span class="pt" style="background:#009E73"></span>LIS-SKINS</td><td>15.495 <small>(89%)</small></td><td>−0,9% <small>[−1,3%; −0,5%]</small></td><td>30%</td><td>1ª <small>(100%)</small></td><td>58</td><td class="e"><small>não conferida</small></td></tr>
-<tr><td><span class="pt" style="background:#0072B2"></span>CSFloat</td><td>16.468 <small>(94%)</small></td><td>referência</td><td>41%</td><td>2ª <small>(100%)</small></td><td>18</td><td class="e"><small>não conferida</small></td></tr>
-<tr><td><span class="pt" style="background:#E69F00"></span>Waxpeer</td><td>15.732 <small>(90%)</small></td><td>+3,1% <small>[+2,7%; +3,5%]</small></td><td>3%</td><td>3ª <small>(100%)</small></td><td>58</td><td class="e">6% <small>(2% com aplicativo)</small></td></tr>
-<tr><td><span class="pt" style="background:#D55E00"></span>Skinport</td><td>12.979 <small>(74%)</small></td><td>+8,7% <small>[+8,0%; +9,4%]</small></td><td>19%</td><td>4ª <small>(99,8%)</small></td><td>9</td><td class="e">8% <small>(6% acima de € 1.000)</small></td></tr>
-<tr><td><span class="pt" style="background:#CC79A7"></span>Market.CSGO</td><td>16.037 <small>(92%)</small></td><td>+9,7% <small>[+9,2%; +10,2%]</small></td><td>7%</td><td>5ª <small>(99,8%)</small></td><td>13</td><td class="e"><small>não conferida</small></td></tr></tbody></table></div>
-    <div class="rodape-fig">
-      <p>Fonte: elaboração própria com dados coletados em 22/12/2026 (Skinlytics); taxas: <a href="https://skinport.com/blog/lower-fees-for-everybody">skinport.com/blog/lower-fees-for-everybody</a> e <a href="https://waxpeer.com/faq/fees-sell">waxpeer.com/faq/fees-sell</a>, lidas em 23/12/2026.</p>
-      <p>Nota: preço relativo pelo modelo de efeito fixo de item da Figura 1 (n = 10.244 itens, erro agrupado por skin). "Tem o menor preço": parte das 11.432 skins de US$ 1 ou mais em 3 ou mais lojas. Posição: a mais frequente em 1.000 reamostras de skins (Figura 9). Anúncios por item: mediana das unidades à venda na loja, na amostra do modelo. "Não conferida": a taxa não estava em página pública legível na coleta; não usamos número de memória.</p>
-    </div>
-  </figure>
-</section>
-
-<!-- ===================== ACHADO 4 ===================== -->
-<section class="achado" id="a4">
-  <p class="rot">Achado 4 · análise nova</p>
-  <h2>Skins têm os preços mais alinhados entre lojas (24%); adesivos e grafites, os mais dispersos (89% e 175%)</h2>
-  <figure id="f4">
-    <figcaption class="tit">Figura 4 – Diferença de preço entre lojas por tipo de item: amplitude bruta e diferença típica entre duas lojas (22/12/2026)</figcaption>
-    <div class="ctrl"><div class="seg" id="c4" role="group" aria-label="Medida"></div></div>
-    <div class="leg" id="l4"></div>
-    <div class="graf" id="g4"><noscript><img src="fig/fig4_gap_por_tipo.png" alt="Diferença de preço entre lojas por tipo de item: skins 24%, caixas e cápsulas 44%, adesivos 89%."></noscript></div>
-    <div class="rodape-fig">
-      <p>Fonte: elaboração própria com dados coletados em 22/12/2026 nas cinco lojas (Skinlytics).</p>
-      <p>Nota: itens com mediana das lojas de US$ 1 ou mais, anunciados em 2 ou mais lojas; tipos com 60 itens ou mais. Amplitude bruta usa todos os anúncios, inclusive os isolados. A diferença típica usa só anúncios entre metade e o dobro da mediana e tira a média das diferenças entre todos os pares de lojas. Caixas e cápsulas entram apenas como categoria de item.</p>
-      <p>Figura estática: <a href="fig/fig4_gap_por_tipo.png">PNG</a> · <a href="fig/fig4_gap_por_tipo.svg">SVG</a> · <a href="codigo/05_gap_por_tipo.py.txt">código</a></p>
-    </div>
-  </figure>
-  <div class="texto">
-    <p>Do anúncio mais barato ao mais caro, a skin mediana tem 24% de amplitude (n = 12.138). Em caixas e cápsulas são 44% (n = 355), nos adesivos 89% (n = 5.239), nos grafites 175% e nos chaveiros de lance 302%.</p>
-    <p>Boa parte da amplitude dos itens miúdos vem de anúncios isolados e sem comprador: em 4% dos adesivos e 16% dos grafites o mais caro passa de dez vezes o mais barato (nas skins, 1,8%). Tirando esses anúncios e olhando a diferença típica entre duas lojas, a ordem se mantém, mas as distâncias caem: 10% nas skins, 19% em caixas e cápsulas, 28% nos adesivos.</p>
-    <p class="conclusao">Conclusão: quanto mais padronizado e negociado o item, mais perto do preço único; a skin mediana varia 24% entre lojas, o adesivo mediano, 89%.</p>
-  </div>
-</section>
-
-<!-- ===================== ACHADO 5 ===================== -->
-<section class="achado" id="a5">
-  <p class="rot">Achado 5 · análise nova</p>
-  <h2>A diferença entre lojas cai de 27% para 7% conforme o item fica mais caro e mais anunciado</h2>
-  <figure id="f5">
-    <figcaption class="tit">Figura 5 – Diferença típica de preço entre duas lojas conforme o preço e a liquidez do item (22/12/2026)</figcaption>
-    <div class="leg" id="l5"></div>
-    <div class="graf" id="g5"><noscript><img src="fig/fig5_gap_preco_liquidez.png" alt="Curvas ajustadas com intervalo de confiança: a diferença típica entre lojas cai com o preço e com o número de anúncios."></noscript></div>
-    <div class="rodape-fig">
-      <p>Fonte: elaboração própria com dados coletados em 22/12/2026 nas cinco lojas (Skinlytics).</p>
-      <p>Nota: n = 10.244 itens (1.783 skins) de US$ 1 ou mais em 4 ou 5 lojas. Linhas: spline cúbica natural do log do preço (4 graus de liberdade) por terço de anúncios somados nas cinco lojas; faixas: IC 95% com erro agrupado por skin; pontos: média por décimo de preço. Passe o mouse ou use as setas do teclado para ler os valores.</p>
-      <p>Figura estática: <a href="fig/fig5_gap_preco_liquidez.png">PNG</a> · <a href="fig/fig5_gap_preco_liquidez.svg">SVG</a> · <a href="codigo/06_gap_preco_liquidez.py.txt">código</a></p>
-    </div>
-  </figure>
-  <div class="texto">
-    <p>Entre duas lojas quaisquer, a diferença típica de preço de uma skin é de 10,1% (mediana). Ela não é igual para todo item: numa skin de US$ 2 com até 90 anúncios somados, a curva ajustada dá 26,7% (IC 95%: 24,3% a 29,0%); numa de US$ 500 com 258 anúncios ou mais, 6,8% (6,4% a 7,2%).</p>
-    <p>Os dois fatores pesam separadamente. Numa regressão linear, dobrar o preço reduz a diferença em 1,1 ponto percentual (IC: 1,0 a 1,2) e dobrar o número de anúncios reduz em 2,3 p.p. (2,1 a 2,4). Juntos explicam 14% da variação entre itens: a maior parte da dispersão é própria de cada item e de cada dia.</p>
-    <p class="conclusao">Conclusão: onde há muito anúncio e muito dinheiro em jogo, as lojas convergem; a diferença típica vai de 27% a 7%.</p>
-  </div>
-</section>
-
-<!-- ===================== ACHADO 6 ===================== -->
-<section class="achado" id="a6">
-  <p class="rot">Achado 6 · análise nova</p>
-  <h2>Skin anunciada em poucas lojas tem diferença maior (26% contra 14%), mas é a liquidez, e não a cobertura, que explica</h2>
-  <figure id="f6">
-    <figcaption class="tit">Figura 6 – Cobertura: em quantas lojas o item é anunciado e a diferença de preço entre elas (22/12/2026)</figcaption>
-    <p class="subfig">(a) Em quantas das cinco lojas o item aparece, por tipo de item</p>
-    <div class="leg" id="l6a"></div>
-    <div class="graf" id="g6a"><noscript><img src="fig/fig6_cobertura.png" alt="Cobertura por tipo de item e diferença de preço conforme o número de lojas."></noscript></div>
-    <p class="subfig">(b) Skins de US$ 1 ou mais: diferença média entre duas lojas conforme o número de lojas que anunciam o item</p>
-    <div class="leg" id="l6b"></div>
-    <div class="graf" id="g6b"></div>
-    <div class="rodape-fig">
-      <p>Fonte: elaboração própria com dados coletados em 22/12/2026 nas cinco lojas (Skinlytics).</p>
-      <p>Nota: (a) todos os 33.261 itens com anúncio em ao menos uma loja. (b) regressão da diferença absoluta de preço de cada par de lojas (96.329 pares item-loja-loja) sobre o número de lojas que anunciam a skin, com efeito fixo do par, para comparar sempre as mesmas duas lojas; em laranja, controlando também log do preço e log dos anúncios. Hastes: IC 95%, erro agrupado por skin; 5 lojas é a referência.</p>
-      <p>Figura estática: <a href="fig/fig6_cobertura.png">PNG</a> · <a href="fig/fig6_cobertura.svg">SVG</a> · <a href="codigo/07_cobertura.py.txt">código</a></p>
-    </div>
-  </figure>
-  <div class="texto">
-    <p>Das 17.460 skins com algum anúncio, 71% estão nas cinco lojas e 6,5% em uma só, onde não há com o que comparar. A CSFloat anuncia 94% delas; a Skinport, 74%. Comparando sempre o mesmo par de lojas, a diferença média de preço é de 26% (IC 95%: 24% a 29%) nas skins presentes em só duas lojas, 22% em três, 20% em quatro e 14% nas que estão em todas.</p>
-    <p>Esse degrau desaparece quando se comparam skins de mesmo preço e mesmo número de anúncios: 13% com duas lojas contra 14% com cinco (p = 0,74). A cobertura é um sintoma: item pouco negociado aparece em menos lojas <em>e</em> tem preços mais soltos. Um cuidado de método: sem fixar o par, a conta engana, porque os itens de duas lojas se concentram em pares de lojas com preços próximos, como Market.CSGO e Waxpeer (31% dos casos).</p>
-    <p class="conclusao">Conclusão: poucas lojas anunciando é sinal de item ilíquido, e é aí que comparar preços mais rende: 26% de diferença média contra 14%.</p>
-  </div>
-</section>
-
-<!-- ===================== ACHADO 7 ===================== -->
-<section class="achado" id="a7">
-  <p class="rot">Achado 7 · análise nova</p>
-  <h2>A Steam cobra um prêmio: 16% acima da mediana das lojas, e 27% nas skins de mais de US$ 100</h2>
-  <figure id="f7">
-    <figcaption class="tit">Figura 7 – Prêmio da Steam: menor anúncio no Mercado da Comunidade em relação às lojas de terceiros, por faixa de preço e raridade</figcaption>
-    <div class="ctrl"><div class="seg" id="c7a" role="group" aria-label="Recorte"></div><div class="seg" id="c7b" role="group" aria-label="Base de comparação"></div></div>
-    <div class="leg" id="l7"></div>
-    <div class="graf" id="g7"><noscript><img src="fig/fig7_premio_steam.png" alt="Prêmio da Steam sobre a mediana das lojas por faixa de preço e por raridade."></noscript></div>
-    <div class="rodape-fig">
-      <p>Fonte: elaboração própria com dados das cinco lojas (22/12/2026) e da lista de preços do Mercado da Comunidade Steam (leituras de 04 a 07/12/2026) (Skinlytics).</p>
-      <p>Nota: n = 10.592 skins de US$ 1 ou mais em 3 ou mais lojas. <b>A leitura da Steam é 15 a 18 dias anterior à das lojas.</b> Leituras fora de um terço a três vezes a mediana das lojas foram descartadas (140). IC 95% por bootstrap de skins. Na aba de raridade, as cores dos pontos são as do jogo.</p>
-      <p>Figura estática: <a href="fig/fig7_premio_steam.png">PNG</a> · <a href="fig/fig7_premio_steam.svg">SVG</a> · <a href="codigo/08_premio_steam.py.txt">código</a></p>
-    </div>
-  </figure>
-  <div class="texto">
-    <p>O menor anúncio na Steam fica 16% acima da mediana das cinco lojas (IC 95%: 15,4% a 16,8%) e 27% acima da loja mais barata; ela está acima da mediana das lojas em 79% das skins. Como as datas não coincidem, conferimos com 85 itens consultados direto na Steam em 22/12: prêmio de 20% (17% a 22%) sobre a mediana das lojas, e a Steam acima de <em>todas</em> as cinco lojas em 88% deles.</p>
-    <p>O prêmio é menor no miolo do mercado (6% de US$ 5 a 25) e maior nas pontas: 27% acima de US$ 100 e 24% em facas e luvas. Uma razão plausível, que estes dados não testam: o dinheiro de uma venda na Steam vira saldo da Carteira Steam, que pelo Acordo de Assinatura da plataforma não tem valor fora dela e não pode ser trocado por dinheiro (<a href="https://store.steampowered.com/subscriber_agreement/">Acordo de Assinatura do Steam, seção 3.C</a>, consultado em 23/12/2026). Um dólar preso vale menos que um dólar sacável.</p>
-    <p class="conclusao">Conclusão: comprar na Steam custa em torno de 16% a 20% a mais que na loja típica; o preço da Steam não é o preço de mercado em dinheiro.</p>
-  </div>
-</section>
-
-<!-- ===================== ACHADO 8 ===================== -->
-<section class="achado" id="a8">
-  <p class="rot">Achado 8 · análise nova</p>
-  <h2>Descontada a taxa de venda, os 2,0% a mais que a Skinport pede em relação à Waxpeer viram −0,2%</h2>
-  <figure id="f8">
-    <figcaption class="tit">Figura 8 – Skinport em relação à Waxpeer: preço pedido e valor líquido da taxa de venda, por faixa de preço (22/12/2026)</figcaption>
-    <div class="leg" id="l8"></div>
-    <div class="graf" id="g8"><noscript><img src="fig/fig8_liquido_de_taxa.png" alt="Skinport em relação à Waxpeer: diferença bruta +2,0%, líquida −0,2% com Waxpeer a 6% e −4,2% com Waxpeer a 2%."></noscript></div>
-    <div class="rodape-fig">
-      <p>Fonte: elaboração própria com dados da Skinport e da Waxpeer (22/12/2026) e taxas publicadas pelas lojas (<a href="https://skinport.com/blog/lower-fees-for-everybody">Skinport</a>; <a href="https://waxpeer.com/faq/fees-sell">Waxpeer</a>; lidas em 23/12/2026).</p>
-      <p>Nota: n = 8.018 skins de US$ 1 ou mais anunciadas nas duas lojas. Líquido = menor anúncio × (1 − taxa de venda): Skinport 8% (6% acima de 1.000 euros, cerca de US$ 1.069; 129 itens); Waxpeer 6%, ou 2% com o aplicativo da loja. Supõe venda ao menor preço anunciado; não inclui depósito, saque nem câmbio. Hastes: IC 95% da mediana por bootstrap de skins.</p>
-      <p>Figura estática: <a href="fig/fig8_liquido_de_taxa.png">PNG</a> · <a href="fig/fig8_liquido_de_taxa.svg">SVG</a> · <a href="codigo/09_liquido_de_taxa.py.txt">código</a></p>
-    </div>
-  </figure>
-  <div class="texto">
-    <p>Só duas lojas tinham a taxa de venda em página pública que conseguimos ler e conferir: Skinport (8%) e Waxpeer (6%, ou 2% para quem conecta o aplicativo). Por isso a conta líquida fica restrita a esse par; todo o resto da nota é bruto. Na mediana, a Skinport pede +2,0% (+1,3% a +2,6%) a mais pelo mesmo item. Para quem vende ao menor preço anunciado, o líquido é praticamente igual: −0,2% (−0,8% a +0,4%), e a Skinport rende mais em 50% dos itens.</p>
-    <p>Com a Waxpeer a 2%, a Skinport passa a render 4,2% a menos. E a faixa de preço importa: nas skins de US$ 1 a 5 a Skinport já anuncia mais barato (−4,7%) e o vendedor recebe 6,7% a menos; de US$ 25 a 100 ela pede +6,5% e ainda sobra +4,3% no líquido. Falta nesta conta a velocidade de venda: receber mais não adianta se o item não sai.</p>
-    <p class="conclusao">Conclusão: uma diferença de 2 pontos na taxa basta para apagar a diferença de preço entre Skinport e Waxpeer (+2,0% bruto, −0,2% líquido).</p>
-  </div>
-</section>
-
-<!-- ===================== TABELA 2 ===================== -->
-<section class="peca" id="tab2">
-  <p class="rot">Onde a diferença pesa em dólares</p>
-  <h2>Os 20 itens líquidos com a maior diferença absoluta entre lojas</h2>
-  <div class="texto">
-    <p>Em percentual, a diferença é maior nos itens baratos; em dólares, está nos caros. Entre 3.591 skins líquidas (nas cinco lojas, 30 ou mais vendas na Skinport em 90 dias, 50 ou mais anúncios), a diferença mediana entre o maior e o menor anúncio é de 19%, ou US$ 1,15. Nas 20 primeiras vai de US$ 116 a US$ 358.</p>
-  </div>
-  <figure>
-    <figcaption class="tit">Tabela 2 – Skins líquidas com a maior diferença em dólares entre o menor e o maior anúncio das cinco lojas (22/12/2026)</figcaption>
-    <div class="rolagem" tabindex="0" role="region" aria-label="Tabela 2, vinte itens com maior diferença"><table class="t"><thead><tr><th>#</th><th class="e">Item</th><th>Menor anúncio<br><small>(loja)</small></th><th>Maior anúncio<br><small>(loja)</small></th><th>Diferença<br><small>(em %)</small></th><th>Anúncios<br><small>(5 lojas)</small></th><th>Vendas 90 dias<br><small>(Skinport)</small></th></tr></thead><tbody>
-<tr><td>1</td><td class="e">★ Butterfly Knife | Blue Steel (Minimal Wear)</td><td>US$ 670,00<br><small>CSFloat</small></td><td>US$ 1.027,54<br><small>Market.CSGO</small></td><td><b>US$ 357,54</b><br><small>53%</small></td><td>194</td><td>38</td></tr>
-<tr><td>2</td><td class="e">★ Karambit | Fade (Factory New)</td><td>US$ 1.445,52<br><small>CSFloat</small></td><td>US$ 1.744,36<br><small>Market.CSGO</small></td><td><b>US$ 298,84</b><br><small>21%</small></td><td>384</td><td>66</td></tr>
-<tr><td>3</td><td class="e">★ Butterfly Knife | Fade (Factory New)</td><td>US$ 1.816,96<br><small>Skinport</small></td><td>US$ 2.070,01<br><small>Market.CSGO</small></td><td><b>US$ 253,05</b><br><small>14%</small></td><td>533</td><td>122</td></tr>
-<tr><td>4</td><td class="e">★ M9 Bayonet | Boreal Forest (Field-Tested)</td><td>US$ 220,99<br><small>CSFloat</small></td><td>US$ 417,29<br><small>Skinport</small></td><td><b>US$ 196,30</b><br><small>89%</small></td><td>165</td><td>35</td></tr>
-<tr><td>5</td><td class="e">★ Butterfly Knife | Marble Fade (Factory New)</td><td>US$ 1.100,54<br><small>Skinport</small></td><td>US$ 1.287,37<br><small>Market.CSGO</small></td><td><b>US$ 186,83</b><br><small>17%</small></td><td>432</td><td>173</td></tr>
-<tr><td>6</td><td class="e">★ Sport Gloves | Omega (Minimal Wear)</td><td>US$ 355,00<br><small>CSFloat</small></td><td>US$ 534,66<br><small>Skinport</small></td><td><b>US$ 179,66</b><br><small>51%</small></td><td>383</td><td>86</td></tr>
-<tr><td>7</td><td class="e">★ Specialist Gloves | Pillow Punchers (Minimal Wear)</td><td>US$ 1.124,34<br><small>Skinport</small></td><td>US$ 1.301,13<br><small>Market.CSGO</small></td><td><b>US$ 176,79</b><br><small>16%</small></td><td>186</td><td>30</td></tr>
-<tr><td>8</td><td class="e">AK-47 | Fire Serpent (Minimal Wear)</td><td>US$ 882,89<br><small>CSFloat</small></td><td>US$ 1.057,39<br><small>Skinport</small></td><td><b>US$ 174,50</b><br><small>20%</small></td><td>426</td><td>61</td></tr>
-<tr><td>9</td><td class="e">★ Butterfly Knife | Slaughter (Factory New)</td><td>US$ 1.150,00<br><small>CSFloat</small></td><td>US$ 1.317,00<br><small>Market.CSGO</small></td><td><b>US$ 167,00</b><br><small>15%</small></td><td>293</td><td>86</td></tr>
-<tr><td>10</td><td class="e">AK-47 | AUTOEXEC (Field-Tested)</td><td>US$ 322,37<br><small>CSFloat</small></td><td>US$ 486,32<br><small>Skinport</small></td><td><b>US$ 163,95</b><br><small>51%</small></td><td>149</td><td>51</td></tr>
-<tr><td>11</td><td class="e">AWP | Desert Hydra (Factory New)</td><td>US$ 1.340,00<br><small>CSFloat</small></td><td>US$ 1.499,51<br><small>Market.CSGO</small></td><td><b>US$ 159,51</b><br><small>12%</small></td><td>279</td><td>35</td></tr>
-<tr><td>12</td><td class="e">M4A4 | Falak (Factory New)</td><td>US$ 436,55<br><small>CSFloat</small></td><td>US$ 589,47<br><small>Market.CSGO</small></td><td><b>US$ 152,92</b><br><small>35%</small></td><td>168</td><td>59</td></tr>
-<tr><td>13</td><td class="e">★ Specialist Gloves | Big Swell (Minimal Wear)</td><td>US$ 317,49<br><small>CSFloat</small></td><td>US$ 456,42<br><small>Skinport</small></td><td><b>US$ 138,93</b><br><small>44%</small></td><td>193</td><td>31</td></tr>
-<tr><td>14</td><td class="e">★ Sport Gloves | Vice (Minimal Wear)</td><td>US$ 1.041,92<br><small>CSFloat</small></td><td>US$ 1.177,25<br><small>Market.CSGO</small></td><td><b>US$ 135,33</b><br><small>13%</small></td><td>692</td><td>72</td></tr>
-<tr><td>15</td><td class="e">★ Karambit | Slaughter (Minimal Wear)</td><td>US$ 739,21<br><small>LIS-SKINS</small></td><td>US$ 869,02<br><small>Market.CSGO</small></td><td><b>US$ 129,81</b><br><small>18%</small></td><td>233</td><td>40</td></tr>
-<tr><td>16</td><td class="e">Glock-18 | Ghost Protocol (Field-Tested)</td><td>US$ 209,99<br><small>CSFloat</small></td><td>US$ 337,30<br><small>Skinport</small></td><td><b>US$ 127,31</b><br><small>61%</small></td><td>165</td><td>74</td></tr>
-<tr><td>17</td><td class="e">★ Butterfly Knife | Slaughter (Minimal Wear)</td><td>US$ 981,71<br><small>CSFloat</small></td><td>US$ 1.108,95<br><small>Market.CSGO</small></td><td><b>US$ 127,24</b><br><small>13%</small></td><td>321</td><td>74</td></tr>
-<tr><td>18</td><td class="e">★ Specialist Gloves | Cloud Chaser (Well-Worn)</td><td>US$ 350,36<br><small>CSFloat</small></td><td>US$ 469,54<br><small>Market.CSGO</small></td><td><b>US$ 119,18</b><br><small>34%</small></td><td>81</td><td>43</td></tr>
-<tr><td>19</td><td class="e">★ Butterfly Knife | Autotronic (Minimal Wear)</td><td>US$ 805,14<br><small>LIS-SKINS</small></td><td>US$ 923,45<br><small>Skinport</small></td><td><b>US$ 118,31</b><br><small>15%</small></td><td>288</td><td>50</td></tr>
-<tr><td>20</td><td class="e">★ Butterfly Knife</td><td>US$ 1.004,42<br><small>CSFloat</small></td><td>US$ 1.120,86<br><small>Market.CSGO</small></td><td><b>US$ 116,44</b><br><small>12%</small></td><td>357</td><td>58</td></tr></tbody></table></div>
-    <div class="rodape-fig">
-      <p>Fonte: elaboração própria com dados coletados em 22/12/2026 nas cinco lojas (Skinlytics).</p>
-      <p>Nota: menor anúncio de cada loja, entre metade e o dobro da mediana. <b>Isto não é uma lista de oportunidades.</b> O nome do item não fixa float, padrão nem adesivos: em facas, luvas e acabamentos como Fade ou Blue Steel (15 dos 20 são facas ou luvas), unidades diferentes valem preços diferentes, e o anúncio mais barato pode ser simplesmente a pior unidade. Os valores são brutos (taxas de venda, depósito e saque não entram), as lojas têm limites e prazos de saque e de troca, e os preços são de um único dia. <a href="codigo/11_tabelas.py.txt">Código</a>.</p>
-    </div>
-  </figure>
-  <div class="texto">
-    <p>O padrão da tabela repete o dos achados: o menor anúncio está na CSFloat em 15 dos 20 casos e o maior na Market.CSGO em 13 e na Skinport em 7.</p>
-  </div>
-</section>
-
-<!-- ===================== NA PRÁTICA ===================== -->
-<section class="peca" id="pratica">
-  <p class="rot">Na prática</p>
-  <h2>O que os números sugerem, com as ressalvas de um dia de dados</h2>
-  <div class="pratica">
-    <div>
-      <h3>Para quem compra</h3>
-      <ul>
-        <li><b>Compare pelo menos duas lojas.</b> CSFloat e LIS-SKINS, juntas, têm o menor anúncio em 71% das skins; nenhuma sozinha passa de 41%.</li>
-        <li><b>Em skin barata, inclua a Skinport.</b> De US$ 1 a 5 ela tem o menor preço em 35% dos casos, mais que a CSFloat (32%).</li>
-        <li><b>Pesquise mais quando o item é pouco anunciado.</b> A diferença típica entre lojas é de 27% nas skins baratas e ilíquidas e de 7% nas caras e líquidas.</li>
-        <li><b>Preço da Steam não é referência de compra em dinheiro.</b> Fica 16% a 20% acima da loja típica.</li>
-        <li><b>Confira a unidade, não só o nome.</b> Float, padrão e adesivos mudam o preço e não aparecem nesta comparação.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Para quem vende</h3>
-      <ul>
-        <li><b>Olhe o líquido, não o anúncio.</b> A Skinport pede +2,0% a mais que a Waxpeer; depois das taxas (8% e 6%), o vendedor recebe o mesmo (−0,2%).</li>
-        <li><b>A taxa reduzida muda a conta.</b> Com a Waxpeer a 2%, a mesma venda rende 4,2% a mais que na Skinport.</li>
-        <li><b>Loja "cara" pode ser só loja com pouco estoque.</b> Dobrar as unidades anunciadas baixa o menor preço em 4,1%; anunciar onde há poucos concorrentes permite pedir mais, mas pode demorar a vender.</li>
-        <li><b>Vender na Steam rende um número maior que não sai da Steam.</b> O saldo não é sacável.</li>
-        <li><b>O que não medimos:</b> taxas das outras três lojas, prazo e limite de saque, e quanto tempo o item leva para vender.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== MÉTODO ===================== -->
-<section class="peca metodo" id="metodo">
-  <p class="rot">Dados e método</p>
-  <h2>Como a nota foi feita</h2>
-  <div class="texto">
-    <p><b>Dados.</b> Menor anúncio e número de unidades à venda por item em cinco lojas (CSFloat, LIS-SKINS, Waxpeer, Skinport, Market.CSGO), coletados pelo Skinlytics em <b>22/12/2026</b>: 33.261 itens de todos os tipos. Vendas concluídas da Skinport em 90 dias (para medir liquidez). Preços da Steam: lista do Mercado da Comunidade lida de 04 a 07/12/2026 e 85 consultas diretas em 22/12/2026. Taxas de venda lidas nas páginas das lojas em 23/12/2026. Câmbio euro-dólar do Federal Reserve (18/12/2026) para o limite de 1.000 euros da Skinport.</p>
-    <p><b>Amostra principal.</b> 10.244 itens de 1.783 skins: preço mediano de US$ 1 ou mais, anúncio em 4 ou 5 lojas, descartados os anúncios abaixo da metade ou acima do dobro da mediana das lojas (anúncios isolados, sem relação com o mercado). São 48.641 observações item-loja.</p>
-    <p><b>Modelo.</b> Efeito fixo de item, estimado em R 4.5.3 com o pacote fixest 0.14.2:</p>
-    <p class="eq">ln(preço<sub>il</sub>) = α<sub>i</sub> + δ<sub>l</sub> + ε<sub>il</sub> &nbsp;&nbsp; (i = item, l = loja; referência: CSFloat; erro padrão agrupado por skin)</p>
-    <p>δ<sub>l</sub> é a diferença média de preço pedido pelo mesmo item. Não é o custo final de quem compra nem a receita de quem vende. Robustez: só itens nas cinco lojas, Market.CSGO +10,5% e Skinport +9,6%; sem descartar anúncios isolados, Skinport +14,3%. Em 3.077 adesivos de US$ 1 ou mais a ordem muda: Market.CSGO +31,5% e Waxpeer +19,7% em relação à CSFloat.</p>
-    <p><b>Medidas de diferença.</b> Amplitude bruta: anúncio mais caro ÷ mais barato − 1. Diferença típica entre duas lojas: média de |ln p<sub>a</sub> − ln p<sub>b</sub>| entre os pares de lojas do item, convertida em percentual; não cresce mecanicamente com o número de lojas. Intervalos de 95% por erro agrupado por skin ou por bootstrap de skins (as versões e os desgastes de uma skin não são independentes).</p>
-  </div>
-
-  <h3>Teste de estabilidade · análise nova: a ordem das lojas depende dos itens sorteados?</h3>
-  <figure id="f9">
-    <figcaption class="tit">Figura 9 – Estabilidade da ordem das lojas: probabilidade de cada posição em 1.000 reamostras de skins (1ª = mais barata)</figcaption>
-    <div class="ctrl"><div class="seg" id="c9" role="group" aria-label="Faixa de preço"></div></div>
-    <div class="graf" id="g9"><noscript><img src="fig/fig9_bootstrap_ranking.png" alt="Probabilidade de cada loja ocupar cada posição do ranking de preço em reamostras de skins."></noscript></div>
-    <div class="rodape-fig">
-      <p>Fonte: elaboração própria com dados coletados em 22/12/2026 nas cinco lojas (Skinlytics).</p>
-      <p>Nota: em cada reamostra sorteiam-se 1.783 skins com reposição (com todos os seus itens e lojas) e reestima-se o modelo da Figura 1; por faixa, 500 reamostras. Células em branco: menos de 0,05%. A estabilidade é entre amostras de itens do mesmo dia; não diz nada sobre outros dias.</p>
-      <p>Figura estática: <a href="fig/fig9_bootstrap_ranking.png">PNG</a> · <a href="fig/fig9_bootstrap_ranking.svg">SVG</a> · <a href="codigo/10_bootstrap_ranking.py.txt">código</a></p>
-    </div>
-  </figure>
-  <div class="texto">
-    <p>A ordem LIS-SKINS, CSFloat, Waxpeer, Skinport, Market.CSGO (da mais barata à mais cara) aparece em 99,8% das 1.000 reamostras. Dentro das faixas ela é menos firme: de US$ 1 a 5, Skinport e Waxpeer trocam a terceira posição (a ordem mais comum aparece em 56% das reamostras), e de US$ 5 a 25 a LIS-SKINS é a mais barata em 55% delas. Com poucos itens a ordem completa também não se sustenta: comparando só 25 itens ela se repete em 17% das vezes; com 100, em 42%; com 1.600, em 90%. Já as duas lojas mais baratas são as mesmas em 96% das amostras de 100 itens.</p>
-    <p class="conclusao">Conclusão: com 10 mil itens a ordem das lojas é estável (99,8%); com uma cesta pequena, só a separação entre o bloco barato e o bloco caro é confiável.</p>
-  </div>
-</section>
-
-<!-- ===================== LIMITAÇÕES ===================== -->
-<section class="peca" id="limites">
-  <p class="rot">Limitações</p>
-  <h2>O que esta nota não permite afirmar</h2>
-  <ul class="lim">
-    <li><b>Um dia só.</b> Tudo vem da coleta de 22/12/2026. Não sabemos se a loja mais barata hoje é a mais barata amanhã, nem quanto tempo uma diferença dura.</li>
-    <li><b>Preço pedido, não preço de venda.</b> O menor anúncio pode ficar parado; só para a Skinport há vendas concluídas.</li>
-    <li><b>Valores brutos.</b> Só Skinport e Waxpeer tinham taxa de venda conferida em fonte pública; as demais lojas e a Steam ficaram sem taxa. Depósito, saque, câmbio e limites de retirada não entram em nenhuma conta.</li>
-    <li><b>Mesmo nome não é mesma unidade.</b> Float, padrão e adesivos aplicados variam entre unidades do mesmo item e não são observados aqui.</li>
-    <li><b>Efeito de estoque.</b> O menor preço de uma loja cai mecanicamente quando ela tem mais unidades; parte do "efeito de loja" é isso.</li>
-    <li><b>Steam com data diferente.</b> A lista da Steam é 15 a 18 dias anterior; a conferência no mesmo dia tem só 85 itens, todos muito negociados.</li>
-    <li><b>Nada aqui é causal.</b> São diferenças médias condicionais; a ligação entre saldo não sacável e prêmio da Steam é uma hipótese, não um resultado.</li>
-  </ul>
 </section>
 
 </main>
 
 <footer>
   <div class="miolo">
-    <p><b>Gleidison Jr</b> · analista e cientista de dados · projeto Skinlytics · código e dados derivados: <a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
-    <p>Análises em R (fixest) e Python (pandas, statsmodels, matplotlib). Scripts desta nota: <a href="codigo/README.md">como reproduzir</a>. Fonte tipográfica: IBM Plex Sans (licença OFL). Counter-Strike e Steam são marcas da Valve; esta nota não tem vínculo com a Valve nem com as lojas citadas.</p>
+    <p><b>Gleidison Jr</b> · analista e cientista de dados · projeto Skinlytics · <a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
+    <p>Fonte tipográfica: IBM Plex Sans (licença OFL). Imagens das skins: Steam. Counter-Strike e Steam são marcas da Valve; esta nota não tem vínculo com a Valve nem com as lojas citadas.</p>
   </div>
 </footer>
 

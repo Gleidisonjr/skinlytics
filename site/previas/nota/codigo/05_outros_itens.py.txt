@@ -1,0 +1,14 @@
+"""05 · Figura 6: e em adesivos e outros itens? Mesma conta (mais caro ÷ mais barato − 1), mediana por tipo de item."""
+from estilo import *
+it = itens(); d = it[(it.tipico >= 1) & (it.n_lojas >= 3)]
+ROT = {'Skin': 'Skins (armas, facas e luvas)', 'Adesivo': 'Adesivos', 'Caixa': 'Caixas e cápsulas', 'Grafite': 'Grafites', 'Chaveiro de lance': 'Chaveiros de lance', 'Kit de música': 'Kits de música',
+       'Agente': 'Agentes', 'Emblema': 'Emblemas', 'Colecionável': 'Colecionáveis'}
+t = d.groupby('tipo').agg(dif=('diferenca', 'median'), p25=('diferenca', lambda s: s.quantile(.25)), p75=('diferenca', lambda s: s.quantile(.75)), n=('nome', 'size'), anuncios=('anuncios', 'median'))
+t = t[t.index.isin(ROT) & (t.n >= 60)].sort_values('dif', ascending=False)
+res = {'tipos': [{'tipo': ROT[k], 'chave': k, 'dif': r.dif, 'p25': r.p25, 'p75': r.p75, 'n': int(r.n), 'anuncios': float(r.anuncios)} for k, r in t.iterrows()], 'n': int(t.n.sum())}
+grava('05_outros_itens', res); print(t.round(3))
+fig, ax = figura(6, 'Diferença mediana entre a loja mais cara e a mais barata, por tipo de item (22/12/2026)', 8.4, 4.6)
+rot = [f"{ROT[k]}  ({num(n)})" for k, n in zip(t.index, t.n)]
+barras_h(ax, rot, t.dif.tolist(), list(t.index).index('Skin'), lambda v: pct(v, 0)); ax.xaxis.set_major_formatter(lambda v, _: f'{v * 100:.0f}%'); ax.set_xlabel('Diferença mediana entre lojas')
+fig.subplots_adjust(left=.33)
+salva(fig, 'fig6_outros_itens', nota='itens de US$ 1 ou mais à venda em 3 ou mais lojas (entre parênteses, quantos itens); tipos com menos de 60 itens ficaram de fora. Caixas e cápsulas entram só como mais um tipo de item à venda. Preço pedido, sem taxas; um único dia.')

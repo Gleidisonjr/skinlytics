@@ -1,0 +1,26 @@
+"""01 · Figura 1 e Tabela 2: uma skin conhecida e seus cinco preços no dia; depois, 20 skins conhecidas e onde estavam mais baratas."""
+import re
+from estilo import *
+from conhecidas import CONHECIDAS, DESGASTE_PT
+p = painel(); it = itens().set_index('nome')
+precos = p.pivot(index='nome', columns='loja', values='preco')
+cat = {c['name']: c['image'] for c in json.load(open('/home/claude/versoes/catalogo.json'))}       # miniaturas (CDN da Steam)
+linhas = []
+for nome in CONHECIDAS:
+    pr = precos.loc[nome, LOJAS]; d = it.loc[nome]
+    skin, desgaste = re.match(r'(.*) \((.*)\)$', nome).groups()
+    linhas.append({'nome': nome, 'skin': skin, 'desgaste': DESGASTE_PT[desgaste], 'imagem': cat.get(skin), 'precos': {l: float(pr[l]) for l in LOJAS},
+                   'loja_menor': pr.idxmin(), 'menor': float(pr.min()), 'loja_maior': pr.idxmax(), 'maior': float(pr.max()), 'diferenca_usd': float(pr.max() - pr.min()), 'diferenca': float(pr.max() / pr.min() - 1),
+                   'steam': None if pd.isna(d.steam) else float(d.steam), 'steam_dia': None if pd.isna(d.steam) else str(d.steam_dia), 'steam_22dez': None if pd.isna(d.steam_22dez) else float(d.steam_22dez)})
+r = linhas[0]                                                                                      # AK-47 | Redline
+res = {'skins': linhas, 'onde_menor': pd.Series([x['loja_menor'] for x in linhas]).value_counts().to_dict(), 'onde_maior': pd.Series([x['loja_maior'] for x in linhas]).value_counts().to_dict(),
+       'economia_total_usd': float(sum(x['diferenca_usd'] for x in linhas)), 'diferenca_mediana': float(np.median([x['diferenca'] for x in linhas]))}
+grava('01_exemplo_conhecidas', res); print(r); print(res['onde_menor'], res['onde_maior'])
+
+# Figura 1: os cinco preços da AK-47 | Redline (Testada em Campo) e o da Steam no mesmo dia
+ordem = sorted(LOJAS, key=lambda l: r['precos'][l]); rot = [NOME[l] for l in ordem] + ['Steam']; val = [r['precos'][l] for l in ordem] + [r['steam_22dez']]
+fig, ax = figura(1, 'Menor anúncio da AK-47 | Redline (Testada em Campo) em cada loja e na Steam, em 22/12/2026', 8.4, 4.3)
+barras_h(ax, rot, val, 0, lambda v: usd(v)); ax.set_xlabel('Menor preço anunciado (US$)'); ax.xaxis.set_major_formatter(lambda v, _: f'{v:.0f}')
+ax.patches[-1].set_color(TINTA)                                                                    # a Steam não é uma das cinco lojas: barra escura
+ax.set_title(f"Da loja mais barata à mais cara: {usd(r['diferenca_usd'])} de diferença ({pct(r['diferenca'], 0)}). Na Steam, {usd(r['steam_22dez'] - r['menor'])} a mais.", loc='left', fontsize=10, color=SEC, pad=10)
+salva(fig, 'fig1_exemplo_redline', sub=True, nota='menor preço pedido em cada loja, sem taxas; cada unidade tem seu próprio estado de conservação (float), então os anúncios não são da mesma unidade. Um único dia.')

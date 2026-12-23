@@ -1,0 +1,37 @@
+"""03 · Figuras 3 e 4: qual loja costuma ter o menor preço e se existe uma loja sempre mais barata.
+Conta simples: para cada skin, preço da loja ÷ menor preço entre as cinco − 1. Depois, a mediana por loja e em quantas skins cada loja é a mais barata."""
+from estilo import *
+p = painel(); p = p[p.base]; b = base()
+g = p.groupby('loja').acima_do_menor
+tab = pd.DataFrame({'mediana': g.median(), 'p25': g.quantile(.25), 'p75': g.quantile(.75), 'ate_2': g.apply(lambda s: (s <= .02).mean())})
+# em quantas skins cada loja tem o menor preço (empate: divide a skin entre as empatadas)
+m = p[p.preco == p.menor]; m = m.assign(peso=1 / m.groupby('nome').loja.transform('size'))
+def partes(d): return (d.groupby('loja').peso.sum() / d.nome.nunique()).reindex(LOJAS).fillna(0)
+tab['mais_barata'] = partes(m)
+tab['skins_anunciadas'] = painel().query("tipo_item == 'Skin'").groupby('loja').size(); tab['anuncios_por_skin'] = p.groupby('loja').a_venda.median()
+por_faixa = [{'faixa': f, 'n': int((b.faixa == f).sum()), **partes(m[m.faixa == f]).to_dict()} for f in FAIXAS]
+acima_faixa = p.groupby(['faixa', 'loja']).acima_do_menor.median().unstack().loc[FAIXAS]
+# olhando só algumas lojas, em quantas skins eu acho o menor preço?
+menor_em = m.groupby('nome').loja.apply(set)
+combos = {'Só a CSFloat': {'csfloat'}, 'CSFloat e LIS-SKINS': {'csfloat', 'lis_skins'}, 'CSFloat, LIS-SKINS e Skinport': {'csfloat', 'lis_skins', 'skinport'}}
+acha = {k: float(menor_em.apply(lambda s: bool(s & v)).mean()) for k, v in combos.items()}
+ordem = tab.sort_values('mediana').index.tolist()
+res = {'n': len(b), 'ordem': ordem, 'lojas': {l: {k: float(v) for k, v in tab.loc[l].items()} for l in LOJAS}, 'por_faixa': por_faixa, 'acima_por_faixa': {f: acima_faixa.loc[f].to_dict() for f in FAIXAS}, 'olhando': acha,
+       'skins_total': int((itens().tipo == 'Skin').sum())}
+grava('03_lojas', res); print(tab.round(3)); print(pd.DataFrame(por_faixa).round(2)); print(acha)
+
+fig, ax = figura(3, 'Quanto cada loja costuma ficar acima do menor preço da skin (mediana, 22/12/2026)', 8.4, 4.0)
+barras_h(ax, [NOME[l] for l in ordem], [tab.loc[l, 'mediana'] for l in ordem], 0, lambda v: pct(v, 1)); ax.xaxis.set_major_formatter(lambda v, _: f'{v * 100:.0f}%')
+ax.set_xlabel('Preço da loja acima do menor preço entre as cinco (mediana das skins)')
+salva(fig, 'fig3_lojas_acima_do_menor', nota=f'{num(len(b))} skins de US$ 1 ou mais à venda nas cinco lojas. Para cada skin: preço da loja ÷ menor preço entre as cinco − 1; a barra é a mediana dessas contas. Preço pedido, sem taxas; um único dia.')
+
+fig, axs = figura(4, 'Em quantas skins cada loja tem o menor preço, no total e por faixa de preço (22/12/2026)', 9.6, 5.4, ncols=3, nrows=2, sharex=True, gridspec_kw={'wspace': .75, 'hspace': .55})
+ordb = tab.sort_values('mais_barata', ascending=False).index.tolist()
+blocos = [('Todas as skins', len(b), tab.mais_barata)] + [(x['faixa'], x['n'], pd.Series({l: x[l] for l in LOJAS})) for x in por_faixa]
+for ax, (tit, n, s) in zip(axs.flat, blocos):
+    v = [s[l] for l in ordb]; top = int(np.argmax(v)); y = np.arange(5)[::-1]
+    ax.barh(y, v, color=[DESTAQUE if i == top else CINZA for i in range(5)], height=.66)
+    for i, (yi, x) in enumerate(zip(y, v)): ax.text(x + .012, yi, pct(x, 0), va='center', fontsize=9.5, fontweight=700 if i == top else 400)
+    ax.set_yticks(y, [NOME[l] for l in ordb], fontsize=9); ax.set_xlim(0, .68); ax.set_xticks([0, .25, .5], ['0%', '25%', '50%']); ax.grid(axis='y', visible=False)
+    ax.set_title(f'{tit} ({num(n)})', loc='left', fontsize=10, color=TINTA, pad=6)
+salva(fig, 'fig4_loja_mais_barata', sub=True, nota='parte das skins em que a loja tem o menor anúncio entre as cinco (empates divididos); em azul, a loja que mais vence em cada faixa. Entre parênteses, o número de skins. Preço pedido, sem taxas; um único dia.')

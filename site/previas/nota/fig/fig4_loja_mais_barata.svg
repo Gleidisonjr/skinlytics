@@ -1,0 +1,873 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="691.2pt" height="388.8pt" viewBox="0 0 691.2 388.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-23T12:05:58.573567</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 388.8 
+L 691.2 388.8 
+L 691.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 86.4 151.694118 
+L 205.44 151.694118 
+L 205.44 61.2 
+L 86.4 61.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 86.4 151.694118 
+L 86.4 61.2 
+" clip-path="url(#p0260d3018f)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_2"/>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 130.164706 151.694118 
+L 130.164706 61.2 
+" clip-path="url(#p0260d3018f)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_4"/>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 173.929412 151.694118 
+L 173.929412 61.2 
+" clip-path="url(#p0260d3018f)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_6"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7"/>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="82.9" y="75.751671" transform="rotate(-0 82.9 75.751671)">CSFloat</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8"/>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="82.9" y="93.405615" transform="rotate(-0 82.9 93.405615)">LIS-SKINS</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9"/>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="82.9" y="111.059559" transform="rotate(-0 82.9 111.059559)">Skinport</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10"/>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="82.9" y="128.713503" transform="rotate(-0 82.9 128.713503)">Waxpeer</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11"/>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="82.9" y="146.367447" transform="rotate(-0 82.9 146.367447)">Market.CSGO</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 86.4 76.964972 
+L 162.068501 76.964972 
+L 162.068501 65.313369 
+L 86.4 65.313369 
+z
+" clip-path="url(#p0260d3018f)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 86.4 94.618916 
+L 135.872484 94.618916 
+L 135.872484 82.967313 
+L 86.4 82.967313 
+z
+" clip-path="url(#p0260d3018f)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 86.4 112.27286 
+L 131.29332 112.27286 
+L 131.29332 100.621257 
+L 86.4 100.621257 
+z
+" clip-path="url(#p0260d3018f)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 86.4 129.926805 
+L 89.528905 129.926805 
+L 89.528905 118.275201 
+L 86.4 118.275201 
+z
+" clip-path="url(#p0260d3018f)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 86.4 147.580749 
+L 88.295614 147.580749 
+L 88.295614 135.929146 
+L 86.4 135.929146 
+z
+" clip-path="url(#p0260d3018f)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 86.4 151.694118 
+L 205.44 151.694118 
+" style="fill: none; stroke: #c9cdd2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="164.169207" y="74.701671" transform="rotate(-0 164.169207 74.701671)">43%</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="137.97319" y="92.355615" transform="rotate(-0 137.97319 92.355615)">28%</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="133.394025" y="110.009559" transform="rotate(-0 133.394025 110.009559)">26%</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="91.629611" y="127.663503" transform="rotate(-0 91.629611 127.663503)">2%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="90.39632" y="145.317447" transform="rotate(-0 90.39632 145.317447)">1%</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="86.4" y="55.2" transform="rotate(-0 86.4 55.2)">Todas as skins (7.665)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_9">
+    <path d="M 294.72 151.694118 
+L 413.76 151.694118 
+L 413.76 61.2 
+L 294.72 61.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_12">
+      <path d="M 294.72 151.694118 
+L 294.72 61.2 
+" clip-path="url(#p3fcc050c77)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_13"/>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_14">
+      <path d="M 338.484706 151.694118 
+L 338.484706 61.2 
+" clip-path="url(#p3fcc050c77)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_15"/>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_16">
+      <path d="M 382.249412 151.694118 
+L 382.249412 61.2 
+" clip-path="url(#p3fcc050c77)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_17"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_6">
+     <g id="line2d_18"/>
+     <g id="text_12">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="291.22" y="75.751671" transform="rotate(-0 291.22 75.751671)">CSFloat</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19"/>
+     <g id="text_13">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="291.22" y="93.405615" transform="rotate(-0 291.22 93.405615)">LIS-SKINS</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_20"/>
+     <g id="text_14">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="291.22" y="111.059559" transform="rotate(-0 291.22 111.059559)">Skinport</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_21"/>
+     <g id="text_15">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="291.22" y="128.713503" transform="rotate(-0 291.22 128.713503)">Waxpeer</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_22"/>
+     <g id="text_16">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="291.22" y="146.367447" transform="rotate(-0 291.22 146.367447)">Market.CSGO</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_10">
+    <path d="M 294.72 76.964972 
+L 352.042869 76.964972 
+L 352.042869 65.313369 
+L 294.72 65.313369 
+z
+" clip-path="url(#p3fcc050c77)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 294.72 94.618916 
+L 338.959609 94.618916 
+L 338.959609 82.967313 
+L 294.72 82.967313 
+z
+" clip-path="url(#p3fcc050c77)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 294.72 112.27286 
+L 364.203076 112.27286 
+L 364.203076 100.621257 
+L 294.72 100.621257 
+z
+" clip-path="url(#p3fcc050c77)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 294.72 129.926805 
+L 296.887166 129.926805 
+L 296.887166 118.275201 
+L 294.72 118.275201 
+z
+" clip-path="url(#p3fcc050c77)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 294.72 147.580749 
+L 296.566104 147.580749 
+L 296.566104 135.929146 
+L 294.72 135.929146 
+z
+" clip-path="url(#p3fcc050c77)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 294.72 151.694118 
+L 413.76 151.694118 
+" style="fill: none; stroke: #c9cdd2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="354.143575" y="74.701671" transform="rotate(-0 354.143575 74.701671)">33%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="341.060315" y="92.355615" transform="rotate(-0 341.060315 92.355615)">25%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="366.303782" y="110.009559" transform="rotate(-0 366.303782 110.009559)">40%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="298.987872" y="127.663503" transform="rotate(-0 298.987872 127.663503)">1%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="298.66681" y="145.317447" transform="rotate(-0 298.66681 145.317447)">1%</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="294.72" y="55.2" transform="rotate(-0 294.72 55.2)">US$ 1 a 5 (2.181)</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_16">
+    <path d="M 503.04 151.694118 
+L 622.08 151.694118 
+L 622.08 61.2 
+L 503.04 61.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_7">
+     <g id="line2d_23">
+      <path d="M 503.04 151.694118 
+L 503.04 61.2 
+" clip-path="url(#p4b3c4af187)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_24"/>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_25">
+      <path d="M 546.804706 151.694118 
+L 546.804706 61.2 
+" clip-path="url(#p4b3c4af187)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_26"/>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_27">
+      <path d="M 590.569412 151.694118 
+L 590.569412 61.2 
+" clip-path="url(#p4b3c4af187)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_28"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_11">
+     <g id="line2d_29"/>
+     <g id="text_23">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="499.54" y="75.751671" transform="rotate(-0 499.54 75.751671)">CSFloat</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_30"/>
+     <g id="text_24">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="499.54" y="93.405615" transform="rotate(-0 499.54 93.405615)">LIS-SKINS</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_31"/>
+     <g id="text_25">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="499.54" y="111.059559" transform="rotate(-0 499.54 111.059559)">Skinport</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_32"/>
+     <g id="text_26">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="499.54" y="128.713503" transform="rotate(-0 499.54 128.713503)">Waxpeer</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_33"/>
+     <g id="text_27">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="499.54" y="146.367447" transform="rotate(-0 499.54 146.367447)">Market.CSGO</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_17">
+    <path d="M 503.04 76.964972 
+L 586.038704 76.964972 
+L 586.038704 65.313369 
+L 503.04 65.313369 
+z
+" clip-path="url(#p4b3c4af187)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 503.04 94.618916 
+L 549.118259 94.618916 
+L 549.118259 82.967313 
+L 503.04 82.967313 
+z
+" clip-path="url(#p4b3c4af187)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 503.04 112.27286 
+L 543.912765 112.27286 
+L 543.912765 100.621257 
+L 503.04 100.621257 
+z
+" clip-path="url(#p4b3c4af187)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 503.04 129.926805 
+L 505.642747 129.926805 
+L 505.642747 118.275201 
+L 503.04 118.275201 
+z
+" clip-path="url(#p4b3c4af187)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 503.04 147.580749 
+L 505.546349 147.580749 
+L 505.546349 135.929146 
+L 503.04 135.929146 
+z
+" clip-path="url(#p4b3c4af187)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 503.04 151.694118 
+L 622.08 151.694118 
+" style="fill: none; stroke: #c9cdd2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="588.13941" y="74.701671" transform="rotate(-0 588.13941 74.701671)">47%</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="551.218964" y="92.355615" transform="rotate(-0 551.218964 92.355615)">26%</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="546.013471" y="110.009559" transform="rotate(-0 546.013471 110.009559)">23%</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="507.743453" y="127.663503" transform="rotate(-0 507.743453 127.663503)">1%</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="507.647055" y="145.317447" transform="rotate(-0 507.647055 145.317447)">1%</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="503.04" y="55.2" transform="rotate(-0 503.04 55.2)">US$ 5 a 25 (1.816)</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_23">
+    <path d="M 86.4 291.96 
+L 205.44 291.96 
+L 205.44 201.465882 
+L 86.4 201.465882 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_7">
+    <g id="xtick_10">
+     <g id="line2d_34">
+      <path d="M 86.4 291.96 
+L 86.4 201.465882 
+" clip-path="url(#p1f8bc3c653)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_35"/>
+     <g id="text_34">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="86.4" y="305.1975" transform="rotate(-0 86.4 305.1975)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_36">
+      <path d="M 130.164706 291.96 
+L 130.164706 201.465882 
+" clip-path="url(#p1f8bc3c653)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_37"/>
+     <g id="text_35">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="130.164706" y="305.1975" transform="rotate(-0 130.164706 305.1975)">25%</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_38">
+      <path d="M 173.929412 291.96 
+L 173.929412 201.465882 
+" clip-path="url(#p1f8bc3c653)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_39"/>
+     <g id="text_36">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="173.929412" y="305.1975" transform="rotate(-0 173.929412 305.1975)">50%</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_8">
+    <g id="ytick_16">
+     <g id="line2d_40"/>
+     <g id="text_37">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="82.9" y="216.017553" transform="rotate(-0 82.9 216.017553)">CSFloat</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_41"/>
+     <g id="text_38">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="82.9" y="233.671497" transform="rotate(-0 82.9 233.671497)">LIS-SKINS</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_42"/>
+     <g id="text_39">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="82.9" y="251.325441" transform="rotate(-0 82.9 251.325441)">Skinport</text>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="line2d_43"/>
+     <g id="text_40">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="82.9" y="268.979385" transform="rotate(-0 82.9 268.979385)">Waxpeer</text>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="line2d_44"/>
+     <g id="text_41">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="82.9" y="286.633329" transform="rotate(-0 82.9 286.633329)">Market.CSGO</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_24">
+    <path d="M 86.4 217.230854 
+L 162.931191 217.230854 
+L 162.931191 205.579251 
+L 86.4 205.579251 
+z
+" clip-path="url(#p1f8bc3c653)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 86.4 234.884799 
+L 149.423002 234.884799 
+L 149.423002 223.233195 
+L 86.4 223.233195 
+z
+" clip-path="url(#p1f8bc3c653)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 86.4 252.538743 
+L 116.793425 252.538743 
+L 116.793425 240.88714 
+L 86.4 240.88714 
+z
+" clip-path="url(#p1f8bc3c653)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 86.4 270.192687 
+L 89.594504 270.192687 
+L 89.594504 258.541084 
+L 86.4 258.541084 
+z
+" clip-path="url(#p1f8bc3c653)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 86.4 287.846631 
+L 88.316702 287.846631 
+L 88.316702 276.195028 
+L 86.4 276.195028 
+z
+" clip-path="url(#p1f8bc3c653)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 86.4 291.96 
+L 205.44 291.96 
+" style="fill: none; stroke: #c9cdd2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="165.031896" y="214.967553" transform="rotate(-0 165.031896 214.967553)">44%</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="151.523708" y="232.621497" transform="rotate(-0 151.523708 232.621497)">36%</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="118.89413" y="250.275441" transform="rotate(-0 118.89413 250.275441)">17%</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="91.69521" y="267.929385" transform="rotate(-0 91.69521 267.929385)">2%</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="90.417408" y="285.583329" transform="rotate(-0 90.417408 285.583329)">1%</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="86.4" y="195.465882" transform="rotate(-0 86.4 195.465882)">US$ 25 a 100 (1.918)</text>
+   </g>
+  </g>
+  <g id="axes_5">
+   <g id="patch_30">
+    <path d="M 294.72 291.96 
+L 413.76 291.96 
+L 413.76 201.465882 
+L 294.72 201.465882 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_9">
+    <g id="xtick_13">
+     <g id="line2d_45">
+      <path d="M 294.72 291.96 
+L 294.72 201.465882 
+" clip-path="url(#p7449c36e49)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_46"/>
+     <g id="text_48">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="294.72" y="305.1975" transform="rotate(-0 294.72 305.1975)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_47">
+      <path d="M 338.484706 291.96 
+L 338.484706 201.465882 
+" clip-path="url(#p7449c36e49)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_48"/>
+     <g id="text_49">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="338.484706" y="305.1975" transform="rotate(-0 338.484706 305.1975)">25%</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_49">
+      <path d="M 382.249412 291.96 
+L 382.249412 201.465882 
+" clip-path="url(#p7449c36e49)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_50"/>
+     <g id="text_50">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="382.249412" y="305.1975" transform="rotate(-0 382.249412 305.1975)">50%</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_10">
+    <g id="ytick_21">
+     <g id="line2d_51"/>
+     <g id="text_51">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="291.22" y="216.017553" transform="rotate(-0 291.22 216.017553)">CSFloat</text>
+     </g>
+    </g>
+    <g id="ytick_22">
+     <g id="line2d_52"/>
+     <g id="text_52">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="291.22" y="233.671497" transform="rotate(-0 291.22 233.671497)">LIS-SKINS</text>
+     </g>
+    </g>
+    <g id="ytick_23">
+     <g id="line2d_53"/>
+     <g id="text_53">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="291.22" y="251.325441" transform="rotate(-0 291.22 251.325441)">Skinport</text>
+     </g>
+    </g>
+    <g id="ytick_24">
+     <g id="line2d_54"/>
+     <g id="text_54">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="291.22" y="268.979385" transform="rotate(-0 291.22 268.979385)">Waxpeer</text>
+     </g>
+    </g>
+    <g id="ytick_25">
+     <g id="line2d_55"/>
+     <g id="text_55">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="291.22" y="286.633329" transform="rotate(-0 291.22 286.633329)">Market.CSGO</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_31">
+    <path d="M 294.72 217.230854 
+L 382.697296 217.230854 
+L 382.697296 205.579251 
+L 294.72 205.579251 
+z
+" clip-path="url(#p7449c36e49)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 294.72 234.884799 
+L 342.003798 234.884799 
+L 342.003798 223.233195 
+L 294.72 223.233195 
+z
+" clip-path="url(#p7449c36e49)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 294.72 252.538743 
+L 328.887183 252.538743 
+L 328.887183 240.88714 
+L 294.72 240.88714 
+z
+" clip-path="url(#p7449c36e49)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 294.72 270.192687 
+L 299.070877 270.192687 
+L 299.070877 258.541084 
+L 294.72 258.541084 
+z
+" clip-path="url(#p7449c36e49)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 294.72 287.846631 
+L 295.99967 287.846631 
+L 295.99967 276.195028 
+L 294.72 276.195028 
+z
+" clip-path="url(#p7449c36e49)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 294.72 291.96 
+L 413.76 291.96 
+" style="fill: none; stroke: #c9cdd2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_56">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="384.798002" y="214.967553" transform="rotate(-0 384.798002 214.967553)">50%</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="344.104504" y="232.621497" transform="rotate(-0 344.104504 232.621497)">27%</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="330.987889" y="250.275441" transform="rotate(-0 330.987889 250.275441)">20%</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="301.171583" y="267.929385" transform="rotate(-0 301.171583 267.929385)">2%</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="298.100376" y="285.583329" transform="rotate(-0 298.100376 285.583329)">1%</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="294.72" y="195.465882" transform="rotate(-0 294.72 195.465882)">US$ 100 a 500 (1.368)</text>
+   </g>
+  </g>
+  <g id="axes_6">
+   <g id="patch_37">
+    <path d="M 503.04 291.96 
+L 622.08 291.96 
+L 622.08 201.465882 
+L 503.04 201.465882 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_11">
+    <g id="xtick_16">
+     <g id="line2d_56">
+      <path d="M 503.04 291.96 
+L 503.04 201.465882 
+" clip-path="url(#pfe42282fa1)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_57"/>
+     <g id="text_62">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="503.04" y="305.1975" transform="rotate(-0 503.04 305.1975)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_58">
+      <path d="M 546.804706 291.96 
+L 546.804706 201.465882 
+" clip-path="url(#pfe42282fa1)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_59"/>
+     <g id="text_63">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="546.804706" y="305.1975" transform="rotate(-0 546.804706 305.1975)">25%</text>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_60">
+      <path d="M 590.569412 291.96 
+L 590.569412 201.465882 
+" clip-path="url(#pfe42282fa1)" style="fill: none; stroke: #e6e8eb; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_61"/>
+     <g id="text_64">
+      <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5f6368" x="590.569412" y="305.1975" transform="rotate(-0 590.569412 305.1975)">50%</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_12">
+    <g id="ytick_26">
+     <g id="line2d_62"/>
+     <g id="text_65">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="499.54" y="216.017553" transform="rotate(-0 499.54 216.017553)">CSFloat</text>
+     </g>
+    </g>
+    <g id="ytick_27">
+     <g id="line2d_63"/>
+     <g id="text_66">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="499.54" y="233.671497" transform="rotate(-0 499.54 233.671497)">LIS-SKINS</text>
+     </g>
+    </g>
+    <g id="ytick_28">
+     <g id="line2d_64"/>
+     <g id="text_67">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="499.54" y="251.325441" transform="rotate(-0 499.54 251.325441)">Skinport</text>
+     </g>
+    </g>
+    <g id="ytick_29">
+     <g id="line2d_65"/>
+     <g id="text_68">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="499.54" y="268.979385" transform="rotate(-0 499.54 268.979385)">Waxpeer</text>
+     </g>
+    </g>
+    <g id="ytick_30">
+     <g id="line2d_66"/>
+     <g id="text_69">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #5f6368" x="499.54" y="286.633329" transform="rotate(-0 499.54 286.633329)">Market.CSGO</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_38">
+    <path d="M 503.04 217.230854 
+L 600.193064 217.230854 
+L 600.193064 205.579251 
+L 503.04 205.579251 
+z
+" clip-path="url(#pfe42282fa1)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 503.04 234.884799 
+L 538.326726 234.884799 
+L 538.326726 223.233195 
+L 503.04 223.233195 
+z
+" clip-path="url(#pfe42282fa1)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 503.04 252.538743 
+L 537.868457 252.538743 
+L 537.868457 240.88714 
+L 503.04 240.88714 
+z
+" clip-path="url(#pfe42282fa1)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 503.04 270.192687 
+L 509.455768 270.192687 
+L 509.455768 258.541084 
+L 503.04 258.541084 
+z
+" clip-path="url(#pfe42282fa1)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 503.04 287.846631 
+L 504.414808 287.846631 
+L 504.414808 276.195028 
+L 503.04 276.195028 
+z
+" clip-path="url(#pfe42282fa1)" style="fill: #b9bdc3"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 503.04 291.96 
+L 622.08 291.96 
+" style="fill: none; stroke: #c9cdd2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_70">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="602.29377" y="214.967553" transform="rotate(-0 602.29377 214.967553)">55%</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="540.427432" y="232.621497" transform="rotate(-0 540.427432 232.621497)">20%</text>
+   </g>
+   <g id="text_72">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="539.969163" y="250.275441" transform="rotate(-0 539.969163 250.275441)">20%</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="511.556474" y="267.929385" transform="rotate(-0 511.556474 267.929385)">4%</text>
+   </g>
+   <g id="text_74">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="506.515513" y="285.583329" transform="rotate(-0 506.515513 285.583329)">1%</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="503.04" y="195.465882" transform="rotate(-0 503.04 195.465882)">mais de US$ 500 (382)</text>
+   </g>
+  </g>
+  <g id="text_76">
+   <text style="font-weight: 700; font-size: 11.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1a1a1a" x="8.2944" y="19.69457" transform="rotate(-0 8.2944 19.69457)">Figura 4 – Em quantas skins cada loja tem o menor preço, no total e por faixa de preço (22/12/2026)</text>
+  </g>
+  <g id="text_77">
+   <text style="font-size: 8.3px; font-family: 'IBM Plex Sans'; fill: #5f6368" transform="translate(8.2944 346.20893)">Fonte: elaboração própria com os menores anúncios de CSFloat, LIS-SKINS, Waxpeer, Skinport e Market.CSGO em 22/12/2026 (Skinlytics).</text>
+   <text style="font-size: 8.3px; font-family: 'IBM Plex Sans'; fill: #5f6368" transform="translate(8.2944 361.344109)">Nota: parte das skins em que a loja tem o menor anúncio entre as cinco (empates divididos); em azul, a loja que mais vence em cada faixa. Entre parênteses, o</text>
+   <text style="font-size: 8.3px; font-family: 'IBM Plex Sans'; fill: #5f6368" transform="translate(8.2944 376.42093)">número de skins. Preço pedido, sem taxas; um único dia.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0260d3018f">
+   <rect x="86.4" y="61.2" width="119.04" height="90.494118"/>
+  </clipPath>
+  <clipPath id="p3fcc050c77">
+   <rect x="294.72" y="61.2" width="119.04" height="90.494118"/>
+  </clipPath>
+  <clipPath id="p4b3c4af187">
+   <rect x="503.04" y="61.2" width="119.04" height="90.494118"/>
+  </clipPath>
+  <clipPath id="p1f8bc3c653">
+   <rect x="86.4" y="201.465882" width="119.04" height="90.494118"/>
+  </clipPath>
+  <clipPath id="p7449c36e49">
+   <rect x="294.72" y="201.465882" width="119.04" height="90.494118"/>
+  </clipPath>
+  <clipPath id="pfe42282fa1">
+   <rect x="503.04" y="201.465882" width="119.04" height="90.494118"/>
+  </clipPath>
+ </defs>
+</svg>
