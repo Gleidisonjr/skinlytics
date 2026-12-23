@@ -1,5 +1,6 @@
 name: Histórico oficial da Steam
 on:
+  push: {branches: [coleta-historico]}
   workflow_dispatch:
     inputs:
       modo: {description: O que fazer, type: choice, options: [skins, coleta, repescagem], default: skins}
