@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skinlytics Pregão: o mercado de skins de CS2 como classe de ativo</title>
+<meta name="description" content="Índice de preços de 13 anos, estudo de eventos, lançamento, desgaste, caixas e concentração do mercado de skins de Counter-Strike 2. Por Gleidison Jr.">
+<meta name="theme-color" content="#0A0B0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0B0E'/%3E%3Cpath d='M4 23l7-6 5 3 12-12' fill='none' stroke='%2356E0B2' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#indice">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- silhuetas desenhadas (cano para a esquerda), usadas quando a imagem da Steam não carrega -->
+    <symbol id="s-rifle" viewBox="0 0 100 44"><path d="M3 18h6v-4h2v4h22v-3h20l2-2h19l3 2 20-2v14l-9 1-12-5h-3l4 13h-8l-5-13h-6l-1 3h-5l-5 14-9-3 5-12-2-2H33v-2H3z"/></symbol>
+    <symbol id="s-sniper" viewBox="0 0 100 44"><path d="M1 20h5v-2h3v2h30v-3h7v-5h-2V7h26v5h-3v5h6l3-2h21v13l-8 1-11-5h-4l3 12h-7l-5-12h-9l-1 8h-6l-1-8H39v-2H1z"/></symbol>
+    <symbol id="s-pistol" viewBox="0 0 100 44"><path d="M18 9h3V6h3v3h44l4 3v9l-5 2 7 17H58l-6-15h-6c0 4-3 6-7 6h-6v-4h5c2 0 3-1 3-3v-1H18z"/></symbol>
+    <symbol id="s-smg" viewBox="0 0 100 44"><path d="M10 17h4v-4h2v4h12v-4h34l3-2h9v4h18v4H76v4h-6l4 14h-9l-5-13h-8l1 17h-9l-3-17h-9v-4H10z"/></symbol>
+    <symbol id="s-shotgun" viewBox="0 0 100 44"><path d="M2 15h50v-2h14l4 2h8l19 4v12l-17-4h-7l-3 2h-6l-2-4H52v-2H24v3H10v-3H2z"/></symbol>
+    <symbol id="s-mg" viewBox="0 0 100 44"><path d="M2 18h6v-4h2v4h24v-4h26l3-3h12l3 3 20-1v13l-10 1-8-5h-4l3 12h-8l-4-11h-5v11H44V23h-8l-6 16h-3l4-16h-9v-3H2z"/></symbol>
+    <symbol id="s-knife" viewBox="0 0 100 44"><path d="M3 27c16-9 34-13 55-13v10c-22 0-39 2-55 3zm57-15h4v14h-4zm6 2h28c3 0 4 2 4 5s-1 5-4 5H66z"/></symbol>
+    <symbol id="s-karambit" viewBox="0 0 100 44"><path d="M6 6c14 16 30 24 48 26l3-9C42 21 24 16 6 6zm52 18 21 6-2 8-22-5zm24 3a8 8 0 1 1 0 .1zm4 0a4 4 0 1 0 0 .1z" fill-rule="evenodd"/></symbol>
+    <symbol id="s-glove" viewBox="0 0 100 44"><path d="M34 40V25l-9-9c-2-2 1-5 3-3l8 7V7c0-3 4-3 4 0v10h1V4c0-3 5-3 5 0v13h1V5c0-3 5-3 5 0v13h1V9c0-3 4-3 4 0v19c0 5-2 8-4 12z"/></symbol>
+    <symbol id="s-case" viewBox="0 0 100 44"><path d="M22 14l6-7h44l6 7v3H22zm0 5h23v5h10v-5h23v20H22z"/></symbol>
+  </defs>
+</svg>
+
+<header class="topo">
+  <a class="marca" href="#indice" aria-label="Skinlytics Pregão, início"><b>SKINLYTICS</b><i></i><span>PREGÃO</span></a>
+  <p class="topo-meta"><span class="num" id="meta-dia">22 dez 2026</span><span class="so-desk"> · <span class="num" id="meta-itens"></span> itens cotados · giro de 90 dias <span class="num" id="meta-giro"></span></span></p>
+  <nav class="topo-nav" aria-label="Seções">
+    <a href="#indice">Índice</a><a href="#lancamento">Lançamento</a><a href="#desgaste">Desgaste</a><a href="#preco">Preço</a><a href="#caixas">Caixas</a><a href="#concentracao">Concentração</a><a href="#livro">Livro</a>
+  </nav>
+  <a class="autor" href="https://github.com/Gleidisonjr/skinlytics" rel="noopener">Gleidison Jr <span aria-hidden="true">↗</span></a>
+</header>
+
+<div class="fita" id="fita" role="region" aria-label="Fita de cotações: itens de maior giro, preço na Steam e variação da mediana de 7 dias contra a de 90 dias">
+  <div class="fita-trilho" id="fita-trilho"></div>
+  <button class="fita-pausa" id="fita-pausa" type="button" aria-pressed="false" aria-label="Pausar a fita">❙❙</button>
+</div>
+
+<main>
+<!-- ============ 01 ÍNDICE (herói) ============ -->
+<section class="heroi" id="indice" aria-labelledby="h-indice">
+  <div class="h-plot" id="h-plot">
+    <div class="h-cab">
+      <p class="rot"><span class="n-sec">01</span> Índice Skinlytics <span class="so-desk">· vendas repetidas na Steam · fev/2015 = 100</span></p>
+      <div class="h-tit">
+        <span class="mega num" aria-hidden="true">2,4×</span>
+        <h1 id="h-indice">Uma skin típica de CS2 vale <em>2,4 vezes</em> o que valia em 2015.</h1>
+      </div>
+      <p class="h-sub">Intervalo de 95%: de 1,9× a 2,8×. As raridades baratas subiram mais: Nível Militar 3,4×; Oculto, a mais cara, 1,8×.</p>
+    </div>
+    <canvas id="h-nevoa" aria-hidden="true"></canvas>
+    <svg id="h-svg" role="img" aria-label="Índice de preços de skins de fevereiro de 2015 a maio de 2026 em escala logarítmica. Todas as skins: 238. Nível Militar 337, Restrito 277, Secreto 215, Oculto 181."></svg>
+    <div id="h-rot"></div>
+    <div id="h-trilho" class="h-trilho" role="group" aria-label="Eventos do mercado. Escolha um para abrir o estudo de evento"></div>
+    <div id="h-dica" class="dica" hidden></div>
+  </div>
+  <aside class="h-insp" id="h-insp" aria-live="polite" aria-label="Estudo de evento"></aside>
+  <p class="metodo h-met"><b>Método.</b> Mediana da variação mensal de cada item contra ele mesmo, encadeada; o item entra um ano após a estreia. Névoa: 160 de 600 reamostragens de skins inteiras (<span class="num">472</span> skins, <span class="num">235.843</span> pares de meses); tracejado: intervalo de 95%. Cada raridade parte de 100 no primeiro mês com 30 itens. Sem facas nem luvas. Fonte: histórico do Mercado da Comunidade Steam até 15/06/2026.</p>
+</section>
+
+<!-- ============ 02 LANÇAMENTO ============ -->
+<section class="hist h-safra" id="lancamento" aria-labelledby="t-safra">
+  <div class="hist-cab">
+    <p class="rot"><span class="n-sec">02</span> Lançamento</p>
+    <h2 id="t-safra">Quem paga US$&nbsp;100 no lançamento tem US$&nbsp;48 em oito semanas e US$&nbsp;28 em um&nbsp;ano.</h2>
+    <p class="txt">Cada linha é uma safra: todas as skins lançadas naquele ano, com o preço da primeira semana igualado a US$ 100. O desenho se repete há doze anos. Acenda uma safra para comparar.</p>
+    <div class="chips" id="safra-chips" role="group" aria-label="Safra em destaque"></div>
+    <p class="metodo"><b>Método.</b> Mediana, entre os itens da safra, do preço da semana dividido pelo da semana de estreia. <span class="num">3.678</span> itens, de 122 a 532 por safra. Em vermelho, uma skin real para servir de escala.</p>
+  </div>
+  <div class="fig" id="safra-fig"></div>
+</section>
+
+<!-- ============ 03 DESGASTE ============ -->
+<section class="hist h-float" id="desgaste" aria-labelledby="t-float">
+  <div class="hist-cab larga">
+    <p class="rot"><span class="n-sec">03</span> Desgaste</p>
+    <h2 id="t-float">O primeiro centésimo de desgaste vale 5,4&nbsp;vezes. Depois de 0,15, riscar mais quase não muda o&nbsp;preço.</h2>
+    <p class="txt">O float vai de 0 (intacta) a 1 (destruída) e o jogo o corta em cinco faixas. O preço não desce em rampa: desce em degraus nas fronteiras, fica plano no meio e volta a subir no último centésimo, que colecionadores disputam.</p>
+  </div>
+  <div class="fig" id="float-fig"></div>
+  <p class="metodo"><b>Método.</b> Para cada centésimo de float, mediana do preço anunciado dividido pelo preço da mesma skin em Testada em Campo; faixa clara: do 1º ao 3º quartil entre skins. <span class="num">487.050</span> anúncios do CSFloat, de 96 a 981 skins por centésimo. Miniaturas: AK-47 | Inheritance, preço na Steam em 22/12/2026.</p>
+</section>
+
+<!-- ============ 04 PREÇO ============ -->
+<section class="hist h-hed" id="preco" aria-labelledby="t-hed">
+  <div class="hist-cab">
+    <p class="rot"><span class="n-sec">04</span> O que faz o preço</p>
+    <h2 id="t-hed">Só a raridade explica 57% do preço. Uma Oculta custa 85&nbsp;vezes uma Nível&nbsp;Militar igual em todo o&nbsp;resto.</h2>
+    <p class="txt">Uma regressão separa o efeito de cada característica. A escada mostra por quanto cada uma multiplica o preço, com as outras mantidas iguais. A escala é logarítmica: cada degrau para cima é o dobro.</p>
+    <div class="var" id="hed-var"></div>
+    <p class="metodo"><b>Método.</b> Regressão do logaritmo da mediana de 90 dias sobre raridade, desgaste, StatTrak, origem e arma. <span class="num">6.831</span> itens de <span class="num">1.315</span> skins; hastes: intervalo de 95% com erro agrupado por skin. Referências (1×): Nível Militar, Testada em Campo, sem StatTrak, P250.</p>
+  </div>
+  <div class="fig" id="hed-fig"></div>
+</section>
+
+<!-- ============ 05 CAIXAS ============ -->
+<section class="hist h-cx" id="caixas" aria-labelledby="t-cx">
+  <div class="hist-cab larga">
+    <p class="rot"><span class="n-sec">05</span> Caixas</p>
+    <h2 id="t-cx">Nenhuma das 42&nbsp;caixas se paga: a caixa mediana devolve 52&nbsp;centavos por dólar&nbsp;gasto.</h2>
+    <p class="txt">Cada quadro é uma caixa e cada ponto é um jogador que abriu 100 delas. À direita da linha, ele saiu no lucro. Na melhor caixa isso acontece com 13 em cada 100 jogadores; em quatro delas, com menos de 1.</p>
+  </div>
+  <p class="cx-leg"><span><i style="background:var(--queda)"></i>perdeu dinheiro</span><span><i style="background:var(--alta)"></i>saiu no lucro</span><span><i class="lin"></i>empate: US$ 1 de volta por dólar</span><span>cada ponto = 5% dos jogadores · eixo de 0 a US$ 1,80</span></p>
+  <div class="cx-corpo">
+    <div class="fig" id="cx-grade" role="group" aria-label="42 caixas, ordenadas do maior para o menor retorno esperado. Escolha uma para simular"></div>
+    <aside class="cx-det" id="cx-det" aria-live="polite"></aside>
+  </div>
+  <p class="metodo"><b>Método.</b> Custo = caixa + chave de US$ 2,49. Chances oficiais por raridade (79,92% · 15,98% · 3,20% · 0,64% · 0,26%), 10% de StatTrak, desgaste sorteado na proporção das vendas; cada drop vale a mediana de venda. <span class="num">20.000</span> jogadores simulados por caixa; cada quadro mostra 20 quantis. Preços de 22/12/2026.</p>
+</section>
+
+<!-- ============ 06 CONCENTRAÇÃO ============ -->
+<section class="hist h-conc" id="concentracao" aria-labelledby="t-conc">
+  <div class="hist-cab larga">
+    <p class="rot"><span class="n-sec">06</span> Concentração</p>
+    <h2 id="t-conc">1% dos itens movimenta 36% do dinheiro. São 131&nbsp;skins, e 121 delas são facas, luvas ou&nbsp;Ocultas.</h2>
+  </div>
+  <div class="fig" id="conc-fig"></div>
+  <p class="metodo"><b>Método.</b> Giro = vendas de 90 dias × mediana de preço. <span class="num">13.059</span> itens com venda no período, US$ 22,1 milhões no total. À direita, cada quadro é 1% desse dinheiro e mostra a skin de maior giro da fatia; o número é quantos itens a fatia reúne.</p>
+</section>
+
+<!-- ============ 07 LIVRO ============ -->
+<section class="hist h-livro" id="livro" aria-labelledby="t-livro">
+  <div class="hist-cab larga">
+    <p class="rot"><span class="n-sec">07</span> Livro de cotações</p>
+    <h2 id="t-livro">Na mesma skin, a loja muda o preço: a CSFloat é a mais barata em 44% dos casos e a Market.CSGO cobra 13,5% acima do menor&nbsp;anúncio.</h2>
+    <p class="txt">As 60 armas de maior giro com histórico na Steam. A última coluna põe as cinco lojas na mesma régua: o ponto aceso é o menor anúncio de hoje.</p>
+    <div class="livro-ctl">
+      <div class="chips" id="livro-chips" role="group" aria-label="Filtrar por raridade"></div>
+      <p class="livro-cur num" id="livro-cur" aria-live="off"></p>
+    </div>
+  </div>
+  <div class="fig" id="livro-fig"></div>
+  <p class="metodo"><b>Como ler.</b> Preço: mediana das vendas na Steam (22/12/2026). 7 d: mediana de 7 dias contra a de 90. Série: mediana mensal na Steam de jun/2023 a jun/2026, com mínima e máxima marcadas. Lojas: menor anúncio em CSFloat, LIS-SKINS, Waxpeer, Skinport e Market.CSGO; <span class="num">10.668</span> itens comparados para as frases do título.</p>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="rod-a">
+    <p class="rod-marca"><b>SKINLYTICS</b><i></i><span>PREGÃO</span></p>
+    <p>Análise e desenho de <strong>Gleidison Jr</strong>, analista de dados.</p>
+    <p><a href="https://github.com/Gleidisonjr/skinlytics" rel="noopener">github.com/Gleidisonjr/skinlytics <span aria-hidden="true">↗</span></a></p>
+  </div>
+  <div class="rod-b">
+    <details>
+      <summary>Dados e limites</summary>
+      <p>Histórico diário do Mercado da Comunidade Steam de 14/08/2013 a 15/06/2026, 4.342 itens, sem facas nem luvas. Preços atuais e anúncios das cinco lojas coletados em 22/12/2026. Valores em dólares. As imagens das skins vêm do CDN da Steam; quando não carregam, aparece a silhueta da arma na cor da raridade.</p>
+      <p>Isto é um estudo de dados, não recomendação de compra. Skins não são um investimento regulado e a Valve pode mudar as regras do mercado a qualquer momento, como fez em outubro de 2025.</p>
+    </details>
+    <ul class="leg-rar" id="leg-rar" aria-label="Cores de raridade usadas em todos os gráficos"></ul>
+  </div>
+</footer>
+
+<script src="dados/dados.js"></script>
+<script src="js/base.js"></script>
+<script src="js/heroi.js"></script>
+<script src="js/historias.js"></script>
+<script src="js/livro.js"></script>
+</body>
+</html>

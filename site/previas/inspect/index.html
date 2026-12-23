@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skinlytics: o mercado de skins de CS2 em dados</title>
+<meta name="description" content="42 de 42 caixas de Counter-Strike 2 devolvem menos do que custam. Seis achados sobre o mercado de skins, com 13 anos de vendas e preços de cinco lojas.">
+<meta name="theme-color" content="#0D0F13">
+<meta property="og:title" content="42 de 42 caixas de CS2 devolvem menos do que custam">
+<meta property="og:description" content="Seis achados sobre o mercado de skins de Counter-Strike 2, com 13 anos de vendas. Por Gleidison Jr.">
+<meta property="og:type" content="article">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<!-- Silhuetas desenhadas: aparecem enquanto a imagem da Steam não carrega, ou se ela falhar -->
+<svg class="oculto-svg" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="s-ak" viewBox="0 0 128 48">
+      <path d="M2 16h4.500v1H31V13h6v-.500h21V11h5v2h27l8 1.500 27.500 4.500 1 14-8.500 1.500L98 25.500h-6.500l4.500 13.500-7.500 1.500-4.500-13.500V30H74.500v-4.500h-1.800C71.500 33.500 65.500 41 57 46l-8-4c7-4.500 12-10.500 13.500-16.500H60V24H36.500v-4H6.500v1H2zM76.500 25.500V28H83v-2.500zM11.500 9.500h3V15.500h1.500V17h-6v-1.500h1.500z"/>
+    </symbol>
+    <symbol id="s-m4" viewBox="0 0 128 48">
+      <path d="M2 18h6v1h22.500L33 9h3l1.500 5H64v-3h20V8h4v3h2.500v3H92v3h12.500v-3l19.500-1 1 18-8 1-7-9h-7.500v-2H92v4h-.800l4.300 13.500-7 1.500-4.300-13.500V30h-7.200v-5h-1l-2.500 18-9.500-1L68 25h-4v-.500H38V21H8v1H2zM79 25v3h4.500v-3z"/>
+    </symbol>
+    <symbol id="s-awp" viewBox="0 0 128 48">
+      <path d="M2 20h6v1h38v-2h14v-5h-2.500v2H48V7h9.500v2H68V5h5v4h11V7.500h8v8h-8V14h-3v5h15l30-2v18h-12l-8-7-6 9h-8l3-9H78l-1 5h-9l-1-5-21-1v-3.500H8v1H2zM63 14v5h15v-5z"/>
+    </symbol>
+    <symbol id="s-pistola" viewBox="0 0 128 48">
+      <path d="M20 8.500h76.500l4.500 2.500v9.500h-5l1.500 5.500 9.500 19-19.500 2L80 31.500h-6.500v2.500a4.500 4.500 0 0 1-4.500 4.500h-8a4.500 4.500 0 0 1-4.500-4.500V28l-29-1.500L20 22zM61 30v3a1.500 1.500 0 0 0 1.500 1.500h5A1.500 1.500 0 0 0 69 33v-3zM26 12v3h58v-3z" fill-rule="evenodd"/>
+    </symbol>
+    <symbol id="s-smg" viewBox="0 0 128 48">
+      <path d="M10 17h16v-5h62V9.500h4V12h26v3h-3v16h-3V15H93v12h-6.500l3.500 11-7 1.500L78.500 27H71v19.500H59.500V27H47l-2 10h-8l1-10H26v-6H10z"/>
+    </symbol>
+    <symbol id="s-escopeta" viewBox="0 0 128 48">
+      <path d="M2 13.500h64V12h23l4 2.500L126 19v14l-9.500-.500L95 27h-5.500l-1.500 6.500h-7.500l-1-6.500H66v-2h-7.500v2H30V25H9v-4H2z"/>
+    </symbol>
+    <symbol id="s-pesada" viewBox="0 0 128 48">
+      <path d="M2 18h38v-4.500h16V8.500h17V12h23v2.500l29-.5V31h-13.500l-7-7H98v3.500h-4.500L97 39l-6.500 1.500-4.500-13H84.500V43H61V27.500H40v-6h-8.500L36 39.500h-3L27.500 21.500h-2L21 39.500h-3l4.500-18H2z"/>
+    </symbol>
+    <symbol id="s-faca" viewBox="0 0 128 48">
+      <path d="M2 25.500 23 14.500h54V9h5.500v5.500H117l3-2h5v19h-5l-3-2H82.500V35H77v-5.500H24zM30 20.500v2h44v-2z" fill-rule="evenodd"/>
+    </symbol>
+    <symbol id="s-karambit" viewBox="0 0 128 48">
+      <path fill-rule="evenodd" d="M112 12a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM104 17C90 8 76 5 63 6.500 41 9 22 22 15 45c13-11 29-17.500 46-19 12-1 25 2.500 38 9.500z"/>
+    </symbol>
+    <symbol id="s-borboleta" viewBox="0 0 128 48">
+      <path d="M3 22.500 20 14h44l3 3.500h54l4 3v5l-4 3H67l-3 3.500H21zM70 20.500v5h48v-5z" fill-rule="evenodd"/>
+    </symbol>
+    <symbol id="s-luva" viewBox="0 0 128 48">
+      <path d="M49 46V31l-9.500-9a3.600 3.600 0 0 1 5-5.200L52 23V8.500a3.500 3.500 0 0 1 7 0V19h1.500V5.500a3.500 3.500 0 0 1 7 0V19H69V7.500a3.500 3.500 0 0 1 7 0V20h1.500v-8a3.500 3.500 0 0 1 7 0V33l-3 6v7z"/>
+    </symbol>
+    <symbol id="s-caixa" viewBox="0 0 128 96">
+      <path fill-rule="evenodd" d="M50 16V9a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v7h-5v-6.500H55V16zM22 16h84l10 15H12zM9 34h110v48a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5zM30 24h14v18H30zm3.500 3.500v11h7v-11zM84 24h14v18H84zm3.500 3.500v11h7v-11zM17 54h94v3H17zM17 68h94v3H17z"/>
+    </symbol>
+    <pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#EFECE4" stroke-opacity=".085" stroke-width="2"/></pattern>
+    <pattern id="hach2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#EFECE4" stroke-opacity=".22" stroke-width="1.200"/></pattern>
+  </defs>
+</svg>
+
+<a class="pula" href="#caixas">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#caixas" aria-label="Skinlytics, início"><b>SKINLYTICS</b><span>o mercado de skins de CS2 em dados</span></a>
+  <div class="leitura" aria-hidden="true">
+    <span class="leitura-r">FLOAT DA LEITURA</span>
+    <div class="fbar fbar-topo" id="leitura"><i></i><i></i><i></i><i></i><i></i><b class="marc"></b></div>
+    <span class="leitura-v mono" id="leitura-v">0,00</span>
+  </div>
+  <p class="autor">por <b>Gleidison Jr</b> <a href="https://github.com/Gleidisonjr/skinlytics" rel="noopener">código&nbsp;↗</a></p>
+</header>
+
+<main>
+
+<!-- ================= 01 · CAIXAS (herói) ================= -->
+<section class="heroi" id="caixas" aria-labelledby="t-caixas">
+  <div class="heroi-cab">
+    <div>
+      <p class="olho"><span class="mono">01</span> Caixas</p>
+      <h1 id="t-caixas"><em>42 de 42</em> caixas devolvem menos do que custam</h1>
+    </div>
+    <p class="lede">Abrir custa o preço da caixa mais a chave de US$&nbsp;2,49. Pesando tudo que pode sair pelas chances oficiais, a caixa mediana devolve <b class="mono">52</b> centavos por dólar. A cor mostra de qual raridade vem esse retorno:
+      <span class="leg"><i style="--c:var(--militar)"></i>Nível Militar</span> <span class="leg"><i style="--c:var(--restrito)"></i>Restrito</span> <span class="leg"><i style="--c:var(--secreto)"></i>Secreto</span> <span class="leg"><i style="--c:var(--oculto)"></i>Oculto</span> <span class="leg"><i style="--c:var(--rara)"></i>★ faca ou luva</span></p>
+  </div>
+  <figure class="fig fig-heroi">
+    <div class="plot" id="hero-plot" tabindex="0" role="group" aria-label="Quanto cada uma das 42 caixas devolve por dólar gasto. Use as setas para trocar de caixa."></div>
+    <div class="ficha" id="hero-ficha" aria-live="polite"></div>
+    <figcaption class="nota">Valor esperado de uma abertura: chances de 79,92% / 15,98% / 3,20% / 0,64% / 0,26% por raridade, StatTrak em 1 de cada 10, desgaste na proporção do que há à venda, preços de 22/12/2026. As taxas de venda ficam de fora, então a conta real é pior. <span class="mono">n = 42</span> caixas e <span class="mono">18.678</span> resultados possíveis.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= Simulador ================= -->
+<section class="sec sim" id="abrir" aria-labelledby="t-sim">
+  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.125"></b></div>
+  <div class="sim-lado">
+    <p class="olho"><span class="mono">01</span> Abra você mesmo</p>
+    <h2 id="t-sim" aria-live="polite">1.000 caixas abertas</h2>
+    <p class="texto">Cada quadrado é uma abertura, na ordem em que saiu, pintado com a raridade do item. A linha mostra quantos centavos já voltaram por dólar gasto: ela pula quando sai algo raro e depois escorrega de volta para a média.</p>
+    <div class="controles">
+      <label class="campo"><span>Caixa</span><select id="sim-caixa"></select></label>
+      <button type="button" class="botao" id="sim-vai">Abrir outras 1.000</button>
+    </div>
+    <dl class="placar" id="sim-placar"></dl>
+    <div class="drops">
+      <p class="rot">Os três melhores itens desta rodada</p>
+      <div class="drops-l" id="sim-drops"></div>
+    </div>
+  </div>
+  <figure class="fig sim-fig">
+    <div class="plot" id="sim-linha" role="img" aria-label="Centavos de volta por dólar gasto ao longo das 1.000 aberturas, sempre abaixo da linha do empate."></div>
+    <div class="plot" id="sim-mosaico"></div>
+    <p class="sim-conta" id="sim-conta"></p>
+    <figcaption class="nota">Sorteio feito no seu navegador, com as mesmas chances e os mesmos preços do gráfico acima. A linha tracejada é a média teórica da caixa: é para ela que qualquer sequência longa converge. A rodada que abre a página é uma rodada típica, a 1% da mediana de 4.000 rodadas. Ninguém gasta nem ganha nada aqui.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 02 · LANÇAMENTO ================= -->
+<section class="sec duas" id="lancamento" aria-labelledby="t-safra">
+  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.250"></b></div>
+  <div class="lado">
+    <p class="olho"><span class="mono">02</span> Lançamento</p>
+    <h2 id="t-safra">US$ 100 em skin recém-lançada viram <em>US$ 54</em> em quatro semanas e <em>US$ 28</em> em um ano</h2>
+    <p class="texto">Coleção nova estreia cara porque quase ninguém tem o item. Conforme as caixas são abertas, a oferta chega e o preço cede. O desenho se repete em 12 safras seguidas. Só a de 2025 fugiu: voltou a subir depois de seis meses.</p>
+    <div id="safra-item"></div>
+  </div>
+  <figure class="fig">
+    <div class="plot" id="safra-plot" role="img" aria-label="Doze curvas, uma por safra de 2014 a 2025, caindo de 100 dólares na estreia para uma mediana de 54 em quatro semanas e 28 em um ano."></div>
+    <figcaption class="nota">Preço mediano de cada semana dividido pelo da semana de estreia; depois, a mediana entre os itens de cada safra. O eixo do tempo é comprimido para dar espaço ao primeiro mês. <span class="mono">n = 3.678</span> versões de skin lançadas entre 2014 e maio de 2025, vendas no Mercado da Steam.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 03 · FLOAT ================= -->
+<section class="sec" id="float" aria-labelledby="t-float">
+  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.375"></b></div>
+  <div class="cab">
+    <div>
+      <p class="olho"><span class="mono">03</span> Float</p>
+      <h2 id="t-float">Os primeiros 0,01 de float valem <em>5,4×</em> o preço. Depois de 0,45, tanto faz</h2>
+    </div>
+    <p class="texto">Float é o número de 0 a 1 que diz o quanto a skin está gasta. O jogo o divide em cinco faixas, mas o preço não desce em degraus iguais: despenca dentro da Nova de Fábrica, perde 35% ao cruzar 0,07 e fica parado a partir de 0,45. No finzinho há um gancho: as mais destruídas viram item de colecionador.</p>
+  </div>
+  <figure class="fig">
+    <div class="vitrine" id="float-itens"></div>
+    <div class="plot" id="float-plot" role="img" aria-label="Cem colunas, uma por centésimo de float: 5,4 vezes abaixo de 0,01, queda de 35% em 0,07, 0,85 vez de 0,45 a 0,98 e 1,5 vez acima de 0,99."></div>
+    <figcaption class="nota">Cada coluna é um centésimo de float: mediana do preço anunciado em relação ao preço típico do mesmo item, com Testada em Campo = 1×. O traço fino cobre a metade central dos itens. <span class="mono">n = 487.050</span> anúncios com float exato, sem adesivos; de 96 a 981 itens por coluna.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 04 · RARIDADE ================= -->
+<section class="sec" id="raridade" aria-labelledby="t-hed">
+  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.500"></b></div>
+  <div class="cab">
+    <div>
+      <p class="olho"><span class="mono">04</span> Raridade</p>
+      <h2 id="t-hed">A raridade sozinha explica <em>57%</em> do preço: uma Oculta custa <em>85×</em> uma Nível Militar igual</h2>
+    </div>
+    <p class="texto">Uma regressão sobre 6.831 itens separa o que cada característica acrescenta ao preço, mantendo as outras iguais. Raridade, desgaste, StatTrak e arma explicam juntos 71%. O que sobra não cabe em tabela: é a pintura.</p>
+  </div>
+  <div class="hed">
+    <figure class="fig">
+      <div class="plot" id="hed-r2" role="img" aria-label="Raridade explica 57% do preço; com desgaste, StatTrak e arma, o modelo chega a 71%."></div>
+      <div class="plot" id="hed-regua" role="img" aria-label="Multiplicadores de preço: Oculto 85 vezes, Secreto 19, Restrito 4, Nova de Fábrica 3,7, AK-47 2,8, StatTrak 1,16."></div>
+      <figcaption class="nota">Mínimos quadrados sobre o logaritmo do preço mediano de 90 dias. Base: P250 Nível Militar, Testada em Campo, sem StatTrak. Traços: intervalo de 95%, com erro agrupado por skin. <span class="mono">n = 6.831</span> itens de <span class="mono">1.315</span> skins, sem facas, luvas e Souvenir.</figcaption>
+    </figure>
+    <figure class="fig hed-ak">
+      <h3>Mesma arma, mesma raridade, mesmo desgaste: o modelo prevê <em>US$ 314</em> para todas</h3>
+      <div class="plot" id="hed-aks" role="img" aria-label="Dezenove AK-47 Ocultas Novas de Fábrica, de 43 a 1.732 dólares, contra a previsão única de 314 dólares."></div>
+      <figcaption class="nota">As 19 AK-47 Ocultas, Novas de Fábrica, sem StatTrak, no preço mediano de 90 dias. No conjunto todo, o modelo erra por um fator de 2 na mediana.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 05 · ÍNDICE ================= -->
+<section class="sec" id="indice" aria-labelledby="t-ind">
+  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.625"></b></div>
+  <div class="cab">
+    <div>
+      <p class="olho"><span class="mono">05</span> Índice</p>
+      <h2 id="t-ind">Em 11 anos as skins ficaram <em>2,4×</em> mais caras, e uma única atualização partiu o mercado em dois</h2>
+    </div>
+    <p class="texto">O índice acompanha a mesma skin mês a mês, então a chegada de itens novos não o engana. Sete dos dez eventos marcados estão entre as 3% piores semanas da série: em liquidação da Steam e em operação nova, o dinheiro vai para outro lugar.</p>
+  </div>
+  <div class="ind">
+    <figure class="fig">
+      <div class="plot" id="ind-plot" role="img" aria-label="Índice de preços de 2015 a 2026, de 100 para 238, com dez eventos marcados."></div>
+      <figcaption class="nota">Vendas repetidas: mediana da variação mensal de cada item contra ele mesmo, encadeada; fevereiro de 2015 = 100, escala logarítmica. Hachura: intervalo de 95% reamostrando skins inteiras (de 194 a 285 no fim). <span class="mono">n = 3.434</span> itens em maio de 2026. Os números dos eventos são a variação do índice na semana.</figcaption>
+    </figure>
+    <figure class="fig ind-garfo">
+      <h3>23 de outubro de 2025: cinco Ocultas passam a valer uma faca. Em seis semanas, Ocultas <em class="alta">+89%</em>, Nível Militar <em class="queda">−5%</em></h3>
+      <div class="plot" id="garfo-plot" role="img" aria-label="Depois de 23 de outubro de 2025, as Ocultas sobem 89% em 42 dias e as Nível Militar caem 5%."></div>
+      <figcaption class="nota">Preço diário de cada item contra a própria mediana dos 14 dias anteriores; mediana por raridade, com intervalo de 95%. No dia 42, <span class="mono">n = 385</span> Ocultas, <span class="mono">943</span> Nível Militar e <span class="mono">2.965</span> itens no total.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 06 · GIRO ================= -->
+<section class="sec" id="giro" aria-labelledby="t-giro">
+  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.750"></b></div>
+  <div class="cab">
+    <div>
+      <p class="olho"><span class="mono">06</span> Giro</p>
+      <h2 id="t-giro"><em>130 itens</em>, 1% do catálogo, movimentam <em>36%</em> do dinheiro</h2>
+    </div>
+    <p class="texto">Em 90 dias, as vendas somaram US$ 22 milhões. Mais de um terço passou pelos 130 itens do mosaico, 91 deles facas ou luvas: a área de cada um é o dinheiro que ele movimentou. No campo de pontos, cada ponto é um dos outros 12.929 itens, do que mais gira ao que menos gira.</p>
+  </div>
+  <figure class="fig">
+    <div class="plot" id="giro-plot" role="group" aria-label="Mosaico dos 130 itens que mais giram, ao lado de um ponto para cada um dos outros 12.929 itens."></div>
+    <figcaption class="nota">Giro = vendas concluídas em 90 dias × preço mediano, por versão de item (desgaste e StatTrak contam separado). <span class="mono">n = 13.059</span> itens com venda, Skinport, até 22/12/2026. A metade menos vendida do catálogo soma 0,5% do total.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= Apoio: lojas ================= -->
+<section class="sec apoio" id="lojas" aria-labelledby="t-lojas">
+  <div class="fbar divisor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="marc" style="--p:0.875"></b></div>
+  <div>
+    <p class="olho">Antes de comprar</p>
+    <h2 id="t-lojas" class="h-menor">A CSFloat tem o menor preço em <em>44%</em> das skins; na Market.CSGO o mesmo item sai <em>13,5%</em> mais caro</h2>
+  </div>
+  <figure class="fig">
+    <div class="plot" id="lojas-plot" role="img" aria-label="CSFloat 1,2% acima do menor preço, LIS-SKINS 3,1%, Waxpeer 7,1%, Skinport 10,1%, Market.CSGO 13,5%."></div>
+    <figcaption class="nota">Quanto o menor anúncio de cada loja fica acima do mais barato entre as cinco (mediana). <span class="mono">n = 10.668</span> skins comparadas em 22/12/2026.</figcaption>
+  </figure>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape-a">
+    <p class="assina">Feito por <b>Gleidison Jr</b>, analista de dados.</p>
+    <p><a href="https://github.com/Gleidisonjr/skinlytics" rel="noopener">github.com/Gleidisonjr/skinlytics&nbsp;↗</a><br>Pipeline em Python e DuckDB, coleta diária, página sem servidor.</p>
+  </div>
+  <details class="metodo">
+    <summary>De onde vêm os números</summary>
+    <ul>
+      <li><b>Histórico:</b> vendas diárias no Mercado da Steam, de agosto de 2013 a 15 de junho de 2026, para 4.342 itens (sem facas nem luvas).</li>
+      <li><b>Preços de hoje:</b> vendas concluídas na Skinport e menor anúncio em cinco lojas (CSFloat, LIS-SKINS, Waxpeer, Skinport e Market.CSGO), coletados em 22 de dezembro de 2026.</li>
+      <li><b>Caixas:</b> conteúdo e chances publicados pela Valve; chave a US$ 2,49. A distribuição de 100 aberturas vem de 10.000 simulações por caixa.</li>
+      <li><b>Incerteza:</b> os intervalos reamostram skins inteiras, porque as versões da mesma skin andam juntas.</li>
+      <li><b>Imagens:</b> servidor de imagens da Steam. Counter-Strike e as skins pertencem à Valve; este é um projeto independente de estudo, não é recomendação de compra.</li>
+    </ul>
+  </details>
+  <div class="fbar fbar-fim" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</footer>
+
+<div class="dica" id="dica" role="status" aria-live="polite" hidden></div>
+<noscript><p class="aviso">Os gráficos desta página são desenhados com JavaScript. Ative-o para ver.</p></noscript>
+<script src="js/inspect.js"></script>
+</body>
+</html>

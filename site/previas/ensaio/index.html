@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A caixa nunca paga · Skinlytics</title>
+<meta name="description" content="Ensaio visual sobre o mercado de skins de Counter-Strike 2: 4.200 caixas abertas em simulação, 13 anos de preços e 13 mil itens, por Gleidison Jr.">
+<meta name="theme-color" content="#0D0F13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230D0F13'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%234B69FF'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%238847FF'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%23EB4B4B'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%23E4AE39'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<noscript><style>#palco{position:static;height:auto;overflow:visible}#u,#g,#h,#nav,#nota{display:none}#legenda{position:static;transform:none;width:auto;max-width:640px;margin:80px auto;display:block;height:auto;padding:0 20px;background:none;border:0}.passo{opacity:1;visibility:visible;margin-bottom:48px}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-rifle" viewBox="0 0 120 48"><path d="M2 18H30V15H33V13H52V11H56V13H84L88 15L116 19V31H109L90 25H85L88 39L80 40L75 26H68L61 44L51 42L57 26H52L50 24H33V21H9V22H6V21H2ZM8 18V13H10V18Z"/></symbol>
+  <symbol id="s-sniper" viewBox="0 0 120 48"><path d="M2 19H8V18H44V15H52L54 9H80L82 15H94L118 16V32H106L102 26H95L97 37L90 38L86 26H72V32H63V26H46V22H8V21H2Z"/></symbol>
+  <symbol id="s-pistola" viewBox="0 0 120 48"><path d="M24 12H92V21H88L95 43H76L71 28H61V31H52V22H24Z"/></symbol>
+  <symbol id="s-smg" viewBox="0 0 120 48"><path d="M14 17H40V13H84V17H108V21H88L92 36H84L80 26H64L62 42H54L55 26H40V22H14Z"/></symbol>
+  <symbol id="s-pesada" viewBox="0 0 120 48"><path d="M2 17H70V14H92L116 18V30H108L94 24H88L90 34H83L80 24H30V26H10V21H2Z"/></symbol>
+  <symbol id="s-faca" viewBox="0 0 120 48"><path d="M4 35L58 13Q69 9 76 14L72 23L24 37ZM74 13L80 9L84 14L112 6L116 16L88 25L84 29L76 23Z"/></symbol>
+  <symbol id="s-luva" viewBox="0 0 120 48"><path d="M42 46V29L33 19Q31 13 36 13L46 21V9Q46 5 50 5Q54 5 54 9V7Q54 3 58 3Q62 3 62 7V9Q62 5 66 6Q70 6 70 11V14Q74 12 76 16V33Q76 42 70 46Z"/></symbol>
+  <symbol id="s-caixa" viewBox="0 0 120 48"><path fill-rule="evenodd" d="M16 17H104V44H16ZM11 7H109V17H11ZM54 13H66V25H54ZM58 17H62V21H58Z"/></symbol>
+</svg>
+
+<header id="topo">
+  <a class="marca" href="#ensaio" aria-label="Skinlytics, início"><i></i><i></i><i></i><i></i><i></i><span>Skinlytics</span></a>
+  <nav id="prog" aria-label="Capítulos"></nav>
+  <a class="autor" href="https://github.com/Gleidisonjr/skinlytics">por <b>Gleidison Jr</b> <span>código ↗</span></a>
+</header>
+
+<main>
+<div id="ensaio">
+  <section id="palco" aria-label="Visualização">
+    <canvas id="u" aria-hidden="true"></canvas>
+    <svg id="g" aria-hidden="true"></svg>
+    <div id="h"></div>
+    <p id="nota"></p>
+    <div id="dica" role="status"></div>
+
+    <div id="legenda" aria-live="polite">
+      <article class="passo heroi" data-cap="1" data-nm="Simulação com as chances oficiais e os preços de 22/12/2026. Uma rodada sorteada, semente fixa." data-nota="Simulação: 100 aberturas por caixa, chances oficiais (79,92% · 15,98% · 3,20% · 0,64% · 0,26%), preços de 22/12/2026. Uma rodada sorteada, semente fixa.">
+        <p class="olho">Counter-Strike 2 em dados</p>
+        <h1>A caixa <br>nunca<br>paga</h1>
+        <p class="deck">Abrimos <b>4.200 caixas</b> de CS2 em simulação: 100 de cada uma das 42 que existem. Cada quadrado é uma abertura, na cor da raridade que saiu.</p>
+        <p class="conta"><span><b>US$&nbsp;42.372</b> pagos</span><i>→</i><span><b>US$&nbsp;18.106</b> de volta</span></p>
+        <p class="assina">Por <b>Gleidison Jr</b> · role a página ou use <kbd>→</kbd></p>
+      </article>
+
+      <article class="passo" data-cap="1" data-nm="Kilowatt Case: US$&nbsp;0,09 da caixa + US$&nbsp;2,49 da chave." data-nota="Kilowatt Case: US$&nbsp;0,09 da caixa + US$&nbsp;2,49 da chave. Mesma rodada da primeira tela.">
+        <p class="olho">1 · Caixas</p>
+        <h2>Uma abertura: US$&nbsp;2,58 para ganhar uma skin de 11 centavos</h2>
+        <p>Esta é a Kilowatt Case, a mais barata. A primeira das 100 aberturas rendeu uma Tec-9 | Slag. É o resultado normal: 81 das 100 saíram <mark class="r2">Nível Militar</mark>, a raridade mais baixa.</p>
+      </article>
+
+      <article class="passo" data-cap="1" data-nm="Área do quadrado = valor da skin ÷ custo da abertura (US$&nbsp;2,58)." data-nota="Área de cada quadrado = valor da skin ÷ custo da abertura. Quadrado cheio = US$&nbsp;2,58.">
+        <p class="olho">1 · Caixas</p>
+        <h2>Mesmo com uma faca, voltaram US$&nbsp;181 dos US$&nbsp;258</h2>
+        <p>Agora cada quadrado tem o tamanho do que vale. As skins comuns viram poeira. <span class="so-d">A <mark class="r6">faca</mark> sai uma vez a cada 385 aberturas, e nem ela pagou a conta: </span><span class="so-m">Nem a <mark class="r6">faca</mark>, que sai 1 vez em 385, pagou a conta: </span>70 centavos por dólar.</p>
+      </article>
+
+      <article class="passo" data-cap="1" data-nm="Mesma rodada. Área = valor da skin ÷ custo da abertura de cada caixa." data-nota="Mesma rodada: 42 caixas × 100 aberturas. Área = valor ÷ custo da abertura de cada caixa.">
+        <p class="olho">1 · Caixas</p>
+        <h2>Em 4.200 aberturas, pagamos US$&nbsp;42.372. Voltaram US$&nbsp;18.106</h2>
+        <p>Quase tudo evapora. <span class="so-d">Do que sobra, um quarto está em só 40 quadrados: 11 <mark class="r6">facas e luvas</mark> e 29 <mark class="r5">Ocultas</mark>. </span>Uma única caixa fechou no lucro, a Operation Vanguard, graças a uma Karambit de US$&nbsp;956.</p>
+      </article>
+
+      <article class="passo" data-cap="1" data-nm="Retorno esperado: preço de cada prêmio × chance de sair ÷ custo (caixa + chave)." data-nota="Retorno esperado: soma do preço de cada prêmio vezes a chance de sair, dividida pelo custo (caixa + chave de US$&nbsp;2,49). 42 caixas.">
+        <p class="olho">1 · Caixas</p>
+        <h2>Na média, nenhuma das 42 caixas se paga: a mediana devolve 52 centavos por dólar</h2>
+        <p>Sorte de uma rodada não é regra. Pesando cada prêmio pela chance de sair, a melhor caixa devolve <mark class="tinta">71 centavos</mark> por dólar; a pior, 26. <span class="so-d">Em cada bloco, os quadrados claros são os centavos que voltam.</span></p>
+      </article>
+
+      <article class="passo" data-cap="1" data-nm="20 mil jogadores simulados por caixa, 100 aberturas cada; 1 quadrado = 1% deles." data-nota="20 mil jogadores simulados por caixa, 100 aberturas cada; cada quadrado é 1% deles (quantis). Acima de US$&nbsp;2,10 agrupado na borda.">
+        <p class="olho">1 · Caixas</p>
+        <h2>E quem insiste? Abrindo 100 caixas, 13 em cada 100 jogadores saem no lucro, na melhor delas</h2>
+        <p>Cada linha é uma caixa; cada quadrado, um jogador que abriu 100. À direita do empate, os que <mark class="lima">saíram no lucro</mark>. <span class="so-d">O jogador do meio perde mais da metade do que gastou; na Kilowatt, menos de 1 em 100 escapa.</span></p>
+      </article>
+
+      <article class="passo" data-cap="2" data-nm="Mediana semanal na Steam até junho de 2026; preço de hoje em 22/12/2026." data-nota="AK-47 | Inheritance, Testada em Campo: mediana semanal das vendas na Steam até junho de 2026; preço de hoje coletado em 22/12/2026.">
+        <p class="olho">2 · Lançamento</p>
+        <h2>A AK-47 | Inheritance estreou a US$&nbsp;324. Quatro semanas depois valia US$&nbsp;199; hoje, US$&nbsp;32</h2>
+        <p>Agora cada quadrado é uma skin, e todas partem do mesmo lugar: o preço da semana de estreia. <span class="so-d">A <mark class="r5">Inheritance</mark> é o prêmio mais desejado da Kilowatt. Veja o caminho dela.</span></p>
+      </article>
+
+      <article class="passo" data-cap="2" data-nm="3.673 itens lançados de 2014 a maio de 2025; semana 4 ÷ semana de estreia. Escala log." data-nota="3.673 itens lançados de 2014 a maio de 2025, preço mediano da semana 4 ÷ semana de estreia. Vendas na Steam. Escala logarítmica.">
+        <p class="olho">2 · Lançamento</p>
+        <h2>Quatro semanas depois da estreia, a skin mediana vale 55% do preço inicial</h2>
+        <p>A torre desaba para a esquerda. De cada 100 skins, só <mark class="lima">3 valem mais</mark> do que na semana em que chegaram ao mercado.</p>
+      </article>
+
+      <article class="passo" data-cap="2" data-nm="Mesmos 3.673 itens; semana 52 ÷ semana de estreia. Safras: mediana por ano." data-nota="Mesmos 3.673 itens, semana 52 ÷ semana de estreia. Safras: mediana por ano de lançamento, de 122 a 532 itens cada.">
+        <p class="olho">2 · Lançamento</p>
+        <h2>Um ano depois, 27%: quem pagou US$&nbsp;100 na estreia tem US$&nbsp;27</h2>
+        <p>Só <mark class="lima">1 em cada 22</mark> skins vale mais do que no lançamento. <span class="so-d">E não é azar de um ano: em todas as safras desde 2014, a mediana terminou o primeiro ano entre 12% e 59% do preço inicial.</span></p>
+      </article>
+
+      <article class="passo" data-cap="3" data-nm="Sem StatTrak, mediana de 7 dias na Steam. 1 quadrado = 2,5% do preço da Testada em Campo." data-nota="AK-47 | Inheritance sem StatTrak, mediana de 7 dias na Steam em 22/12/2026. Cada quadrado = 2,5% do preço da Testada em Campo.">
+        <p class="olho">3 · Desgaste</p>
+        <h2>A mesma pintura custa de US$&nbsp;78 a US$&nbsp;25, conforme o desgaste</h2>
+        <p>Toda skin nasce com um número de 0 a 1, o <em>float</em>: quanto maior, mais arranhada. A Inheritance <mark class="lima">Nova de Fábrica</mark> vale 2,4 vezes a Testada em Campo.</p>
+      </article>
+
+      <article class="passo" data-cap="3" data-nm="487 mil anúncios; mediana por centésimo de float, fio fino = quartis. Eixo ampliado nas faixas estreitas." data-nota="487 mil anúncios com float, cada um comparado ao preço típico do item; mediana por centésimo. Fio fino: quartis. Eixo ampliado nas faixas estreitas.">
+        <p class="olho">3 · Desgaste</p>
+        <h2>Float abaixo de 0,01 vale 5,4 vezes a mesma skin Testada em Campo</h2>
+        <p>Cada coluna é um centésimo de float. O preço cai em degraus nas fronteiras de desgaste e fica plano depois de 0,45. Nas <mark class="lima">duas pontas</mark> mandam os colecionadores: até a mais destruída possível vale mais.</p>
+      </article>
+
+      <article class="passo" data-cap="4" data-nm="6.831 itens com 5+ vendas em 90 dias, sem facas e luvas. Escala logarítmica." data-nota="6.831 itens com 5 ou mais vendas em 90 dias (sem facas, luvas e lembranças). Mediana de 90 dias na Steam. Escala logarítmica.">
+        <p class="olho">4 · Preço</p>
+        <h2>De 5 centavos a US$&nbsp;5.913: o que explica o preço de uma skin?</h2>
+        <p>Cada quadrado é um item à venda, no lugar do seu preço. Cada marca do eixo vale dez vezes a anterior. <span class="so-d">A diferença entre as pontas é de 100 mil vezes.</span></p>
+      </article>
+
+      <article class="passo" data-cap="4" data-nm="Regressão do log do preço; 6.831 itens de 1.315 skins. Multiplicadores sobre Nível Militar." data-nota="Regressão do log do preço em raridade, desgaste, StatTrak, origem e arma; 6.831 itens de 1.315 skins; intervalos de 95%, erros agrupados por skin.">
+        <p class="olho">4 · Preço</p>
+        <h2>Só a raridade explica 57% do preço: uma Oculta custa 85 vezes uma Nível Militar</h2>
+        <p>Separados por cor, os itens formam uma escada. Com arma e desgaste iguais, uma <mark class="r3">Restrita</mark> custa 4 vezes uma <mark class="r2">Nível Militar</mark>; uma <mark class="r4">Secreta</mark>, 19; uma <mark class="r5">Oculta</mark>, 85.</p>
+      </article>
+
+      <article class="passo" data-cap="5" data-nm="Vendas repetidas, mediana mensal encadeada; 80 itens em 2015, 3.434 em 2026. Fios: 80 reamostragens." data-nota="Índice de vendas repetidas: variação mensal de cada item contra ele mesmo, mediana encadeada; de 80 itens (2015) a 3.434 (2026). Fios: 80 reamostragens.">
+        <p class="olho">5 · Treze anos</p>
+        <h2>Desde 2015, o preço das skins multiplicou por 2,4, com semanas de −21% no caminho</h2>
+        <p>A linha acompanha as mesmas skins mês a mês. Os fios finos são reamostragens: onde se abrem, a certeza é menor. <span class="so-d">Embaixo, cada quadrado é uma skin no mês em que estreou.</span></p>
+      </article>
+
+      <article class="passo" data-cap="5" data-nm="Preço diário ÷ mediana dos 14 dias anteriores; cerca de 400 Ocultas e 950 Nível Militar." data-nota="Preço diário ÷ mediana dos 14 dias anteriores; mediana de cerca de 400 Ocultas e 950 Nível Militar. Faixa: intervalo de 95% por reamostragem.">
+        <p class="olho">5 · Treze anos</p>
+        <h2>Outubro de 2025: uma regra nova fez as Ocultas subirem 31% em uma semana e as Nível Militar caírem 14%</h2>
+        <p>O jogo passou a trocar cinco <mark class="r5">Ocultas</mark> por uma faca. <span class="so-d">Em seis semanas elas valiam 89% a mais; as <mark class="r2">Nível Militar</mark>, fora da troca, ficaram para trás. </span>O índice geral subiu só 8%: a média escondia duas histórias opostas.</p>
+      </article>
+
+      <article class="passo" data-cap="6" data-nm="13.059 itens vendidos na Steam em 90 dias, em ordem de dinheiro movimentado." data-nota="13.059 itens com venda na Steam nos 90 dias até 22/12/2026, em ordem de dinheiro movimentado (preço mediano × vendas).">
+        <p class="olho">6 · Concentração</p>
+        <h2>13.059 itens, todos do mesmo tamanho. Os 130 acesos são 1%</h2>
+        <p>Cada quadrado é um item vendido nos últimos 90 dias. Acesos, os 130 que mais movimentaram dinheiro: 91 são <mark class="r6">facas e luvas</mark>, 29 são <mark class="r5">Ocultas</mark>.</p>
+      </article>
+
+      <article class="passo" data-cap="6" data-nm="Área = preço mediano × vendas em 90 dias. Total: US$&nbsp;22,1 milhões." data-nota="Área = dinheiro movimentado em 90 dias (preço mediano × vendas), total de US$&nbsp;22,1 milhões. Mesmos 13.059 itens.">
+        <p class="olho">6 · Concentração</p>
+        <h2>Esse 1% movimenta 36% do dinheiro: US$&nbsp;7,9 milhões de US$&nbsp;22,1 milhões</h2>
+        <p>Agora a área de cada item é o dinheiro que ele girou. Os 10% maiores ficam com 84%. <span class="so-d">Os outros 11.754 itens dividem a faixa cinza.</span></p>
+      </article>
+    </div>
+    <div id="nav">
+      <button type="button" id="ant" aria-label="Passo anterior">←</button>
+      <span id="cont">1/17</span>
+      <button type="button" id="prox" aria-label="Próximo passo">→</button>
+    </div>
+  </section>
+</div>
+
+<section id="fim">
+  <div class="col">
+    <p class="olho">Em resumo</p>
+    <h2>A caixa nunca paga.<br>E quem compra no lançamento paga caro.</h2>
+    <ol class="resumo">
+      <li><b>52¢</b><span>voltam de cada dólar gasto na caixa mediana; nenhuma das 42 se paga.</span></li>
+      <li><b>27%</b><span>do preço de estreia é o que uma skin vale, na mediana, um ano depois.</span></li>
+      <li><b>5,4×</b><span>é o prêmio de um float abaixo de 0,01 sobre a mesma skin Testada em Campo.</span></li>
+      <li><b>57%</b><span>do preço é explicado só pela raridade; uma Oculta custa 85 vezes uma Nível Militar.</span></li>
+      <li><b>2,4×</b><span>foi quanto o índice de skins subiu de fevereiro de 2015 a maio de 2026.</span></li>
+      <li><b>36%</b><span>do dinheiro passa por 1% dos itens.</span></li>
+    </ol>
+    <p class="apoio">E onde comprar? Comparando o menor anúncio de cinco lojas no mesmo dia, a CSFloat tem o preço mais baixo em 44% das skins. Na Market.CSGO o mesmo item custa, na mediana, 13,5% a mais que o menor preço encontrado.</p>
+
+    <details>
+      <summary>Como medimos</summary>
+      <p><b>Dados.</b> Histórico de vendas concluídas no Mercado da Comunidade Steam, de agosto de 2013 a 15 de junho de 2026, para 4.342 itens (sem facas nem luvas), de um <a href="https://github.com/open-data-benchmarks/cs2-skin-market-price-history-2013-2026">conjunto de dados aberto</a>. Preços atuais, vendas de 90 dias e anúncios de cinco lojas coletados em 22 de dezembro de 2026. Catálogo e imagens: CSGO-API e Steam.</p>
+      <p><b>Caixas.</b> Chances por raridade divulgadas pela Valve: 79,92% Nível Militar, 15,98% Restrito, 3,20% Secreto, 0,64% Oculto e 0,26% item raro (faca ou luva); 10% dos prêmios são StatTrak. Dentro da raridade, cada skin tem a mesma chance; o desgaste segue a proporção das vendas. Custo = preço da caixa na Steam + chave de US$&nbsp;2,49. A primeira tela mostra uma única rodada sorteada (semente fixa), não a média.</p>
+      <p><b>Lançamento.</b> Mediana semanal de cada item dividida pela mediana da sua semana de estreia; entram itens que estrearam a 50 centavos ou mais, entre 2014 e maio de 2025.</p>
+      <p><b>Float.</b> Cada anúncio é comparado ao preço típico do próprio item; a curva é a mediana por centésimo, multiplicada pelo nível de preço de cada desgaste (Testada em Campo = 1).</p>
+      <p><b>O que explica o preço.</b> Mínimos quadrados sobre o logaritmo do preço, com raridade, desgaste, StatTrak, origem (só em coleção) e arma. R² acumulado: 57%, 66%, 68% e 71%.</p>
+      <p><b>Índice.</b> Vendas repetidas: variação mensal de cada item contra ele mesmo, mediana do mês, encadeada desde fevereiro de 2015. Um item entra um ano depois da estreia. Intervalos por reamostragem de skins inteiras.</p>
+      <p><b>Limites.</b> Simulação não é experimento: os preços mudam todo dia e a Steam cobra taxa na revenda, que não foi descontada. Nada aqui é recomendação de compra.</p>
+    </details>
+
+    <footer>
+      <p><b>Gleidison Jr</b> · análise, dados e desenho</p>
+      <p><a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
+      <p class="mini">Counter-Strike é marca da Valve. Projeto independente, sem vínculo com a Valve ou com as lojas citadas.</p>
+    </footer>
+  </div>
+</section>
+</main>
+<script src="dados/dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
