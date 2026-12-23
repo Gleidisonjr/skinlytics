@@ -1,0 +1,88 @@
+"""02 · Quais skins mais valorizaram (e quais mais caíram) na Steam.
+5 anos: preço mediano de maio/2021 contra maio/2026 (só skins com pelo menos 1 ano de mercado em maio/2021).
+Desde a estreia: mediana dos primeiros 90 dias de venda contra maio/2026.
+Filtros (para uma skin de 3 centavos que foi a 9 não ganhar): preço inicial de pelo menos US$ 1
+e pelo menos 100 vendas no mês em cada ponta (500 vendas nos 90 dias de estreia).
+Uma versão por skin: a versão comum mais vendida."""
+import pandas as pd, matplotlib.pyplot as plt
+import estilo as E
+from base import tabelas, base5, INI, FIM
+
+s, preco, volume = tabelas()
+b = base5(s).sort_values("var5", ascending=False)
+
+# desde a estreia: só skins lançadas até maio de 2023 (pelo menos 3 anos de mercado)
+e = s[(s.preco_estreia >= 1) & (s.vendas_estreia >= 500) & (s.v_fim >= 100)
+      & (pd.to_datetime(s.primeira_venda) <= "2023-05-31")].sort_values("mult_estreia", ascending=False)
+
+def linhas(t, col):
+    return [{"nome": E.curto(n), "raridade": r.raridade, "ano": int(r.safra), "antes": float(r.p_ini if col == "var5" else r.preco_estreia),
+             "depois": float(r.p_fim), "valor": float(getattr(r, col)), "vendas_fim": int(r.v_fim)} for n, r in t.iterrows()]
+
+res = {
+    "n5": len(b), "mediana5": float(b.var5.median()), "subiram5": float((b.var5 > 0).mean()),
+    "dobraram5": float((b.var5 >= 1).mean()), "p25": float(b.var5.quantile(.25)), "p75": float(b.var5.quantile(.75)),
+    "top5": linhas(b.head(10), "var5"), "pior5": linhas(b.tail(10)[::-1], "var5"),
+    "cairam5": int((b.var5 < 0).sum()),
+    "n_estreia": len(e), "mediana_estreia": float(e.mult_estreia.median()), "acima_estreia": float((e.mult_estreia > 1).mean()),
+    "top_estreia": linhas(e.head(10), "mult_estreia"), "pior_estreia": linhas(e.tail(10)[::-1], "mult_estreia"),
+    "ocultas_top10": int((b.head(10).raridade == "Oculta").sum()),
+    "ano_max_top10": int(b.head(10).safra.max()), "ano_min_pior10": int(b.tail(10).safra.min()),
+}
+# quanto do ganho das 10 campeãs veio depois de setembro de 2025
+set25 = preco.loc[b.head(10).index, pd.Timestamp("2025-09-01")]
+res["top10_mult_ate_set25"] = float((set25 / b.head(10).p_ini).median())
+res["top10_mult_total"] = float((b.head(10).p_fim / b.head(10).p_ini).median())
+ate = (preco.loc[b.index, pd.Timestamp("2025-09-01")] / b.p_ini).sort_values(ascending=False)
+res["lideres_ate_set25"] = [{"nome": E.curto(n), "mult": float(v)} for n, v in ate.head(3).items()]
+res["anos_pior_estreia"] = sorted(set(int(x) for x in e.tail(10).safra))
+res["top10_salto_set25_mai26"] = float((b.head(10).p_fim / set25).median())
+E.grava("02_valorizacao", res)
+
+# ---------- Figura: dois painéis de barras ----------
+def barras(ax, t, col, rot, titulo, cor=E.DESTAQUE, n_dest=3):
+    t = t[::-1]; vals = t[col].values
+    cores = [E.CINZA] * (len(t) - n_dest) + [cor] * n_dest
+    ax.barh(range(len(t)), vals, color=cores, height=0.68)
+    for i, (n, r) in enumerate(t.iterrows()):
+        ax.text(vals[i] + max(vals) * 0.015, i, rot(r), va="center", fontsize=10,
+                fontweight=600 if i >= len(t) - n_dest else 400)
+    ax.set_yticks(range(len(t))); ax.set_yticklabels([E.curto(n) for n in t.index], color=E.TINTA, fontsize=10)
+    ax.set_xlim(0, max(vals) * 1.5); ax.grid(axis="y", visible=False); ax.spines["left"].set_visible(False)
+    ax.set_title(titulo, loc="left", fontsize=11.5, fontweight=600, pad=10)
+
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(8.6, 9.0), gridspec_kw={"hspace": 0.42})
+barras(a1, b.head(10).assign(m=lambda d: d.var5 + 1), "m",
+       lambda r: f"{E.vezes(r.m)}  ({E.usd(r.p_ini)} → {E.usd(r.p_fim)})", "Em 5 anos (mai/2021 a mai/2026)")
+barras(a2, e.head(10), "mult_estreia",
+       lambda r: f"{E.vezes(r.mult_estreia)}  ({E.usd(r.preco_estreia)} → {E.usd(r.p_fim)})", "Desde a estreia no mercado")
+for a in (a1, a2):
+    a.set_xlabel("Quantas vezes o preço inicial"); a.xaxis.set_major_formatter(lambda v, p: E.num(v) + "×")
+E.salva(fig, "fig2_mais_valorizaram")
+
+# ---------- Figura: as maiores quedas desde a estreia ----------
+t = e.tail(10)                                   # já vem da maior queda para a menor ao inverter
+t = t.assign(queda=t.mult_estreia - 1)
+fig, ax = plt.subplots(figsize=(8.6, 4.6))
+vals = t.queda.values * 100
+n = len(t)
+ax.barh(range(n), vals, color=[E.CINZA] * (n - 3) + [E.QUEDA] * 3, height=0.68)
+for i, (nome, r) in enumerate(t.iterrows()):
+    forte = i >= n - 3
+    ax.text(vals[i] - 1.5, i, f"{E.pct(r.queda)}  ({E.usd(r.preco_estreia)} → {E.usd(r.p_fim)})", va="center", ha="right",
+            fontsize=10, fontweight=600 if forte else 400)
+    ax.text(1.5, i, f"{E.curto(nome)} · {int(r.safra)}", va="center", ha="left", fontsize=10, color=E.TINTA)
+ax.set_yticks([]); ax.set_xlim(-150, 75); ax.axvline(0, color=E.CINZA_ESC, lw=0.8)
+ax.set_xticks([-100, -75, -50, -25, 0]); ax.xaxis.set_major_formatter(lambda v, p: E.num(v).replace("-", "−") + "%")
+ax.set_xlabel("Variação do preço desde a estreia (até mai/2026)"); ax.xaxis.set_label_coords(0.34, -0.1)
+ax.grid(axis="y", visible=False); ax.spines["left"].set_visible(False)
+E.salva(fig, "fig6_mais_cairam")
+
+pd.set_option("display.width", 250)
+print(pd.DataFrame(res["top5"]).round(2).to_string()); print(pd.DataFrame(res["pior5"]).round(2).to_string())
+print(pd.DataFrame(res["top_estreia"]).round(2).to_string()); print(pd.DataFrame(res["pior_estreia"]).round(2).to_string())
+print({k: v for k, v in res.items() if not isinstance(v, list)})
+# conferência das campeãs: preço de maio de cada ano
+anos = [pd.Timestamp(f"{a}-05-01") for a in range(2014, 2027)] + [pd.Timestamp("2025-09-01"), pd.Timestamp("2025-12-01")]
+print(preco.loc[list(b.head(10).index) + list(b.tail(10).index) + list(e.head(10).index), sorted(anos)].round(2).to_string())
+print(volume.loc[list(b.head(10).index) + list(b.tail(10).index) + list(e.head(10).index), sorted(anos)].to_string())

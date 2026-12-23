@@ -1,0 +1,24 @@
+"""09 · Conferência: o histórico da Steam (até junho/2026) e os preços de dezembro/2026 conversam?
+Compara, item a item, o preço de maio/2026 no histórico com o preço da Steam e das lojas em dezembro/2026.
+Resultado: dezembro está em cerca de metade de maio para quase todos os itens. Não sabemos se foi queda
+real no segundo semestre ou diferença entre as fontes; por isso o site nunca mistura as duas numa conta."""
+import duckdb, pandas as pd
+import estilo as E
+from base import tabelas, base5
+
+con = duckdb.connect()
+t = con.execute(f"""
+SELECT h.nome, m.preco AS maio, h.steam_centavos / 100.0 AS steam_dez, h.mediana_lojas / 100.0 AS lojas_dez
+FROM '{E.DADOS}itens_hoje.parquet' h JOIN '{E.MENSAL}' m USING (nome)
+WHERE m.mes = '2026-05-01' AND m.volume >= 100""").df()
+t["r_steam"] = t.steam_dez / t.maio; t["r_lojas"] = t.lojas_dez / t.maio
+s, preco, volume = tabelas()
+top = base5(s).sort_values("var5", ascending=False).head(10)
+tt = t.set_index("nome").loc[top.index]
+res = {"n": int(t.r_steam.notna().sum()),
+       "steam_dez_sobre_maio": float(t.r_steam.median()), "steam_p10": float(t.r_steam.quantile(.1)), "steam_p90": float(t.r_steam.quantile(.9)),
+       "lojas_dez_sobre_maio": float(t.r_lojas.median()),
+       "top10_lojas_sobre_maio": float(tt.r_lojas.median()),
+       "top10": [{"nome": E.curto(n), "maio": float(r.maio), "lojas_dez": float(r.lojas_dez)} for n, r in tt.iterrows()]}
+E.grava("09_conferencia", res)
+print(res)

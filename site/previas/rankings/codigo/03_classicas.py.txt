@@ -1,0 +1,47 @@
+"""03 · Skins clássicas (lançadas em 2013 e 2014): preço de estreia contra maio de 2026.
+Preço de estreia = mediana dos primeiros 90 dias de venda no histórico da Steam."""
+import pandas as pd, numpy as np, matplotlib.pyplot as plt
+import estilo as E
+from base import tabelas
+
+s, preco, volume = tabelas()
+c = s[(s.safra <= 2014) & (s.v_fim >= 30)].copy()            # 30 vendas em maio/2026 bastam aqui
+c["mult"] = c.mult_estreia
+res = {"n": len(c), "acima": int((c.mult > 1).sum()), "mediana_mult": float(c.mult.median()),
+       "p25": float(c.mult.quantile(.25)), "p75": float(c.mult.quantile(.75)),
+       "dez_vezes": int((c.mult >= 10).sum())}
+
+# dez clássicas conhecidas, escolhidas pelo nome (não pelo resultado)
+nomes = ["AK-47 | Vulcan", "M4A1-S | Cyrex", "P90 | Asiimov", "M4A4 | X-Ray", "USP-S | Orion", "M4A4 | Bullet Rain",
+         "M4A1-S | Guardian", "Glock-18 | Water Elemental", "AK-47 | Blue Laminate", "M4A1-S | Atomic Alloy"]
+t = c[c.skin.isin(nomes)].sort_values("p_fim", ascending=False)
+res["exemplos"] = [{"nome": E.curto(n), "ano": int(r.safra), "estreia": float(r.preco_estreia), "hoje": float(r.p_fim),
+                    "mult": float(r.mult)} for n, r in t.iterrows()]
+res["maior"] = max(res["exemplos"], key=lambda r: r["mult"]); res["menor"] = min(res["exemplos"], key=lambda r: r["mult"])
+E.grava("03_classicas", res)
+
+# Figura: gráfico de inclinação (estreia -> maio/2026), eixo em escala de multiplicação
+fig, ax = plt.subplots(figsize=(8.6, 6.2))
+ys1 = np.log10(t.p_fim.values); ys0 = np.log10(t.preco_estreia.values)
+def separa(y, dist=0.085):
+    """Afasta rótulos que ficariam sobrepostos (y em log10)."""
+    ordem = np.argsort(-y); out = y.copy()
+    for a, b in zip(ordem[:-1], ordem[1:]):
+        if out[a] - out[b] < dist: out[b] = out[a] - dist
+    return out
+l1, l0 = separa(ys1), separa(ys0)
+dest = set(t.sort_values("mult", ascending=False).index[:2])
+for i, (n, r) in enumerate(t.iterrows()):
+    cor = E.DESTAQUE if n in dest else E.CINZA_ESC
+    ax.plot([0, 1], [ys0[i], ys1[i]], color=cor, lw=2.2 if n in dest else 1.3, marker="o", ms=5, zorder=3 if n in dest else 2)
+    ax.text(1.03, l1[i], f"{E.curto(n)}  {E.usd(r.p_fim)}  ({E.vezes(r.mult)})", va="center", fontsize=10,
+            color=E.TINTA, fontweight=600 if n in dest else 400)
+    ax.text(-0.03, l0[i], E.usd(r.preco_estreia), va="center", ha="right", fontsize=10, color=E.MUDO)
+ax.set_xlim(-0.22, 2.05); ax.set_xticks([0, 1]); ax.set_xticklabels(["Estreia\n(primeiros 90 dias)", "Maio de 2026"], color=E.TINTA, fontsize=10.5)
+ticks = [1, 3, 10, 30, 100, 300, 1000]
+ax.set_yticks([]); ax.grid(visible=False)
+for sp in ("left", "bottom"): ax.spines[sp].set_visible(False)
+ax.set_ylim(min(ys0.min(), l0.min()) - 0.12, max(ys1.max(), l1.max()) + 0.12)
+ax.text(-0.22, ax.get_ylim()[1] + 0.02, "Preço na Steam (US$). A distância vertical mostra quantas vezes o preço multiplicou.", fontsize=9.5, color=E.MUDO, va="bottom")
+E.salva(fig, "fig7_classicas")
+print({k: v for k, v in res.items() if k != "exemplos"}); print(pd.DataFrame(res["exemplos"]).round(2))

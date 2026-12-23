@@ -1,0 +1,41 @@
+"""04 · Quem comprou uma skin famosa em 2016 ou em 2020 tem quanto em maio de 2026?
+Quatro skins conhecidas, escolhidas pelo nome. Conta: US$ 100 aplicados no preço mediano de
+maio/2016 (ou maio/2020) viram 100 x (preço de maio/2026 / preço da compra). Sem taxas."""
+import pandas as pd, matplotlib.pyplot as plt, matplotlib.dates as mdates
+import estilo as E
+from base import tabelas, FIM
+
+s, preco, volume = tabelas()
+itens = ["AK-47 | Vulcan (Field-Tested)", "AWP | Hyper Beast (Field-Tested)",
+         "USP-S | Kill Confirmed (Field-Tested)", "M4A1-S | Cyrex (Field-Tested)"]
+c16, c20, set25 = pd.Timestamp("2016-05-01"), pd.Timestamp("2020-05-01"), pd.Timestamp("2025-09-01")
+res = []
+fig, eixos = plt.subplots(2, 2, figsize=(10.4, 7.0), gridspec_kw={"hspace": 0.72, "wspace": 0.2})
+for ax, n in zip(eixos.flat, itens):
+    serie = preco.loc[n].dropna()
+    serie = serie[serie.index <= FIM]
+    p16, p20, pf = serie[c16], serie[c20], serie[FIM]
+    r = {"nome": E.curto(n), "p2016": float(p16), "p2020": float(p20), "p2026": float(pf), "p_set25": float(serie[set25]),
+         "cem_2016": float(100 * pf / p16), "cem_2020": float(100 * pf / p20), "cem_2016_ate_set25": float(100 * serie[set25] / p16),
+         "minimo": float(serie[serie.index >= c16].min()), "mes_minimo": str(serie[serie.index >= c16].idxmin().date())[:7]}
+    res.append(r)
+    vis = serie[serie.index >= "2016-01-01"]
+    ax.plot(vis.index, vis.values, color=E.DESTAQUE, lw=1.8)
+    # três pontos marcados: as duas compras e o preço final
+    for d, p, rot, dy in [(c16, p16, "2016", 9), (c20, p20, "2020", 9), (FIM, pf, "2026", 9)]:
+        ax.plot([d], [p], "o", color="white", ms=7.5, mec=E.TINTA, mew=1.4, zorder=4)
+        ax.annotate(rot, (d, p), xytext=(0, dy), textcoords="offset points", ha="center", fontsize=9.3, color=E.TINTA,
+                    bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
+    ax.set_title(E.curto(n), loc="left", fontsize=11.5, fontweight=600, pad=40)
+    ax.text(0, 1.115, f"mai/2016: {E.usd(p16)}  ·  mai/2020: {E.usd(p20)}  ·  mai/2026: {E.usd(pf)}",
+            transform=ax.transAxes, fontsize=9.6, color=E.MUDO, va="bottom")
+    ax.text(0, 1.03, f"US$ 100 de 2016 viraram {E.usd(r['cem_2016'])}; de 2020, {E.usd(r['cem_2020'])}",
+            transform=ax.transAxes, fontsize=9.8, color=E.DESTAQUE, va="bottom", fontweight=600)
+    ax.set_ylim(0, vis.max() * 1.18); ax.set_xlim(pd.Timestamp("2015-09-01"), pd.Timestamp("2026-12-01"))
+    ax.xaxis.set_major_locator(mdates.YearLocator(2)); ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    ax.yaxis.set_major_formatter(lambda v, p: E.num(v)); ax.yaxis.set_major_locator(plt.MaxNLocator(4))
+    ax.grid(axis="x", visible=False)
+for ax in eixos[:, 0]: ax.set_ylabel("Preço mediano do mês (US$)")
+E.grava("04_famosas", res)
+E.salva(fig, "fig8_famosas")
+print(pd.DataFrame(res).round(1).to_string())

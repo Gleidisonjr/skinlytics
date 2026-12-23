@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="547.2pt" height="230.4pt" viewBox="0 0 547.2 230.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-23T12:07:50.572485</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 230.4 
+L 547.2 230.4 
+L 547.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 38.28774 198.120463 
+L 532.272651 198.120463 
+L 532.272651 3.00024 
+L 38.28774 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5a6270" x="38.28774" y="210.339213" transform="rotate(-0 38.28774 210.339213)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5a6270" x="161.783968" y="210.339213" transform="rotate(-0 161.783968 210.339213)">25%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5a6270" x="285.280195" y="210.339213" transform="rotate(-0 285.280195 210.339213)">50%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5a6270" x="408.776423" y="210.339213" transform="rotate(-0 408.776423 210.339213)">75%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5a6270" x="532.272651" y="210.339213" transform="rotate(-0 532.272651 210.339213)">100%</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5a6270" x="285.280195" y="225.228862" transform="rotate(-0 285.280195 225.228862)">Parte dos casos, sem descontar taxas de venda</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #14181f" x="34.78774" y="52.871734" transform="rotate(-0 34.78774 52.871734)">1 ano</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #14181f" x="34.78774" y="112.908726" transform="rotate(-0 34.78774 112.908726)">3 anos</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #14181f" x="34.78774" y="172.945717" transform="rotate(-0 34.78774 172.945717)">5 anos</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 38.28774 64.538157 
+L 342.960289 64.538157 
+L 342.960289 31.517811 
+L 38.28774 31.517811 
+z
+" clip-path="url(#p13dd37dd9d)" style="fill: #1a73a8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 342.960289 64.538157 
+L 532.272651 64.538157 
+L 532.272651 31.517811 
+L 342.960289 31.517811 
+z
+" clip-path="url(#p13dd37dd9d)" style="fill: #c5cad3"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 600; font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="190.624015" y="51.483794" transform="rotate(-0 190.624015 51.483794)">62% ganharam</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #14181f" x="437.61647" y="51.30191" transform="rotate(-0 437.61647 51.30191)">38% perderam</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #5a6270" x="38.28774" y="25.904488" transform="rotate(-0 38.28774 25.904488)">Resultado típico: +9%   ·   311.365 casos</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 38.28774 124.575148 
+L 380.356416 124.575148 
+L 380.356416 91.554803 
+L 38.28774 91.554803 
+z
+" clip-path="url(#p13dd37dd9d)" style="fill: #1a73a8"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 380.356416 124.575148 
+L 532.272651 124.575148 
+L 532.272651 91.554803 
+L 380.356416 91.554803 
+z
+" clip-path="url(#p13dd37dd9d)" style="fill: #c5cad3"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 600; font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="209.322078" y="111.520786" transform="rotate(-0 209.322078 111.520786)">69% ganharam</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #14181f" x="456.314533" y="111.338901" transform="rotate(-0 456.314533 111.338901)">31% perderam</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #5a6270" x="38.28774" y="85.94148" transform="rotate(-0 38.28774 85.94148)">Resultado típico: +34%   ·   221.398 casos</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 38.28774 184.61214 
+L 401.596592 184.61214 
+L 401.596592 151.591795 
+L 38.28774 151.591795 
+z
+" clip-path="url(#p13dd37dd9d)" style="fill: #1a73a8"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 401.596592 184.61214 
+L 532.272651 184.61214 
+L 532.272651 151.591795 
+L 401.596592 151.591795 
+z
+" clip-path="url(#p13dd37dd9d)" style="fill: #c5cad3"/>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 600; font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="219.942166" y="171.557778" transform="rotate(-0 219.942166 171.557778)">74% ganharam</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #14181f" x="466.934621" y="171.375893" transform="rotate(-0 466.934621 171.375893)">26% perderam</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #5a6270" x="38.28774" y="145.978472" transform="rotate(-0 38.28774 145.978472)">Resultado típico: +55%   ·   142.110 casos</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p13dd37dd9d">
+   <rect x="38.28774" y="3.00024" width="493.984911" height="195.120223"/>
+  </clipPath>
+ </defs>
+</svg>

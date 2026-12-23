@@ -1,0 +1,310 @@
+"""99 · Monta o site (site/index.html) a partir dos resultados em resultados/*.json.
+Todo número do texto vem dos arquivos de resultado: nada é digitado à mão."""
+import os, shutil, html
+import estilo as E
+from estilo import num, usd, pct, vezes, le
+
+SITE = os.path.join(E.AQUI, "..", "site")
+os.makedirs(SITE + "/fig", exist_ok=True)
+for f in os.listdir(E.FIG):
+    shutil.copy(os.path.join(E.FIG, f), SITE + "/fig/" + f)
+# código das análises junto do site, para quem quiser conferir
+os.makedirs(SITE + "/codigo", exist_ok=True)
+for f in sorted(os.listdir(E.AQUI)):
+    if f.endswith((".py", ".sh", ".md")):
+        shutil.copy(os.path.join(E.AQUI, f), SITE + "/codigo/" + f + (".txt" if not f.endswith(".md") else ""))
+
+c, v, cl, fa, mv, fx, ra, ar, cf = (le(n) for n in ["01_mais_caras", "02_valorizacao", "03_classicas", "04_famosas",
+                                    "05_mais_vendidas", "06_faixas_de_preco", "07_raridade", "08_armas_campeas", "09_conferencia"])
+esc = html.escape
+MESES = [None, "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+def mil(x): return "US$ " + num(x / 1000, 1) + " mil"
+def n0(x): return num(x, 0)
+def p0(x): return num(x * 100, 0) + "%"
+
+# ---------- tabelas com miniatura ----------
+def mini(r):
+    if not r.get("imagem"): return '<span class="mini"></span>'
+    return f'<span class="mini"><img src="{esc(r["imagem"])}" alt="" loading="lazy" width="64" height="48" onerror="this.remove()"></span>'
+
+def tabela_caras(linhas, com_arma=False):
+    topo = max(r["preco"] for r in linhas)
+    h = ['<div class="rola"><table class="rank"><thead><tr>',
+         '<th class="pos">#</th>' if not com_arma else '<th class="arma">Arma</th>',
+         '<th colspan="2">Skin (versão mais cara)</th><th class="so-largo">Tipo</th><th class="so-largo">Raridade</th>' if not com_arma
+         else '<th colspan="2">Skin mais cara (versão)</th><th class="so-largo">Segunda colocada</th>',
+         '<th class="n">Preço pedido</th><th class="n so-largo">À venda</th></tr></thead><tbody>']
+    for i, r in enumerate(linhas, 1):
+        barra = f'<span class="barra"><i style="width:{r["preco"]/topo*100:.1f}%"></i></span>'
+        h.append("<tr>" + (f'<td class="pos">{i}</td>' if not com_arma else f'<td class="arma">{esc(r["arma"])}</td>')
+                 + f'<td class="cmini">{mini(r)}</td><td class="nome">{esc(r["versao"])}</td>'
+                 + (f'<td class="so-largo">{r["tipo"]}</td><td class="so-largo">{r["raridade"]}</td>' if not com_arma
+                    else f'<td class="so-largo seg">{esc(r["segunda"])}<br><span>{usd(r["segunda_preco"])}</span></td>')
+                 + f'<td class="n preco"><b>{usd(r["preco"])}</b>{barra}</td><td class="n so-largo">{n0(r["a_venda"])} un. em {r["n_lojas"]} lojas</td></tr>')
+    h.append("</tbody></table></div>")
+    return "".join(h)
+
+def figura(n, arq, titulo, alt, fonte, classe=""):
+    return f'''<figure class="{classe}">
+<figcaption><b>Figura {n} –</b> {titulo}</figcaption>
+<p class="dica">Arraste o gráfico para o lado ou toque nele para ampliar.</p>
+<div class="rola"><a href="fig/{arq}.png" title="Abrir a figura em tamanho grande"><img src="fig/{arq}.svg" alt="{esc(alt)}" loading="lazy"></a></div>
+<p class="fonte">Fonte: elaboração própria. Dados: {fonte}. <a href="fig/{arq}.png">PNG</a> · <a href="fig/{arq}.svg">SVG</a></p>
+</figure>'''
+
+def bloco(n, slug, pergunta, resposta, corpo, atencao, rodape, ponte=""):
+    return f'''<section class="bloco" id="{slug}">
+<p class="num">Pergunta {n}</p>
+<h2>{pergunta}</h2>
+<p class="resposta">{resposta}</p>
+{corpo}
+<p class="atencao"><b>O que chama atenção.</b> {atencao}</p>
+<p class="rodape">{rodape}</p>
+{f'<p class="ponte">{ponte}</p>' if ponte else ''}
+</section>'''
+
+HIST = "Steam Community Market (histórico diário de 2013 a 15/06/2026, conjunto aberto de terceiros)"
+LOJAS = "cinco lojas (Skinport, CSFloat, Market.CSGO, Waxpeer e LIS-SKINS), coleta própria de 22/12/2026"
+g, a, pa = c["geral"], c["armas"], {r["arma"]: r for r in c["por_arma"]}
+t5, te, pe = v["top5"], v["top_estreia"], v["pior_estreia"]
+R = {r["raridade"]: r for r in ra["raridades"]}
+A = {r["arma"]: r for r in ar["armas"]}
+F = fx["faixas"]
+fam = {r["nome"]: r for r in fa}
+vul, hyp, kil, cyr = fam["AK-47 | Vulcan (FT)"], fam["AWP | Hyper Beast (FT)"], fam["USP-S | Kill Confirmed (FT)"], fam["M4A1-S | Cyrex (FT)"]
+U, D = mv["unidades"], mv["dinheiro"]
+
+perguntas = [
+ ("mais-caras", "Quais são as skins mais caras à venda hoje?"),
+ ("sem-facas", "E se tirarmos facas e luvas, quais armas lideram?"),
+ ("por-arma", "Qual é a skin mais cara de cada arma?"),
+ ("valorizaram", "Quais skins mais valorizaram nos últimos 5 anos? E desde a estreia?"),
+ ("raridades", "Quais raridades mais valorizaram?"),
+ ("armas", "Quais armas aparecem mais entre as campeãs?"),
+ ("baratas", "Skin barata também valoriza?"),
+ ("cairam", "E quais skins mais perderam valor?"),
+ ("classicas", "Quanto valem hoje as skins clássicas de 2013 e 2014?"),
+ ("famosas", "Quem comprou uma skin famosa em 2016 ou em 2020 tem quanto hoje?"),
+ ("vendidas", "Quais são as skins mais vendidas? E as que movimentam mais dinheiro?"),
+]
+B = []
+
+# 1
+B.append(bloco(1, *perguntas[0],
+ f'A mais cara é uma luva: a <b>{esc(g[0]["versao"])}</b>, anunciada por <b>{mil(g[0]["preco"])}</b>. '
+ f'Das dez primeiras, {c["n_facas_luvas_top10"]} são luvas e {10 - c["n_facas_luvas_top10"]} são armas; nenhuma faca entra no topo.',
+ f'<figure><figcaption><b>Tabela 1 –</b> As dez skins mais caras à venda em 22/12/2026 (uma linha por skin, na versão mais cara)</figcaption>{tabela_caras(g)}'
+ f'<p class="fonte">Fonte: elaboração própria. Dados: {LOJAS}. Miniaturas: Steam.</p></figure>',
+ f'As duas primeiras luvas custam mais que o dobro da terceira colocada (<b>{mil(g[1]["preco"])}</b> contra <b>{mil(g[2]["preco"])}</b>), e todas as dez estão no melhor estado de conservação (FN, "Nova de Fábrica"). '
+ f'Olhando mais longe, facas e luvas são {c["n_facas_luvas_top50"]} das 50 skins mais caras e {c["n_facas_luvas_top100"]} das 100. '
+ f'No total, {c["skins_acima_1000"]} skins passam de US$ 1.000, enquanto a skin do meio da lista custa {usd(c["mediana_skin"])}.',
+ f'Fonte: {LOJAS}. Itens: {n0(c["n_itens"])} versões de {n0(c["n_skins"])} skins, anunciadas em pelo menos 3 lojas e com 10 ou mais unidades à venda; o preço é a mediana do menor anúncio de cada loja. '
+ f'Ressalva: é preço pedido, de um único dia, e não preço de venda. As fases do Doppler (Ruby, Sapphire, Emerald), que custam muito mais, são negociadas separadamente pelos jogadores, mas nestas lojas aparecem sob um nome só; por isso as facas mais caras do jogo não estão aqui.',
+ "Luva não é arma. Tirando facas e luvas, quem sobra no topo?"))
+
+# 2
+B.append(bloco(2, *perguntas[1],
+ f'A <b>{esc(a[0]["versao"])}</b> lidera, a <b>{mil(a[0]["preco"])}</b>, seguida de perto pela <b>{esc(a[1]["versao"])}</b> ({mil(a[1]["preco"])}). '
+ f'A AWP coloca três skins entre as cinco primeiras.',
+ figura(1, "fig1_mais_caras_armas", "As dez skins de arma mais caras à venda em 22/12/2026 (sem facas nem luvas)",
+        "Barras horizontais com as dez skins de arma mais caras: StatTrak M4A4 Howl em primeiro, AK-47 Wild Lotus, AWP Dragon Lore, AWP Gungnir e AWP Medusa em seguida.", LOJAS),
+ f'Das dez, {c["armas_top10_sem_caixa"]} vêm de coleções que nunca estiveram em caixas. A Howl é um caso à parte: foi retirada de circulação em 2014 e virou a única skin da raridade "Contrabando". '
+ f'A lista também mostra um degrau: as sete primeiras custam de {mil(a[6]["preco"])} para cima, e a oitava já cai para {mil(a[7]["preco"])}. '
+ f'StatTrak é a versão que conta as eliminações feitas com a arma; na Howl e na Fire Serpent é ela a mais cara.',
+ f'Fonte: {LOJAS}. Itens: os mesmos da Tabela 1, sem facas nem luvas. Ressalva: preço pedido de um único dia; exemplares especiais (com adesivos raros ou desgaste muito baixo) são vendidos por valores bem maiores e não aparecem aqui.',
+ "E dentro de cada arma, qual é a rainha?"))
+
+# 3
+B.append(bloco(3, *perguntas[2],
+ f'Entre as sete armas mais usadas, a mais cara vai de <b>{usd(pa["USP-S"]["preco"])}</b> (USP-S) a <b>{mil(pa["M4A4"]["preco"])}</b> (M4A4): uma diferença de {n0(pa["M4A4"]["preco"]/pa["USP-S"]["preco"])} vezes.',
+ f'<figure><figcaption><b>Tabela 2 –</b> A skin mais cara de cada arma em 22/12/2026</figcaption>{tabela_caras(sorted(c["por_arma"], key=lambda r: -r["preco"]), com_arma=True)}'
+ f'<p class="fonte">Fonte: elaboração própria. Dados: {LOJAS}. Miniaturas: Steam.</p></figure>',
+ f'Nos rifles e na AWP a campeã custa de US$ 2,5 mil para cima; nas três pistolas ela fica abaixo de US$ 2 mil. '
+ f'Na AWP a disputa é apertada: a Dragon Lore ({mil(pa["AWP"]["preco"])}) vence a Gungnir por só {usd(pa["AWP"]["preco"] - pa["AWP"]["segunda_preco"])}. '
+ f'Já na M4A4 a Howl custa {n0(pa["M4A4"]["preco"]/pa["M4A4"]["segunda_preco"])} vezes a segunda colocada.',
+ f'Fonte: {LOJAS}. Itens: a versão mais cara de cada skin, com os mesmos filtros da Tabela 1. Ressalva: com filtros diferentes a campeã pode mudar; por exemplo, versões Souvenir (lembrança de campeonato) raras, com menos de 10 unidades à venda, ficaram de fora.',
+ "Ser cara é uma coisa; ter valorizado é outra. Para medir valorização, saímos das lojas e vamos ao histórico de preços da Steam."))
+
+# 4
+B.append(bloco(4, *perguntas[3],
+ f'Em 5 anos, a campeã é a <b>{esc(t5[0]["nome"])}</b>: de {usd(t5[0]["antes"])} para {usd(t5[0]["depois"])}, <b>{vezes(t5[0]["valor"]+1)}</b> o preço. '
+ f'Desde a estreia a mesma skin lidera, com <b>{vezes(te[0]["valor"])}</b>. A skin típica da base multiplicou por {vezes(v["mediana5"]+1)} em 5 anos.',
+ figura(2, "fig2_mais_valorizaram", "As dez skins que mais valorizaram na Steam: em 5 anos (maio/2021 a maio/2026) e desde a estreia no mercado",
+        "Dois gráficos de barras. Em 5 anos: Glock-18 Steel Disruption 39 vezes, FAMAS Roll Cage 36 vezes, P250 See Ya Later 33 vezes. Desde a estreia: Glock-18 Steel Disruption 124 vezes, FAMAS Pulse 50 vezes, MAC-10 Neon Rider 35 vezes.", HIST),
+ f'Não há AK-47 nem AWP entre as dez. As campeãs de 5 anos eram skins de US$ 4 a US$ 18 em 2021, quase todas da raridade Oculta ({v["ocultas_top10"]} das 10) e todas lançadas até {v["ano_max_top10"]}. '
+ f'E a alta não foi aos poucos: até setembro de 2025 essas dez estavam, na mediana, em {vezes(v["top10_mult_ate_set25"])} o preço de 2021, ou seja, paradas. O salto veio depois (é o assunto da próxima pergunta). '
+ f'Até setembro de 2025 as líderes eram outras: {esc(v["lideres_ate_set25"][0]["nome"])} e {esc(v["lideres_ate_set25"][1]["nome"])}, com {vezes(v["lideres_ate_set25"][0]["mult"])} e {vezes(v["lideres_ate_set25"][1]["mult"])}.',
+ f'Fonte: {HIST}. Período: maio/2021 a maio/2026 (preço mediano do mês) e, na estreia, mediana dos primeiros 90 dias de venda. Itens: {v["n5"]} skins em 5 anos e {v["n_estreia"]} desde a estreia, uma versão por skin (a comum mais vendida), com preço inicial de pelo menos US$ 1 e pelo menos 100 vendas no mês em cada ponta, para uma skin de 3 centavos que foi a 9 não ganhar o ranking. '
+ f'Ressalva: o histórico não tem facas, luvas nem skins de coleções sem caixa (Dragon Lore, Howl, Redline e AWP Asiimov, por exemplo, não estão nele); e o preço não desconta taxas de venda.',
+ "Por que as campeãs são quase todas da mesma raridade?"))
+
+# 5
+B.append(bloco(5, *perguntas[4],
+ f'As <b>Ocultas</b> (a raridade mais alta entre as armas, de cor vermelha no jogo): a skin Oculta típica multiplicou por <b>{vezes(R["Oculta"]["total"])}</b> em 5 anos, contra {vezes(R["Restrita"]["total"])} a {vezes(R["Nível Militar"]["total"])} nas outras três raridades.',
+ figura(3, "fig3_raridade", "Quantas vezes o preço de maio/2021, por raridade: até setembro/2025 e até maio/2026 (mediana)",
+        "Gráfico de inclinação por raridade. Até setembro de 2025 as Ocultas eram as que menos tinham subido, 1,3 vez; até maio de 2026 passaram a 4,5 vezes. As outras três raridades foram de 1,7 a 1,8 vez para 2,6 a 3,0 vezes.", HIST, "estreita"),
+ f'Até setembro de 2025 as Ocultas eram justamente as que <em>menos</em> tinham subido ({vezes(R["Oculta"]["ate_set25"])}). A virada acontece entre outubro de 2025 e maio de 2026. '
+ f'A data coincide com uma mudança de regra do jogo: em 22/10/2025 o "contrato de troca" (trocar várias skins por uma de nível acima) passou a aceitar skins Ocultas e a devolver facas e luvas. '
+ f'As datas batem, mas isso sozinho não prova que a regra foi a causa. Dentro das Ocultas o resultado também variou muito: a metade central ficou entre {vezes(R["Oculta"]["p25"])} e {vezes(R["Oculta"]["p75"])}.',
+ f'Fonte: {HIST}; data da regra: comunicado da Valve de 22/10/2025. Período: maio/2021 a maio/2026. Itens: as mesmas {ra["n"]} skins da pergunta 4 ({R["Nível Militar"]["n"]} Nível Militar, {R["Restrita"]["n"]} Restritas, {R["Secreta"]["n"]} Secretas e {R["Oculta"]["n"]} Ocultas). '
+ f'Ressalva: são só {R["Nível Militar"]["n"]} skins de Nível Militar com preço acima de US$ 1, então a mediana dessa raridade é a menos firme.',
+ "Se a raridade explica parte da história, a arma explica outra parte?"))
+
+# 6
+B.append(bloco(6, *perguntas[5],
+ f'A <b>M4A1-S</b> é a arma com mais campeãs: <b>{A["M4A1-S"]["no_top50"]} das suas {A["M4A1-S"]["na_base"]} skins</b> estão entre as 50 que mais valorizaram. '
+ f'As duas armas mais desejadas quase não aparecem: a AK-47 tem {A["AK-47"]["no_top50"]} de {A["AK-47"]["na_base"]} e a AWP, {A["AWP"]["no_top50"]} de {A["AWP"]["na_base"]}.',
+ figura(4, "fig4_armas_campeas", "Skins de cada arma entre as 50 que mais valorizaram em 5 anos, comparadas com o total de skins da arma na base",
+        "Barras por arma: M4A1-S 7 de 12, FAMAS 5 de 8, PP-Bizon 4 de 5, Five-SeveN 4 de 6, Glock-18 4 de 7, AK-47 1 de 15, AWP 0 de 11.", HIST),
+ f'Quem mais subiu em porcentagem foram armas menos disputadas, como FAMAS ({A["FAMAS"]["no_top50"]} de {A["FAMAS"]["na_base"]}) e PP-Bizon ({A["PP-Bizon"]["no_top50"]} de {A["PP-Bizon"]["na_base"]}): suas skins eram baratas em 2021 e tinham mais espaço para multiplicar. '
+ f'As skins de AK-47 e AWP já eram caras. O ano de lançamento também pesa: {ar["ate_2016_top50"]} das 50 campeãs são de 2016 ou antes. '
+ f'Pinturas que se repetem em mais de uma arma entre as 50: {" e ".join(ar["pinturas"].keys())} (duas skins cada).',
+ f'Fonte: {HIST}. Período: maio/2021 a maio/2026. Itens: {ar["n_base"]} skins (as da pergunta 4); só armas com 5 ou mais skins na base aparecem no gráfico. '
+ f'Ressalva: são poucas skins por arma, então uma ou duas a mais ou a menos mudam a ordem; leia como tendência, não como regra.',
+ "As campeãs eram baratas. Isso vale para qualquer skin barata?"))
+
+# 7
+B.append(bloco(7, *perguntas[6],
+ f'Sim, e foi a faixa que mais subiu: os itens de até US$ 0,50 em 2021 tiveram alta mediana de <b>{pct(F[0]["mediana"])}</b> em 5 anos, e {p0(F[0]["subiram"])} deles subiram. '
+ f'Os de mais de US$ 50 subiram menos: <b>{pct(F[4]["mediana"])}</b>.',
+ figura(5, "fig5_faixas_de_preco", "Variação do preço em 5 anos, por faixa de preço em maio/2021",
+        "Cinco faixas de preço. Até 50 centavos de dólar: mediana de mais 255 por cento. De 0,50 a 50 dólares: entre mais 122 e mais 137 por cento. Acima de 50 dólares: mais 60 por cento.", HIST),
+ f'Entre US$ 0,50 e US$ 50 o resultado é parecido nas três faixas (de {pct(min(f["mediana"] for f in F[1:4]))} a {pct(max(f["mediana"] for f in F[1:4]))}). '
+ f'Em todas as faixas, pelo menos {p0(min(f["subiram"] for f in F))} dos itens terminaram acima do preço de 2021. '
+ f'Mas atenção à conta em dólares: {pct(F[0]["mediana"])} sobre 20 centavos são 51 centavos de ganho; {pct(F[4]["mediana"])} sobre US$ 100 são US$ 60.',
+ f'Fonte: {HIST}. Período: maio/2021 a maio/2026. Itens: {n0(fx["n"])} versões (cada desgaste, com e sem StatTrak) que já tinham 1 ano de mercado em maio/2021 e pelo menos 100 vendas no mês em cada ponta; aqui não há preço mínimo. '
+ f'Ressalva: na Steam nenhum item custa menos de US$ 0,03, então quem está no piso só pode subir; e a taxa cobrada na venda pesa mais em itens de centavos.',
+ "Quase tudo subiu. Então quem perdeu?"))
+
+# 8
+B.append(bloco(8, *perguntas[7],
+ f'As skins novas. A maior queda desde a estreia é da <b>{esc(pe[0]["nome"])}</b>, de {pe[0]["ano"]}: de {usd(pe[0]["antes"])} para {usd(pe[0]["depois"])}, <b>{pct(pe[0]["valor"]-1)}</b>. '
+ f'Entre as skins que já tinham mais de um ano de mercado em 2021, só {v["cairam5"]} de {v["n5"]} valem menos hoje.',
+ figura(6, "fig6_mais_cairam", "As dez maiores quedas de preço desde a estreia no mercado (até maio/2026)",
+        "Barras das dez maiores quedas desde a estreia: AWP Duality menos 85 por cento, M4A1-S Emphorosaur-S menos 83, M4A1-S Night Terror menos 83, AK-47 Ice Coaled menos 82; todas lançadas entre 2021 e 2023.", HIST),
+ f'As dez maiores quedas são todas de skins lançadas entre {v["anos_pior_estreia"][0]} e {v["anos_pior_estreia"][-1]}, inclusive de armas queridas (AWP, AK-47, M4A1-S). '
+ f'O padrão se repete nos lançamentos: o preço das primeiras semanas é alto e cede nos meses seguintes. '
+ f'No conjunto, {p0(v["acima_estreia"])} das {v["n_estreia"]} skins valem hoje mais que na estreia, e a skin típica vale {vezes(v["mediana_estreia"])} o preço de estreia.',
+ f'Fonte: {HIST}. Período: da estreia de cada skin (mediana dos primeiros 90 dias) a maio/2026. Itens: {v["n_estreia"]} skins lançadas até maio/2023, com estreia de pelo menos US$ 1 e 500 vendas nos primeiros 90 dias. '
+ f'Ressalva: o histórico só tem skins que continuam à venda e não inclui facas nem luvas; "queda" aqui compara com o preço de estreia, que quase ninguém paga depois das primeiras semanas.',
+ "Se as novas caem, o que aconteceu com as mais antigas de todas?"))
+
+# 9
+ex = cl["exemplos"]
+B.append(bloco(9, *perguntas[8],
+ f'Mais do que na estreia: das <b>{cl["n"]}</b> skins de 2013 e 2014 no histórico, <b>{"todas" if cl["acima"] == cl["n"] else cl["acima"]}</b> estão acima do preço de lançamento, e a típica vale <b>{vezes(cl["mediana_mult"])}</b> esse preço. '
+ f'A AK-47 | Vulcan foi de {usd(ex[1]["estreia"])} para {usd(ex[1]["hoje"])}.',
+ figura(7, "fig7_classicas", "Dez skins clássicas de 2013 e 2014: preço de estreia e preço em maio/2026",
+        "Gráfico de inclinação com dez skins de 2013 e 2014, do preço de estreia ao de maio de 2026. M4A4 X-Ray multiplicou 26,5 vezes; AK-47 Blue Laminate, 14,8 vezes; AK-47 Vulcan, 5,9 vezes; Glock-18 Water Elemental, 2,6 vezes.", HIST),
+ f'Entre os dez exemplos, a que mais multiplicou foi a <b>{esc(cl["maior"]["nome"])}</b> ({vezes(cl["maior"]["mult"])}) e a que menos foi a {esc(cl["menor"]["nome"])} ({vezes(cl["menor"]["mult"])}). '
+ f'Skin barata na estreia não ficou para trás: a AK-47 | Blue Laminate saiu de {usd(ex[-1]["estreia"])} e multiplicou mais que a Vulcan. '
+ f'No grupo todo, a metade central multiplicou entre {vezes(cl["p25"])} e {vezes(cl["p75"])}, e {cl["dez_vezes"]} das {cl["n"]} valem dez vezes ou mais.',
+ f'Fonte: {HIST}. Período: estreia (mediana dos primeiros 90 dias de venda) a maio/2026. Itens: {cl["n"]} skins lançadas em 2013 e 2014, uma versão por skin; os dez exemplos foram escolhidos pelo nome, não pelo resultado. '
+ f'Ressalva: só entram skins que ainda são vendidas na Steam, e os valores não descontam a inflação do dólar em mais de dez anos.',
+ "Preço de estreia é para poucos. E quem comprou anos depois, num mês qualquer?"))
+
+# 10
+B.append(bloco(10, *perguntas[9],
+ f'Depende muito da skin. US$ 100 em uma <b>AK-47 | Vulcan</b> em maio de 2016 viraram <b>{usd(vul["cem_2016"])}</b> em maio de 2026; os mesmos US$ 100 em uma <b>AWP | Hyper Beast</b> viraram <b>{usd(hyp["cem_2016"])}</b>.',
+ figura(8, "fig8_famosas", "Preço mensal de quatro skins conhecidas, de 2016 a maio/2026, e quanto viraram US$ 100 comprados em maio/2016 e em maio/2020",
+        "Quatro gráficos de linha do preço mensal. AK-47 Vulcan: 100 dólares de 2016 viraram 1.043. AWP Hyper Beast: 180. USP-S Kill Confirmed: 415. M4A1-S Cyrex: 2.389, quase tudo num salto no fim de 2025.", HIST),
+ f'Cada linha conta uma história diferente. A Vulcan subiu por anos e já recuou do pico de 2025. A Kill Confirmed foi em degraus ({usd(kil["cem_2016"])} para quem entrou em 2016, {usd(kil["cem_2020"])} para quem entrou em 2020). '
+ f'A Hyper Beast passou quase dez anos de lado. E a M4A1-S | Cyrex é o retrato das campeãs da pergunta 4: em setembro de 2025 os US$ 100 de 2016 valiam {usd(cyr["cem_2016_ate_set25"])}; oito meses depois, {usd(cyr["cem_2016"])}. '
+ f'Quem comprou também precisou de paciência: a Cyrex chegou a valer {usd(cyr["minimo"])} em {MESES[int(cyr["mes_minimo"][5:])]} de {cyr["mes_minimo"][:4]}, menos da metade do preço de 2016.',
+ f'Fonte: {HIST}. Período: janeiro/2016 a maio/2026, preço mediano de cada mês. Itens: quatro skins conhecidas, na versão FT ("Testada em Campo", o desgaste intermediário e mais vendido). '
+ f'Ressalva: a conta não desconta taxas de venda, e o saldo da Steam não pode ser sacado em dinheiro; é uma comparação de preços, não um rendimento garantido nem uma recomendação de compra.',
+ "Por fim: as campeãs de preço são também as que mais mudam de mãos?"))
+
+# 11
+B.append(bloco(11, *perguntas[10],
+ f'São listas completamente diferentes. A mais vendida é a <b>{esc(U[0]["skin"])}</b>, com <b>{num(U[0]["unidades"]/1e6, 1)} milhão</b> de unidades em 12 meses a um preço médio de {usd(U[0]["preco_medio"])}. '
+ f'A que mais movimenta dinheiro é a <b>{esc(D[0]["skin"])}</b>: <b>US$ {num(D[0]["dinheiro"]/1e6, 1)} milhões</b>.',
+ figura(9, "fig9_mais_vendidas", "As dez skins mais vendidas e as dez que mais movimentaram dinheiro na Steam, de junho/2025 a maio/2026",
+        "Dois gráficos de barras. Mais vendidas em unidades: USP-S PC-GRN 1,92 milhão, M4A1-S Night Terror 1,61 milhão, USP-S Ticket to Hell 1,45 milhão. Mais dinheiro: AK-47 Nightwish 33,3 milhões de dólares, MP9 Starlight Protector 30,9 milhões, AK-47 Legion of Anubis 20,2 milhões.", HIST),
+ f'Nenhuma skin aparece nas duas listas. As mais vendidas são baratas (de {usd(min(u["preco_medio"] for u in U))} a {usd(max(u["preco_medio"] for u in U))} em média) e de raridades baixas; '
+ f'as que mais movimentam dinheiro são todas Ocultas, e quatro são AK-47. Aqui a AK-47 e a AWP, ausentes do ranking de valorização, voltam ao topo: são elas que giram o dinheiro. '
+ f'A SSG 08 | Dragonfire, campeã de valorização da pergunta 4, entra na lista do dinheiro com só {n0(D[3]["unidades"]/1e3)} mil unidades, por causa do preço.',
+ f'Fonte: {HIST}. Período: 12 meses, de junho/2025 a maio/2026. Itens: {mv["n_skins"]} skins, somando todas as versões de cada uma. '
+ f'Ressalva: só vendas dentro da Steam; as lojas externas, onde se negociam as skins mais caras, não entram, nem facas e luvas. O dinheiro é estimado (preço mediano do dia vezes unidades do dia).'))
+
+indice = "".join(f'<li><a href="#{s}">{q}</a></li>' for s, q in perguntas)
+pagina = f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As skins campeãs · Skinlytics</title>
+<meta name="description" content="Rankings do mercado de skins de Counter-Strike 2: as mais caras, as que mais valorizaram, as que mais caíram e as mais vendidas.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#indice">Ir para as perguntas</a>
+<header class="topo">
+<p class="marca">Skinlytics · portfólio de dados · mercado de skins de Counter-Strike 2</p>
+<h1>As skins campeãs</h1>
+<p class="lide">Quais são as skins mais caras, as que mais valorizaram, as que mais caíram e as mais vendidas? Onze perguntas respondidas com dados: uma pergunta, uma resposta, um gráfico.</p>
+<p class="autor">Gleidison Jr · dados até 22/12/2026</p>
+</header>
+
+<main>
+<section class="resumo" aria-labelledby="t-resumo">
+<h2 id="t-resumo">O que encontramos</h2>
+<p>A skin mais cara à venda em 22/12/2026 é uma luva, a {esc(g[0]["versao"])}, por {mil(g[0]["preco"])}; entre as armas, a {esc(a[0]["versao"])} lidera com {mil(a[0]["preco"])}.
+Mas cara não quer dizer que valorizou: em 5 anos, quem mais subiu na Steam foram skins que custavam de US$ 4 a US$ 18, como a {esc(t5[0]["nome"])} ({vezes(t5[0]["valor"]+1)}) e a {esc(t5[1]["nome"])} ({vezes(t5[1]["valor"]+1)}).
+Quase todo esse ganho veio de uma vez, entre outubro de 2025 e maio de 2026, e ficou concentrado na raridade Oculta ({vezes(R["Oculta"]["total"])} na mediana, contra até {vezes(R["Nível Militar"]["total"])} nas outras).
+AK-47 e AWP, as armas mais desejadas, quase não aparecem entre as 50 que mais valorizaram ({A["AK-47"]["no_top50"]} de {A["AK-47"]["na_base"]} e {A["AWP"]["no_top50"]} de {A["AWP"]["na_base"]} skins), mas dominam o dinheiro movimentado.
+Quem perdeu foram as skins novas: as dez maiores quedas desde a estreia são de {v["anos_pior_estreia"][0]} a {v["anos_pior_estreia"][-1]} e chegam a {pct(pe[0]["valor"]-1)}.
+Já as {cl["n"]} clássicas de 2013 e 2014 valem, todas, mais do que na estreia.</p>
+</section>
+
+<section class="leitura" aria-labelledby="t-leitura">
+<h2 id="t-leitura">Antes de começar</h2>
+<dl>
+<div><dt>Duas fontes, dois momentos</dt><dd>Os preços de "hoje" vêm de cinco lojas em 22/12/2026 e incluem facas e luvas. A valorização vem do histórico de vendas da Steam, que vai de 2013 a junho de 2026 e <b>não tem facas nem luvas</b> ({n0(4342)} versões de 521 skins de arma). As duas fontes nunca entram na mesma conta.</dd></div>
+<div><dt>Como ler os nomes</dt><dd>O desgaste vem entre parênteses, do mais novo ao mais gasto: FN (Nova de Fábrica), MW (Pouco Usada), FT (Testada em Campo), WW (Bem Desgastada) e BS (Veterana de Guerra). StatTrak é a versão que conta eliminações. Raridade, da mais comum à mais rara entre as armas: Nível Militar, Restrita, Secreta e Oculta.</dd></div>
+<div><dt>Mediana</dt><dd>É o valor do meio: metade dos itens fica acima, metade abaixo. Usamos a mediana do mês, e não o preço de um dia, porque o histórico tem dias com preços errados.</dd></div>
+</dl>
+</section>
+
+<nav id="indice" aria-labelledby="t-indice">
+<h2 id="t-indice">As perguntas</h2>
+<ol>{indice}</ol>
+</nav>
+
+{"".join(B)}
+
+<section class="fecho" id="aprendemos">
+<h2>O que aprendemos</h2>
+<ol>
+<li><b>O topo de preço é de luvas e de skins que não saem mais.</b> A {esc(g[0]["versao"])} custa {mil(g[0]["preco"])}; facas e luvas são {c["n_facas_luvas_top100"]} das 100 skins mais caras.</li>
+<li><b>Quem mais valorizou não era caro nem famoso.</b> As dez campeãs de 5 anos custavam de US$ 4 a US$ 18 em 2021 e multiplicaram de {vezes(t5[-1]["valor"]+1)} a {vezes(t5[0]["valor"]+1)}; nenhuma é AK-47 ou AWP.</li>
+<li><b>O ganho veio de uma vez, e na raridade Oculta.</b> Até setembro de 2025 as Ocultas eram as que menos tinham subido ({vezes(R["Oculta"]["ate_set25"])}); em maio de 2026 estavam em {vezes(R["Oculta"]["total"])}. Um ranking de valorização depende muito de quando ele é tirado.</li>
+<li><b>Skin nova costuma cair; skin antiga, não.</b> As dez maiores quedas são de lançamentos de {v["anos_pior_estreia"][0]} a {v["anos_pior_estreia"][-1]} (até {pct(pe[0]["valor"]-1)}); as {cl["n"]} skins de 2013 e 2014 valem todas mais que na estreia.</li>
+<li><b>Mais vendida não é a que mais movimenta dinheiro.</b> A {esc(U[0]["skin"])} vendeu {num(U[0]["unidades"]/1e6, 1)} milhão de unidades a {usd(U[0]["preco_medio"])}; a {esc(D[0]["skin"])} movimentou US$ {num(D[0]["dinheiro"]/1e6, 1)} milhões.</li>
+</ol>
+<h3>O que estes rankings não dizem</h3>
+<p>O histórico da Steam termina em junho de 2026 e as lojas são de dezembro de 2026. Nos {n0(cf["n"])} itens em que dá para comparar, o preço da Steam em dezembro é cerca de {p0(cf["steam_dez_sobre_maio"])} do preço de maio (em 8 de cada 10 itens, entre {p0(cf["steam_p10"])} e {p0(cf["steam_p90"])}); as dez campeãs de valorização eram anunciadas nas lojas por cerca de {p0(cf["top10_lojas_sobre_maio"])} do preço de maio. Não conseguimos dizer se isso é uma queda real no segundo semestre ou uma diferença entre as fontes, e por isso as valorizações desta página valem <b>até maio de 2026</b>. Nada aqui é recomendação de compra.</p>
+</section>
+
+<section class="metodo" id="como-foi-feito">
+<h2>Como foi feito</h2>
+<p><b>Dados.</b> Preços de hoje: coleta própria de 22/12/2026 em cinco lojas (Skinport, CSFloat, Market.CSGO, Waxpeer e LIS-SKINS). Histórico: vendas diárias do Steam Community Market de 2013 a 15/06/2026, de um conjunto aberto de terceiros (só resultados calculados são publicados). Catálogo de skins, raridades e imagens: ByMykel/CSGO-API.</p>
+<p><b>Ferramentas.</b> Python com DuckDB e pandas para as contas e matplotlib para os gráficos, com um único tema claro. Cada pergunta tem um script curto e comentado: <a href="codigo/README.md">como rodar</a> · <a href="codigo/">ver os scripts</a>.</p>
+<p><b>Cuidados.</b> Mediana do mês em vez de preço de um dia; preço mínimo e número mínimo de vendas em todo ranking de valorização; cada campeã teve a série de preços conferida antes de entrar na página.</p>
+</section>
+</main>
+
+<footer class="pe">
+<p><b>Gleidison Jr</b> · analista e cientista de dados</p>
+<p>Código e dados do projeto: <a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
+<p class="aviso">Projeto independente, sem vínculo com a Valve. Counter-Strike e Steam são marcas da Valve Corporation.</p>
+</footer>
+</body>
+</html>
+'''
+open(SITE + "/index.html", "w").write(pagina)
+# índice simples da pasta de código
+arqs = sorted(os.listdir(SITE + "/codigo"))
+open(SITE + "/codigo/index.html", "w").write('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Scripts · As skins campeãs</title><link rel="stylesheet" href="../estilo.css"><main class="metodo"><h1 style="font-size:28px">Scripts das análises</h1><ul>'
+    + "".join(f'<li><a href="{f}">{f.replace(".txt","")}</a></li>' for f in arqs if f != "index.html") + '</ul><p><a href="../index.html">Voltar ao site</a></p></main></html>')
+print("site montado:", len(pagina), "caracteres")

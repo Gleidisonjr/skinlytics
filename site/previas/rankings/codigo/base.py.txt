@@ -1,0 +1,32 @@
+"""Carrega as tabelas preparadas e monta a base comum das análises de valorização."""
+import pandas as pd
+from estilo import TMP, MENSAL, RARIDADE_PT
+
+INI, FIM = pd.Timestamp("2021-05-01"), pd.Timestamp("2026-05-01")   # janela de 5 anos
+ESTREIA_ATE = pd.Timestamp("2020-05-31")
+PRECO_MIN, VENDAS_MIN = 1.0, 100      # filtros: US$ 1 no início e 100 vendas em cada mês das pontas
+
+def mensal():
+    m = pd.read_parquet(MENSAL)
+    m["mes"] = pd.to_datetime(m["mes"])
+    return m
+
+def tabelas():
+    """Devolve (skins, preco, volume): skins = 1 linha por skin; preco/volume = item x mês."""
+    m = mensal()
+    preco = m.pivot(index="nome", columns="mes", values="preco")
+    volume = m.pivot(index="nome", columns="mes", values="volume")
+    s = pd.read_parquet(TMP + "/skins.parquet").set_index("nome")
+    s["raridade"] = s["raridade"].map(RARIDADE_PT)
+    s["p_ini"], s["p_fim"] = preco[INI], preco[FIM]
+    s["v_ini"], s["v_fim"] = volume[INI], volume[FIM]
+    s["var5"] = s["p_fim"] / s["p_ini"] - 1            # variação em 5 anos
+    s["mult_estreia"] = s["p_fim"] / s["preco_estreia"]  # quantas vezes o preço de estreia
+    return s, preco, volume
+
+def base5(s):
+    """Skins que entram no ranking de 5 anos."""
+    # só skins que já tinham pelo menos 1 ano de mercado em maio de 2021
+    # (no mês de estreia o preço é inflado e cai logo depois; isso distorceria o ranking de quedas)
+    madura = pd.to_datetime(s.primeira_venda) <= ESTREIA_ATE
+    return s[madura & (s.p_ini >= PRECO_MIN) & (s.v_ini >= VENDAS_MIN) & (s.v_fim >= VENDAS_MIN)].copy()

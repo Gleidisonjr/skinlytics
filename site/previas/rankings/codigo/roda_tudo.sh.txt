@@ -1,0 +1,8 @@
+#!/bin/sh
+# Refaz todas as análises e o site. Leva cerca de 1 minuto.
+set -e
+cd "$(dirname "$0")"
+for f in 00_prepara 01_mais_caras 02_valorizacao 03_classicas 04_famosas 05_mais_vendidas 06_faixas_de_preco 07_raridade 08_armas_campeas 09_conferencia; do
+  echo "== $f"; python3 $f.py > resultados/$f.log 2>&1
+done
+python3 99_monta_site.py

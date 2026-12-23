@@ -1,0 +1,35 @@
+"""05 · As skins mais vendidas e as que movimentam mais dinheiro na Steam.
+Período: 12 meses, de junho/2025 a maio/2026. Somamos todas as versões da mesma skin
+(todos os desgastes, com e sem StatTrak). Dinheiro = preço mediano do dia x unidades do dia."""
+import duckdb, pandas as pd, matplotlib.pyplot as plt
+import estilo as E
+
+con = duckdb.connect()
+t = con.execute(f"""
+SELECT i.arma || ' | ' || i.pintura AS skin, i.raridade, sum(m.volume) AS unidades, sum(m.valor) AS dinheiro
+FROM '{E.MENSAL}' m JOIN '{E.DADOS}dim_item.parquet' i USING (nome)
+WHERE m.mes BETWEEN '2025-06-01' AND '2026-05-01' GROUP BY 1, 2""").df()
+t["raridade"] = t.raridade.map(E.RARIDADE_PT); t["preco_medio"] = t.dinheiro / t.unidades
+u = t.sort_values("unidades", ascending=False).head(10); d = t.sort_values("dinheiro", ascending=False).head(10)
+res = {"n_skins": len(t), "total_unidades": float(t.unidades.sum()), "total_dinheiro": float(t.dinheiro.sum()),
+       "unidades": u.to_dict("records"), "dinheiro": d.to_dict("records"),
+       "em_comum": sorted(set(u.skin) & set(d.skin)),
+       "top10_parte_unidades": float(u.unidades.sum() / t.unidades.sum()), "top10_parte_dinheiro": float(d.dinheiro.sum() / t.dinheiro.sum())}
+E.grava("05_mais_vendidas", res)
+
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(8.6, 9.0), gridspec_kw={"hspace": 0.42})
+def barras(ax, t, col, rot, titulo, eixo, fmt):
+    t = t[::-1]; v = t[col].values
+    ax.barh(range(10), v, color=[E.CINZA] * 7 + [E.DESTAQUE] * 3, height=0.68)
+    for i, (_, r) in enumerate(t.iterrows()):
+        ax.text(v[i] + max(v) * 0.015, i, rot(r), va="center", fontsize=10, fontweight=600 if i >= 7 else 400)
+    ax.set_yticks(range(10)); ax.set_yticklabels(t.skin, color=E.TINTA, fontsize=10)
+    ax.set_xlim(0, max(v) * 1.5); ax.grid(axis="y", visible=False); ax.spines["left"].set_visible(False)
+    ax.set_title(titulo, loc="left", fontsize=11.5, fontweight=600, pad=10); ax.set_xlabel(eixo)
+    ax.xaxis.set_major_formatter(fmt); ax.xaxis.set_major_locator(plt.MaxNLocator(4))
+barras(a1, u, "unidades", lambda r: f"{E.num(r.unidades/1e6, 2)} mi  (preço médio {E.usd(r.preco_medio)})", "Mais vendidas (unidades)",
+       "Unidades vendidas em 12 meses (milhões)", lambda v, p: E.num(v / 1e6, 1))
+barras(a2, d, "dinheiro", lambda r: f"US$ {E.num(r.dinheiro/1e6, 1)} mi  ({E.num(r.unidades/1e3)} mil un.)", "Mais dinheiro movimentado (US$)",
+       "US$ movimentados em 12 meses (milhões)", lambda v, p: E.num(v / 1e6, 0))
+E.salva(fig, "fig9_mais_vendidas")
+print(u.round(2).to_string()); print(d.round(2).to_string()); print({k: v for k, v in res.items() if not isinstance(v, list) or k == "em_comum"})

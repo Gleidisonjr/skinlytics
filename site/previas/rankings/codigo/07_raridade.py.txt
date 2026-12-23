@@ -1,0 +1,39 @@
+"""07 · Quais raridades mais valorizaram em 5 anos? Mediana por raridade, antes e depois do salto do fim de 2025.
+Mesma base do ranking de 5 anos (uma versão por skin, US$ 1 e 100 vendas, 1 ano de mercado em maio/2021)."""
+import pandas as pd, numpy as np, matplotlib.pyplot as plt
+import estilo as E
+from base import tabelas, base5
+
+s, preco, volume = tabelas()
+b = base5(s)
+set25 = pd.Timestamp("2025-09-01")
+b["ate_set25"] = preco.loc[b.index, set25] / b.p_ini          # multiplicação até setembro/2025
+b["total"] = b.p_fim / b.p_ini                                # multiplicação até maio/2026
+ordem = ["Nível Militar", "Restrita", "Secreta", "Oculta"]
+g = b.groupby("raridade").agg(n=("total", "size"), ate_set25=("ate_set25", "median"), total=("total", "median"),
+                              p25=("total", lambda x: x.quantile(.25)), p75=("total", lambda x: x.quantile(.75))).loc[ordem].reset_index()
+res = {"n": len(b), "raridades": g.to_dict("records")}
+E.grava("07_raridade", res)
+
+# Figura: inclinação: até set/2025 -> até mai/2026 (cores de raridade do jogo, com rótulo direto)
+fig, ax = plt.subplots(figsize=(7.6, 4.6))
+# posição dos rótulos da direita, afastando os que ficariam sobrepostos
+pos = {}
+ult = None
+for _, r in g.sort_values("total", ascending=False).iterrows():
+    y = r.total if ult is None or ult - r.total >= 0.2 else ult - 0.2
+    pos[r.raridade] = y; ult = y
+for _, r in g.iterrows():
+    cor = E.COR_RARIDADE[r.raridade]
+    ax.plot([0, 1], [r.ate_set25, r.total], color=cor, lw=2.4, marker="o", ms=7)
+    ax.text(1.05, pos[r.raridade], f"{r.raridade}  {E.vezes(r.total)}", va="center", fontsize=10.5, color=E.TINTA,
+            fontweight=600 if r.raridade == "Oculta" else 400)
+esq = g.sort_values("ate_set25")
+ax.text(-0.05, esq.ate_set25.iloc[0], f"Oculta  {E.vezes(esq.ate_set25.iloc[0])}", ha="right", va="center", fontsize=10.5, color=E.TINTA, fontweight=600)
+ax.text(-0.05, esq.ate_set25.iloc[1:].mean(), "outras três\n" + " a ".join([E.vezes(esq.ate_set25.iloc[1]), E.vezes(esq.ate_set25.iloc[-1])]),
+        ha="right", va="center", fontsize=10.5, color=E.TINTA)
+ax.set_xlim(-0.42, 1.62); ax.set_xticks([0, 1]); ax.set_xticklabels(["mai/2021 a set/2025", "mai/2021 a mai/2026"], color=E.TINTA, fontsize=10.5)
+ax.set_ylim(0.8, 5.2); ax.set_yticks([1, 2, 3, 4, 5]); ax.yaxis.set_major_formatter(lambda v, p: E.num(v) + "×")
+ax.set_ylabel("Quantas vezes o preço de mai/2021 (mediana)"); ax.grid(axis="x", visible=False); ax.spines["bottom"].set_visible(False)
+E.salva(fig, "fig3_raridade")
+print(g.round(2).to_string())

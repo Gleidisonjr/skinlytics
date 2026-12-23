@@ -1,0 +1,38 @@
+"""06 · Skin barata também valoriza? Variação em 5 anos por faixa de preço de maio/2021.
+Aqui entram TODAS as versões (cada desgaste, com e sem StatTrak) que já tinham 1 ano de mercado
+em maio/2021 e pelo menos 100 vendas no mês em cada ponta. Sem preço mínimo, porque a pergunta é sobre as baratas."""
+import pandas as pd, numpy as np, matplotlib.pyplot as plt
+import estilo as E
+from base import mensal, INI, FIM, ESTREIA_ATE
+
+m = mensal()
+preco = m.pivot(index="nome", columns="mes", values="preco"); vol = m.pivot(index="nome", columns="mes", values="volume")
+estreia = m.groupby("nome").mes.min()
+t = pd.DataFrame({"p0": preco[INI], "p1": preco[FIM], "v0": vol[INI], "v1": vol[FIM], "estreia": estreia}).dropna()
+t = t[(t.estreia <= ESTREIA_ATE) & (t.v0 >= 100) & (t.v1 >= 100)]
+t["var"] = t.p1 / t.p0 - 1
+cortes = [0, 0.5, 2, 10, 50, 1e9]
+rot = ["até US$ 0,50", "US$ 0,50 a 2", "US$ 2 a 10", "US$ 10 a 50", "acima de US$ 50"]
+t["faixa"] = pd.cut(t.p0, cortes, labels=rot, right=False)
+g = t.groupby("faixa", observed=True)["var"].agg(n="size", mediana="median", subiram=lambda x: (x > 0).mean(),
+                                                   dobraram=lambda x: (x >= 1).mean(), p25=lambda x: x.quantile(.25), p75=lambda x: x.quantile(.75)).reset_index()
+res = {"n": len(t), "mediana_geral": float(t["var"].median()), "subiram_geral": float((t["var"] > 0).mean()), "faixas": g.to_dict("records")}
+E.grava("06_faixas_de_preco", res)
+
+# Figura: mediana por faixa (ponto) e onde ficou a metade central dos itens (linha)
+fig, ax = plt.subplots(figsize=(8.6, 4.2))
+y = np.arange(len(g))[::-1]
+imax = g.mediana.idxmax()
+for i, r in g.iterrows():
+    cor = E.DESTAQUE if i == imax else E.CINZA_ESC
+    ax.plot([r.p25 * 100, r.p75 * 100], [y[i], y[i]], color=E.CINZA if i != imax else "#9ED3C3", lw=7, solid_capstyle="round")
+    ax.plot([r.mediana * 100], [y[i]], "o", color=cor, ms=9, zorder=3)
+    ax.text(r.p75 * 100 + 14, y[i], f"mediana {E.pct(r.mediana)} · {E.num(r.subiram*100)}% subiram", va="center", fontsize=10.2,
+            fontweight=600 if i == imax else 400)
+ax.set_yticks(y); ax.set_yticklabels([f"{r.faixa}\n({E.num(r.n)} itens)" for _, r in g.iterrows()], color=E.TINTA, fontsize=10)
+ax.axvline(0, color=E.CINZA_ESC, lw=0.8); ax.set_xlim(-40, g.p75.max() * 100 * 1.55)
+ax.xaxis.set_major_formatter(lambda v, p: E.pct(v / 100)); ax.set_xlabel("Variação do preço em 5 anos (mai/2021 a mai/2026)")
+ax.grid(axis="y", visible=False); ax.spines["left"].set_visible(False); ax.set_ylim(-0.6, len(g) - 0.4)
+ax.text(0.995, 0.03, "ponto = mediana · barra = metade central dos itens", transform=ax.transAxes, ha="right", fontsize=9.3, color=E.MUDO)
+E.salva(fig, "fig5_faixas_de_preco")
+print(g.round(2).to_string()); print(res["n"], res["mediana_geral"], res["subiram_geral"])

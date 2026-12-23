@@ -1,0 +1,51 @@
+"""00 · Prepara as tabelas usadas por todas as análises.
+1) mensal.parquet: preço mediano do mês, vendas e dinheiro de cada item (versão) na Steam.
+   Usamos a mediana do MÊS porque 0,10% dos preços diários da fonte são erros (saltos de mais de 10 vezes).
+2) skins.parquet: uma linha por skin, com a versão "representante": a versão comum (sem StatTrak)
+   mais vendida nos 12 meses até maio de 2026. É ela que entra nos rankings de valorização.
+"""
+import duckdb, os
+from estilo import HIST, DADOS, TMP, MENSAL
+
+os.makedirs(TMP, exist_ok=True)
+con = duckdb.connect()
+con.execute("SET memory_limit='1500MB'; SET threads=1")
+
+# 1) item x mês
+con.execute(f"""
+COPY (
+  SELECT market_hash_name AS nome,
+         date_trunc('month', date)::DATE AS mes,
+         median(price_median)            AS preco,     -- preço típico do mês (US$)
+         sum(volume)                     AS volume,    -- unidades vendidas no mês
+         sum(price_median * volume)      AS valor,     -- dinheiro movimentado (US$)
+         count(*)                        AS dias
+  FROM '{HIST}' GROUP BY 1, 2
+) TO '{MENSAL}' (FORMAT parquet)""")
+
+# 2) preço de estreia: mediana dos primeiros 90 dias de venda de cada item
+con.execute(f"""
+CREATE TABLE estreia AS
+WITH p AS (SELECT market_hash_name AS nome, min(date) AS d0 FROM '{HIST}' GROUP BY 1)
+SELECT h.market_hash_name AS nome, any_value(p.d0) AS primeira_venda,
+       median(h.price_median) AS preco_estreia, sum(h.volume) AS vendas_estreia
+FROM '{HIST}' h JOIN p ON p.nome = h.market_hash_name
+WHERE h.date < p.d0 + INTERVAL 90 DAY GROUP BY 1""")
+
+# 3) uma versão representante por skin
+con.execute(f"""
+COPY (
+  WITH v12 AS (SELECT nome, sum(volume) AS vendas_12m, sum(valor) AS valor_12m
+               FROM '{MENSAL}' WHERE mes BETWEEN '2025-06-01' AND '2026-05-01' GROUP BY 1),
+  base AS (
+    SELECT i.nome, i.skin_id, i.arma, i.pintura, i.raridade, i.desgaste, i.colecao, i.safra,
+           coalesce(v.vendas_12m, 0) AS vendas_12m, e.primeira_venda, e.preco_estreia, e.vendas_estreia,
+           row_number() OVER (PARTITION BY i.skin_id ORDER BY coalesce(v.vendas_12m, 0) DESC) AS ordem
+    FROM '{DADOS}dim_item.parquet' i
+    LEFT JOIN v12 v USING (nome) JOIN estreia e USING (nome)
+    WHERE i.tem_historico AND NOT i.stattrak)
+  SELECT * EXCLUDE (ordem), arma || ' | ' || pintura AS skin FROM base WHERE ordem = 1
+) TO '{TMP}/skins.parquet' (FORMAT parquet)""")
+
+print(con.execute(f"SELECT count(*), count(DISTINCT nome), min(mes), max(mes) FROM '{MENSAL}'").fetchall())
+print(con.execute(f"SELECT count(*), min(primeira_venda), max(primeira_venda) FROM '{TMP}/skins.parquet'").fetchall())

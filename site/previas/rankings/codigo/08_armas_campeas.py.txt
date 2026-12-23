@@ -1,0 +1,38 @@
+"""08 · Quais armas e pinturas aparecem mais entre as 50 skins que mais valorizaram em 5 anos?
+Conta simples: quantas das 50 primeiras do ranking são de cada arma, comparado com quantas skins
+daquela arma existem na base (146 skins)."""
+import pandas as pd, matplotlib.pyplot as plt
+import estilo as E
+from base import tabelas, base5
+
+s, preco, volume = tabelas()
+b = base5(s).sort_values("var5", ascending=False)
+top = b.head(50)
+t = pd.DataFrame({"no_top50": top.arma.value_counts(), "na_base": b.arma.value_counts()}).fillna(0).astype(int)
+t["parte"] = t.no_top50 / t.na_base
+t = t[t.na_base >= 5].sort_values(["no_top50", "parte"], ascending=False)
+pint = top.pintura.value_counts(); pint = pint[pint >= 2]
+col = top.colecao.str.replace("The ", "").str.replace(" Collection", "").value_counts()
+ano = top.safra.value_counts().sort_index()
+res = {"n_base": len(b), "armas": t.reset_index(names="arma").to_dict("records"),
+       "pinturas": {k: int(v) for k, v in pint.items()},
+       "pinturas_skins": {p: [E.curto(n) for n in top[top.pintura == p].index] for p in pint.index},
+       "colecoes": {k: int(v) for k, v in col.head(6).items()},
+       "anos": {int(k): int(v) for k, v in ano.items()}, "anos_base": {int(k): int(v) for k, v in b.safra.value_counts().sort_index().items()},
+       "raridade_top50": {k: int(v) for k, v in top.raridade.value_counts().items()},
+       "ate_2016_top50": int((top.safra <= 2016).sum()), "ate_2016_base": int((b.safra <= 2016).sum())}
+E.grava("08_armas_campeas", res)
+
+# Figura: barras "x de y" por arma
+t2 = t.head(12)[::-1]
+fig, ax = plt.subplots(figsize=(8.6, 4.9))
+y = range(len(t2))
+ax.barh(y, t2.na_base, color="#E9ECEF", height=0.68, label="skins da arma na base")
+ax.barh(y, t2.no_top50, color=E.DESTAQUE, height=0.68, label="entre as 50 que mais valorizaram")
+for i, (a, r) in enumerate(t2.iterrows()):
+    ax.text(r.na_base + 0.25, i, f"{int(r.no_top50)} de {int(r.na_base)}", va="center", fontsize=10.2)
+ax.set_yticks(y); ax.set_yticklabels(t2.index, color=E.TINTA); ax.set_xlabel("Número de skins")
+ax.set_xlim(0, t2.na_base.max() + 3); ax.grid(axis="y", visible=False); ax.spines["left"].set_visible(False)
+ax.legend(loc="lower left", bbox_to_anchor=(-0.01, 1.0), ncol=2, fontsize=9.8, handlelength=1.2, columnspacing=1.6)
+E.salva(fig, "fig4_armas_campeas")
+print(t.to_string()); print(res["pinturas_skins"]); print(res["colecoes"], res["anos"], res["anos_base"], res["raridade_top50"])

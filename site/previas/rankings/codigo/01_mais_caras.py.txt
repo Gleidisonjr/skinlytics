@@ -1,0 +1,73 @@
+"""01 · As skins mais caras à venda em 22/12/2026 (cinco lojas).
+Preço = mediana do menor anúncio de cada loja, só para itens anunciados em pelo menos 3 lojas
+e com 10 ou mais unidades à venda (com poucos anúncios aparecem preços absurdos,
+como US$ 99.999 por uma skin que custa US$ 85 na Steam).
+Cada skin entra uma vez, pela sua versão mais cara. Saída: resultados/01_mais_caras.json."""
+import duckdb, json
+from estilo import DADOS, RARIDADE_PT, curto, grava, FIG
+import matplotlib.pyplot as plt
+import estilo as E
+
+con = duckdb.connect()
+df = con.execute(f"""
+SELECT h.nome, i.skin_id, i.arma, i.pintura, i.categoria, i.raridade, i.versao, i.origem,
+       h.mediana_lojas / 100.0 AS preco, h.menor_centavos / 100.0 AS menor, h.n_lojas, h.a_venda
+FROM '{DADOS}itens_hoje.parquet' h JOIN '{DADOS}dim_item.parquet' i USING (nome)
+WHERE h.tipo_item = 'Skin' AND h.n_lojas >= 3 AND h.a_venda >= 10
+""").df()
+n_itens, n_skins = len(df), df.skin_id.nunique()
+df["skin"] = df.arma + " | " + df.pintura
+df["raridade"] = df.raridade.map(RARIDADE_PT).fillna(df.raridade)
+df["faca_luva"] = df.categoria.isin(["Knives", "Gloves"])
+df["tipo"] = df.categoria.map({"Knives": "Faca", "Gloves": "Luva"}).fillna("Arma")
+# miniaturas (endereço da imagem no CDN da Steam)
+imagem = {c["id"]: c.get("image") for c in json.load(open("/home/claude/versoes/catalogo.json"))}
+df["imagem"] = df.skin_id.map(imagem)
+
+# uma linha por skin: a versão mais cara
+topo = df.sort_values("preco", ascending=False).drop_duplicates("skin_id")
+cols = ["skin", "nome", "tipo", "raridade", "preco", "menor", "n_lojas", "a_venda", "imagem"]
+def lista(t, n=10):
+    t = t.head(n).copy(); t["versao"] = t.nome.map(curto)
+    return t[cols + ["versao"]].to_dict("records")
+
+geral = lista(topo)
+armas = lista(topo[~topo.faca_luva])
+por_arma = []
+for a in ["AK-47", "AWP", "M4A4", "M4A1-S", "Desert Eagle", "USP-S", "Glock-18"]:
+    por_arma += lista(topo[topo.arma == a], 1)
+    por_arma[-1]["arma"] = a
+    # segunda colocada, para dar contexto
+    por_arma[-1]["segunda"] = lista(topo[topo.arma == a], 2)[1]["skin"]
+    por_arma[-1]["segunda_preco"] = lista(topo[topo.arma == a], 2)[1]["preco"]
+
+grava("01_mais_caras", {
+    "dia": "22/12/2026", "n_itens": n_itens, "n_skins": n_skins,
+    "n_facas_luvas_top10": sum(r["tipo"] != "Arma" for r in geral),
+    "n_facas_luvas_top50": int(topo.head(50).faca_luva.sum()),
+    "n_facas_luvas_top100": int(topo.head(100).faca_luva.sum()),
+    # quantas das 10 armas mais caras vêm de coleções que não saem de caixa
+    # (a Howl saiu de uma caixa e foi retirada em 2014; o catálogo não registra a caixa, então ela não conta)
+    "armas_top10_sem_caixa": int(((topo[~topo.faca_luva].head(10).origem != "caixa") & (topo[~topo.faca_luva].head(10).pintura != "Howl")).sum()),
+    "geral": geral, "armas": armas, "por_arma": por_arma,
+    "skins_acima_1000": int((topo.preco >= 1000).sum()),
+    "mediana_skin": float(topo.preco.median()),
+})
+
+# Figura: as 10 mais caras sem facas nem luvas (barras ordenadas, só a primeira em destaque)
+t = armas[::-1]
+fig, ax = plt.subplots(figsize=(8.6, 4.6))
+cores = [E.CINZA] * 9 + [E.DESTAQUE]
+ax.barh(range(10), [r["preco"] for r in t], color=cores, height=0.68)
+for i, r in enumerate(t):
+    ax.text(r["preco"] + 150, i, E.usd(r["preco"]), va="center", fontsize=10.5,
+            fontweight=600 if i == 9 else 400, color=E.TINTA)
+ax.set_yticks(range(10)); ax.set_yticklabels([r["versao"] for r in t], color=E.TINTA)
+ax.set_xlabel("Preço pedido (US$, mediana das lojas)")
+ax.xaxis.set_major_formatter(lambda v, p: E.num(v))
+ax.set_xlim(0, max(r["preco"] for r in t) * 1.17); ax.grid(axis="y", visible=False)
+ax.spines["left"].set_visible(False)
+E.salva(fig, "fig1_mais_caras_armas")
+for r in geral: print(f'{r["versao"]:55s} {r["tipo"]:5s} {r["preco"]:9.0f} {r["n_lojas"]} {r["a_venda"]}')
+print(); [print(f'{r["versao"]:55s} {r["raridade"]:12s} {r["preco"]:9.0f} {r["n_lojas"]} {r["a_venda"]}') for r in armas]
+print(); [print(f'{r["arma"]:13s}{r["versao"]:50s} {r["preco"]:9.0f} {r["n_lojas"]} | {r["segunda"]} {r["segunda_preco"]:.0f}') for r in por_arma]

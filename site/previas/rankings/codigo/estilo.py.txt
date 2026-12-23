@@ -1,0 +1,78 @@
+"""Estilo único dos gráficos do site Rankings (matplotlib, tema claro).
+Todas as figuras importam este arquivo: mesmas cores, fontes e formato de número."""
+import json, os
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+FIG = os.path.join(AQUI, "figuras")
+RES = os.path.join(AQUI, "resultados")
+TMP = os.path.join(AQUI, "..", "tmp")           # tabelas intermediárias (não vão para o site)
+HIST = "/tmp/hist/precos.parquet"                # histórico diário da Steam (não publicar)
+DADOS = "/home/claude/v3/dados_novos/"
+MENSAL = os.path.join(TMP, "mensal.parquet")
+
+# Paleta: um destaque (verde-petróleo), uma cor para queda e cinzas de contexto
+TINTA = "#1C2126"; MUDO = "#5B636B"; FIO = "#E4E7EA"; CINZA = "#B9BFC6"; CINZA_ESC = "#8A929A"
+DESTAQUE = "#0A8A6A"; QUEDA = "#CF5A14"
+# Cores de raridade do jogo (só quando a variável é a raridade)
+COR_RARIDADE = {"Nível Militar": "#4B69FF", "Restrita": "#8847FF", "Secreta": "#D32CE6", "Oculta": "#EB4B4B"}
+RARIDADE_PT = {"Mil-Spec Grade": "Nível Militar", "Restricted": "Restrita", "Classified": "Secreta",
+               "Covert": "Oculta", "Extraordinary": "Extraordinária", "Contraband": "Contrabando",
+               "Consumer Grade": "Consumidor", "Industrial Grade": "Industrial"}
+DESGASTE = {"Factory New": "FN", "Minimal Wear": "MW", "Field-Tested": "FT", "Well-Worn": "WW", "Battle-Scarred": "BS"}
+
+# Fonte Public Sans (a mesma do site), em analises/fontes
+import glob
+for f in glob.glob(os.path.join(AQUI, "fontes", "PublicSans-*.ttf")):
+    font_manager.fontManager.addfont(f)
+plt.rcParams.update({
+    "font.family": ["Public Sans", "DejaVu Sans"], "font.size": 11, "text.color": TINTA,
+    "axes.edgecolor": CINZA, "axes.labelcolor": MUDO, "axes.labelsize": 10.5, "axes.linewidth": 0.8,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "axes.axisbelow": True,
+    "grid.color": FIO, "grid.linewidth": 0.8, "xtick.color": MUDO, "ytick.color": MUDO,
+    "xtick.labelsize": 10, "ytick.labelsize": 10.5, "xtick.major.size": 0, "ytick.major.size": 0,
+    "figure.facecolor": "white", "axes.facecolor": "white", "savefig.facecolor": "white",
+    "svg.fonttype": "path", "text.parse_math": False,   # "$" é cifrão, não fórmula
+    "figure.dpi": 100, "legend.frameon": False,
+})
+
+def num(x, casas=0):
+    """Número no padrão brasileiro: 1.234,5"""
+    s = f"{x:,.{casas}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+def usd(x):
+    """US$ com centavos só abaixo de 100."""
+    return "US$ " + num(x, 2 if abs(x) < 100 else 0)
+
+def pct(x, sinal=True):
+    """0.25 -> +25%"""
+    v = x * 100
+    return (("+" if v > 0 and sinal else "") + num(v, 0) + "%").replace("-", "−")
+
+def vezes(x):
+    return num(x, 1) + "×"
+
+def curto(nome):
+    """'AK-47 | Vulcan (Field-Tested)' -> 'AK-47 | Vulcan (FT)'"""
+    for k, v in DESGASTE.items():
+        nome = nome.replace(f"({k})", f"({v})")
+    return nome.replace("StatTrak™ ", "StatTrak ").replace("★ ", "")
+
+def salva(fig, nome):
+    """Salva SVG e PNG 2x."""
+    os.makedirs(FIG, exist_ok=True)
+    fig.savefig(os.path.join(FIG, nome + ".svg"), bbox_inches="tight", pad_inches=0.15)
+    fig.savefig(os.path.join(FIG, nome + ".png"), dpi=200, bbox_inches="tight", pad_inches=0.15)
+    plt.close(fig)
+
+def grava(nome, obj):
+    os.makedirs(RES, exist_ok=True)
+    with open(os.path.join(RES, nome + ".json"), "w") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1, default=str)
+
+def le(nome):
+    return json.load(open(os.path.join(RES, nome + ".json")))
