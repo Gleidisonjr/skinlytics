@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Em que época do ano as skins ficam mais baratas? · O tempo do mercado</title>
+<meta name="description" content="Dez perguntas sobre quando os preços das skins de Counter-Strike 2 sobem e descem, respondidas com dados da Steam e com o código de cada gráfico.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="livro.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="index.html">O tempo do mercado</a>
+  <button class="botao-menu" type="button" aria-expanded="false" aria-controls="lateral">Capítulos</button>
+</header>
+<div class="pagina">
+  <nav class="lateral" id="lateral" aria-label="Capítulos">
+    <a class="livro" href="index.html"><strong>O tempo do mercado</strong><span>Dez perguntas sobre quando os preços das skins de Counter-Strike 2 sobem e descem</span></a>
+    <ol><li><a href="index.html"><span class="num"></span>Começo</a></li><li><a href="01-meses.html" aria-current="page"><span class="num">1</span>A melhor época do ano</a></li><li><a href="02-liquidacao.html"><span class="num">2</span>Liquidação de verão</a></li><li><a href="03-operacoes.html"><span class="num">3</span>Operações da Valve</a></li><li><a href="04-majors.html"><span class="num">4</span>Majors</a></li><li><a href="05-cs2.html"><span class="num">5</span>O anúncio do CS2</a></li><li><a href="06-lancamento.html"><span class="num">6</span>Skin recém-lançada</a></li><li><a href="07-idade.html"><span class="num">7</span>Skin antiga</a></li><li><a href="08-jogadores.html"><span class="num">8</span>Jogadores online</a></li><li><a href="09-ano-tipico.html"><span class="num">9</span>O ano típico</a></li><li><a href="10-mes-que-vem.html"><span class="num">10</span>O mês que vem</a></li><li><a href="fecho.html"><span class="num"></span>O que aprendemos</a></li></ol>
+    <p class="rodape-lateral">Gleidison Jr · 2026<br><a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
+  </nav>
+  <main id="conteudo">
+    <div class="ferramentas"><button type="button" class="abre-codigo" aria-pressed="false">Mostrar todo o código</button></div>
+    <h1><span class="num">1</span>Em que época do ano as skins ficam mais baratas?</h1>
+    <p class="resposta"><span class="rot">Resposta</span>No meio e no fim do ano. Junho é o mês em que mais barateiam: os preços caem 4,0% em média, e só subiram em 2 de 11 anos. Janeiro é o melhor para quem já tem skins: +9,8% em média, com alta em 10 de 12 anos.</p>
+
+<details class="codigo"><summary><span class="seta" aria-hidden="true"></span>Mostrar código<span class="arq">Python · 01_meses.py · 49 linhas</span></summary><pre class="hl" tabindex="0"><code><span class="sd">"""01 · Em que época do ano as skins ficam mais baratas?</span>
+
+<span class="sd">Conta simples: para cada mês do ano, a variação média do índice de preços e em quantos anos o mês fechou em alta.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">estilo</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="c1"># índice mensal: variação média do preço das mesmas skins de um mês para o outro (jan/2015 a mai/2026)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">DADOS</span> <span class="o">/</span> <span class="s2">"indice_mensal.parquet"</span><span class="p">)</span>
+<span class="n">m</span><span class="p">[</span><span class="s2">"variacao"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"ret"</span><span class="p">])</span>                         <span class="c1"># de log para percentual</span>
+<span class="n">m</span><span class="p">[</span><span class="s2">"mes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"t"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span>
+<span class="n">m</span><span class="p">[</span><span class="s2">"ano"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"t"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span>
+
+<span class="c1"># resumo por mês do ano</span>
+<span class="n">resumo</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"mes"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">media</span><span class="o">=</span><span class="p">(</span><span class="s2">"variacao"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span> <span class="n">mediana</span><span class="o">=</span><span class="p">(</span><span class="s2">"variacao"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+                              <span class="n">anos</span><span class="o">=</span><span class="p">(</span><span class="s2">"variacao"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span> <span class="n">em_alta</span><span class="o">=</span><span class="p">(</span><span class="s2">"variacao"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+<span class="n">resumo</span><span class="p">[</span><span class="s2">"nome"</span><span class="p">]</span> <span class="o">=</span> <span class="n">MESES</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">resumo</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+
+<span class="c1"># em que ponto do ano o preço fica mais baixo? soma, mês a mês, o quanto cada mês rende acima ou abaixo da média geral</span>
+<span class="n">resumo</span><span class="p">[</span><span class="s2">"acima_da_media"</span><span class="p">]</span> <span class="o">=</span> <span class="n">resumo</span><span class="p">[</span><span class="s2">"media"</span><span class="p">]</span> <span class="o">-</span> <span class="n">m</span><span class="p">[</span><span class="s2">"variacao"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">nivel</span> <span class="o">=</span> <span class="n">resumo</span><span class="p">[</span><span class="s2">"acima_da_media"</span><span class="p">]</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span>
+<span class="n">grava</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">meses</span><span class="o">=</span><span class="n">resumo</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="s2">"records"</span><span class="p">),</span> <span class="n">n_meses</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">m</span><span class="p">),</span> <span class="n">media_geral</span><span class="o">=</span><span class="n">m</span><span class="p">[</span><span class="s2">"variacao"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+           <span class="n">mes_mais_barato</span><span class="o">=</span><span class="n">MESES</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">nivel</span><span class="o">.</span><span class="n">idxmin</span><span class="p">())],</span> <span class="n">mes_mais_caro</span><span class="o">=</span><span class="n">MESES</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">nivel</span><span class="o">.</span><span class="n">idxmax</span><span class="p">())]),</span> <span class="s2">"01_meses"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">desenha</span><span class="p">(</span><span class="n">largura</span><span class="p">,</span> <span class="n">altura</span><span class="p">,</span> <span class="n">cel</span><span class="p">):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="n">largura</span><span class="p">,</span> <span class="n">altura</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+    <span class="n">cores</span> <span class="o">=</span> <span class="p">[</span><span class="n">COR</span><span class="p">[</span><span class="s2">"azul"</span><span class="p">]</span> <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="s2">"jan"</span> <span class="k">else</span> <span class="n">COR</span><span class="p">[</span><span class="s2">"cinza"</span><span class="p">]</span> <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="s2">"jun"</span> <span class="k">else</span> <span class="n">COR</span><span class="p">[</span><span class="s2">"claro"</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">resumo</span><span class="p">[</span><span class="s2">"nome"</span><span class="p">]]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">resumo</span><span class="p">[</span><span class="s2">"nome"</span><span class="p">],</span> <span class="n">resumo</span><span class="p">[</span><span class="s2">"media"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">cores</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.72</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"cinza"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">resumo</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>                           <span class="c1"># rótulo direto: variação e quantos anos de alta</span>
+        <span class="n">acima</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"media"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span>
+        <span class="n">forte</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"nome"</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"jan"</span><span class="p">,</span> <span class="s2">"jun"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">forte</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">cel</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"media"</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mf">0.004</span> <span class="k">if</span> <span class="n">acima</span> <span class="k">else</span> <span class="o">-</span><span class="mf">0.004</span><span class="p">),</span> <span class="n">br</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">r</span><span class="p">[</span><span class="s2">"media"</span><span class="p">],</span> <span class="mi">1</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"%"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+                    <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span> <span class="k">if</span> <span class="n">acima</span> <span class="k">else</span> <span class="s2">"top"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span> <span class="k">if</span> <span class="n">forte</span> <span class="k">else</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span> <span class="k">if</span> <span class="n">forte</span> <span class="k">else</span> <span class="s2">"normal"</span><span class="p">,</span>
+                    <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"texto"</span><span class="p">]</span> <span class="k">if</span> <span class="n">forte</span> <span class="k">else</span> <span class="n">COR</span><span class="p">[</span><span class="s2">"sec"</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">"janeiro subiu em</span><span class="se">\n</span><span class="si">{</span><span class="n">resumo</span><span class="o">.</span><span class="n">em_alta</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> de </span><span class="si">{</span><span class="n">resumo</span><span class="o">.</span><span class="n">anos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> anos"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.45</span><span class="p">,</span> <span class="n">resumo</span><span class="o">.</span><span class="n">media</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.6</span><span class="p">,</span> <span class="mf">0.085</span><span class="p">),</span>
+                <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"cinza"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.7</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">"junho subiu em</span><span class="se">\n</span><span class="s2">só </span><span class="si">{</span><span class="n">resumo</span><span class="o">.</span><span class="n">em_alta</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2"> de </span><span class="si">{</span><span class="n">resumo</span><span class="o">.</span><span class="n">anos</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">resumo</span><span class="o">.</span><span class="n">media</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mf">6.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.035</span><span class="p">),</span>
+                <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"cinza"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.7</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"variação média do preço no mês"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.065</span><span class="p">,</span> <span class="mf">0.115</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([</span><span class="o">-</span><span class="mf">0.05</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">]);</span> <span class="n">eixo_pct</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fig</span>
+
+
+<span class="n">salva</span><span class="p">(</span><span class="n">desenha</span><span class="p">,</span> <span class="s2">"01_meses"</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">3.9</span><span class="p">,</span> <span class="n">a_cel</span><span class="o">=</span><span class="mf">3.9</span><span class="p">)</span>
+</code></pre></details><figure class="fig" id="fig-1"><figcaption><b>Figura 1</b> – Variação média do preço das skins em cada mês do ano</figcaption><div class="quadro"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 532.8 280.8" class="larga f1l-m" role="img" aria-label="Barras por mês. Janeiro é a maior, com mais 9,8%; junho é a menor, com menos 4,0%; maio e novembro também são negativos.">
+ 
+ <defs>
+  <style type="text/css">.f1l-m *{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f1l-figure_1">
+  <g id="f1l-patch_1">
+   <path d="M 0 280.8 
+L 532.8 280.8 
+L 532.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f1l-axes_1">
+   <g id="f1l-patch_2">
+    <path d="M 46.743521 259.59976 
+L 529.79976 259.59976 
+L 529.79976 3.00024 
+L 46.743521 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f1l-matplotlib.axis_1">
+    <g id="f1l-xtick_1">
+     <g id="f1l-line2d_1">
+      <defs>
+       <path id="f1l-md8fbb56359" d="M 0 0 
+L 0 3 
+" style="stroke: #555c66; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="82.189628" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_1">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="82.189628" y="275.32476" transform="rotate(-0 82.189628 275.32476)">jan</text>
+     </g>
+    </g>
+    <g id="f1l-xtick_2">
+     <g id="f1l-line2d_2">
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="119.659084" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_2">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="119.659084" y="275.32476" transform="rotate(-0 119.659084 275.32476)">fev</text>
+     </g>
+    </g>
+    <g id="f1l-xtick_3">
+     <g id="f1l-line2d_3">
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="157.128541" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_3">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="157.128541" y="275.32476" transform="rotate(-0 157.128541 275.32476)">mar</text>
+     </g>
+    </g>
+    <g id="f1l-xtick_4">
+     <g id="f1l-line2d_4">
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="194.597998" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_4">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="194.597998" y="275.32476" transform="rotate(-0 194.597998 275.32476)">abr</text>
+     </g>
+    </g>
+    <g id="f1l-xtick_5">
+     <g id="f1l-line2d_5">
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="232.067455" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_5">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="232.067455" y="275.32476" transform="rotate(-0 232.067455 275.32476)">mai</text>
+     </g>
+    </g>
+    <g id="f1l-xtick_6">
+     <g id="f1l-line2d_6">
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="269.536912" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_6">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="269.536912" y="275.32476" transform="rotate(-0 269.536912 275.32476)">jun</text>
+     </g>
+    </g>
+    <g id="f1l-xtick_7">
+     <g id="f1l-line2d_7">
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="307.006369" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_7">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="307.006369" y="275.32476" transform="rotate(-0 307.006369 275.32476)">jul</text>
+     </g>
+    </g>
+    <g id="f1l-xtick_8">
+     <g id="f1l-line2d_8">
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="344.475826" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_8">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="344.475826" y="275.32476" transform="rotate(-0 344.475826 275.32476)">ago</text>
+     </g>
+    </g>
+    <g id="f1l-xtick_9">
+     <g id="f1l-line2d_9">
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="381.945283" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_9">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="381.945283" y="275.32476" transform="rotate(-0 381.945283 275.32476)">set</text>
+     </g>
+    </g>
+    <g id="f1l-xtick_10">
+     <g id="f1l-line2d_10">
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="419.41474" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_10">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="419.41474" y="275.32476" transform="rotate(-0 419.41474 275.32476)">out</text>
+     </g>
+    </g>
+    <g id="f1l-xtick_11">
+     <g id="f1l-line2d_11">
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="456.884197" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_11">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="456.884197" y="275.32476" transform="rotate(-0 456.884197 275.32476)">nov</text>
+     </g>
+    </g>
+    <g id="f1l-xtick_12">
+     <g id="f1l-line2d_12">
+      <g>
+       <use xlink:href="#f1l-md8fbb56359" x="494.353654" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1l-text_12">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="494.353654" y="275.32476" transform="rotate(-0 494.353654 275.32476)">dez</text>
+     </g>
+    </g>
+   </g>
+   <g id="f1l-matplotlib.axis_2">
+    <g id="f1l-ytick_1">
+     <g id="f1l-line2d_13">
+      <path d="M 46.743521 238.216467 
+L 529.79976 238.216467 
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f1l-line2d_14"/>
+     <g id="f1l-text_13">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="242.828967" transform="rotate(-0 43.243521 242.828967)">−5%</text>
+     </g>
+    </g>
+    <g id="f1l-ytick_2">
+     <g id="f1l-line2d_15">
+      <path d="M 46.743521 166.938822 
+L 529.79976 166.938822 
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f1l-line2d_16"/>
+     <g id="f1l-text_14">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="171.551322" transform="rotate(-0 43.243521 171.551322)">0</text>
+     </g>
+    </g>
+    <g id="f1l-ytick_3">
+     <g id="f1l-line2d_17">
+      <path d="M 46.743521 95.661178 
+L 529.79976 95.661178 
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f1l-line2d_18"/>
+     <g id="f1l-text_15">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="100.273678" transform="rotate(-0 43.243521 100.273678)">+5%</text>
+     </g>
+    </g>
+    <g id="f1l-ytick_4">
+     <g id="f1l-line2d_19">
+      <path d="M 46.743521 24.383533 
+L 529.79976 24.383533 
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f1l-line2d_20"/>
+     <g id="f1l-text_16">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="28.996033" transform="rotate(-0 43.243521 28.996033)">+10%</text>
+     </g>
+    </g>
+    <g id="f1l-text_17">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="12.22524" y="131.3" transform="rotate(-90 12.22524 131.3)">variação média do preço no mês</text>
+    </g>
+   </g>
+   <g id="f1l-patch_3">
+    <path d="M 68.700623 166.938822 
+L 95.678632 166.938822 
+L 95.678632 27.57461 
+L 68.700623 27.57461 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #1a66a0"/>
+   </g>
+   <g id="f1l-patch_4">
+    <path d="M 106.17008 166.938822 
+L 133.148089 166.938822 
+L 133.148089 138.260918 
+L 106.17008 138.260918 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1l-patch_5">
+    <path d="M 143.639537 166.938822 
+L 170.617546 166.938822 
+L 170.617546 126.325528 
+L 143.639537 126.325528 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1l-patch_6">
+    <path d="M 181.108994 166.938822 
+L 208.087003 166.938822 
+L 208.087003 122.065457 
+L 181.108994 122.065457 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1l-patch_7">
+    <path d="M 218.578451 166.938822 
+L 245.55646 166.938822 
+L 245.55646 198.006556 
+L 218.578451 198.006556 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1l-patch_8">
+    <path d="M 256.047908 166.938822 
+L 283.025917 166.938822 
+L 283.025917 223.888659 
+L 256.047908 223.888659 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #9aa0a8"/>
+   </g>
+   <g id="f1l-patch_9">
+    <path d="M 293.517365 166.938822 
+L 320.495374 166.938822 
+L 320.495374 174.480127 
+L 293.517365 174.480127 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1l-patch_10">
+    <path d="M 330.986822 166.938822 
+L 357.964831 166.938822 
+L 357.964831 132.414697 
+L 330.986822 132.414697 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1l-patch_11">
+    <path d="M 368.456278 166.938822 
+L 395.434287 166.938822 
+L 395.434287 127.614363 
+L 368.456278 127.614363 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1l-patch_12">
+    <path d="M 405.925735 166.938822 
+L 432.903744 166.938822 
+L 432.903744 161.537124 
+L 405.925735 161.537124 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1l-patch_13">
+    <path d="M 443.395192 166.938822 
+L 470.373201 166.938822 
+L 470.373201 194.027515 
+L 443.395192 194.027515 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1l-patch_14">
+    <path d="M 480.864649 166.938822 
+L 507.842658 166.938822 
+L 507.842658 164.44368 
+L 480.864649 164.44368 
+z
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1l-line2d_21">
+    <path d="M 46.743521 166.938822 
+L 529.79976 166.938822 
+" clip-path="url(#f1l-p7f7ba7016f)" style="fill: none; stroke: #9aa0a8; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="f1l-patch_15">
+    <path d="M 46.743521 259.59976 
+L 529.79976 259.59976 
+" style="fill: none; stroke: #9aa0a8; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f1l-text_18">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #1a1d21" x="82.189628" y="19.397398" transform="rotate(-0 82.189628 19.397398)">+9,8%</text>
+   </g>
+   <g id="f1l-text_19">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="119.659084" y="130.358707" transform="rotate(-0 119.659084 130.358707)">+2,0%</text>
+   </g>
+   <g id="f1l-text_20">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="157.128541" y="118.423317" transform="rotate(-0 157.128541 118.423317)">+2,8%</text>
+   </g>
+   <g id="f1l-text_21">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="194.597998" y="114.163245" transform="rotate(-0 194.597998 114.163245)">+3,1%</text>
+   </g>
+   <g id="f1l-text_22">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="232.067455" y="211.908767" transform="rotate(-0 232.067455 211.908767)">−2,2%</text>
+   </g>
+   <g id="f1l-text_23">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #1a1d21" x="269.536912" y="238.815871" transform="rotate(-0 269.536912 238.815871)">−4,0%</text>
+   </g>
+   <g id="f1l-text_24">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="307.006369" y="188.382338" transform="rotate(-0 307.006369 188.382338)">−0,5%</text>
+   </g>
+   <g id="f1l-text_25">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="344.475826" y="124.512485" transform="rotate(-0 344.475826 124.512485)">+2,4%</text>
+   </g>
+   <g id="f1l-text_26">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="381.945283" y="119.712152" transform="rotate(-0 381.945283 119.712152)">+2,8%</text>
+   </g>
+   <g id="f1l-text_27">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="419.41474" y="153.634912" transform="rotate(-0 419.41474 153.634912)">+0,4%</text>
+   </g>
+   <g id="f1l-text_28">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="456.884197" y="207.929726" transform="rotate(-0 456.884197 207.929726)">−1,9%</text>
+   </g>
+   <g id="f1l-text_29">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="494.353654" y="156.541468" transform="rotate(-0 494.353654 156.541468)">+0,2%</text>
+   </g>
+   <g id="f1l-patch_16">
+    <path d="M 138.159069 50.497239 
+Q 119.595571 52.846959 101.032072 55.196679 
+" style="fill: none; stroke: #9aa0a8; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="f1l-text_30">
+    <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a1d21" transform="translate(142.140759 43.291827)">janeiro subiu em</text>
+    <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a1d21" transform="translate(142.140759 54.991827)">10 de 12 anos</text>
+   </g>
+   <g id="f1l-patch_17">
+    <path d="M 325.537008 208.620401 
+Q 298.509374 202.246398 271.48174 195.872395 
+" style="fill: none; stroke: #9aa0a8; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="f1l-text_31">
+    <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a1d21" transform="translate(329.488043 214.358173)">junho subiu em</text>
+    <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a1d21" transform="translate(329.488043 226.058173)">só 2 de 11</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f1l-p7f7ba7016f">
+   <rect x="46.743521" y="3.00024" width="483.056239" height="256.59952"/>
+  </clipPath>
+ </defs>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 280.8 280.8" class="cel f1c-m" role="img" aria-label="Barras por mês. Janeiro é a maior, com mais 9,8%; junho é a menor, com menos 4,0%; maio e novembro também são negativos.">
+ 
+ <defs>
+  <style type="text/css">.f1c-m *{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f1c-figure_1">
+  <g id="f1c-patch_1">
+   <path d="M 0 280.8 
+L 280.8 280.8 
+L 280.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f1c-axes_1">
+   <g id="f1c-patch_2">
+    <path d="M 46.743521 259.59976 
+L 277.79976 259.59976 
+L 277.79976 3.00024 
+L 46.743521 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f1c-matplotlib.axis_1">
+    <g id="f1c-xtick_1">
+     <g id="f1c-line2d_1">
+      <defs>
+       <path id="f1c-m3c5f677c6b" d="M 0 0 
+L 0 3 
+" style="stroke: #555c66; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="63.69816" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_1">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="63.69816" y="275.32476" transform="rotate(-0 63.69816 275.32476)">jan</text>
+     </g>
+    </g>
+    <g id="f1c-xtick_2">
+     <g id="f1c-line2d_2">
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="81.620611" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_2">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="81.620611" y="275.32476" transform="rotate(-0 81.620611 275.32476)">fev</text>
+     </g>
+    </g>
+    <g id="f1c-xtick_3">
+     <g id="f1c-line2d_3">
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="99.543062" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_3">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="99.543062" y="275.32476" transform="rotate(-0 99.543062 275.32476)">mar</text>
+     </g>
+    </g>
+    <g id="f1c-xtick_4">
+     <g id="f1c-line2d_4">
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="117.465513" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_4">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="117.465513" y="275.32476" transform="rotate(-0 117.465513 275.32476)">abr</text>
+     </g>
+    </g>
+    <g id="f1c-xtick_5">
+     <g id="f1c-line2d_5">
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="135.387964" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_5">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="135.387964" y="275.32476" transform="rotate(-0 135.387964 275.32476)">mai</text>
+     </g>
+    </g>
+    <g id="f1c-xtick_6">
+     <g id="f1c-line2d_6">
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="153.310415" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_6">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="153.310415" y="275.32476" transform="rotate(-0 153.310415 275.32476)">jun</text>
+     </g>
+    </g>
+    <g id="f1c-xtick_7">
+     <g id="f1c-line2d_7">
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="171.232866" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_7">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="171.232866" y="275.32476" transform="rotate(-0 171.232866 275.32476)">jul</text>
+     </g>
+    </g>
+    <g id="f1c-xtick_8">
+     <g id="f1c-line2d_8">
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="189.155317" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_8">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="189.155317" y="275.32476" transform="rotate(-0 189.155317 275.32476)">ago</text>
+     </g>
+    </g>
+    <g id="f1c-xtick_9">
+     <g id="f1c-line2d_9">
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="207.077768" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_9">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="207.077768" y="275.32476" transform="rotate(-0 207.077768 275.32476)">set</text>
+     </g>
+    </g>
+    <g id="f1c-xtick_10">
+     <g id="f1c-line2d_10">
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="225.000219" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_10">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="225.000219" y="275.32476" transform="rotate(-0 225.000219 275.32476)">out</text>
+     </g>
+    </g>
+    <g id="f1c-xtick_11">
+     <g id="f1c-line2d_11">
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="242.92267" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_11">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="242.92267" y="275.32476" transform="rotate(-0 242.92267 275.32476)">nov</text>
+     </g>
+    </g>
+    <g id="f1c-xtick_12">
+     <g id="f1c-line2d_12">
+      <g>
+       <use xlink:href="#f1c-m3c5f677c6b" x="260.845121" y="259.59976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f1c-text_12">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="260.845121" y="275.32476" transform="rotate(-0 260.845121 275.32476)">dez</text>
+     </g>
+    </g>
+   </g>
+   <g id="f1c-matplotlib.axis_2">
+    <g id="f1c-ytick_1">
+     <g id="f1c-line2d_13">
+      <path d="M 46.743521 238.216467 
+L 277.79976 238.216467 
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f1c-line2d_14"/>
+     <g id="f1c-text_13">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="242.828967" transform="rotate(-0 43.243521 242.828967)">−5%</text>
+     </g>
+    </g>
+    <g id="f1c-ytick_2">
+     <g id="f1c-line2d_15">
+      <path d="M 46.743521 166.938822 
+L 277.79976 166.938822 
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f1c-line2d_16"/>
+     <g id="f1c-text_14">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="171.551322" transform="rotate(-0 43.243521 171.551322)">0</text>
+     </g>
+    </g>
+    <g id="f1c-ytick_3">
+     <g id="f1c-line2d_17">
+      <path d="M 46.743521 95.661178 
+L 277.79976 95.661178 
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f1c-line2d_18"/>
+     <g id="f1c-text_15">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="100.273678" transform="rotate(-0 43.243521 100.273678)">+5%</text>
+     </g>
+    </g>
+    <g id="f1c-ytick_4">
+     <g id="f1c-line2d_19">
+      <path d="M 46.743521 24.383533 
+L 277.79976 24.383533 
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f1c-line2d_20"/>
+     <g id="f1c-text_16">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="28.996033" transform="rotate(-0 43.243521 28.996033)">+10%</text>
+     </g>
+    </g>
+    <g id="f1c-text_17">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="12.22524" y="131.3" transform="rotate(-90 12.22524 131.3)">variação média do preço no mês</text>
+    </g>
+   </g>
+   <g id="f1c-patch_3">
+    <path d="M 57.246078 166.938822 
+L 70.150242 166.938822 
+L 70.150242 27.57461 
+L 57.246078 27.57461 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #1a66a0"/>
+   </g>
+   <g id="f1c-patch_4">
+    <path d="M 75.168529 166.938822 
+L 88.072693 166.938822 
+L 88.072693 138.260918 
+L 75.168529 138.260918 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1c-patch_5">
+    <path d="M 93.09098 166.938822 
+L 105.995144 166.938822 
+L 105.995144 126.325528 
+L 93.09098 126.325528 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1c-patch_6">
+    <path d="M 111.013431 166.938822 
+L 123.917595 166.938822 
+L 123.917595 122.065457 
+L 111.013431 122.065457 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1c-patch_7">
+    <path d="M 128.935882 166.938822 
+L 141.840046 166.938822 
+L 141.840046 198.006556 
+L 128.935882 198.006556 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1c-patch_8">
+    <path d="M 146.858333 166.938822 
+L 159.762497 166.938822 
+L 159.762497 223.888659 
+L 146.858333 223.888659 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #9aa0a8"/>
+   </g>
+   <g id="f1c-patch_9">
+    <path d="M 164.780784 166.938822 
+L 177.684949 166.938822 
+L 177.684949 174.480127 
+L 164.780784 174.480127 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1c-patch_10">
+    <path d="M 182.703235 166.938822 
+L 195.6074 166.938822 
+L 195.6074 132.414697 
+L 182.703235 132.414697 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1c-patch_11">
+    <path d="M 200.625686 166.938822 
+L 213.529851 166.938822 
+L 213.529851 127.614363 
+L 200.625686 127.614363 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1c-patch_12">
+    <path d="M 218.548137 166.938822 
+L 231.452302 166.938822 
+L 231.452302 161.537124 
+L 218.548137 161.537124 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1c-patch_13">
+    <path d="M 236.470588 166.938822 
+L 249.374753 166.938822 
+L 249.374753 194.027515 
+L 236.470588 194.027515 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1c-patch_14">
+    <path d="M 254.393039 166.938822 
+L 267.297204 166.938822 
+L 267.297204 164.44368 
+L 254.393039 164.44368 
+z
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: #d5d9de"/>
+   </g>
+   <g id="f1c-line2d_21">
+    <path d="M 46.743521 166.938822 
+L 277.79976 166.938822 
+" clip-path="url(#f1c-pa72695cf8c)" style="fill: none; stroke: #9aa0a8; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="f1c-patch_15">
+    <path d="M 46.743521 259.59976 
+L 277.79976 259.59976 
+" style="fill: none; stroke: #9aa0a8; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f1c-text_18">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #1a1d21" x="63.69816" y="19.397398" transform="rotate(-0 63.69816 19.397398)">+9,8%</text>
+   </g>
+   <g id="f1c-text_19">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #1a1d21" x="153.310415" y="238.815871" transform="rotate(-0 153.310415 238.815871)">−4,0%</text>
+   </g>
+   <g id="f1c-patch_16">
+    <path d="M 88.407932 52.463594 
+Q 81.07103 53.778866 73.734128 55.094139 
+" style="fill: none; stroke: #9aa0a8; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="f1c-text_20">
+    <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a1d21" transform="translate(92.374082 43.291827)">janeiro subiu em</text>
+    <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a1d21" transform="translate(92.374082 54.991827)">10 de 12 anos</text>
+   </g>
+   <g id="f1c-patch_17">
+    <path d="M 178.106012 204.332509 
+Q 166.648037 200.211171 155.190062 196.089834 
+" style="fill: none; stroke: #9aa0a8; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="f1c-text_21">
+    <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a1d21" transform="translate(181.986337 214.358173)">junho subiu em</text>
+    <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a1d21" transform="translate(181.986337 226.058173)">só 2 de 11</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f1c-pa72695cf8c">
+   <rect x="46.743521" y="3.00024" width="231.056239" height="256.59952"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><p class="fonte">Fonte: elaboração própria com dados de Steam Community Market, histórico diário de 4.342 itens de ago/2013 a 15/jun/2026 (conjunto aberto <i>cs2-skin-market-price-history</i>).</p><p class="nota">Nota: 137 meses, de janeiro de 2015 a maio de 2026. O índice acompanha as mesmas skins de um mês para o outro. São só 11 ou 12 anos por mês: um ano fora do comum muda a média. O histórico vai até junho de 2026, é só da Steam e não inclui facas nem luvas.</p><p class="baixar"><a href="figuras/fig01.svg" download>SVG</a> · <a href="figuras/fig01.png" download>PNG</a> · <a href="https://github.com/Gleidisonjr/skinlytics">código: analises/01_meses.py</a></p></figure>
+
+<p class="leitura"><span class="rot">Como ler</span>Cada barra é a variação média do índice de preços naquele mês, somando todos os anos de 2015 a 2026. Barra para cima: as skins costumam ficar mais caras naquele mês. Para comparar, um mês qualquer rende +1,3% em média.</p>
+
+<h2 id="tabela">E mês a mês?</h2>
+<p>A média pode enganar quando um único ano foi muito fora do comum. Por isso a tabela mostra também em quantos anos cada mês fechou em alta. Janeiro e junho se destacam pelos dois critérios. Maio e novembro também costumam cair, mas com menos regularidade.</p>
+
+<figure class="tab" id="tab-1"><figcaption><b>Tabela 1</b> – Cada mês do ano: variação média do preço e em quantos anos fechou em alta</figcaption><div class="rolagem" tabindex="0"><table><thead><tr><th class="e" scope="col">Mês</th><th class="d" scope="col">Variação média</th><th class="d" scope="col">Anos em alta</th></tr></thead><tbody><tr class="forte"><td class="e">Janeiro</td><td class="d">+9,8%</td><td class="d">10 de 12</td></tr><tr><td class="e">Fevereiro</td><td class="d">+2,0%</td><td class="d">9 de 12</td></tr><tr><td class="e">Março</td><td class="d">+2,8%</td><td class="d">9 de 12</td></tr><tr><td class="e">Abril</td><td class="d">+3,1%</td><td class="d">7 de 12</td></tr><tr><td class="e">Maio</td><td class="d">−2,2%</td><td class="d">5 de 12</td></tr><tr class="forte"><td class="e">Junho</td><td class="d">−4,0%</td><td class="d">2 de 11</td></tr><tr><td class="e">Julho</td><td class="d">−0,5%</td><td class="d">7 de 11</td></tr><tr><td class="e">Agosto</td><td class="d">+2,4%</td><td class="d">7 de 11</td></tr><tr><td class="e">Setembro</td><td class="d">+2,8%</td><td class="d">7 de 11</td></tr><tr><td class="e">Outubro</td><td class="d">+0,4%</td><td class="d">6 de 11</td></tr><tr><td class="e">Novembro</td><td class="d">−1,9%</td><td class="d">3 de 11</td></tr><tr><td class="e">Dezembro</td><td class="d">+0,2%</td><td class="d">6 de 11</td></tr></tbody></table></div><p class="fonte">Fonte: elaboração própria com dados de Steam Community Market, histórico diário de 4.342 itens de ago/2013 a 15/jun/2026 (conjunto aberto <i>cs2-skin-market-price-history</i>).</p><p class="nota">Nota: Janeiro de 2015 a maio de 2026.</p></figure>
+
+<p class="leitura"><span class="rot">O que chama atenção</span>Somando mês a mês o que cada um rende acima ou abaixo da média, o ponto mais alto do ano fica no fim de abril e os mais baixos em julho e em novembro e dezembro. Quem compra no fim do ano pega a alta de janeiro inteira.</p>
+
+<aside class="caixa cuidado"><span class="rot">Cuidado</span><p>Isso é o que aconteceu na média de onze anos, não uma regra. Janeiro caiu em dois dos doze anos. E o índice é a média do mercado: uma skin específica pode fazer o contrário.</p></aside>
+
+<p class="ponte">Junho é o pior mês por um motivo com data marcada: a liquidação de verão da Steam. É a próxima pergunta.</p>
+
+    <nav class="vizinhos" aria-label="Capítulos vizinhos"><a class="ant" href="index.html"><small>Anterior</small><span class="num"></span>Começo</a><a class="prox" href="02-liquidacao.html"><small>Próximo</small><span class="num">2</span>Liquidação de verão</a></nav>
+    <footer class="pe">Skinlytics · projeto de portfólio de <a href="https://github.com/Gleidisonjr/skinlytics">Gleidison Jr</a>. Análises em Python e R; o código de cada gráfico está na própria página. Dados da Steam até 15/06/2026. Não é recomendação de compra ou venda.</footer>
+  </main>
+  <aside class="sumario" aria-label="Nesta página"><p>Nesta página</p><ol><li><a href="#tabela">E mês a mês?</a></li></ol></aside>
+</div>
+<script src="livro.js"></script>
+</body>
+</html>

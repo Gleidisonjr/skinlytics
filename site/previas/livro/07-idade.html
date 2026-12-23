@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin antiga ainda vende? · O tempo do mercado</title>
+<meta name="description" content="Dez perguntas sobre quando os preços das skins de Counter-Strike 2 sobem e descem, respondidas com dados da Steam e com o código de cada gráfico.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="livro.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="index.html">O tempo do mercado</a>
+  <button class="botao-menu" type="button" aria-expanded="false" aria-controls="lateral">Capítulos</button>
+</header>
+<div class="pagina">
+  <nav class="lateral" id="lateral" aria-label="Capítulos">
+    <a class="livro" href="index.html"><strong>O tempo do mercado</strong><span>Dez perguntas sobre quando os preços das skins de Counter-Strike 2 sobem e descem</span></a>
+    <ol><li><a href="index.html"><span class="num"></span>Começo</a></li><li><a href="01-meses.html"><span class="num">1</span>A melhor época do ano</a></li><li><a href="02-liquidacao.html"><span class="num">2</span>Liquidação de verão</a></li><li><a href="03-operacoes.html"><span class="num">3</span>Operações da Valve</a></li><li><a href="04-majors.html"><span class="num">4</span>Majors</a></li><li><a href="05-cs2.html"><span class="num">5</span>O anúncio do CS2</a></li><li><a href="06-lancamento.html"><span class="num">6</span>Skin recém-lançada</a></li><li><a href="07-idade.html" aria-current="page"><span class="num">7</span>Skin antiga</a></li><li><a href="08-jogadores.html"><span class="num">8</span>Jogadores online</a></li><li><a href="09-ano-tipico.html"><span class="num">9</span>O ano típico</a></li><li><a href="10-mes-que-vem.html"><span class="num">10</span>O mês que vem</a></li><li><a href="fecho.html"><span class="num"></span>O que aprendemos</a></li></ol>
+    <p class="rodape-lateral">Gleidison Jr · 2026<br><a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
+  </nav>
+  <main id="conteudo">
+    <div class="ferramentas"><button type="button" class="abre-codigo" aria-pressed="false">Mostrar todo o código</button></div>
+    <h1><span class="num">7</span>Skin antiga ainda vende?</h1>
+    <p class="resposta"><span class="rot">Resposta</span>Vende cada vez menos e custa cada vez mais. No décimo ano de vida, uma skin típica vende 10% do que vendia no primeiro ano, e custa 2,7 vezes mais.</p>
+
+<details class="codigo"><summary><span class="seta" aria-hidden="true"></span>Mostrar código<span class="arq">R · 07_idade.R · 43 linhas</span></summary><pre class="hl" tabindex="0"><code><span class="c1"># 07 · Skin antiga ainda vende?</span>
+<span class="c1"># Parte A: uma skin de 2014, a AK-47 | Vulcan (Testada em Campo), ano a ano: unidades vendidas e preço médio.</span>
+<span class="c1"># Parte B: o padrão típico de 474 skins lançadas desde 2014, por ano de vida.</span>
+<span class="nf">source</span><span class="p">(</span><span class="s">"tema.R"</span><span class="p">)</span>
+
+<span class="c1"># ---- A. exemplo com nome ----</span>
+<span class="n">v</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">le</span><span class="p">(</span><span class="s">"exemplos"</span><span class="p">)[</span><span class="n">nome</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"AK-47 | Vulcan (Field-Tested)"</span><span class="p">]</span>
+<span class="n">v</span><span class="p">[,</span><span class="w"> </span><span class="n">ano</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">year</span><span class="p">(</span><span class="nf">as.Date</span><span class="p">(</span><span class="n">dia</span><span class="p">))]</span>
+<span class="n">vulcan</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">ano</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">2015</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ano</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">2025</span><span class="p">,</span><span class="w"> </span><span class="nf">.</span><span class="p">(</span><span class="n">unidades</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">unidades</span><span class="p">),</span><span class="w"> </span><span class="n">preco</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">preco</span><span class="p">)),</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ano</span><span class="p">]</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">vulcan</span><span class="p">)</span>
+
+<span class="c1"># ---- B. padrão típico ----</span>
+<span class="c1"># cada linha de `idade` é um item em um ano de vida; os valores já estão divididos pela média</span>
+<span class="c1"># do próprio item entre o 7º e o 12º mês (para comparar skins caras e baratas na mesma escala)</span>
+<span class="n">I</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">le</span><span class="p">(</span><span class="s">"idade"</span><span class="p">)[</span><span class="n">ano_de_vida</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">12</span><span class="p">]</span>
+<span class="n">tipico</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">I</span><span class="p">[,</span><span class="w"> </span><span class="nf">.</span><span class="p">(</span><span class="n">unidades</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">median</span><span class="p">(</span><span class="n">unidades_rel</span><span class="p">),</span><span class="w"> </span><span class="n">preco</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">median</span><span class="p">(</span><span class="n">preco_rel</span><span class="p">),</span><span class="w"> </span><span class="n">itens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.N</span><span class="p">,</span><span class="w"> </span><span class="n">skins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">uniqueN</span><span class="p">(</span><span class="n">sid</span><span class="p">)),</span><span class="w"> </span><span class="n">keyby</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ano_de_vida</span><span class="p">]</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">tipico</span><span class="p">)</span>
+
+<span class="nf">grava</span><span class="p">(</span><span class="nf">list</span><span class="p">(</span><span class="n">vulcan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vulcan</span><span class="p">,</span><span class="w"> </span><span class="n">tipico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipico</span><span class="p">,</span><span class="w"> </span><span class="n">skins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">I</span><span class="p">[,</span><span class="w"> </span><span class="nf">uniqueN</span><span class="p">(</span><span class="n">sid</span><span class="p">)],</span><span class="w"> </span><span class="n">itens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipico</span><span class="p">[</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">itens</span><span class="p">],</span>
+<span class="w">           </span><span class="n">vulcan_queda_unidades</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vulcan</span><span class="p">[</span><span class="n">ano</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">2025</span><span class="p">,</span><span class="w"> </span><span class="n">unidades</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">vulcan</span><span class="p">[</span><span class="n">ano</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">2015</span><span class="p">,</span><span class="w"> </span><span class="n">unidades</span><span class="p">],</span>
+<span class="w">           </span><span class="n">vulcan_alta_preco</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vulcan</span><span class="p">[</span><span class="n">ano</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">2025</span><span class="p">,</span><span class="w"> </span><span class="n">preco</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">vulcan</span><span class="p">[</span><span class="n">ano</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">2015</span><span class="p">,</span><span class="w"> </span><span class="n">preco</span><span class="p">]),</span><span class="w"> </span><span class="s">"07_idade"</span><span class="p">)</span>
+
+<span class="c1"># ---- figura: unidades em barras cinza, preço em linha azul (destaque) ----</span>
+<span class="n">g</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">cel</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">escala</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">vulcan</span><span class="o">$</span><span class="n">unidades</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">vulcan</span><span class="o">$</span><span class="n">preco</span><span class="p">)</span><span class="w">                </span><span class="c1"># para desenhar preço e unidades no mesmo quadro</span>
+<span class="w">  </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ggplot</span><span class="p">(</span><span class="n">vulcan</span><span class="p">,</span><span class="w"> </span><span class="nf">aes</span><span class="p">(</span><span class="n">ano</span><span class="p">))</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">geom_col</span><span class="p">(</span><span class="nf">aes</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">unidades</span><span class="p">),</span><span class="w"> </span><span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">claro</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">7</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">geom_line</span><span class="p">(</span><span class="nf">aes</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">preco</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">escala</span><span class="p">),</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">azul</span><span class="p">,</span><span class="w"> </span><span class="n">linewidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">8</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">geom_point</span><span class="p">(</span><span class="nf">aes</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">preco</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">escala</span><span class="p">),</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">azul</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.6</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">geom_text</span><span class="p">(</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vulcan</span><span class="p">[</span><span class="n">ano</span><span class="w"> </span><span class="o">%in%</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">2015</span><span class="p">,</span><span class="w"> </span><span class="m">2025</span><span class="p">)],</span><span class="w"> </span><span class="nf">aes</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">preco</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">escala</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">paste0</span><span class="p">(</span><span class="s">"US$ "</span><span class="p">,</span><span class="w"> </span><span class="nf">num</span><span class="p">(</span><span class="n">preco</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">)),</span><span class="w"> </span><span class="n">hjust</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">ifelse</span><span class="p">(</span><span class="n">ano</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">2015</span><span class="p">,</span><span class="w"> </span><span class="m">-.25</span><span class="p">,</span><span class="w"> </span><span class="m">1.2</span><span class="p">)),</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">azul</span><span class="p">,</span><span class="w"> </span><span class="n">vjust</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">-.6</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">fontface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"bold"</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">scale_x_continuous</span><span class="p">(</span><span class="n">breaks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">cel</span><span class="p">)</span><span class="w"> </span><span class="nf">seq</span><span class="p">(</span><span class="m">2015</span><span class="p">,</span><span class="w"> </span><span class="m">2025</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="m">2015</span><span class="o">:</span><span class="m">2025</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">scale_y_continuous</span><span class="p">(</span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="nf">num</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">1000</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">),</span><span class="w"> </span><span class="n">sec.axis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sec_axis</span><span class="p">(</span><span class="o">~</span><span class="w"> </span><span class="n">.</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">escala</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Preço médio (US$, linha)"</span><span class="p">,</span><span class="w"> </span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="nf">num</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">)),</span><span class="w"> </span><span class="n">expand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">expansion</span><span class="p">(</span><span class="n">mult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">.</span><span class="m">12</span><span class="p">)))</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">labs</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Unidades vendidas no ano\n(mil, barras)"</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"A. Uma skin de 2014: AK-47 | Vulcan"</span><span class="p">)</span>
+<span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ggplot</span><span class="p">(</span><span class="n">tipico</span><span class="p">,</span><span class="w"> </span><span class="nf">aes</span><span class="p">(</span><span class="n">ano_de_vida</span><span class="p">))</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">geom_hline</span><span class="p">(</span><span class="n">yintercept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">cinza</span><span class="p">,</span><span class="w"> </span><span class="n">linewidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">geom_line</span><span class="p">(</span><span class="nf">aes</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">unidades</span><span class="p">),</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">cinza</span><span class="p">,</span><span class="w"> </span><span class="n">linewidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">8</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">geom_point</span><span class="p">(</span><span class="nf">aes</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">unidades</span><span class="p">),</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">cinza</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.5</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">geom_line</span><span class="p">(</span><span class="nf">aes</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">preco</span><span class="p">),</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">azul</span><span class="p">,</span><span class="w"> </span><span class="n">linewidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">8</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">geom_point</span><span class="p">(</span><span class="nf">aes</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">preco</span><span class="p">),</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">azul</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.5</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">annotate</span><span class="p">(</span><span class="s">"text"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipico</span><span class="p">[</span><span class="n">ano_de_vida</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="n">preco</span><span class="p">],</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sprintf</span><span class="p">(</span><span class="s">"preço: %s×\nno 10º ano"</span><span class="p">,</span><span class="w"> </span><span class="nf">num</span><span class="p">(</span><span class="n">tipico</span><span class="p">[</span><span class="n">ano_de_vida</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="n">preco</span><span class="p">],</span><span class="w"> </span><span class="m">1</span><span class="p">)),</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">azul</span><span class="p">,</span><span class="w"> </span><span class="n">hjust</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.15</span><span class="p">,</span><span class="w"> </span><span class="n">vjust</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">fontface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"bold"</span><span class="p">,</span><span class="w"> </span><span class="n">lineheight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">95</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">annotate</span><span class="p">(</span><span class="s">"text"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tipico</span><span class="p">[</span><span class="n">ano_de_vida</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="n">unidades</span><span class="p">],</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sprintf</span><span class="p">(</span><span class="s">"unidades vendidas:\n%s do 1º ano"</span><span class="p">,</span><span class="w"> </span><span class="nf">pct</span><span class="p">(</span><span class="n">tipico</span><span class="p">[</span><span class="n">ano_de_vida</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="n">unidades</span><span class="p">])),</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">sec</span><span class="p">,</span><span class="w"> </span><span class="n">hjust</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.12</span><span class="p">,</span><span class="w"> </span><span class="n">vjust</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">lineheight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">95</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">scale_x_continuous</span><span class="p">(</span><span class="n">breaks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">12</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">scale_y_log10</span><span class="p">(</span><span class="n">breaks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">.</span><span class="m">03</span><span class="p">,</span><span class="w"> </span><span class="n">.</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">.</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">),</span><span class="w"> </span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"0,03×"</span><span class="p">,</span><span class="w"> </span><span class="s">"0,1×"</span><span class="p">,</span><span class="w"> </span><span class="s">"0,3×"</span><span class="p">,</span><span class="w"> </span><span class="s">"1×"</span><span class="p">,</span><span class="w"> </span><span class="s">"3×"</span><span class="p">,</span><span class="w"> </span><span class="s">"6×"</span><span class="p">))</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">labs</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ano de vida da skin"</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Em relação ao 1º ano"</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"B. O padrão típico de 474 skins"</span><span class="p">)</span>
+<span class="w">  </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span>
+<span class="p">}</span>
+<span class="nf">salva</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="s">"07_idade"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6.6</span><span class="p">,</span><span class="w"> </span><span class="n">a_cel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6.8</span><span class="p">)</span>
+</code></pre></details><figure class="fig" id="fig-7"><figcaption><b>Figura 7</b> – Unidades vendidas e preço conforme a skin envelhece</figcaption><div class="quadro"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 532.80 475.20" class="larga f7l-m" role="img" aria-label="Painel A: a AK-47 Vulcan vendia 177 mil unidades em 2015 por 45 dólares e 1,6 mil em 2025 por 465 dólares. Painel B: no padrão típico, as unidades vendidas caem a 10% no décimo ano e o preço sobe a 2,7 vezes.">
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .f7l-m line, .f7l-m polyline, .f7l-m polygon, .f7l-m path, .f7l-m rect, .f7l-m circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .f7l-m text {
+      white-space: pre;
+    }
+    .f7l-m g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='f7l-cpMC4wMHw1MzIuODB8MC4wMHw0NzUuMjA='>
+    <rect x='0.00' y='0.00' width='532.80' height='475.20' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHw0NzUuMjA=)'>
+<rect x='-0.000000000000064' y='0.000000000000057' width='532.80' height='475.20' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='f7l-cpNjYuMDF8NDc0LjQwfDI3Ljk2fDQzNC4zMg=='>
+    <rect x='66.01' y='27.96' width='408.39' height='406.37' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpNjYuMDF8NDc0LjQwfDI3Ljk2fDQzNC4zMg==)'>
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHw0NzUuMjA=)'>
+</g>
+<defs>
+  <clipPath id='f7l-cpMy45OXw1MjAuODR8NS45OHwyMzAuNjE='>
+    <rect x='3.99' y='5.98' width='516.86' height='224.63' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpMy45OXw1MjAuODR8NS45OHwyMzAuNjE=)'>
+<rect x='3.99' y='5.98' width='516.86' height='224.63' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHw0NzUuMjA=)'>
+</g>
+<defs>
+  <clipPath id='f7l-cpMy45OXw1MjAuODR8MjMwLjYxfDQ3MS4yMQ=='>
+    <rect x='3.99' y='230.61' width='516.86' height='240.61' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpMy45OXw1MjAuODR8MjMwLjYxfDQ3MS4yMQ==)'>
+<rect x='3.99' y='230.61' width='516.86' height='240.61' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHw0NzUuMjA=)'>
+</g>
+<defs>
+  <clipPath id='f7l-cpNjYuMDF8NDc0LjQwfDI3Ljk2fDIwOS42OQ=='>
+    <rect x='66.01' y='27.96' width='408.39' height='181.74' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpNjYuMDF8NDc0LjQwfDI3Ljk2fDIwOS42OQ==)'>
+<polyline points='66.01,209.69 474.40,209.69 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,163.92 474.40,163.92 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,118.15 474.40,118.15 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,72.37 474.40,72.37 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='96.72,209.69 96.72,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='131.42,209.69 131.42,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='166.11,209.69 166.11,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='200.81,209.69 200.81,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='235.51,209.69 235.51,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='270.21,209.69 270.21,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='304.90,209.69 304.90,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='339.60,209.69 339.60,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='374.30,209.69 374.30,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='408.99,209.69 408.99,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='443.69,209.69 443.69,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<rect x='84.58' y='47.43' width='24.29' height='162.27' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='119.27' y='95.25' width='24.29' height='114.45' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='153.97' y='155.86' width='24.29' height='53.83' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='188.67' y='177.06' width='24.29' height='32.64' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='223.36' y='186.85' width='24.29' height='22.84' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='258.06' y='193.94' width='24.29' height='15.75' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='292.76' y='198.78' width='24.29' height='10.91' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='327.46' y='203.05' width='24.29' height='6.64' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='362.15' y='205.69' width='24.29' height='4.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='396.85' y='207.38' width='24.29' height='2.31' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='431.55' y='208.23' width='24.29' height='1.47' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<polyline points='96.72,194.11 131.42,198.89 166.11,197.09 200.81,196.76 235.51,192.29 270.21,183.57 304.90,164.50 339.60,135.86 374.30,70.35 408.99,68.33 443.69,47.43 ' style='stroke-width: 1.71; stroke: #1A66A0; stroke-linecap: butt;' />
+<circle cx='96.72' cy='194.11' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='131.42' cy='198.89' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='166.11' cy='197.09' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='200.81' cy='196.76' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='235.51' cy='192.29' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='270.21' cy='183.57' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='304.90' cy='164.50' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='339.60' cy='135.86' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='374.30' cy='70.35' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='408.99' cy='68.33' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='443.69' cy='47.43' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<text x='103.88' y='190.54' style='font-size: 8.54px; font-weight: bold;fill: #1A66A0; font-family: "IBM Plex Sans";' textLength='28.64px' lengthAdjust='spacingAndGlyphs'>US$ 45</text>
+<text x='436.94' y='43.85' text-anchor='end' style='font-size: 8.54px; font-weight: bold;fill: #1A66A0; font-family: "IBM Plex Sans";' textLength='33.77px' lengthAdjust='spacingAndGlyphs'>US$ 465</text>
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHw0NzUuMjA=)'>
+<text x='61.08' y='213.15' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='61.08' y='167.37' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>50</text>
+<text x='61.08' y='121.60' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='61.08' y='75.83' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>150</text>
+<text x='497.14' y='213.15' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='497.14' y='178.26' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='497.14' y='143.36' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>200</text>
+<text x='497.14' y='108.47' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>300</text>
+<text x='497.14' y='73.58' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>400</text>
+<text x='497.14' y='38.69' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>500</text>
+<polyline points='66.01,209.69 474.40,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='96.72,212.68 96.72,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='131.42,212.68 131.42,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='166.11,212.68 166.11,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='200.81,212.68 200.81,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='235.51,212.68 235.51,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='270.21,212.68 270.21,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='304.90,212.68 304.90,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='339.60,212.68 339.60,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='374.30,212.68 374.30,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='408.99,212.68 408.99,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='443.69,212.68 443.69,209.69 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<text x='96.72' y='224.52' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2015</text>
+<text x='131.42' y='224.52' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2016</text>
+<text x='166.11' y='224.52' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2017</text>
+<text x='200.81' y='224.52' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2018</text>
+<text x='235.51' y='224.52' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2019</text>
+<text x='270.21' y='224.52' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2020</text>
+<text x='304.90' y='224.52' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2021</text>
+<text x='339.60' y='224.52' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2022</text>
+<text x='374.30' y='224.52' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2023</text>
+<text x='408.99' y='224.52' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2024</text>
+<text x='443.69' y='224.52' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2025</text>
+<text transform='translate(15.93,118.82) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='116.25px' lengthAdjust='spacingAndGlyphs'>Unidades vendidas no ano</text>
+<text transform='translate(26.62,118.82) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='53.84px' lengthAdjust='spacingAndGlyphs'>(mil, barras)</text>
+<text transform='translate(501.98,118.82) rotate(90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='109.53px' lengthAdjust='spacingAndGlyphs'>Preço médio (US$, linha)</text>
+<text x='7.97' y='20.81' style='font-size: 11.00px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='189.53px' lengthAdjust='spacingAndGlyphs'>A. Uma skin de 2014: AK-47 | Vulcan</text>
+</g>
+<defs>
+  <clipPath id='f7l-cpNjYuMDF8NDc0LjQwfDI1Mi41OHw0MzQuMzI='>
+    <rect x='66.01' y='252.58' width='408.39' height='181.74' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpNjYuMDF8NDc0LjQwfDI1Mi41OHw0MzQuMzI=)'>
+<polyline points='66.01,424.66 474.40,424.66 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,387.73 474.40,387.73 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,354.03 474.40,354.03 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,317.11 474.40,317.11 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,283.41 474.40,283.41 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,262.15 474.40,262.15 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='84.58,434.32 84.58,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='118.33,434.32 118.33,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='152.08,434.32 152.08,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='185.83,434.32 185.83,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='219.58,434.32 219.58,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='253.33,434.32 253.33,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='287.08,434.32 287.08,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='320.83,434.32 320.83,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='354.58,434.32 354.58,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='388.33,434.32 388.33,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='422.08,434.32 422.08,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='455.84,434.32 455.84,252.58 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<line x1='66.01' y1='317.11' x2='474.40' y2='317.11' style='stroke-width: 0.64; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='84.58,317.44 118.33,322.92 152.08,330.85 185.83,336.42 219.58,342.61 253.33,348.14 287.08,353.78 320.83,357.40 354.58,373.92 388.33,387.98 422.08,409.79 455.84,426.06 ' style='stroke-width: 1.71; stroke: #9AA0A8; stroke-linecap: butt;' />
+<circle cx='84.58' cy='317.44' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='118.33' cy='322.92' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='152.08' cy='330.85' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='185.83' cy='336.42' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='219.58' cy='342.61' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='253.33' cy='348.14' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='287.08' cy='353.78' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='320.83' cy='357.40' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='354.58' cy='373.92' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='388.33' cy='387.98' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='422.08' cy='409.79' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='455.84' cy='426.06' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<polyline points='84.58,317.08 118.33,319.87 152.08,320.02 185.83,316.49 219.58,313.47 253.33,311.87 287.08,308.11 320.83,305.18 354.58,296.95 388.33,286.70 422.08,278.33 455.84,260.84 ' style='stroke-width: 1.71; stroke: #1A66A0; stroke-linecap: butt;' />
+<circle cx='84.58' cy='317.08' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='118.33' cy='319.87' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='152.08' cy='320.02' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='185.83' cy='316.49' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='219.58' cy='313.47' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='253.33' cy='311.87' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='287.08' cy='308.11' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='320.83' cy='305.18' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='354.58' cy='296.95' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='388.33' cy='286.70' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='422.08' cy='278.33' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='455.84' cy='260.84' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<text x='381.52' y='276.96' text-anchor='end' style='font-size: 8.54px; font-weight: bold;fill: #1A66A0; font-family: "IBM Plex Sans";' textLength='45.41px' lengthAdjust='spacingAndGlyphs'>preço: 2,7×</text>
+<text x='381.94' y='286.70' text-anchor='end' style='font-size: 8.54px; font-weight: bold;fill: #1A66A0; font-family: "IBM Plex Sans";' textLength='42.61px' lengthAdjust='spacingAndGlyphs'>no 10º ano</text>
+<text x='379.44' y='393.94' text-anchor='end' style='font-size: 8.54px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='74.08px' lengthAdjust='spacingAndGlyphs'>unidades vendidas:</text>
+<text x='381.54' y='403.67' text-anchor='end' style='font-size: 8.54px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='56.64px' lengthAdjust='spacingAndGlyphs'>10% do 1º ano</text>
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHw0NzUuMjA=)'>
+<text x='61.08' y='428.11' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='26.44px' lengthAdjust='spacingAndGlyphs'>0,03×</text>
+<text x='61.08' y='391.18' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='20.50px' lengthAdjust='spacingAndGlyphs'>0,1×</text>
+<text x='61.08' y='357.49' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='20.50px' lengthAdjust='spacingAndGlyphs'>0,3×</text>
+<text x='61.08' y='320.56' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>1×</text>
+<text x='61.08' y='286.86' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>3×</text>
+<text x='61.08' y='265.60' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>6×</text>
+<polyline points='66.01,434.32 474.40,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='84.58,437.31 84.58,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='118.33,437.31 118.33,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='152.08,437.31 152.08,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='185.83,437.31 185.83,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='219.58,437.31 219.58,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='253.33,437.31 253.33,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='287.08,437.31 287.08,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='320.83,437.31 320.83,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='354.58,437.31 354.58,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='388.33,437.31 388.33,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='422.08,437.31 422.08,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='455.84,437.31 455.84,434.32 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<text x='84.58' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='118.33' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='152.08' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>3</text>
+<text x='185.83' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='219.58' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>5</text>
+<text x='253.33' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>6</text>
+<text x='287.08' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>7</text>
+<text x='320.83' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>8</text>
+<text x='354.58' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>9</text>
+<text x='388.33' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>10</text>
+<text x='422.08' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>11</text>
+<text x='455.84' y='449.15' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>12</text>
+<text x='270.21' y='466.18' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='85.47px' lengthAdjust='spacingAndGlyphs'>Ano de vida da skin</text>
+<text transform='translate(21.27,343.45) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='93.61px' lengthAdjust='spacingAndGlyphs'>Em relação ao 1º ano</text>
+<text x='7.97' y='245.44' style='font-size: 11.00px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='159.20px' lengthAdjust='spacingAndGlyphs'>B. O padrão típico de 474 skins</text>
+</g>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 280.80 489.60" class="cel f7c-m" role="img" aria-label="Painel A: a AK-47 Vulcan vendia 177 mil unidades em 2015 por 45 dólares e 1,6 mil em 2025 por 465 dólares. Painel B: no padrão típico, as unidades vendidas caem a 10% no décimo ano e o preço sobe a 2,7 vezes.">
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .f7c-m line, .f7c-m polyline, .f7c-m polygon, .f7c-m path, .f7c-m rect, .f7c-m circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .f7c-m text {
+      white-space: pre;
+    }
+    .f7c-m g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='f7c-cpMC4wMHwyODAuODB8MC4wMHw0ODkuNjA='>
+    <rect x='0.00' y='0.00' width='280.80' height='489.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw0ODkuNjA=)'>
+<rect x='0.000000000000032' y='0.00' width='280.80' height='489.60' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='f7c-cpNjYuMDF8MjIyLjQwfDI3Ljk2fDQ0OC43Mg=='>
+    <rect x='66.01' y='27.96' width='156.39' height='420.77' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpNjYuMDF8MjIyLjQwfDI3Ljk2fDQ0OC43Mg==)'>
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw0ODkuNjA=)'>
+</g>
+<defs>
+  <clipPath id='f7c-cpMy45OXwyNjguODR8NS45OHwyMzcuODE='>
+    <rect x='3.99' y='5.98' width='264.86' height='231.83' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpMy45OXwyNjguODR8NS45OHwyMzcuODE=)'>
+<rect x='3.99' y='5.98' width='264.86' height='231.83' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw0ODkuNjA=)'>
+</g>
+<defs>
+  <clipPath id='f7c-cpMy45OXwyNjguODR8MjM3LjgxfDQ4NS42MQ=='>
+    <rect x='3.99' y='237.81' width='264.86' height='247.81' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpMy45OXwyNjguODR8MjM3LjgxfDQ4NS42MQ==)'>
+<rect x='3.99' y='237.81' width='264.86' height='247.81' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw0ODkuNjA=)'>
+</g>
+<defs>
+  <clipPath id='f7c-cpNjYuMDF8MjIyLjQwfDI3Ljk2fDIxNi44OQ=='>
+    <rect x='66.01' y='27.96' width='156.39' height='188.94' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpNjYuMDF8MjIyLjQwfDI3Ljk2fDIxNi44OQ==)'>
+<polyline points='66.01,216.89 222.40,216.89 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,169.31 222.40,169.31 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,121.72 222.40,121.72 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,74.13 222.40,74.13 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='77.77,216.89 77.77,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='104.34,216.89 104.34,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='130.92,216.89 130.92,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='157.49,216.89 157.49,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='184.07,216.89 184.07,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='210.64,216.89 210.64,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<rect x='73.12' y='48.20' width='9.30' height='168.69' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='86.41' y='97.91' width='9.30' height='118.98' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='99.69' y='160.93' width='9.30' height='55.96' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='112.98' y='182.96' width='9.30' height='33.93' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='126.27' y='193.15' width='9.30' height='23.75' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='139.56' y='200.52' width='9.30' height='16.37' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='152.84' y='205.55' width='9.30' height='11.34' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='166.13' y='209.99' width='9.30' height='6.90' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='179.42' y='212.73' width='9.30' height='4.16' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='192.70' y='214.49' width='9.30' height='2.40' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='205.99' y='215.37' width='9.30' height='1.53' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<polyline points='77.77,200.70 91.06,205.66 104.34,203.79 117.63,203.45 130.92,198.80 144.21,189.74 157.49,169.91 170.78,140.13 184.07,72.02 197.35,69.93 210.64,48.20 ' style='stroke-width: 1.71; stroke: #1A66A0; stroke-linecap: butt;' />
+<circle cx='77.77' cy='200.70' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='91.06' cy='205.66' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='104.34' cy='203.79' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='117.63' cy='203.45' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='130.92' cy='198.80' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='144.21' cy='189.74' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='157.49' cy='169.91' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='170.78' cy='140.13' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='184.07' cy='72.02' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='197.35' cy='69.93' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='210.64' cy='48.20' r='2.06' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<text x='84.93' y='197.12' style='font-size: 8.54px; font-weight: bold;fill: #1A66A0; font-family: "IBM Plex Sans";' textLength='28.64px' lengthAdjust='spacingAndGlyphs'>US$ 45</text>
+<text x='203.89' y='44.63' text-anchor='end' style='font-size: 8.54px; font-weight: bold;fill: #1A66A0; font-family: "IBM Plex Sans";' textLength='33.77px' lengthAdjust='spacingAndGlyphs'>US$ 465</text>
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw0ODkuNjA=)'>
+<text x='61.08' y='220.35' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='61.08' y='172.76' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>50</text>
+<text x='61.08' y='125.17' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='61.08' y='77.59' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>150</text>
+<text x='245.14' y='220.35' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='245.14' y='184.07' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='245.14' y='147.80' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>200</text>
+<text x='245.14' y='111.53' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>300</text>
+<text x='245.14' y='75.25' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>400</text>
+<text x='245.14' y='38.98' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>500</text>
+<polyline points='66.01,216.89 222.40,216.89 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='77.77,219.88 77.77,216.89 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='104.34,219.88 104.34,216.89 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='130.92,219.88 130.92,216.89 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='157.49,219.88 157.49,216.89 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='184.07,219.88 184.07,216.89 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='210.64,219.88 210.64,216.89 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<text x='77.77' y='231.72' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2015</text>
+<text x='104.34' y='231.72' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2017</text>
+<text x='130.92' y='231.72' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2019</text>
+<text x='157.49' y='231.72' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2021</text>
+<text x='184.07' y='231.72' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2023</text>
+<text x='210.64' y='231.72' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='23.75px' lengthAdjust='spacingAndGlyphs'>2025</text>
+<text transform='translate(15.93,122.42) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='116.25px' lengthAdjust='spacingAndGlyphs'>Unidades vendidas no ano</text>
+<text transform='translate(26.62,122.42) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='53.84px' lengthAdjust='spacingAndGlyphs'>(mil, barras)</text>
+<text transform='translate(249.98,122.42) rotate(90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='109.53px' lengthAdjust='spacingAndGlyphs'>Preço médio (US$, linha)</text>
+<text x='7.97' y='20.81' style='font-size: 11.00px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='189.53px' lengthAdjust='spacingAndGlyphs'>A. Uma skin de 2014: AK-47 | Vulcan</text>
+</g>
+<defs>
+  <clipPath id='f7c-cpNjYuMDF8MjIyLjQwfDI1OS43OHw0NDguNzI='>
+    <rect x='66.01' y='259.78' width='156.39' height='188.94' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpNjYuMDF8MjIyLjQwfDI1OS43OHw0NDguNzI=)'>
+<polyline points='66.01,438.68 222.40,438.68 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,400.28 222.40,400.28 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,365.25 222.40,365.25 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,326.86 222.40,326.86 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,291.83 222.40,291.83 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='66.01,269.73 222.40,269.73 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='73.12,448.72 73.12,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='86.05,448.72 86.05,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='98.97,448.72 98.97,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='111.89,448.72 111.89,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='124.82,448.72 124.82,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='137.74,448.72 137.74,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='150.67,448.72 150.67,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='163.59,448.72 163.59,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='176.52,448.72 176.52,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='189.44,448.72 189.44,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='202.37,448.72 202.37,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='215.29,448.72 215.29,259.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<line x1='66.01' y1='326.86' x2='222.40' y2='326.86' style='stroke-width: 0.64; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='73.12,327.21 86.05,332.90 98.97,341.15 111.89,346.94 124.82,353.38 137.74,359.13 150.67,364.99 163.59,368.75 176.52,385.92 189.44,400.55 202.37,423.22 215.29,440.13 ' style='stroke-width: 1.71; stroke: #9AA0A8; stroke-linecap: butt;' />
+<circle cx='73.12' cy='327.21' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='86.05' cy='332.90' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='98.97' cy='341.15' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='111.89' cy='346.94' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='124.82' cy='353.38' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='137.74' cy='359.13' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='150.67' cy='364.99' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='163.59' cy='368.75' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='176.52' cy='385.92' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='189.44' cy='400.55' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='202.37' cy='423.22' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<circle cx='215.29' cy='440.13' r='1.95' style='stroke-width: 0.71; stroke: #9AA0A8; fill: #9AA0A8;' />
+<polyline points='73.12,326.84 86.05,329.74 98.97,329.89 111.89,326.22 124.82,323.09 137.74,321.42 150.67,317.51 163.59,314.47 176.52,305.90 189.44,295.25 202.37,286.55 215.29,268.37 ' style='stroke-width: 1.71; stroke: #1A66A0; stroke-linecap: butt;' />
+<circle cx='73.12' cy='326.84' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='86.05' cy='329.74' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='98.97' cy='329.89' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='111.89' cy='326.22' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='124.82' cy='323.09' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='137.74' cy='321.42' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='150.67' cy='317.51' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='163.59' cy='314.47' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='176.52' cy='305.90' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='189.44' cy='295.25' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='202.37' cy='286.55' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<circle cx='215.29' cy='268.37' r='1.95' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
+<text x='182.63' y='285.52' text-anchor='end' style='font-size: 8.54px; font-weight: bold;fill: #1A66A0; font-family: "IBM Plex Sans";' textLength='45.41px' lengthAdjust='spacingAndGlyphs'>preço: 2,7×</text>
+<text x='183.05' y='295.25' text-anchor='end' style='font-size: 8.54px; font-weight: bold;fill: #1A66A0; font-family: "IBM Plex Sans";' textLength='42.61px' lengthAdjust='spacingAndGlyphs'>no 10º ano</text>
+<text x='180.55' y='406.50' text-anchor='end' style='font-size: 8.54px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='74.08px' lengthAdjust='spacingAndGlyphs'>unidades vendidas:</text>
+<text x='182.64' y='416.23' text-anchor='end' style='font-size: 8.54px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='56.64px' lengthAdjust='spacingAndGlyphs'>10% do 1º ano</text>
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw0ODkuNjA=)'>
+<text x='61.08' y='442.13' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='26.44px' lengthAdjust='spacingAndGlyphs'>0,03×</text>
+<text x='61.08' y='403.74' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='20.50px' lengthAdjust='spacingAndGlyphs'>0,1×</text>
+<text x='61.08' y='368.71' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='20.50px' lengthAdjust='spacingAndGlyphs'>0,3×</text>
+<text x='61.08' y='330.32' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>1×</text>
+<text x='61.08' y='295.28' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>3×</text>
+<text x='61.08' y='273.18' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>6×</text>
+<polyline points='66.01,448.72 222.40,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='73.12,451.71 73.12,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='86.05,451.71 86.05,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='98.97,451.71 98.97,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='111.89,451.71 111.89,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='124.82,451.71 124.82,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='137.74,451.71 137.74,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='150.67,451.71 150.67,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='163.59,451.71 163.59,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='176.52,451.71 176.52,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='189.44,451.71 189.44,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='202.37,451.71 202.37,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='215.29,451.71 215.29,448.72 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<text x='73.12' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='86.05' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='98.97' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>3</text>
+<text x='111.89' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='124.82' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>5</text>
+<text x='137.74' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>6</text>
+<text x='150.67' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>7</text>
+<text x='163.59' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>8</text>
+<text x='176.52' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>9</text>
+<text x='189.44' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>10</text>
+<text x='202.37' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>11</text>
+<text x='215.29' y='463.55' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>12</text>
+<text x='144.21' y='480.58' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='85.47px' lengthAdjust='spacingAndGlyphs'>Ano de vida da skin</text>
+<text transform='translate(21.27,354.25) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='93.61px' lengthAdjust='spacingAndGlyphs'>Em relação ao 1º ano</text>
+<text x='7.97' y='252.64' style='font-size: 11.00px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='159.20px' lengthAdjust='spacingAndGlyphs'>B. O padrão típico de 474 skins</text>
+</g>
+</g>
+</svg>
+</div><p class="fonte">Fonte: elaboração própria com dados de Steam Community Market, histórico diário de 4.342 itens de ago/2013 a 15/jun/2026 (conjunto aberto <i>cs2-skin-market-price-history</i>).</p><p class="nota">Nota: A: AK-47 | Vulcan (Testada em Campo), 2015 a 2025. B: 3.958 itens de 474 skins lançadas desde 2014; valor do meio (mediana) em relação ao primeiro ano de cada item. Só as skins de 2014 a 2016 chegam aos dez anos. O histórico vai até junho de 2026, é só da Steam e não inclui facas nem luvas.</p><p class="baixar"><a href="figuras/fig07.svg" download>SVG</a> · <a href="figuras/fig07.png" download>PNG</a> · <a href="https://github.com/Gleidisonjr/skinlytics">código: analises/07_idade.R</a></p></figure>
+
+<p class="leitura"><span class="rot">Como ler</span>No painel A, uma skin de verdade: a AK-47 | Vulcan, lançada em 2014. As barras são as unidades vendidas em cada ano; a linha azul, o preço médio. Em 2015 foram 177.250 unidades a US$ 45; em 2025, 1.603 unidades a US$ 465. No painel B, o padrão de 474 skins: 1× é o nível do primeiro ano de cada uma.</p>
+
+<h2 id="porque">Por que a skin antiga encarece?</h2>
+<p>Porque vai ficando rara. Com o tempo a caixa de onde ela sai deixa de ser distribuída, e as unidades que existem vão parando em inventários de quem não pretende vender. Menos unidades circulando, com gente ainda querendo, é preço para cima. O preço fica perto do nível inicial até o quarto ano e só então começa a subir.</p>
+
+<aside class="caixa cuidado"><span class="rot">Cuidado</span><p>Só as skins de 2014 a 2016 já chegaram aos dez anos, e elas viveram um período em que o mercado inteiro subiu. Não dá para separar direito o que é efeito da idade e o que é efeito da época. As unidades são só as da Steam: parte das vendas de skins caras migrou para outras lojas.</p></aside>
+
+<p class="ponte">Calendário, eventos, idade: tudo de dentro do jogo. Falta olhar para quem joga.</p>
+
+    <nav class="vizinhos" aria-label="Capítulos vizinhos"><a class="ant" href="06-lancamento.html"><small>Anterior</small><span class="num">6</span>Skin recém-lançada</a><a class="prox" href="08-jogadores.html"><small>Próximo</small><span class="num">8</span>Jogadores online</a></nav>
+    <footer class="pe">Skinlytics · projeto de portfólio de <a href="https://github.com/Gleidisonjr/skinlytics">Gleidison Jr</a>. Análises em Python e R; o código de cada gráfico está na própria página. Dados da Steam até 15/06/2026. Não é recomendação de compra ou venda.</footer>
+  </main>
+  <aside class="sumario" aria-label="Nesta página"><p>Nesta página</p><ol><li><a href="#porque">Por que a skin antiga encarece?</a></li></ol></aside>
+</div>
+<script src="livro.js"></script>
+</body>
+</html>

@@ -1,216 +1,567 @@
-<?xml version='1.0' encoding='UTF-8' ?>
-<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='532.80pt' height='280.80pt' viewBox='0 0 532.80 280.80'>
-<g class='svglite'>
-<defs>
-  <style type='text/css'><![CDATA[
-    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
-      fill: none;
-      stroke: #000000;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-miterlimit: 10.00;
-    }
-    .svglite text {
-      white-space: pre;
-    }
-    .svglite g.glyphgroup path {
-      fill: inherit;
-      stroke: none;
-    }
-  ]]></style>
-</defs>
-<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
-<defs>
-  <clipPath id='cpMC4wMHw1MzIuODB8MC4wMHwyODAuODA='>
-    <rect x='0.00' y='0.00' width='532.80' height='280.80' />
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="532.8pt" height="403.2pt" viewBox="0 0 532.8 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-23T12:05:15.162668</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2 
+L 532.8 403.2 
+L 532.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 76.66774 366.29976 
+L 529.103711 366.29976 
+L 529.103711 3.00024 
+L 76.66774 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 111.470507 366.29976 
+L 111.470507 3.00024 
+" clip-path="url(#p6072a699f6)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m9aee6a629d" d="M 0 0 
+L 0 3 
+" style="stroke: #555c66; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9aee6a629d" x="111.470507" y="366.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="111.470507" y="382.02476" transform="rotate(-0 111.470507 382.02476)">−5%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 169.475119 366.29976 
+L 169.475119 3.00024 
+" clip-path="url(#p6072a699f6)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m9aee6a629d" x="169.475119" y="366.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="169.475119" y="382.02476" transform="rotate(-0 169.475119 382.02476)">0</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 227.47973 366.29976 
+L 227.47973 3.00024 
+" clip-path="url(#p6072a699f6)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m9aee6a629d" x="227.47973" y="366.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="227.47973" y="382.02476" transform="rotate(-0 227.47973 382.02476)">+5%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 285.484342 366.29976 
+L 285.484342 3.00024 
+" clip-path="url(#p6072a699f6)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m9aee6a629d" x="285.484342" y="366.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="285.484342" y="382.02476" transform="rotate(-0 285.484342 382.02476)">+10%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 343.488954 366.29976 
+L 343.488954 3.00024 
+" clip-path="url(#p6072a699f6)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m9aee6a629d" x="343.488954" y="366.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="343.488954" y="382.02476" transform="rotate(-0 343.488954 382.02476)">+15%</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 401.493565 366.29976 
+L 401.493565 3.00024 
+" clip-path="url(#p6072a699f6)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m9aee6a629d" x="401.493565" y="366.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="401.493565" y="382.02476" transform="rotate(-0 401.493565 382.02476)">+20%</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 459.498177 366.29976 
+L 459.498177 3.00024 
+" clip-path="url(#p6072a699f6)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m9aee6a629d" x="459.498177" y="366.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="459.498177" y="382.02476" transform="rotate(-0 459.498177 382.02476)">+25%</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15">
+      <path d="M 517.502789 366.29976 
+L 517.502789 3.00024 
+" clip-path="url(#p6072a699f6)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m9aee6a629d" x="517.502789" y="366.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="517.502789" y="382.02476" transform="rotate(-0 517.502789 382.02476)">+30%</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="302.885725" y="397.72476" transform="rotate(-0 302.885725 397.72476)">variação do índice de preços, da véspera ao 7º dia do Major</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_17"/>
+     <g id="text_10">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="29.197077" transform="rotate(-0 73.16774 29.197077)">Cologne 2014</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_18"/>
+     <g id="text_11">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="44.416998" transform="rotate(-0 73.16774 44.416998)">Jönköping 2014</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_19"/>
+     <g id="text_12">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="59.636919" transform="rotate(-0 73.16774 59.636919)">Katowice 2015</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_20"/>
+     <g id="text_13">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="74.856841" transform="rotate(-0 73.16774 74.856841)">Cologne 2015</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_21"/>
+     <g id="text_14">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="90.076762" transform="rotate(-0 73.16774 90.076762)">Cluj-Napoca 2015</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_22"/>
+     <g id="text_15">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="105.296683" transform="rotate(-0 73.16774 105.296683)">Columbus 2016</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_23"/>
+     <g id="text_16">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="120.516604" transform="rotate(-0 73.16774 120.516604)">Cologne 2016</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_24"/>
+     <g id="text_17">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="135.736526" transform="rotate(-0 73.16774 135.736526)">Atlanta 2017</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_25"/>
+     <g id="text_18">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="150.956447" transform="rotate(-0 73.16774 150.956447)">Kraków 2017</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_26"/>
+     <g id="text_19">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="166.176368" transform="rotate(-0 73.16774 166.176368)">Boston 2018</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_27"/>
+     <g id="text_20">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="181.396289" transform="rotate(-0 73.16774 181.396289)">London 2018</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_28"/>
+     <g id="text_21">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="196.616211" transform="rotate(-0 73.16774 196.616211)">Katowice 2019</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_29"/>
+     <g id="text_22">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="211.836132" transform="rotate(-0 73.16774 211.836132)">Berlin 2019</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_30"/>
+     <g id="text_23">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="227.056053" transform="rotate(-0 73.16774 227.056053)">Stockholm 2021</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_31"/>
+     <g id="text_24">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="242.275974" transform="rotate(-0 73.16774 242.275974)">Antwerp 2022</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_32"/>
+     <g id="text_25">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="257.495896" transform="rotate(-0 73.16774 257.495896)">Rio 2022</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_33"/>
+     <g id="text_26">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="272.715817" transform="rotate(-0 73.16774 272.715817)">Paris 2023</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_34"/>
+     <g id="text_27">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="287.935738" transform="rotate(-0 73.16774 287.935738)">Copenhagen 2024</text>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="line2d_35"/>
+     <g id="text_28">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="303.155659" transform="rotate(-0 73.16774 303.155659)">Shanghai 2024</text>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="line2d_36"/>
+     <g id="text_29">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="318.375581" transform="rotate(-0 73.16774 318.375581)">Austin 2025</text>
+     </g>
+    </g>
+    <g id="ytick_21">
+     <g id="line2d_37"/>
+     <g id="text_30">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="333.595502" transform="rotate(-0 73.16774 333.595502)">Budapest 2025</text>
+     </g>
+    </g>
+    <g id="ytick_22">
+     <g id="line2d_38"/>
+     <g id="text_31">
+      <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="73.16774" y="348.815423" transform="rotate(-0 73.16774 348.815423)">Cologne 2026</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 169.475119 30.167799 
+L 174.74947 30.167799 
+L 174.74947 19.513855 
+L 169.475119 19.513855 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 169.475119 45.387721 
+L 340.654313 45.387721 
+L 340.654313 34.733776 
+L 169.475119 34.733776 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 169.475119 60.607642 
+L 192.581374 60.607642 
+L 192.581374 49.953697 
+L 169.475119 49.953697 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 169.475119 75.827563 
+L 311.553933 75.827563 
+L 311.553933 65.173618 
+L 169.475119 65.173618 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 169.475119 91.047484 
+L 196.498819 91.047484 
+L 196.498819 80.39354 
+L 169.475119 80.39354 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 169.475119 106.267406 
+L 275.106513 106.267406 
+L 275.106513 95.613461 
+L 169.475119 95.613461 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 169.475119 121.487327 
+L 469.561152 121.487327 
+L 469.561152 110.833382 
+L 169.475119 110.833382 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 169.475119 136.707248 
+L 264.730063 136.707248 
+L 264.730063 126.053303 
+L 169.475119 126.053303 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 169.475119 151.927169 
+L 213.161226 151.927169 
+L 213.161226 141.273224 
+L 169.475119 141.273224 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 169.475119 167.147091 
+L 186.262226 167.147091 
+L 186.262226 156.493146 
+L 169.475119 156.493146 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 169.475119 182.367012 
+L 208.989797 182.367012 
+L 208.989797 171.713067 
+L 169.475119 171.713067 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 169.475119 197.586933 
+L 224.432197 197.586933 
+L 224.432197 186.932988 
+L 169.475119 186.932988 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 169.475119 212.806854 
+L 172.53652 212.806854 
+L 172.53652 202.152909 
+L 169.475119 202.152909 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 169.475119 228.026776 
+L 214.468848 228.026776 
+L 214.468848 217.372831 
+L 169.475119 217.372831 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 169.475119 243.246697 
+L 128.868713 243.246697 
+L 128.868713 232.592752 
+L 169.475119 232.592752 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #d5d9de"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 169.475119 258.466618 
+L 214.139708 258.466618 
+L 214.139708 247.812673 
+L 169.475119 247.812673 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 169.475119 273.686539 
+L 163.627954 273.686539 
+L 163.627954 263.032594 
+L 169.475119 263.032594 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #d5d9de"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 169.475119 288.90646 
+L 211.341142 288.90646 
+L 211.341142 278.252516 
+L 169.475119 278.252516 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 169.475119 304.126382 
+L 227.345561 304.126382 
+L 227.345561 293.472437 
+L 169.475119 293.472437 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 169.475119 319.346303 
+L 168.210809 319.346303 
+L 168.210809 308.692358 
+L 169.475119 308.692358 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #d5d9de"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 169.475119 334.566224 
+L 206.916265 334.566224 
+L 206.916265 323.912279 
+L 169.475119 323.912279 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 169.475119 349.786145 
+L 221.83184 349.786145 
+L 221.83184 339.132201 
+L 169.475119 339.132201 
+z
+" clip-path="url(#p6072a699f6)" style="fill: #1a66a0"/>
+   </g>
+   <g id="line2d_39">
+    <path d="M 169.475119 366.29976 
+L 169.475119 3.00024 
+" clip-path="url(#p6072a699f6)" style="fill: none; stroke: #9aa0a8; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 76.66774 366.29976 
+L 529.103711 366.29976 
+" style="fill: none; stroke: #9aa0a8; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="179.389839" y="27.840827" transform="rotate(-0 179.389839 27.840827)">+0,5%</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="345.294682" y="43.060748" transform="rotate(-0 345.294682 43.060748)">+14,8%</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="197.221743" y="58.280669" transform="rotate(-0 197.221743 58.280669)">+2,0%</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="316.194302" y="73.500591" transform="rotate(-0 316.194302 73.500591)">+12,2%</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="201.139188" y="88.720512" transform="rotate(-0 201.139188 88.720512)">+2,3%</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="279.746882" y="103.940433" transform="rotate(-0 279.746882 103.940433)">+9,1%</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="474.201521" y="119.160354" transform="rotate(-0 474.201521 119.160354)">+25,9%</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="269.370432" y="134.380276" transform="rotate(-0 269.370432 134.380276)">+8,2%</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="217.801595" y="149.600197" transform="rotate(-0 217.801595 149.600197)">+3,8%</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="190.902595" y="164.820118" transform="rotate(-0 190.902595 164.820118)">+1,4%</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="213.630166" y="180.040039" transform="rotate(-0 213.630166 180.040039)">+3,4%</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="229.072565" y="195.259961" transform="rotate(-0 229.072565 195.259961)">+4,7%</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="177.176889" y="210.479882" transform="rotate(-0 177.176889 210.479882)">+0,3%</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="219.109217" y="225.699803" transform="rotate(-0 219.109217 225.699803)">+3,9%</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="124.228345" y="240.919724" transform="rotate(-0 124.228345 240.919724)">−3,5%</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="218.780077" y="256.139646" transform="rotate(-0 218.780077 256.139646)">+3,9%</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="158.987585" y="271.359567" transform="rotate(-0 158.987585 271.359567)">−0,5%</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="215.981511" y="286.579488" transform="rotate(-0 215.981511 286.579488)">+3,6%</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="231.98593" y="301.799409" transform="rotate(-0 231.98593 301.799409)">+5,0%</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="163.57044" y="317.019331" transform="rotate(-0 163.57044 317.019331)">−0,1%</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="211.556634" y="332.239252" transform="rotate(-0 211.556634 332.239252)">+3,2%</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 8px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="226.472208" y="347.459173" transform="rotate(-0 226.472208 347.459173)">+4,5%</text>
+   </g>
+   <g id="text_54">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a66a0" transform="translate(404.054976 280.966988)">subiu em 19 de 22 Majors</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a66a0" transform="translate(444.029195 293.316988)">mediana: +3,7%</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6072a699f6">
+   <rect x="76.66774" y="3.00024" width="452.435971" height="363.29952"/>
   </clipPath>
-</defs>
-<g clip-path='url(#cpMC4wMHw1MzIuODB8MC4wMHwyODAuODA=)'>
-<rect x='-0.000000000000064' y='-0.000000000000057' width='532.80' height='280.80' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
-</g>
-<defs>
-  <clipPath id='cpNDYuNzB8NTA4Ljg5fDI3Ljk2fDIzOS45Mg=='>
-    <rect x='46.70' y='27.96' width='462.19' height='211.97' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpNDYuNzB8NTA4Ljg5fDI3Ljk2fDIzOS45Mg==)'>
-</g>
-<g clip-path='url(#cpMC4wMHw1MzIuODB8MC4wMHwyODAuODA=)'>
-</g>
-<defs>
-  <clipPath id='cpMy45OXwyNjAuODB8NS45OHwyNzYuODE='>
-    <rect x='3.99' y='5.98' width='256.81' height='270.84' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpMy45OXwyNjAuODB8NS45OHwyNzYuODE=)'>
-<rect x='3.99' y='5.98' width='256.81' height='270.84' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
-</g>
-<g clip-path='url(#cpMC4wMHw1MzIuODB8MC4wMHwyODAuODA=)'>
-</g>
-<defs>
-  <clipPath id='cpMjYwLjgwfDUyMC44NHw1Ljk4fDI3Ni44MQ=='>
-    <rect x='260.80' y='5.98' width='260.05' height='270.84' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpMjYwLjgwfDUyMC44NHw1Ljk4fDI3Ni44MQ==)'>
-<rect x='260.80' y='5.98' width='260.05' height='270.84' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
-</g>
-<g clip-path='url(#cpMC4wMHw1MzIuODB8MC4wMHwyODAuODA=)'>
-</g>
-<defs>
-  <clipPath id='cpNDYuNzB8MjQ4Ljg0fDI3Ljk2fDIzOS45Mg=='>
-    <rect x='46.70' y='27.96' width='202.15' height='211.97' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpNDYuNzB8MjQ4Ljg0fDI3Ljk2fDIzOS45Mg==)'>
-<polyline points='46.70,239.92 248.84,239.92 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='46.70,178.78 248.84,178.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='46.70,117.64 248.84,117.64 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='46.70,56.50 248.84,56.50 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<rect x='57.44' y='239.92' width='3.11' height='0.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='60.56' y='239.92' width='3.11' height='0.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='63.67' y='239.92' width='3.11' height='0.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='66.79' y='239.62' width='3.11' height='0.31' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='69.90' y='239.31' width='3.11' height='0.61' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='73.01' y='238.70' width='3.11' height='1.22' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='76.13' y='237.17' width='3.11' height='2.75' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='79.24' y='237.78' width='3.11' height='2.14' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='82.36' y='236.25' width='3.11' height='3.67' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='85.47' y='236.25' width='3.11' height='3.67' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='88.59' y='235.34' width='3.11' height='4.59' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='91.70' y='226.16' width='3.11' height='13.76' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='94.82' y='221.88' width='3.11' height='18.04' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='97.93' y='208.13' width='3.11' height='31.79' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='101.05' y='209.35' width='3.11' height='30.57' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='104.16' y='193.76' width='3.11' height='46.16' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='107.28' y='185.51' width='3.11' height='54.42' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='110.39' y='175.72' width='3.11' height='64.20' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='113.51' y='161.35' width='3.11' height='78.57' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='116.62' y='143.62' width='3.11' height='96.30' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='119.74' y='128.64' width='3.11' height='111.28' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='122.85' y='111.52' width='3.11' height='128.40' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='125.97' y='87.98' width='3.11' height='151.94' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='129.08' y='75.14' width='3.11' height='164.78' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='132.20' y='65.36' width='3.11' height='174.56' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='135.31' y='55.58' width='3.11' height='184.34' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='138.42' y='43.66' width='3.11' height='196.26' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='141.54' y='43.66' width='3.11' height='196.26' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='144.65' y='52.83' width='3.11' height='187.09' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='147.77' y='63.83' width='3.11' height='176.09' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='150.88' y='84.62' width='3.11' height='155.30' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='154.00' y='95.63' width='3.11' height='144.29' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='157.11' y='101.44' width='3.11' height='138.49' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='160.23' y='133.84' width='3.11' height='106.08' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='163.34' y='141.48' width='3.11' height='98.44' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='166.46' y='165.94' width='3.11' height='73.98' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='169.57' y='187.65' width='3.11' height='52.28' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='172.69' y='192.54' width='3.11' height='47.38' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='175.80' y='201.10' width='3.11' height='38.83' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='178.92' y='219.74' width='3.11' height='20.18' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='182.03' y='219.74' width='3.11' height='20.18' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='185.15' y='229.83' width='3.11' height='10.09' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='188.26' y='232.58' width='3.11' height='7.34' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='191.38' y='234.72' width='3.11' height='5.20' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='194.49' y='236.25' width='3.11' height='3.67' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='197.60' y='235.64' width='3.11' height='4.28' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='200.72' y='237.17' width='3.11' height='2.75' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='203.83' y='239.31' width='3.11' height='0.61' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='206.95' y='238.39' width='3.11' height='1.53' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='210.06' y='238.70' width='3.11' height='1.22' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='213.18' y='239.92' width='3.11' height='0.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='216.29' y='239.92' width='3.11' height='0.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='219.41' y='239.62' width='3.11' height='0.31' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='222.52' y='239.92' width='3.11' height='0.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='225.64' y='239.92' width='3.11' height='0.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='228.75' y='239.62' width='3.11' height='0.31' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='231.87' y='239.92' width='3.11' height='0.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<rect x='234.98' y='239.92' width='3.11' height='0.00' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
-<line x1='100.49' y1='239.92' x2='100.49' y2='27.96' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
-<line x1='179.01' y1='239.92' x2='179.01' y2='27.96' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
-<line x1='221.65' y1='239.92' x2='221.65' y2='27.96' style='stroke-width: 1.92; stroke: #1A66A0; stroke-linecap: butt;' />
-<line x1='133.65' y1='239.92' x2='133.65' y2='27.96' style='stroke-width: 1.49; stroke: #C2571A; stroke-linecap: butt;' />
-<text x='219.43' y='92.44' text-anchor='end' style='font-size: 8.82px; font-weight: bold;fill: #1A66A0; font-family: "IBM Plex Sans";' textLength='27.72px' lengthAdjust='spacingAndGlyphs'>Majors</text>
-<text x='219.47' y='102.49' text-anchor='end' style='font-size: 8.82px; font-weight: bold;fill: #1A66A0; font-family: "IBM Plex Sans";' textLength='27.16px' lengthAdjust='spacingAndGlyphs'>+5,0%</text>
-<text x='127.66' y='38.04' text-anchor='end' style='font-size: 8.82px;fill: #C2571A; font-family: "IBM Plex Sans";' textLength='59.84px' lengthAdjust='spacingAndGlyphs'>mesmas datas,</text>
-<text x='129.86' y='48.10' text-anchor='end' style='font-size: 8.82px;fill: #C2571A; font-family: "IBM Plex Sans";' textLength='37.84px' lengthAdjust='spacingAndGlyphs'>anos sem</text>
-<text x='131.42' y='58.15' text-anchor='end' style='font-size: 8.82px;fill: #C2571A; font-family: "IBM Plex Sans";' textLength='22.23px' lengthAdjust='spacingAndGlyphs'>Major</text>
-</g>
-<g clip-path='url(#cpMC4wMHw1MzIuODB8MC4wMHwyODAuODA=)'>
-<text x='41.76' y='243.37' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text x='41.76' y='182.23' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>200</text>
-<text x='41.76' y='121.09' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>400</text>
-<text x='41.76' y='59.95' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>600</text>
-<polyline points='46.70,239.92 248.84,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='74.22,242.91 74.22,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='108.06,242.91 108.06,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='141.21,242.91 141.21,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='173.70,242.91 173.70,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='205.56,242.91 205.56,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<text x='74.22' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>−4%</text>
-<text x='108.06' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>−2%</text>
-<text x='141.21' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='15.11px' lengthAdjust='spacingAndGlyphs'>0%</text>
-<text x='173.70' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+2%</text>
-<text x='205.56' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+4%</text>
-<text x='147.77' y='271.78' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='159.11px' lengthAdjust='spacingAndGlyphs'>Retorno anormal médio de 22 datas</text>
-<text transform='translate(15.93,133.94) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='91.45px' lengthAdjust='spacingAndGlyphs'>Sorteios (de 10.000)</text>
-<text x='7.97' y='20.81' style='font-size: 11.00px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='167.31px' lengthAdjust='spacingAndGlyphs'>A. Médias de 22 datas sorteadas</text>
-</g>
-<defs>
-  <clipPath id='cpMzA2Ljc0fDUwOC44OXwyNy45NnwyMzkuOTI='>
-    <rect x='306.74' y='27.96' width='202.15' height='211.97' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpMzA2Ljc0fDUwOC44OXwyNy45NnwyMzkuOTI=)'>
-<polyline points='306.74,229.20 508.89,229.20 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='306.74,191.64 508.89,191.64 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='306.74,154.85 508.89,154.85 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='306.74,118.78 508.89,118.78 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='306.74,83.41 508.89,83.41 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='306.74,48.72 508.89,48.72 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='322.06,239.92 322.06,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='343.50,239.92 343.50,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='364.94,239.92 364.94,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='386.38,239.92 386.38,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='407.82,239.92 407.82,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='429.26,239.92 429.26,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='450.70,239.92 450.70,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='472.14,239.92 472.14,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<polyline points='493.58,239.92 493.58,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
-<rect x='306.74' y='112.88' width='202.15' height='87.17' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E8EAED;' />
-<line x1='306.74' y1='154.85' x2='508.89' y2='154.85' style='stroke-width: 0.64; stroke: #9AA0A8; stroke-linecap: butt;' />
-<line x1='407.82' y1='239.92' x2='407.82' y2='27.96' style='stroke-width: 0.64; stroke: #9AA0A8; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
-<polyline points='315.93,175.06 317.46,171.75 318.99,166.18 320.53,160.23 322.06,161.61 323.59,166.78 325.12,161.32 326.65,157.44 328.18,145.07 329.71,114.06 331.24,106.35 332.78,113.06 334.31,116.86 335.84,130.26 337.37,130.40 338.90,133.62 340.43,131.70 341.96,129.25 343.50,148.46 345.03,169.76 346.56,169.45 348.09,176.91 349.62,166.32 351.15,160.57 352.68,157.67 354.22,146.30 355.75,160.68 357.28,159.22 358.81,149.26 360.34,144.98 361.87,134.38 363.40,122.92 364.94,132.42 366.47,135.38 368.00,134.54 369.53,114.70 371.06,108.60 372.59,95.40 374.12,121.35 375.66,118.21 377.19,137.41 378.72,144.71 380.25,154.30 381.78,172.11 383.31,195.50 384.84,203.94 386.38,220.68 387.91,215.42 389.44,230.29 390.97,224.26 392.50,228.45 394.03,211.71 395.56,203.36 397.10,191.42 398.63,183.91 400.16,144.10 401.69,171.48 403.22,157.78 404.75,124.98 406.28,85.94 407.82,65.56 409.35,53.81 410.88,53.03 412.41,57.33 413.94,85.68 415.47,37.59 417.00,39.67 418.54,63.34 420.07,96.40 421.60,119.63 423.13,143.02 424.66,153.22 426.19,159.08 427.72,159.88 429.26,168.96 430.79,166.30 432.32,165.01 433.85,163.22 435.38,164.19 436.91,154.45 438.44,146.30 439.98,139.09 441.51,160.82 443.04,165.48 444.57,160.60 446.10,162.06 447.63,161.21 449.16,153.44 450.70,167.38 452.23,170.42 453.76,169.11 455.29,150.91 456.82,147.71 458.35,153.11 459.88,141.34 461.42,141.72 462.95,154.02 464.48,145.63 466.01,152.62 467.54,167.91 469.07,173.56 470.60,170.07 472.14,173.53 473.67,189.22 475.20,186.99 476.73,181.79 478.26,188.93 479.79,183.46 481.32,177.95 482.86,201.21 484.39,205.27 485.92,190.00 487.45,177.85 488.98,174.69 490.51,163.92 492.04,157.21 493.58,177.15 495.11,179.67 496.64,156.80 498.17,173.36 499.70,187.39 ' style='stroke-width: 1.49; stroke: #1A66A0; stroke-linecap: butt;' />
-<circle cx='407.82' cy='65.56' r='2.92' style='stroke-width: 0.71; stroke: #1A66A0; fill: #1A66A0;' />
-</g>
-<g clip-path='url(#cpMC4wMHw1MzIuODB8MC4wMHwyODAuODA=)'>
-<text x='301.81' y='232.65' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>−4%</text>
-<text x='301.81' y='195.10' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>−2%</text>
-<text x='301.81' y='158.30' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='15.11px' lengthAdjust='spacingAndGlyphs'>0%</text>
-<text x='301.81' y='122.23' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+2%</text>
-<text x='301.81' y='86.87' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+4%</text>
-<text x='301.81' y='52.17' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+6%</text>
-<polyline points='306.74,239.92 508.89,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='322.06,242.91 322.06,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='343.50,242.91 343.50,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='364.94,242.91 364.94,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='386.38,242.91 386.38,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='407.82,242.91 407.82,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='429.26,242.91 429.26,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='450.70,242.91 450.70,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='472.14,242.91 472.14,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<polyline points='493.58,242.91 493.58,239.92 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
-<text x='322.06' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>−56</text>
-<text x='343.50' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>−42</text>
-<text x='364.94' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>−28</text>
-<text x='386.38' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='17.81px' lengthAdjust='spacingAndGlyphs'>−14</text>
-<text x='407.82' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text x='429.26' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>14</text>
-<text x='450.70' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>28</text>
-<text x='472.14' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>42</text>
-<text x='493.58' y='254.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>56</text>
-<text x='407.82' y='271.78' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='188.02px' lengthAdjust='spacingAndGlyphs'>Dias de deslocamento (0 = início do Major)</text>
-<text transform='translate(272.74,133.94) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='104.50px' lengthAdjust='spacingAndGlyphs'>Retorno anormal médio</text>
-<text x='264.78' y='20.81' style='font-size: 11.00px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='167.88px' lengthAdjust='spacingAndGlyphs'>B. As mesmas datas, deslocadas</text>
-</g>
-</g>
+ </defs>
 </svg>

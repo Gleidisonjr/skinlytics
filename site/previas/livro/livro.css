@@ -161,3 +161,16 @@ td.e:first-child { white-space: normal; min-width: 9rem; }
   .vizinhos { grid-template-columns: 1fr; } .vizinhos .prox { text-align: left; }
 }
 @media print { .lateral, .sumario, .topo, .ferramentas, .vizinhos { display: none; } .pagina { display: block; } details.codigo { display: none; } }
+
+/* ---------- rodada 2: pergunta, resposta, gráfico, leitura, rodapé ---------- */
+h1 { font-size: 2rem; }
+.resposta { font-size: 1.1875rem; line-height: 1.55; font-weight: 500; border-left: 3px solid var(--destaque); padding: .15rem 0 .15rem 1.1rem; margin: 0 0 1.6rem; }
+.resposta .rot { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--destaque); margin-bottom: .3rem; }
+.leitura .rot, .ponte .rot { font-size: .75rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--sec); margin-right: .5rem; }
+.ponte { color: var(--sec); margin-top: 2rem; }
+.aprendemos { counter-reset: p; list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.aprendemos li { counter-increment: p; display: grid; grid-template-columns: 2.2rem 1fr; padding: .9rem 0; border-top: 1px solid var(--fio); margin: 0; }
+.aprendemos li::before { content: counter(p); font-size: 1.5rem; font-weight: 600; color: var(--destaque); line-height: 1.2; }
+.aprendemos li:last-child { border-bottom: 1px solid var(--fio); }
+.lateral .num { width: 1.3rem; }
+@media (max-width: 860px) { h1 { font-size: 1.5rem; } .resposta { font-size: 1.0625rem; } }

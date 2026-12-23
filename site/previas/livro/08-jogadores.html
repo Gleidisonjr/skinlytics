@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mais jogadores online, preços mais altos? · O tempo do mercado</title>
+<meta name="description" content="Dez perguntas sobre quando os preços das skins de Counter-Strike 2 sobem e descem, respondidas com dados da Steam e com o código de cada gráfico.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="livro.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="index.html">O tempo do mercado</a>
+  <button class="botao-menu" type="button" aria-expanded="false" aria-controls="lateral">Capítulos</button>
+</header>
+<div class="pagina">
+  <nav class="lateral" id="lateral" aria-label="Capítulos">
+    <a class="livro" href="index.html"><strong>O tempo do mercado</strong><span>Dez perguntas sobre quando os preços das skins de Counter-Strike 2 sobem e descem</span></a>
+    <ol><li><a href="index.html"><span class="num"></span>Começo</a></li><li><a href="01-meses.html"><span class="num">1</span>A melhor época do ano</a></li><li><a href="02-liquidacao.html"><span class="num">2</span>Liquidação de verão</a></li><li><a href="03-operacoes.html"><span class="num">3</span>Operações da Valve</a></li><li><a href="04-majors.html"><span class="num">4</span>Majors</a></li><li><a href="05-cs2.html"><span class="num">5</span>O anúncio do CS2</a></li><li><a href="06-lancamento.html"><span class="num">6</span>Skin recém-lançada</a></li><li><a href="07-idade.html"><span class="num">7</span>Skin antiga</a></li><li><a href="08-jogadores.html" aria-current="page"><span class="num">8</span>Jogadores online</a></li><li><a href="09-ano-tipico.html"><span class="num">9</span>O ano típico</a></li><li><a href="10-mes-que-vem.html"><span class="num">10</span>O mês que vem</a></li><li><a href="fecho.html"><span class="num"></span>O que aprendemos</a></li></ol>
+    <p class="rodape-lateral">Gleidison Jr · 2026<br><a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
+  </nav>
+  <main id="conteudo">
+    <div class="ferramentas"><button type="button" class="abre-codigo" aria-pressed="false">Mostrar todo o código</button></div>
+    <h1><span class="num">8</span>Mais jogadores online, preços mais altos?</h1>
+    <p class="resposta"><span class="rot">Resposta</span>Em geral, sim, e com um mês de atraso. Depois de um mês em que o número de jogadores subiu, os preços subiram em 71% das vezes. Depois de um mês em que caiu, só em 33%.</p>
+
+<p>O número de jogadores é a média de pessoas jogando Counter-Strike ao mesmo tempo em cada mês, de 234 mil a 1.118 mil no período. Como jogadores e preços cresceram ao longo dos anos, comparar os dois níveis não diz nada. O que interessa é a variação de um mês para o outro.</p>
+
+<details class="codigo"><summary><span class="seta" aria-hidden="true"></span>Mostrar código<span class="arq">Python · 08_jogadores.py · 55 linhas</span></summary><pre class="hl" tabindex="0"><code><span class="sd">"""08 · Mais jogadores online, preços mais altos?</span>
+
+<span class="sd">Cada ponto é um mês: no eixo horizontal, quanto o número de jogadores variou naquele mês;</span>
+<span class="sd">no vertical, quanto o índice de preços variou no mês SEGUINTE. Se os pontos sobem da esquerda</span>
+<span class="sd">para a direita, meses com mais gente jogando costumam ser seguidos de preços mais altos.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">estilo</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="n">precos</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">DADOS</span> <span class="o">/</span> <span class="s2">"indice_mensal.parquet"</span><span class="p">)[[</span><span class="s2">"t"</span><span class="p">,</span> <span class="s2">"ret"</span><span class="p">]]</span>
+<span class="n">precos</span><span class="p">[</span><span class="s2">"mes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">precos</span><span class="p">[</span><span class="s2">"t"</span><span class="p">])</span>
+<span class="n">precos</span><span class="p">[</span><span class="s2">"preco"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="n">precos</span><span class="p">[</span><span class="s2">"ret"</span><span class="p">])</span>                              <span class="c1"># variação do índice no mês</span>
+
+<span class="n">jog</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">NOVOS</span> <span class="o">/</span> <span class="s2">"jogadores_mensal.parquet"</span><span class="p">)</span>              <span class="c1"># média mensal de jogadores simultâneos</span>
+<span class="n">jog</span><span class="p">[</span><span class="s2">"mes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">jog</span><span class="p">[</span><span class="s2">"mes"</span><span class="p">])</span>
+<span class="n">jog</span><span class="p">[</span><span class="s2">"jogadores"</span><span class="p">]</span> <span class="o">=</span> <span class="n">jog</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"mes"</span><span class="p">)[</span><span class="s2">"media"</span><span class="p">]</span><span class="o">.</span><span class="n">pct_change</span><span class="p">()</span>         <span class="c1"># variação em relação ao mês anterior</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">precos</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">jog</span><span class="p">[[</span><span class="s2">"mes"</span><span class="p">,</span> <span class="s2">"jogadores"</span><span class="p">,</span> <span class="s2">"media"</span><span class="p">]],</span> <span class="n">on</span><span class="o">=</span><span class="s2">"mes"</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"mes"</span><span class="p">)</span>
+<span class="n">m</span><span class="p">[</span><span class="s2">"preco_seguinte"</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"preco"</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">m</span><span class="p">[</span><span class="s2">"preco_anterior"</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"preco"</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"jogadores"</span><span class="p">,</span> <span class="s2">"preco_seguinte"</span><span class="p">,</span> <span class="s2">"preco_anterior"</span><span class="p">])</span>
+
+<span class="c1"># correlação: de -1 a +1; perto de 0 quer dizer "sem relação", perto de +1 "andam juntos"</span>
+<span class="n">cor_mesmo</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"jogadores"</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"preco"</span><span class="p">])</span>
+<span class="n">cor_seguinte</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"jogadores"</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"preco_seguinte"</span><span class="p">])</span>
+<span class="n">cor_inversa</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="s2">"jogadores"</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"preco_anterior"</span><span class="p">])</span>                 <span class="c1"># preço do mês anterior com jogadores de agora</span>
+<span class="n">inclinacao</span><span class="p">,</span> <span class="n">intercepto</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"jogadores"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"preco_seguinte"</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># três grupos de meses: jogadores caíram, ficaram parecidos, subiram</span>
+<span class="n">m</span><span class="p">[</span><span class="s2">"grupo"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">qcut</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"jogadores"</span><span class="p">],</span> <span class="mi">3</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"queda"</span><span class="p">,</span> <span class="s2">"meio"</span><span class="p">,</span> <span class="s2">"alta"</span><span class="p">])</span>
+<span class="n">grupos</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"grupo"</span><span class="p">,</span> <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">meses</span><span class="o">=</span><span class="p">(</span><span class="s2">"preco_seguinte"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span> <span class="n">jogadores</span><span class="o">=</span><span class="p">(</span><span class="s2">"jogadores"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+                                               <span class="n">preco</span><span class="o">=</span><span class="p">(</span><span class="s2">"preco_seguinte"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span> <span class="n">subiu</span><span class="o">=</span><span class="p">(</span><span class="s2">"preco_seguinte"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="p">(</span><span class="n">v</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grupos</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span> <span class="nb">print</span><span class="p">(</span><span class="n">cor_mesmo</span><span class="p">,</span> <span class="n">cor_seguinte</span><span class="p">,</span> <span class="n">cor_inversa</span><span class="p">,</span> <span class="n">inclinacao</span><span class="p">)</span>
+<span class="n">grava</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">meses</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">m</span><span class="p">),</span> <span class="n">cor_mesmo</span><span class="o">=</span><span class="n">cor_mesmo</span><span class="p">,</span> <span class="n">cor_seguinte</span><span class="o">=</span><span class="n">cor_seguinte</span><span class="p">,</span> <span class="n">cor_inversa</span><span class="o">=</span><span class="n">cor_inversa</span><span class="p">,</span> <span class="n">inclinacao</span><span class="o">=</span><span class="n">inclinacao</span><span class="p">,</span>
+           <span class="n">jog_min</span><span class="o">=</span><span class="n">jog</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">jog</span><span class="o">.</span><span class="n">mes</span> <span class="o">&gt;=</span> <span class="s2">"2015-01-01"</span><span class="p">,</span> <span class="s2">"media"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">jog_max</span><span class="o">=</span><span class="n">jog</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">jog</span><span class="o">.</span><span class="n">mes</span> <span class="o">&lt;=</span> <span class="s2">"2026-05-01"</span><span class="p">,</span> <span class="s2">"media"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">grupos</span><span class="o">=</span><span class="n">grupos</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="s2">"records"</span><span class="p">)),</span> <span class="s2">"08_jogadores"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">desenha</span><span class="p">(</span><span class="n">largura</span><span class="p">,</span> <span class="n">altura</span><span class="p">,</span> <span class="n">cel</span><span class="p">):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="n">largura</span><span class="p">,</span> <span class="n">altura</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"cinza"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.7</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"cinza"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"jogadores"</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="s2">"preco_seguinte"</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"cinza"</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">intercepto</span> <span class="o">+</span> <span class="n">inclinacao</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"azul"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>                <span class="c1"># linha de tendência simples</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.175</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"tendência: +10% de jogadores,</span><span class="se">\n</span><span class="si">{</span><span class="n">br</span><span class="p">(</span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">inclinacao</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="kc">True</span><span class="p">)</span><span class="si">}</span><span class="s2">% de preço no mês seguinte"</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"azul"</span><span class="p">],</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">)</span>
+    <span class="n">destaque</span> <span class="o">=</span> <span class="n">m</span><span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="s2">"mes"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"2023-03-01"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                                  <span class="c1"># mês do anúncio do CS2</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">destaque</span><span class="p">[</span><span class="s2">"jogadores"</span><span class="p">],</span> <span class="n">destaque</span><span class="p">[</span><span class="s2">"preco_seguinte"</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"texto"</span><span class="p">],</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">"mar/2023: anúncio do CS2"</span><span class="p">,</span> <span class="p">(</span><span class="n">destaque</span><span class="p">[</span><span class="s2">"jogadores"</span><span class="p">],</span> <span class="n">destaque</span><span class="p">[</span><span class="s2">"preco_seguinte"</span><span class="p">]),</span> <span class="p">(</span><span class="n">destaque</span><span class="p">[</span><span class="s2">"jogadores"</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.015</span><span class="p">,</span> <span class="n">destaque</span><span class="p">[</span><span class="s2">"preco_seguinte"</span><span class="p">]),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"variação do número de jogadores no mês"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"variação do preço no mês seguinte"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.24</span><span class="p">,</span> <span class="mf">0.32</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.21</span><span class="p">,</span> <span class="mf">0.29</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">]);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]);</span> <span class="n">eixo_pct</span><span class="p">(</span><span class="n">ax</span><span class="p">);</span> <span class="n">eixo_pct</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fig</span>
+
+
+<span class="n">salva</span><span class="p">(</span><span class="n">desenha</span><span class="p">,</span> <span class="s2">"08_jogadores"</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">4.3</span><span class="p">,</span> <span class="n">a_cel</span><span class="o">=</span><span class="mf">4.2</span><span class="p">)</span>
+</code></pre></details><figure class="fig" id="fig-8"><figcaption><b>Figura 8</b> – Variação de jogadores em um mês e variação de preços no mês seguinte</figcaption><div class="quadro"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 532.8 309.6" class="larga f8l-m" role="img" aria-label="Nuvem de 135 pontos com uma linha de tendência subindo da esquerda para a direita: meses com alta de jogadores tendem a ser seguidos de alta de preços.">
+ 
+ <defs>
+  <style type="text/css">.f8l-m *{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f8l-figure_1">
+  <g id="f8l-patch_1">
+   <path d="M 0 309.6 
+L 532.8 309.6 
+L 532.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f8l-axes_1">
+   <g id="f8l-patch_2">
+    <path d="M 46.743521 272.69976 
+L 529.79976 272.69976 
+L 529.79976 3.00024 
+L 46.743521 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f8l-matplotlib.axis_1">
+    <g id="f8l-xtick_1">
+     <g id="f8l-line2d_1">
+      <path d="M 81.247538 272.69976 
+L 81.247538 3.00024 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8l-line2d_2">
+      <defs>
+       <path id="f8l-m5df0b27cb8" d="M 0 0 
+L 0 3 
+" style="stroke: #555c66; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#f8l-m5df0b27cb8" x="81.247538" y="272.69976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8l-text_1">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="81.247538" y="288.42476" transform="rotate(-0 81.247538 288.42476)">−20%</text>
+     </g>
+    </g>
+    <g id="f8l-xtick_2">
+     <g id="f8l-line2d_3">
+      <path d="M 167.507581 272.69976 
+L 167.507581 3.00024 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8l-line2d_4">
+      <g>
+       <use xlink:href="#f8l-m5df0b27cb8" x="167.507581" y="272.69976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8l-text_2">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="167.507581" y="288.42476" transform="rotate(-0 167.507581 288.42476)">−10%</text>
+     </g>
+    </g>
+    <g id="f8l-xtick_3">
+     <g id="f8l-line2d_5">
+      <path d="M 253.767624 272.69976 
+L 253.767624 3.00024 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8l-line2d_6">
+      <g>
+       <use xlink:href="#f8l-m5df0b27cb8" x="253.767624" y="272.69976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8l-text_3">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="253.767624" y="288.42476" transform="rotate(-0 253.767624 288.42476)">0</text>
+     </g>
+    </g>
+    <g id="f8l-xtick_4">
+     <g id="f8l-line2d_7">
+      <path d="M 340.027666 272.69976 
+L 340.027666 3.00024 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8l-line2d_8">
+      <g>
+       <use xlink:href="#f8l-m5df0b27cb8" x="340.027666" y="272.69976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8l-text_4">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="340.027666" y="288.42476" transform="rotate(-0 340.027666 288.42476)">+10%</text>
+     </g>
+    </g>
+    <g id="f8l-xtick_5">
+     <g id="f8l-line2d_9">
+      <path d="M 426.287709 272.69976 
+L 426.287709 3.00024 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8l-line2d_10">
+      <g>
+       <use xlink:href="#f8l-m5df0b27cb8" x="426.287709" y="272.69976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8l-text_5">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="426.287709" y="288.42476" transform="rotate(-0 426.287709 288.42476)">+20%</text>
+     </g>
+    </g>
+    <g id="f8l-xtick_6">
+     <g id="f8l-line2d_11">
+      <path d="M 512.547751 272.69976 
+L 512.547751 3.00024 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8l-line2d_12">
+      <g>
+       <use xlink:href="#f8l-m5df0b27cb8" x="512.547751" y="272.69976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8l-text_6">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="512.547751" y="288.42476" transform="rotate(-0 512.547751 288.42476)">+30%</text>
+     </g>
+    </g>
+    <g id="f8l-text_7">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="288.271641" y="304.12476" transform="rotate(-0 288.271641 304.12476)">variação do número de jogadores no mês</text>
+    </g>
+   </g>
+   <g id="f8l-matplotlib.axis_2">
+    <g id="f8l-ytick_1">
+     <g id="f8l-line2d_13">
+      <path d="M 46.743521 267.30577 
+L 529.79976 267.30577 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8l-line2d_14"/>
+     <g id="f8l-text_8">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="271.91827" transform="rotate(-0 43.243521 271.91827)">−20%</text>
+     </g>
+    </g>
+    <g id="f8l-ytick_2">
+     <g id="f8l-line2d_15">
+      <path d="M 46.743521 213.365866 
+L 529.79976 213.365866 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8l-line2d_16"/>
+     <g id="f8l-text_9">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="217.978366" transform="rotate(-0 43.243521 217.978366)">−10%</text>
+     </g>
+    </g>
+    <g id="f8l-ytick_3">
+     <g id="f8l-line2d_17">
+      <path d="M 46.743521 159.425962 
+L 529.79976 159.425962 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8l-line2d_18"/>
+     <g id="f8l-text_10">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="164.038462" transform="rotate(-0 43.243521 164.038462)">0</text>
+     </g>
+    </g>
+    <g id="f8l-ytick_4">
+     <g id="f8l-line2d_19">
+      <path d="M 46.743521 105.486058 
+L 529.79976 105.486058 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8l-line2d_20"/>
+     <g id="f8l-text_11">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="110.098558" transform="rotate(-0 43.243521 110.098558)">+10%</text>
+     </g>
+    </g>
+    <g id="f8l-ytick_5">
+     <g id="f8l-line2d_21">
+      <path d="M 46.743521 51.546154 
+L 529.79976 51.546154 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8l-line2d_22"/>
+     <g id="f8l-text_12">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="56.158654" transform="rotate(-0 43.243521 56.158654)">+20%</text>
+     </g>
+    </g>
+    <g id="f8l-text_13">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="12.22524" y="137.85" transform="rotate(-90 12.22524 137.85)">variação do preço no mês seguinte</text>
+    </g>
+   </g>
+   <g id="f8l-PathCollection_1">
+    <defs>
+     <path id="f8l-m6b46b007fb" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+"/>
+    </defs>
+    <g clip-path="url(#f8l-p27a83c6f92)">
+     <use xlink:href="#f8l-m6b46b007fb" x="275.377568" y="140.931744" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="354.653467" y="105.772131" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="330.219632" y="159.71374" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="329.273353" y="227.108939" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="326.817839" y="108.454653" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="217.114626" y="172.172698" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="327.069309" y="96.196655" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="249.835253" y="175.330702" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="270.395906" y="184.866064" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="249.391895" y="144.690763" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="293.252794" y="165.512274" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="226.169638" y="186.611109" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="279.534196" y="107.172226" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="260.970223" y="91.885834" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="245.512619" y="185.598442" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="168.706023" y="238.439985" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="242.493387" y="154.437621" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="303.995729" y="171.210468" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="237.801164" y="152.82436" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="192.398575" y="194.911211" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="281.985284" y="153.094008" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="243.327634" y="154.445872" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="288.241833" y="104.297564" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="382.11024" y="99.23434" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="274.12235" y="163.623348" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="220.589362" y="177.466986" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="265.562555" y="150.797129" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="208.966304" y="173.165037" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="259.703507" y="145.821619" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="261.142816" y="118.721806" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="246.540965" y="171.073784" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="207.637333" y="186.318924" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="223.243748" y="199.326543" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="201.461065" y="133.01049" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="306.806534" y="87.073684" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="357.908321" y="158.240857" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="254.730791" y="171.886752" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="190.19469" y="206.172475" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="95.029936" y="175.20715" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="173.481071" y="204.683811" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="269.20324" y="120.231846" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="274.600384" y="121.944559" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="286.036323" y="137.946378" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="404.767423" y="118.216097" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="234.980553" y="201.644468" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="211.889523" y="170.258766" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="491.40095" y="90.98597" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="266.542993" y="157.000409" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="189.275913" y="137.136679" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="297.625273" y="171.487765" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="169.217962" y="160.429312" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="284.222677" y="116.577029" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="312.848236" y="142.314982" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="263.528639" y="135.803359" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="300.458006" y="149.995586" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="245.098547" y="157.073926" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="249.715627" y="202.634209" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="289.802168" y="191.416686" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="315.759319" y="82.303315" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="337.807019" y="154.835906" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="327.401019" y="187.111026" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="455.240337" y="156.349764" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="493.600976" y="158.342938" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="164.441273" y="178.169218" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="144.766267" y="161.903625" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="195.014956" y="151.654853" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="273.140413" y="181.397816" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="209.142163" y="153.225535" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="263.456675" y="166.020094" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="331.201902" y="191.785393" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="317.034233" y="53.016519" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="284.29846" y="185.10096" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="251.218366" y="115.010622" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="253.668188" y="197.826737" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="233.299183" y="143.628072" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="178.093549" y="176.837817" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="109.26843" y="225.469865" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="185.808575" y="171.525204" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="264.019612" y="179.490368" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="254.220686" y="202.641807" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="253.910613" y="162.333366" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="313.906093" y="117.533676" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="251.332472" y="107.248998" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="341.764596" y="156.380984" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="299.966866" y="145.120011" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="181.527904" y="124.800268" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="235.215036" y="204.251443" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="247.670935" y="181.04877" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="264.853584" y="153.124408" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="287.279284" y="133.48228" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="321.95647" y="170.644585" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="223.283215" y="164.520748" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="239.23262" y="169.392509" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="271.713668" y="150.847186" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="265.323038" y="116.238936" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="386.483687" y="133.778312" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="347.559699" y="151.923459" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="294.876259" y="22.480906" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="330.070498" y="217.164188" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="441.146617" y="140.941717" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="229.414041" y="233.991219" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="91.50808" y="162.458549" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="293.353486" y="89.47345" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="304.266405" y="86.707523" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="91.157706" y="223.743748" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="169.248807" y="191.124203" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="320.871153" y="182.512487" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="243.422655" y="177.506183" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="282.98536" y="120.943176" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="362.327402" y="132.205876" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="297.713665" y="155.454644" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="279.215509" y="186.44403" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="244.14711" y="182.156761" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="188.078997" y="119.275772" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="275.420014" y="124.249347" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="195.099024" y="149.893021" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="246.683794" y="135.963364" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="277.40175" y="170.777361" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="316.31339" y="130.401565" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="253.898681" y="85.680535" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="338.205553" y="143.014104" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="284.790046" y="188.518232" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="258.778004" y="143.393045" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="247.906833" y="167.303967" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="230.119692" y="157.16715" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="176.865552" y="151.740847" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="261.604746" y="136.718276" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="251.455167" y="142.363312" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="274.545803" y="67.41487" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="284.003843" y="127.409982" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="262.287825" y="110.853993" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="322.751933" y="129.833033" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="264.767916" y="144.831864" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="241.894798" y="134.394984" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8l-m6b46b007fb" x="177.616607" y="200.195909" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="f8l-line2d_23">
+    <path d="M 46.743521 159.425962 
+L 529.79976 159.425962 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #9aa0a8; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="f8l-line2d_24">
+    <path d="M 253.767624 272.69976 
+L 253.767624 3.00024 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #9aa0a8; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="f8l-line2d_25">
+    <path d="M 81.247538 189.994225 
+L 512.547751 103.559679 
+" clip-path="url(#f8l-p27a83c6f92)" style="fill: none; stroke: #1a66a0; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="f8l-patch_3">
+    <path d="M 46.743521 272.69976 
+L 529.79976 272.69976 
+" style="fill: none; stroke: #9aa0a8; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f8l-text_14">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a66a0" transform="translate(381.462751 239.645794)">tendência: +10% de jogadores,</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a66a0" transform="translate(375.460876 251.345794)">+3,2% de preço no mês seguinte</text>
+   </g>
+   <g id="f8l-PathCollection_2">
+    <defs>
+     <path id="f8l-m40d87fdb73" d="M 0 2.645751 
+C 0.701661 2.645751 1.374679 2.366978 1.870829 1.870829 
+C 2.366978 1.374679 2.645751 0.701661 2.645751 0 
+C 2.645751 -0.701661 2.366978 -1.374679 1.870829 -1.870829 
+C 1.374679 -2.366978 0.701661 -2.645751 0 -2.645751 
+C -0.701661 -2.645751 -1.374679 -2.366978 -1.870829 -1.870829 
+C -2.366978 -1.374679 -2.645751 -0.701661 -2.645751 0 
+C -2.645751 0.701661 -2.366978 1.374679 -1.870829 1.870829 
+C -1.374679 2.366978 -0.701661 2.645751 0 2.645751 
+z
+" style="stroke: #1a1d21"/>
+    </defs>
+    <g clip-path="url(#f8l-p27a83c6f92)">
+     <use xlink:href="#f8l-m40d87fdb73" x="294.876259" y="22.480906" style="fill: #1a1d21; stroke: #1a1d21"/>
+    </g>
+   </g>
+   <g id="f8l-text_15">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #1a1d21" x="307.815266" y="25.668406" transform="rotate(-0 307.815266 25.668406)">mar/2023: anúncio do CS2</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f8l-p27a83c6f92">
+   <rect x="46.743521" y="3.00024" width="483.056239" height="269.69952"/>
+  </clipPath>
+ </defs>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 280.8 302.4" class="cel f8c-m" role="img" aria-label="Nuvem de 135 pontos com uma linha de tendência subindo da esquerda para a direita: meses com alta de jogadores tendem a ser seguidos de alta de preços.">
+ 
+ <defs>
+  <style type="text/css">.f8c-m *{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f8c-figure_1">
+  <g id="f8c-patch_1">
+   <path d="M 0 302.4 
+L 280.8 302.4 
+L 280.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f8c-axes_1">
+   <g id="f8c-patch_2">
+    <path d="M 46.743521 265.49976 
+L 273.619432 265.49976 
+L 273.619432 3.00024 
+L 46.743521 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f8c-matplotlib.axis_1">
+    <g id="f8c-xtick_1">
+     <g id="f8c-line2d_1">
+      <path d="M 62.948943 265.49976 
+L 62.948943 3.00024 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8c-line2d_2">
+      <defs>
+       <path id="f8c-m6759176240" d="M 0 0 
+L 0 3 
+" style="stroke: #555c66; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#f8c-m6759176240" x="62.948943" y="265.49976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8c-text_1">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="62.948943" y="281.22476" transform="rotate(-0 62.948943 281.22476)">−20%</text>
+     </g>
+    </g>
+    <g id="f8c-xtick_2">
+     <g id="f8c-line2d_3">
+      <path d="M 103.462499 265.49976 
+L 103.462499 3.00024 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8c-line2d_4">
+      <g>
+       <use xlink:href="#f8c-m6759176240" x="103.462499" y="265.49976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8c-text_2">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="103.462499" y="281.22476" transform="rotate(-0 103.462499 281.22476)">−10%</text>
+     </g>
+    </g>
+    <g id="f8c-xtick_3">
+     <g id="f8c-line2d_5">
+      <path d="M 143.976054 265.49976 
+L 143.976054 3.00024 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8c-line2d_6">
+      <g>
+       <use xlink:href="#f8c-m6759176240" x="143.976054" y="265.49976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8c-text_3">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="143.976054" y="281.22476" transform="rotate(-0 143.976054 281.22476)">0</text>
+     </g>
+    </g>
+    <g id="f8c-xtick_4">
+     <g id="f8c-line2d_7">
+      <path d="M 184.48961 265.49976 
+L 184.48961 3.00024 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8c-line2d_8">
+      <g>
+       <use xlink:href="#f8c-m6759176240" x="184.48961" y="265.49976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8c-text_4">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="184.48961" y="281.22476" transform="rotate(-0 184.48961 281.22476)">+10%</text>
+     </g>
+    </g>
+    <g id="f8c-xtick_5">
+     <g id="f8c-line2d_9">
+      <path d="M 225.003165 265.49976 
+L 225.003165 3.00024 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8c-line2d_10">
+      <g>
+       <use xlink:href="#f8c-m6759176240" x="225.003165" y="265.49976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8c-text_5">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="225.003165" y="281.22476" transform="rotate(-0 225.003165 281.22476)">+20%</text>
+     </g>
+    </g>
+    <g id="f8c-xtick_6">
+     <g id="f8c-line2d_11">
+      <path d="M 265.51672 265.49976 
+L 265.51672 3.00024 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8c-line2d_12">
+      <g>
+       <use xlink:href="#f8c-m6759176240" x="265.51672" y="265.49976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f8c-text_6">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="265.51672" y="281.22476" transform="rotate(-0 265.51672 281.22476)">+30%</text>
+     </g>
+    </g>
+    <g id="f8c-text_7">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="160.181476" y="296.92476" transform="rotate(-0 160.181476 296.92476)">variação do número de jogadores no mês</text>
+    </g>
+   </g>
+   <g id="f8c-matplotlib.axis_2">
+    <g id="f8c-ytick_1">
+     <g id="f8c-line2d_13">
+      <path d="M 46.743521 260.24977 
+L 273.619432 260.24977 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8c-line2d_14"/>
+     <g id="f8c-text_8">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="264.86227" transform="rotate(-0 43.243521 264.86227)">−20%</text>
+     </g>
+    </g>
+    <g id="f8c-ytick_2">
+     <g id="f8c-line2d_15">
+      <path d="M 46.743521 207.749866 
+L 273.619432 207.749866 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8c-line2d_16"/>
+     <g id="f8c-text_9">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="212.362366" transform="rotate(-0 43.243521 212.362366)">−10%</text>
+     </g>
+    </g>
+    <g id="f8c-ytick_3">
+     <g id="f8c-line2d_17">
+      <path d="M 46.743521 155.249962 
+L 273.619432 155.249962 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8c-line2d_18"/>
+     <g id="f8c-text_10">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="159.862462" transform="rotate(-0 43.243521 159.862462)">0</text>
+     </g>
+    </g>
+    <g id="f8c-ytick_4">
+     <g id="f8c-line2d_19">
+      <path d="M 46.743521 102.750058 
+L 273.619432 102.750058 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8c-line2d_20"/>
+     <g id="f8c-text_11">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="107.362558" transform="rotate(-0 43.243521 107.362558)">+10%</text>
+     </g>
+    </g>
+    <g id="f8c-ytick_5">
+     <g id="f8c-line2d_21">
+      <path d="M 46.743521 50.250154 
+L 273.619432 50.250154 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f8c-line2d_22"/>
+     <g id="f8c-text_12">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="43.243521" y="54.862654" transform="rotate(-0 43.243521 54.862654)">+20%</text>
+     </g>
+    </g>
+    <g id="f8c-text_13">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="12.22524" y="134.25" transform="rotate(-90 12.22524 134.25)">variação do preço no mês seguinte</text>
+    </g>
+   </g>
+   <g id="f8c-PathCollection_1">
+    <defs>
+     <path id="f8c-m396d6e5a27" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+"/>
+    </defs>
+    <g clip-path="url(#f8c-p950668f6e8)">
+     <use xlink:href="#f8c-m396d6e5a27" x="154.125547" y="137.249473" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="191.358876" y="103.028494" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="179.883093" y="155.530058" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="179.438656" y="221.126049" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="178.285381" y="105.639402" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="126.761325" y="167.656406" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="178.403488" y="93.708649" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="142.129147" y="170.730103" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="151.785822" y="180.010905" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="141.920916" y="140.908139" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="162.520963" y="161.173791" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="131.014172" y="181.709364" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="156.077781" y="104.391211" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="147.358882" y="89.512911" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="140.098945" y="180.723731" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="104.025369" y="232.154597" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="138.68091" y="150.394792" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="167.566573" y="166.719864" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="136.477124" y="148.824599" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="115.152994" y="189.787884" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="157.228978" y="149.087048" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="139.072728" y="150.402822" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="160.167477" y="101.593293" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="204.254435" y="96.665238" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="153.536012" y="159.335293" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="128.393297" y="172.809356" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="149.515752" y="146.851488" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="122.934322" y="168.622253" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="146.763947" y="142.008805" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="147.439944" y="115.63246" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="140.581926" y="166.586829" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="122.310147" y="181.424979" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="129.639976" y="194.085342" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="119.409353" y="129.539688" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="168.886717" y="84.829228" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="192.887576" y="154.096495" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="144.428423" y="167.378094" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="114.117901" y="200.748513" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="69.42209" y="170.609849" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="106.268054" y="199.29959" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="151.225665" y="117.102187" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="153.760529" y="118.769177" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="159.13162" y="134.343805" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="214.895782" y="115.140251" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="135.152374" y="196.341387" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="124.307263" y="165.793569" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="255.584751" y="88.63707" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="149.976233" y="152.889162" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="113.686381" y="133.555722" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="164.574575" y="166.989758" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="104.26581" y="156.226526" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="158.279809" y="113.54494" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="171.724309" y="138.595783" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="148.560488" y="132.257996" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="165.905019" y="146.071343" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="139.904469" y="152.960717" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="142.072963" y="197.304706" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="160.900316" y="186.38665" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="173.091551" y="80.18621" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="183.446643" y="150.782444" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="178.559282" y="182.195935" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="238.601279" y="152.255887" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="256.618032" y="154.195851" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="102.022353" y="173.492841" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="92.781638" y="157.66148" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="116.381824" y="147.686313" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="153.074828" y="176.635247" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="123.016917" y="149.215064" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="148.526688" y="161.668055" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="180.344433" y="186.745513" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="173.690337" y="51.681266" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="158.315402" y="180.239531" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="142.77875" y="112.02035" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="143.929352" y="192.625575" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="134.362689" y="139.873819" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="108.434386" y="172.196983" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="76.109451" y="219.530732" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="112.057884" y="167.026198" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="148.791082" y="174.778721" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="144.188843" y="197.312101" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="144.043212" y="158.079748" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="172.22115" y="114.476048" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="142.832342" y="104.465934" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="185.30539" y="152.286273" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="165.674346" y="141.325928" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="110.047392" y="121.548649" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="135.262503" y="198.878765" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="141.112637" y="176.295519" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="149.182772" y="149.116637" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="159.715398" y="129.998882" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="176.002153" y="166.169088" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="129.658512" y="160.208736" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="137.149433" y="164.950438" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="152.404732" y="146.900208" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="149.403259" y="113.215873" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="206.308502" y="130.287011" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="188.027162" y="147.947749" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="163.283452" y="21.960843" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="179.81305" y="211.446787" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="231.981914" y="137.259179" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="132.537963" y="227.824597" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="67.767989" y="158.20159" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="162.568255" y="87.164929" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="167.693701" y="84.472842" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="67.603429" y="217.850696" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="104.280297" y="186.101974" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="175.492414" y="177.720161" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="139.117357" y="172.847507" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="157.698681" y="117.794526" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="194.963075" y="128.756554" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="164.61609" y="151.384664" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="155.928104" y="181.546745" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="139.45761" y="177.373931" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="113.124229" y="116.171637" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="154.145483" y="121.012435" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="116.421308" y="145.971516" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="140.649009" y="132.413731" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="155.07624" y="166.29832" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="173.35178" y="127.000411" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="144.037608" y="83.473271" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="183.633822" y="139.276241" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="158.546284" y="183.565574" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="146.329268" y="139.645066" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="141.22343" y="162.917653" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="132.869385" y="153.051452" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="107.857636" y="147.770012" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="147.656898" y="133.148489" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="142.889968" y="138.642823" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="153.734894" y="65.695232" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="158.17703" y="124.088693" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="147.977718" y="107.974689" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="176.375756" y="126.447057" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="149.142536" y="141.045474" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="138.399771" y="130.887221" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+     <use xlink:href="#f8c-m396d6e5a27" x="108.210382" y="194.931499" style="fill: #9aa0a8; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="f8c-line2d_23">
+    <path d="M 46.743521 155.249962 
+L 273.619432 155.249962 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #9aa0a8; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="f8c-line2d_24">
+    <path d="M 143.976054 265.49976 
+L 143.976054 3.00024 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #9aa0a8; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="f8c-line2d_25">
+    <path d="M 62.948943 185.002163 
+L 265.51672 100.875106 
+" clip-path="url(#f8c-p950668f6e8)" style="fill: none; stroke: #1a66a0; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="f8c-patch_3">
+    <path d="M 46.743521 265.49976 
+L 273.619432 265.49976 
+" style="fill: none; stroke: #9aa0a8; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f8c-text_14">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a66a0" transform="translate(134.43172 232.949794)">tendência: +10% de jogadores,</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a66a0" transform="translate(128.429845 244.649794)">+3,2% de preço no mês seguinte</text>
+   </g>
+   <g id="f8c-PathCollection_2">
+    <defs>
+     <path id="f8c-m1f879c94cc" d="M 0 2.645751 
+C 0.701661 2.645751 1.374679 2.366978 1.870829 1.870829 
+C 2.366978 1.374679 2.645751 0.701661 2.645751 0 
+C 2.645751 -0.701661 2.366978 -1.374679 1.870829 -1.870829 
+C 1.374679 -2.366978 0.701661 -2.645751 0 -2.645751 
+C -0.701661 -2.645751 -1.374679 -2.366978 -1.870829 -1.870829 
+C -2.366978 -1.374679 -2.645751 -0.701661 -2.645751 0 
+C -2.645751 0.701661 -2.366978 1.374679 -1.870829 1.870829 
+C -1.374679 2.366978 -0.701661 2.645751 0 2.645751 
+z
+" style="stroke: #1a1d21"/>
+    </defs>
+    <g clip-path="url(#f8c-p950668f6e8)">
+     <use xlink:href="#f8c-m1f879c94cc" x="163.283452" y="21.960843" style="fill: #1a1d21; stroke: #1a1d21"/>
+    </g>
+   </g>
+   <g id="f8c-text_15">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #1a1d21" x="169.360486" y="25.148343" transform="rotate(-0 169.360486 25.148343)">mar/2023: anúncio do CS2</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f8c-p950668f6e8">
+   <rect x="46.743521" y="3.00024" width="226.87591" height="262.49952"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><p class="fonte">Fonte: elaboração própria com dados de Steam Community Market, histórico diário de 4.342 itens de ago/2013 a 15/jun/2026 (conjunto aberto <i>cs2-skin-market-price-history</i>); jogadores: SteamCharts (média mensal de jogadores simultâneos).</p><p class="nota">Nota: 135 meses, de 2015 a 2026. Cada ponto é um mês. Andar junto não quer dizer que um causa o outro: uma atualização grande traz jogadores e mexe nos preços ao mesmo tempo. O histórico vai até junho de 2026, é só da Steam e não inclui facas nem luvas.</p><p class="baixar"><a href="figuras/fig08.svg" download>SVG</a> · <a href="figuras/fig08.png" download>PNG</a> · <a href="https://github.com/Gleidisonjr/skinlytics">código: analises/08_jogadores.py</a></p></figure>
+
+<p class="leitura"><span class="rot">Como ler</span>Cada ponto é um mês. Quanto mais à direita, mais os jogadores cresceram naquele mês; quanto mais alto, mais os preços subiram no mês seguinte. A linha azul resume a nuvem: ela sobe, então os dois costumam andar na mesma direção. A correlação é de 0,37, numa escala em que 0 é "nenhuma relação" e 1 é "andam sempre juntos": existe, mas está longe de ser regra.</p>
+
+<figure class="tab" id="tab-6"><figcaption><b>Tabela 6</b> – O mês seguinte, conforme o que aconteceu com os jogadores</figcaption><div class="rolagem" tabindex="0"><table><thead><tr><th class="e" scope="col">No mês</th><th class="d" scope="col">Meses</th><th class="d" scope="col">Variação típica de jogadores</th><th class="d" scope="col">Preço no mês seguinte (média)</th><th class="d" scope="col">Meses seguintes em alta</th></tr></thead><tbody><tr><td class="e">Jogadores caíram</td><td class="d">45</td><td class="d">−5%</td><td class="d">−2,7%</td><td class="d">33%</td></tr><tr><td class="e">Ficaram parecidos</td><td class="d">45</td><td class="d">+1%</td><td class="d">+2,6%</td><td class="d">64%</td></tr><tr><td class="e">Jogadores subiram</td><td class="d">45</td><td class="d">+8%</td><td class="d">+3,7%</td><td class="d">71%</td></tr></tbody></table></div><p class="fonte">Fonte: elaboração própria com dados de Steam Community Market, histórico diário de 4.342 itens de ago/2013 a 15/jun/2026 (conjunto aberto <i>cs2-skin-market-price-history</i>); jogadores: SteamCharts.</p><p class="nota">Nota: 135 meses divididos em três grupos de mesmo tamanho pela variação de jogadores.</p></figure>
+
+<h2 id="ordem">E o contrário? Preço alto atrai jogadores?</h2>
+<p>Não aparece nos dados. A correlação entre o preço de um mês e os jogadores do mês seguinte é de −0,01, praticamente zero. No mesmo mês, é de 0,22. A ordem que os dados mostram é: primeiro os jogadores, depois os preços.</p>
+
+<aside class="caixa cuidado"><span class="rot">Cuidado</span><p>Andar junto não quer dizer que um causa o outro. Uma atualização grande traz jogadores de volta e mexe nos preços ao mesmo tempo. E quem está jogando não é necessariamente quem está comprando.</p></aside>
+
+<p class="ponte">Com as peças na mão, dá para montar o retrato de um ano inteiro.</p>
+
+    <nav class="vizinhos" aria-label="Capítulos vizinhos"><a class="ant" href="07-idade.html"><small>Anterior</small><span class="num">7</span>Skin antiga</a><a class="prox" href="09-ano-tipico.html"><small>Próximo</small><span class="num">9</span>O ano típico</a></nav>
+    <footer class="pe">Skinlytics · projeto de portfólio de <a href="https://github.com/Gleidisonjr/skinlytics">Gleidison Jr</a>. Análises em Python e R; o código de cada gráfico está na própria página. Dados da Steam até 15/06/2026. Não é recomendação de compra ou venda.</footer>
+  </main>
+  <aside class="sumario" aria-label="Nesta página"><p>Nesta página</p><ol><li><a href="#ordem">E o contrário? Preço alto atrai jogadores?</a></li></ol></aside>
+</div>
+<script src="livro.js"></script>
+</body>
+</html>

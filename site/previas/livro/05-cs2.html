@@ -1,0 +1,2364 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que aconteceu quando o CS2 foi anunciado? · O tempo do mercado</title>
+<meta name="description" content="Dez perguntas sobre quando os preços das skins de Counter-Strike 2 sobem e descem, respondidas com dados da Steam e com o código de cada gráfico.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="livro.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="index.html">O tempo do mercado</a>
+  <button class="botao-menu" type="button" aria-expanded="false" aria-controls="lateral">Capítulos</button>
+</header>
+<div class="pagina">
+  <nav class="lateral" id="lateral" aria-label="Capítulos">
+    <a class="livro" href="index.html"><strong>O tempo do mercado</strong><span>Dez perguntas sobre quando os preços das skins de Counter-Strike 2 sobem e descem</span></a>
+    <ol><li><a href="index.html"><span class="num"></span>Começo</a></li><li><a href="01-meses.html"><span class="num">1</span>A melhor época do ano</a></li><li><a href="02-liquidacao.html"><span class="num">2</span>Liquidação de verão</a></li><li><a href="03-operacoes.html"><span class="num">3</span>Operações da Valve</a></li><li><a href="04-majors.html"><span class="num">4</span>Majors</a></li><li><a href="05-cs2.html" aria-current="page"><span class="num">5</span>O anúncio do CS2</a></li><li><a href="06-lancamento.html"><span class="num">6</span>Skin recém-lançada</a></li><li><a href="07-idade.html"><span class="num">7</span>Skin antiga</a></li><li><a href="08-jogadores.html"><span class="num">8</span>Jogadores online</a></li><li><a href="09-ano-tipico.html"><span class="num">9</span>O ano típico</a></li><li><a href="10-mes-que-vem.html"><span class="num">10</span>O mês que vem</a></li><li><a href="fecho.html"><span class="num"></span>O que aprendemos</a></li></ol>
+    <p class="rodape-lateral">Gleidison Jr · 2026<br><a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
+  </nav>
+  <main id="conteudo">
+    <div class="ferramentas"><button type="button" class="abre-codigo" aria-pressed="false">Mostrar todo o código</button></div>
+    <h1><span class="num">5</span>O que aconteceu quando o CS2 foi anunciado?</h1>
+    <p class="resposta"><span class="rot">Resposta</span>Foi a maior alta da história do mercado. Em quatro semanas o índice de preços subiu 40%. Mas não ficou tudo: três meses depois do anúncio, o ganho era de 16%.</p>
+
+<p>Em 22 de março de 2023 a Valve anunciou o Counter-Strike 2 e confirmou que todas as skins do CS:GO seriam levadas para o jogo novo. De um dia para o outro, o inventário de todo mundo passou a valer em um jogo que ainda ia ser lançado.</p>
+
+<details class="codigo"><summary><span class="seta" aria-hidden="true"></span>Mostrar código<span class="arq">Python · 05_cs2.py · 66 linhas</span></summary><pre class="hl" tabindex="0"><code><span class="sd">"""05 · O que aconteceu com os preços quando o CS2 foi anunciado?</span>
+
+<span class="sd">Antes e depois de 22/03/2023: o índice do mercado e seis skins conhecidas, todos valendo 100 na véspera.</span>
+<span class="sd">No fim, a mesma comparação por raridade para a mudança de outubro de 2025 (cinco Ocultas passam a virar faca).</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">estilo</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="n">ANUNCIO</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2023-03-22"</span><span class="p">)</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">DADOS</span> <span class="o">/</span> <span class="s2">"indice_diario.parquet"</span><span class="p">);</span> <span class="n">d</span><span class="p">[</span><span class="s2">"dia"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"dia"</span><span class="p">])</span>
+<span class="n">mercado</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"grupo"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Todas"</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"dia"</span><span class="p">)[</span><span class="s2">"ret"</span><span class="p">]</span>
+
+<span class="c1"># índice do mercado de 30 dias antes a 90 dias depois, base 100 na véspera</span>
+<span class="n">dias</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">ANUNCIO</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">),</span> <span class="n">ANUNCIO</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">90</span><span class="p">))</span>
+<span class="n">nivel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mercado</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">dias</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">cumsum</span><span class="p">())</span>
+<span class="n">indice</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">nivel</span> <span class="o">/</span> <span class="n">nivel</span><span class="p">[</span><span class="n">ANUNCIO</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">)]</span>
+
+<span class="c1"># skins conhecidas: preço de cada dia dividido pelo preço médio da semana anterior ao anúncio</span>
+<span class="n">ex</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">DADOS</span> <span class="o">/</span> <span class="s2">"exemplos.parquet"</span><span class="p">);</span> <span class="n">ex</span><span class="p">[</span><span class="s2">"dia"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">ex</span><span class="p">[</span><span class="s2">"dia"</span><span class="p">])</span>
+<span class="n">nomes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"AK-47 | Vulcan (Field-Tested)"</span><span class="p">,</span> <span class="s2">"AK-47 | Asiimov (Field-Tested)"</span><span class="p">,</span> <span class="s2">"AWP | Hyper Beast (Field-Tested)"</span><span class="p">,</span>
+         <span class="s2">"USP-S | Kill Confirmed (Field-Tested)"</span><span class="p">,</span> <span class="s2">"AK-47 | Bloodsport (Field-Tested)"</span><span class="p">,</span> <span class="s2">"M4A1-S | Printstream (Field-Tested)"</span><span class="p">]</span>
+<span class="n">skins</span><span class="p">,</span> <span class="n">tabela</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">nome</span> <span class="ow">in</span> <span class="n">nomes</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">ex</span><span class="p">[</span><span class="n">ex</span><span class="p">[</span><span class="s2">"nome"</span><span class="p">]</span> <span class="o">==</span> <span class="n">nome</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"dia"</span><span class="p">)[</span><span class="s2">"preco"</span><span class="p">]</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">dias</span><span class="p">)</span><span class="o">.</span><span class="n">interpolate</span><span class="p">()</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="n">ANUNCIO</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">7</span><span class="p">):</span> <span class="n">ANUNCIO</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">)]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">skins</span><span class="p">[</span><span class="n">nome</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">s</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">min_periods</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">base</span>             <span class="c1"># média móvel de 7 dias para tirar o serrilhado</span>
+    <span class="n">tabela</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">nome</span><span class="o">=</span><span class="n">nome</span><span class="p">,</span> <span class="n">antes</span><span class="o">=</span><span class="n">base</span><span class="p">,</span> <span class="n">d28</span><span class="o">=</span><span class="n">s</span><span class="p">[</span><span class="n">ANUNCIO</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">22</span><span class="p">):</span> <span class="n">ANUNCIO</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">28</span><span class="p">)]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span>
+                       <span class="n">d90</span><span class="o">=</span><span class="n">s</span><span class="p">[</span><span class="n">ANUNCIO</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">84</span><span class="p">):</span> <span class="n">ANUNCIO</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">90</span><span class="p">)]</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<span class="n">T</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">tabela</span><span class="p">);</span> <span class="n">T</span><span class="p">[</span><span class="s2">"var28"</span><span class="p">]</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">d28</span> <span class="o">/</span> <span class="n">T</span><span class="o">.</span><span class="n">antes</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="n">T</span><span class="p">[</span><span class="s2">"var90"</span><span class="p">]</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">d90</span> <span class="o">/</span> <span class="n">T</span><span class="o">.</span><span class="n">antes</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">T</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">));</span> <span class="nb">print</span><span class="p">(</span><span class="n">indice</span><span class="o">.</span><span class="n">iloc</span><span class="p">[[</span><span class="mi">30</span> <span class="o">+</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">30</span> <span class="o">+</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">30</span> <span class="o">+</span> <span class="mi">90</span><span class="p">]])</span>
+
+<span class="c1"># outubro de 2025: variação de cada raridade nos 7 dias depois da mudança</span>
+<span class="n">MUDANCA</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2025-10-23"</span><span class="p">)</span>
+<span class="n">RARIDADES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Mil-Spec Grade"</span><span class="p">:</span> <span class="s2">"Nível Militar"</span><span class="p">,</span> <span class="s2">"Restricted"</span><span class="p">:</span> <span class="s2">"Restrita"</span><span class="p">,</span> <span class="s2">"Classified"</span><span class="p">:</span> <span class="s2">"Secreta"</span><span class="p">,</span> <span class="s2">"Covert"</span><span class="p">:</span> <span class="s2">"Oculta"</span><span class="p">}</span>
+<span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">chave</span><span class="p">,</span> <span class="n">nome</span> <span class="ow">in</span> <span class="n">RARIDADES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"grupo"</span><span class="p">]</span> <span class="o">==</span> <span class="n">chave</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"dia"</span><span class="p">)[</span><span class="s2">"ret"</span><span class="p">]</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">raridade</span><span class="o">=</span><span class="n">nome</span><span class="p">,</span> <span class="n">var7</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">MUDANCA</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span> <span class="n">MUDANCA</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">7</span><span class="p">)]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+                    <span class="n">var28</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">expm1</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">MUDANCA</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span> <span class="n">MUDANCA</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">28</span><span class="p">)]</span><span class="o">.</span><span class="n">sum</span><span class="p">())))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">grava</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">d7</span><span class="o">=</span><span class="n">indice</span><span class="p">[</span><span class="n">ANUNCIO</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">7</span><span class="p">)]</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">d28</span><span class="o">=</span><span class="n">indice</span><span class="p">[</span><span class="n">ANUNCIO</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">28</span><span class="p">)]</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">d90</span><span class="o">=</span><span class="n">indice</span><span class="p">[</span><span class="n">ANUNCIO</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">90</span><span class="p">)]</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
+           <span class="n">skins</span><span class="o">=</span><span class="n">T</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="s2">"records"</span><span class="p">),</span> <span class="n">maior</span><span class="o">=</span><span class="n">T</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">T</span><span class="o">.</span><span class="n">var28</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="n">menor</span><span class="o">=</span><span class="n">T</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">T</span><span class="o">.</span><span class="n">var28</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="n">outubro_2025</span><span class="o">=</span><span class="n">out</span><span class="p">),</span> <span class="s2">"05_cs2"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">desenha</span><span class="p">(</span><span class="n">largura</span><span class="p">,</span> <span class="n">altura</span><span class="p">,</span> <span class="n">cel</span><span class="p">):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="n">largura</span><span class="p">,</span> <span class="n">altura</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">dias</span> <span class="o">-</span> <span class="n">ANUNCIO</span><span class="p">)</span><span class="o">.</span><span class="n">days</span>
+    <span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">skins</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>                                                 <span class="c1"># skins em cinza, com o nome no fim da linha</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"claro"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.1</span><span class="p">)</span>
+    <span class="n">fim</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(((</span><span class="n">s</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">skins</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+    <span class="n">alturas</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">fim</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fim</span><span class="p">):</span>                                              <span class="c1"># afasta rótulos que ficariam um sobre o outro</span>
+        <span class="n">alturas</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">alturas</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">9</span> <span class="k">if</span> <span class="n">cel</span> <span class="k">else</span> <span class="mi">7</span><span class="p">))</span> <span class="k">if</span> <span class="n">i</span> <span class="k">else</span> <span class="n">v</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">92</span><span class="p">,</span> <span class="n">alturas</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">n</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" ("</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">" | "</span><span class="p">,</span> <span class="s2">" "</span> <span class="k">if</span> <span class="n">cel</span> <span class="k">else</span> <span class="s2">" | "</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">7.6</span> <span class="k">if</span> <span class="n">cel</span> <span class="k">else</span> <span class="mf">8.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"sec"</span><span class="p">],</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">indice</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"azul"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.4</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"cinza"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)));</span> <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"cinza"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.985</span><span class="p">,</span> <span class="s2">"anúncio do CS2</span><span class="se">\n</span><span class="s2">22/03/2023"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"sec"</span><span class="p">],</span> <span class="n">va</span><span class="o">=</span><span class="s2">"top"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mercado: </span><span class="si">{</span><span class="n">br</span><span class="p">(</span><span class="n">indice</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">58</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kc">True</span><span class="p">)</span><span class="si">}</span><span class="s2">%</span><span class="se">\n</span><span class="s2">em 28 dias"</span><span class="p">,</span> <span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="n">indice</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">58</span><span class="p">]),</span> <span class="p">(</span><span class="o">-</span><span class="mi">28</span><span class="p">,</span> <span class="mi">136</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"azul"</span><span class="p">],</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+                <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">COR</span><span class="p">[</span><span class="s2">"azul"</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.7</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"dias desde o anúncio"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"preço (semana anterior ao anúncio = 100)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="mi">138</span> <span class="k">if</span> <span class="n">cel</span> <span class="k">else</span> <span class="mi">128</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([</span><span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">90</span><span class="p">],</span> <span class="p">[</span><span class="s2">"</span><span class="se">\u2212</span><span class="s2">30"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"30"</span><span class="p">,</span> <span class="s2">"60"</span><span class="p">,</span> <span class="s2">"90"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">fig</span>
+
+
+<span class="n">salva</span><span class="p">(</span><span class="n">desenha</span><span class="p">,</span> <span class="s2">"05_cs2"</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">4.4</span><span class="p">,</span> <span class="n">a_cel</span><span class="o">=</span><span class="mf">4.6</span><span class="p">)</span>
+</code></pre></details><figure class="fig" id="fig-5"><figcaption><b>Figura 5</b> – Preço do mercado e de seis skins conhecidas em torno do anúncio do CS2</figcaption><div class="quadro"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 532.8 316.8" class="larga f5l-m" role="img" aria-label="Linha azul do mercado e seis linhas cinza de skins. Todas sobem logo depois do anúncio, chegam a cerca de 40% a 55% acima em um mês e devolvem boa parte nos dois meses seguintes.">
+ 
+ <defs>
+  <style type="text/css">.f5l-m *{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f5l-figure_1">
+  <g id="f5l-patch_1">
+   <path d="M 0 316.8 
+L 532.8 316.8 
+L 532.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f5l-axes_1">
+   <g id="f5l-patch_2">
+    <path d="M 38.40024 279.89976 
+L 529.79976 279.89976 
+L 529.79976 3.00024 
+L 38.40024 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f5l-matplotlib.axis_1">
+    <g id="f5l-xtick_1">
+     <g id="f5l-line2d_1">
+      <path d="M 38.40024 279.89976 
+L 38.40024 3.00024 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_2">
+      <defs>
+       <path id="f5l-m9a8304ca5a" d="M 0 0 
+L 0 3 
+" style="stroke: #555c66; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#f5l-m9a8304ca5a" x="38.40024" y="279.89976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f5l-text_1">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="38.40024" y="295.62476" transform="rotate(-0 38.40024 295.62476)">−30</text>
+     </g>
+    </g>
+    <g id="f5l-xtick_2">
+     <g id="f5l-line2d_3">
+      <path d="M 131.703946 279.89976 
+L 131.703946 3.00024 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_4">
+      <g>
+       <use xlink:href="#f5l-m9a8304ca5a" x="131.703946" y="279.89976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f5l-text_2">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="131.703946" y="295.62476" transform="rotate(-0 131.703946 295.62476)">0</text>
+     </g>
+    </g>
+    <g id="f5l-xtick_3">
+     <g id="f5l-line2d_5">
+      <path d="M 225.007653 279.89976 
+L 225.007653 3.00024 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_6">
+      <g>
+       <use xlink:href="#f5l-m9a8304ca5a" x="225.007653" y="279.89976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f5l-text_3">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="225.007653" y="295.62476" transform="rotate(-0 225.007653 295.62476)">30</text>
+     </g>
+    </g>
+    <g id="f5l-xtick_4">
+     <g id="f5l-line2d_7">
+      <path d="M 318.311359 279.89976 
+L 318.311359 3.00024 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_8">
+      <g>
+       <use xlink:href="#f5l-m9a8304ca5a" x="318.311359" y="279.89976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f5l-text_4">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="318.311359" y="295.62476" transform="rotate(-0 318.311359 295.62476)">60</text>
+     </g>
+    </g>
+    <g id="f5l-xtick_5">
+     <g id="f5l-line2d_9">
+      <path d="M 411.615065 279.89976 
+L 411.615065 3.00024 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_10">
+      <g>
+       <use xlink:href="#f5l-m9a8304ca5a" x="411.615065" y="279.89976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f5l-text_5">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="411.615065" y="295.62476" transform="rotate(-0 411.615065 295.62476)">90</text>
+     </g>
+    </g>
+    <g id="f5l-text_6">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="284.1" y="311.32476" transform="rotate(-0 284.1 311.32476)">dias desde o anúncio</text>
+    </g>
+   </g>
+   <g id="f5l-matplotlib.axis_2">
+    <g id="f5l-ytick_1">
+     <g id="f5l-line2d_11">
+      <path d="M 38.40024 255.667421 
+L 529.79976 255.667421 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_12"/>
+     <g id="f5l-text_7">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="260.279921" transform="rotate(-0 34.90024 260.279921)">90</text>
+     </g>
+    </g>
+    <g id="f5l-ytick_2">
+     <g id="f5l-line2d_13">
+      <path d="M 38.40024 221.370326 
+L 529.79976 221.370326 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_14"/>
+     <g id="f5l-text_8">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="225.982826" transform="rotate(-0 34.90024 225.982826)">100</text>
+     </g>
+    </g>
+    <g id="f5l-ytick_3">
+     <g id="f5l-line2d_15">
+      <path d="M 38.40024 187.073232 
+L 529.79976 187.073232 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_16"/>
+     <g id="f5l-text_9">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="191.685732" transform="rotate(-0 34.90024 191.685732)">110</text>
+     </g>
+    </g>
+    <g id="f5l-ytick_4">
+     <g id="f5l-line2d_17">
+      <path d="M 38.40024 152.776138 
+L 529.79976 152.776138 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_18"/>
+     <g id="f5l-text_10">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="157.388638" transform="rotate(-0 34.90024 157.388638)">120</text>
+     </g>
+    </g>
+    <g id="f5l-ytick_5">
+     <g id="f5l-line2d_19">
+      <path d="M 38.40024 118.479043 
+L 529.79976 118.479043 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_20"/>
+     <g id="f5l-text_11">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="123.091543" transform="rotate(-0 34.90024 123.091543)">130</text>
+     </g>
+    </g>
+    <g id="f5l-ytick_6">
+     <g id="f5l-line2d_21">
+      <path d="M 38.40024 84.181949 
+L 529.79976 84.181949 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_22"/>
+     <g id="f5l-text_12">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="88.794449" transform="rotate(-0 34.90024 88.794449)">140</text>
+     </g>
+    </g>
+    <g id="f5l-ytick_7">
+     <g id="f5l-line2d_23">
+      <path d="M 38.40024 49.884855 
+L 529.79976 49.884855 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_24"/>
+     <g id="f5l-text_13">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="54.497355" transform="rotate(-0 34.90024 54.497355)">150</text>
+     </g>
+    </g>
+    <g id="f5l-ytick_8">
+     <g id="f5l-line2d_25">
+      <path d="M 38.40024 15.587761 
+L 529.79976 15.587761 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5l-line2d_26"/>
+     <g id="f5l-text_14">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="20.200261" transform="rotate(-0 34.90024 20.200261)">160</text>
+     </g>
+    </g>
+    <g id="f5l-text_15">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="12.22524" y="141.45" transform="rotate(-90 12.22524 141.45)">preço (semana anterior ao anúncio = 100)</text>
+    </g>
+   </g>
+   <g id="f5l-line2d_27">
+    <path d="M 38.40024 253.563931 
+L 41.510364 263.628706 
+L 44.620487 267.313418 
+L 47.730611 266.249655 
+L 50.840734 264.677171 
+L 53.950858 263.263743 
+L 57.060981 260.379256 
+L 60.171105 260.567973 
+L 63.281228 259.011374 
+L 66.391352 254.991411 
+L 69.501475 253.368655 
+L 72.611599 252.067516 
+L 75.721723 251.238878 
+L 78.831846 245.964874 
+L 81.94197 243.418569 
+L 85.052093 239.387814 
+L 88.162217 237.358963 
+L 91.27234 233.933386 
+L 94.382464 229.289869 
+L 97.492587 226.793421 
+L 100.602711 226.360656 
+L 103.712834 225.006871 
+L 106.822958 224.620076 
+L 109.933082 222.346729 
+L 113.043205 218.026936 
+L 116.153329 221.917797 
+L 119.263452 219.100263 
+L 122.373576 221.09849 
+L 125.483699 220.990538 
+L 128.593823 221.370326 
+L 131.703946 220.467618 
+L 134.81407 220.288575 
+L 137.924193 213.755425 
+L 141.034317 210.198143 
+L 144.144441 208.211543 
+L 147.254564 205.16191 
+L 150.364688 196.904142 
+L 153.474811 192.311994 
+L 156.584935 190.310631 
+L 159.695058 189.227925 
+L 162.805182 183.271018 
+L 165.915305 177.852088 
+L 169.025429 170.679284 
+L 172.135552 166.178231 
+L 175.245676 163.49984 
+L 178.355799 161.616053 
+L 181.465923 154.909267 
+L 184.576047 153.448853 
+L 187.68617 148.487345 
+L 190.796294 143.067762 
+L 193.906417 139.192745 
+L 197.016541 127.972903 
+L 200.126664 117.719444 
+L 203.236788 110.071319 
+L 206.346911 100.528729 
+L 209.457035 88.257392 
+L 212.567158 82.715903 
+L 215.677282 79.286545 
+L 218.787406 79.68831 
+L 221.897529 76.66768 
+L 225.007653 72.776271 
+L 228.117776 73.297325 
+L 231.2279 78.854945 
+L 234.338023 87.069621 
+L 237.448147 85.293406 
+L 240.55827 90.781899 
+L 243.668394 100.485397 
+L 246.778517 106.353146 
+L 249.888641 115.283282 
+L 252.998765 123.356799 
+L 256.108888 119.386887 
+L 259.219012 128.914592 
+L 262.329135 127.678187 
+L 265.439259 126.224877 
+L 268.549382 130.450122 
+L 271.659506 131.043706 
+L 274.769629 133.159184 
+L 277.879753 138.227117 
+L 280.989876 133.950837 
+L 284.1 138.149451 
+L 287.210124 138.97204 
+L 290.320247 141.268102 
+L 293.430371 144.233898 
+L 296.540494 146.019086 
+L 299.650618 149.38839 
+L 302.760741 155.285772 
+L 305.870865 158.896094 
+L 308.980988 162.986172 
+L 312.091112 162.820301 
+L 315.201235 162.012567 
+L 318.311359 163.835727 
+L 321.421483 163.221091 
+L 324.531606 157.536074 
+L 327.64173 157.328985 
+L 330.751853 155.473075 
+L 333.861977 158.988089 
+L 336.9721 160.144535 
+L 340.082224 157.058382 
+L 343.192347 156.537362 
+L 346.302471 145.805063 
+L 349.412594 145.766268 
+L 352.522718 143.10199 
+L 355.632842 142.829964 
+L 358.742965 140.574787 
+L 361.853089 136.071409 
+L 364.963212 134.927265 
+L 368.073336 144.486295 
+L 371.183459 140.474093 
+L 374.293583 136.688961 
+L 377.403706 99.803908 
+L 380.51383 96.18027 
+L 383.623953 96.114826 
+L 386.734077 90.746547 
+L 389.844201 96.907526 
+L 392.954324 94.29579 
+L 396.064448 97.258316 
+L 399.174571 123.632201 
+L 402.284695 119.663083 
+L 405.394818 116.678011 
+L 408.504942 112.418892 
+L 411.615065 105.713123 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5l-line2d_28">
+    <path d="M 38.40024 229.847032 
+L 41.510364 231.604647 
+L 44.620487 231.109104 
+L 47.730611 233.143553 
+L 50.840734 234.447509 
+L 53.950858 235.053607 
+L 57.060981 234.613896 
+L 60.171105 234.783975 
+L 63.281228 233.835534 
+L 66.391352 232.353915 
+L 69.501475 227.971784 
+L 72.611599 224.900293 
+L 75.721723 221.53946 
+L 78.831846 218.628943 
+L 81.94197 216.282626 
+L 85.052093 214.496997 
+L 88.162217 214.074452 
+L 91.27234 214.207739 
+L 94.382464 213.788981 
+L 97.492587 214.619447 
+L 100.602711 215.215157 
+L 103.712834 215.293995 
+L 106.822958 216.008689 
+L 109.933082 216.477416 
+L 113.043205 218.367268 
+L 116.153329 219.369146 
+L 119.263452 219.596692 
+L 122.373576 220.11107 
+L 125.483699 221.223323 
+L 128.593823 221.370326 
+L 131.703946 221.209784 
+L 134.81407 215.579834 
+L 137.924193 207.980001 
+L 141.034317 201.16667 
+L 144.144441 194.726551 
+L 147.254564 187.358344 
+L 150.364688 180.011078 
+L 153.474811 174.144451 
+L 156.584935 171.55549 
+L 159.695058 170.80128 
+L 162.805182 167.505857 
+L 165.915305 163.835493 
+L 169.025429 160.96318 
+L 172.135552 157.523769 
+L 175.245676 152.368164 
+L 178.355799 147.556298 
+L 181.465923 141.133097 
+L 184.576047 134.599187 
+L 187.68617 130.517299 
+L 190.796294 126.174341 
+L 193.906417 119.156751 
+L 197.016541 110.926203 
+L 200.126664 102.944531 
+L 203.236788 96.057919 
+L 206.346911 90.984478 
+L 209.457035 81.930714 
+L 212.567158 74.042104 
+L 215.677282 70.246811 
+L 218.787406 68.458372 
+L 221.897529 68.55571 
+L 225.007653 70.103267 
+L 228.117776 73.625748 
+L 231.2279 81.781409 
+L 234.338023 89.366693 
+L 237.448147 100.565839 
+L 240.55827 111.339785 
+L 243.668394 122.232622 
+L 246.778517 131.320859 
+L 249.888641 137.633119 
+L 252.998765 142.718045 
+L 256.108888 147.492937 
+L 259.219012 148.214288 
+L 262.329135 149.570457 
+L 265.439259 150.418702 
+L 268.549382 155.411592 
+L 271.659506 159.728292 
+L 274.769629 162.530034 
+L 277.879753 165.572369 
+L 280.989876 168.450999 
+L 284.1 170.663273 
+L 287.210124 172.624648 
+L 290.320247 172.301078 
+L 293.430371 173.415801 
+L 296.540494 176.21362 
+L 299.650618 177.862406 
+L 302.760741 179.100125 
+L 305.870865 180.458837 
+L 308.980988 181.66185 
+L 312.091112 182.492421 
+L 315.201235 183.302334 
+L 318.311359 182.72423 
+L 321.421483 181.969255 
+L 324.531606 181.292421 
+L 327.64173 181.374942 
+L 330.751853 181.496052 
+L 333.861977 181.775577 
+L 336.9721 181.380355 
+L 340.082224 179.404956 
+L 343.192347 179.605187 
+L 346.302471 179.371604 
+L 349.412594 177.982222 
+L 352.522718 176.912352 
+L 355.632842 175.236535 
+L 358.742965 173.661443 
+L 361.853089 172.894978 
+L 364.963212 171.942694 
+L 368.073336 171.844304 
+L 371.183459 170.802705 
+L 374.293583 170.170617 
+L 377.403706 169.213169 
+L 380.51383 169.025508 
+L 383.623953 169.966875 
+L 386.734077 170.602354 
+L 389.844201 170.342188 
+L 392.954324 172.119578 
+L 396.064448 172.573726 
+L 399.174571 173.166601 
+L 402.284695 173.01208 
+L 405.394818 173.334814 
+L 408.504942 171.755442 
+L 411.615065 171.754689 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5l-line2d_29">
+    <path d="M 38.40024 245.797606 
+L 41.510364 242.322895 
+L 44.620487 240.105807 
+L 47.730611 239.814576 
+L 50.840734 240.094671 
+L 53.950858 239.728562 
+L 57.060981 239.701856 
+L 60.171105 237.808566 
+L 63.281228 235.349452 
+L 66.391352 233.17817 
+L 69.501475 230.318132 
+L 72.611599 227.308793 
+L 75.721723 223.307213 
+L 78.831846 220.078923 
+L 81.94197 217.910832 
+L 85.052093 217.798335 
+L 88.162217 218.469499 
+L 91.27234 218.76625 
+L 94.382464 218.866385 
+L 97.492587 221.210036 
+L 100.602711 222.55505 
+L 103.712834 222.894168 
+L 106.822958 222.209186 
+L 109.933082 219.219091 
+L 113.043205 219.320995 
+L 116.153329 219.394934 
+L 119.263452 219.128485 
+L 122.373576 218.538102 
+L 125.483699 219.458326 
+L 128.593823 221.370326 
+L 131.703946 222.382067 
+L 134.81407 217.360502 
+L 137.924193 210.953238 
+L 141.034317 204.650384 
+L 144.144441 197.63589 
+L 147.254564 189.584163 
+L 150.364688 180.492817 
+L 153.474811 172.791151 
+L 156.584935 169.073332 
+L 159.695058 166.544945 
+L 162.805182 160.858956 
+L 165.915305 155.083906 
+L 169.025429 151.03377 
+L 172.135552 146.052087 
+L 175.245676 140.050918 
+L 178.355799 135.937451 
+L 181.465923 130.986024 
+L 184.576047 126.821516 
+L 187.68617 123.255215 
+L 190.796294 116.538195 
+L 193.906417 112.184609 
+L 197.016541 108.566274 
+L 200.126664 98.805778 
+L 203.236788 90.904617 
+L 206.346911 86.538338 
+L 209.457035 78.728938 
+L 212.567158 74.946784 
+L 215.677282 70.535798 
+L 218.787406 67.440834 
+L 221.897529 65.867454 
+L 225.007653 64.612922 
+L 228.117776 65.134404 
+L 231.2279 69.922365 
+L 234.338023 73.353157 
+L 237.448147 83.092079 
+L 240.55827 92.951092 
+L 243.668394 105.132708 
+L 246.778517 110.553166 
+L 249.888641 113.118354 
+L 252.998765 119.027113 
+L 256.108888 124.320996 
+L 259.219012 125.228458 
+L 262.329135 126.878435 
+L 265.439259 125.950764 
+L 268.549382 133.837414 
+L 271.659506 139.672276 
+L 274.769629 144.149129 
+L 277.879753 149.744128 
+L 280.989876 152.263171 
+L 284.1 154.074626 
+L 287.210124 158.840482 
+L 290.320247 159.090224 
+L 293.430371 161.981244 
+L 296.540494 163.582119 
+L 299.650618 162.393232 
+L 302.760741 165.435319 
+L 305.870865 166.297672 
+L 308.980988 167.894388 
+L 312.091112 170.841691 
+L 315.201235 172.168634 
+L 318.311359 172.852619 
+L 321.421483 173.154044 
+L 324.531606 170.235793 
+L 327.64173 169.614131 
+L 330.751853 166.250279 
+L 333.861977 164.128201 
+L 336.9721 162.172359 
+L 340.082224 160.362047 
+L 343.192347 160.556123 
+L 346.302471 159.693574 
+L 349.412594 159.666306 
+L 352.522718 161.986317 
+L 355.632842 160.637713 
+L 358.742965 159.14712 
+L 361.853089 156.209033 
+L 364.963212 155.233919 
+L 368.073336 155.422519 
+L 371.183459 151.75722 
+L 374.293583 147.460552 
+L 377.403706 145.400296 
+L 380.51383 143.893871 
+L 383.623953 143.853992 
+L 386.734077 142.104976 
+L 389.844201 140.346582 
+L 392.954324 141.187206 
+L 396.064448 141.909824 
+L 399.174571 141.165127 
+L 402.284695 141.247748 
+L 405.394818 140.688901 
+L 408.504942 141.298326 
+L 411.615065 141.653079 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5l-line2d_30">
+    <path d="M 38.40024 260.562911 
+L 41.510364 259.604031 
+L 44.620487 253.981822 
+L 47.730611 251.559328 
+L 50.840734 252.243353 
+L 53.950858 251.733922 
+L 57.060981 250.941419 
+L 60.171105 249.843056 
+L 63.281228 246.750595 
+L 66.391352 245.179337 
+L 69.501475 243.247066 
+L 72.611599 238.951747 
+L 75.721723 236.075923 
+L 78.831846 233.884956 
+L 81.94197 230.261005 
+L 85.052093 228.572723 
+L 88.162217 227.694633 
+L 91.27234 226.795111 
+L 94.382464 226.444049 
+L 97.492587 224.514913 
+L 100.602711 221.910418 
+L 103.712834 220.153196 
+L 106.822958 220.18915 
+L 109.933082 219.405951 
+L 113.043205 219.271148 
+L 116.153329 219.728971 
+L 119.263452 220.904114 
+L 122.373576 223.003697 
+L 125.483699 222.510765 
+L 128.593823 221.370326 
+L 131.703946 221.363125 
+L 134.81407 219.048119 
+L 137.924193 216.405871 
+L 141.034317 213.149957 
+L 144.144441 207.224614 
+L 147.254564 202.837232 
+L 150.364688 199.460185 
+L 153.474811 195.671625 
+L 156.584935 191.891121 
+L 159.695058 184.369975 
+L 162.805182 177.939788 
+L 165.915305 174.865419 
+L 169.025429 170.820044 
+L 172.135552 165.393164 
+L 175.245676 158.097733 
+L 178.355799 152.793858 
+L 181.465923 148.152231 
+L 184.576047 143.75827 
+L 187.68617 139.498599 
+L 190.796294 136.836454 
+L 193.906417 131.05711 
+L 197.016541 128.43466 
+L 200.126664 126.185206 
+L 203.236788 122.540072 
+L 206.346911 120.064862 
+L 209.457035 115.870146 
+L 212.567158 111.707235 
+L 215.677282 109.751249 
+L 218.787406 105.974362 
+L 221.897529 51.671748 
+L 225.007653 28.359872 
+L 228.117776 28.610812 
+L 231.2279 15.586582 
+L 234.338023 18.44376 
+L 237.448147 29.023385 
+L 240.55827 36.719564 
+L 243.668394 66.323855 
+L 246.778517 98.515826 
+L 249.888641 103.893098 
+L 252.998765 121.38106 
+L 256.108888 124.878663 
+L 259.219012 121.460942 
+L 262.329135 123.498646 
+L 265.439259 154.119053 
+L 268.549382 157.124249 
+L 271.659506 161.775101 
+L 274.769629 167.720237 
+L 277.879753 173.567576 
+L 280.989876 175.482212 
+L 284.1 177.435064 
+L 287.210124 180.276377 
+L 290.320247 181.905971 
+L 293.430371 181.646942 
+L 296.540494 185.455767 
+L 299.650618 186.56197 
+L 302.760741 190.109598 
+L 305.870865 192.788428 
+L 308.980988 192.002241 
+L 312.091112 192.402087 
+L 315.201235 193.204507 
+L 318.311359 191.827618 
+L 321.421483 191.769672 
+L 324.531606 192.429039 
+L 327.64173 191.056965 
+L 330.751853 190.618037 
+L 333.861977 187.068863 
+L 336.9721 186.614406 
+L 340.082224 183.633402 
+L 343.192347 181.376706 
+L 346.302471 178.103179 
+L 349.412594 176.104858 
+L 352.522718 175.737718 
+L 355.632842 173.207363 
+L 358.742965 169.20435 
+L 361.853089 166.499325 
+L 364.963212 163.655776 
+L 368.073336 162.351215 
+L 371.183459 158.815582 
+L 374.293583 156.000396 
+L 377.403706 156.17972 
+L 380.51383 156.672729 
+L 383.623953 158.687066 
+L 386.734077 158.785988 
+L 389.844201 158.214529 
+L 392.954324 158.357509 
+L 396.064448 157.908018 
+L 399.174571 156.087397 
+L 402.284695 155.128709 
+L 405.394818 150.947291 
+L 408.504942 147.764406 
+L 411.615065 146.864375 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5l-line2d_31">
+    <path d="M 38.40024 256.63649 
+L 41.510364 257.762169 
+L 44.620487 254.776813 
+L 47.730611 253.373444 
+L 50.840734 252.946156 
+L 53.950858 251.52587 
+L 57.060981 251.358126 
+L 60.171105 249.726016 
+L 63.281228 248.892891 
+L 66.391352 246.567922 
+L 69.501475 243.748115 
+L 72.611599 239.895267 
+L 75.721723 236.816955 
+L 78.831846 232.804738 
+L 81.94197 228.797344 
+L 85.052093 224.857133 
+L 88.162217 224.297376 
+L 91.27234 223.93797 
+L 94.382464 223.699688 
+L 97.492587 224.288987 
+L 100.602711 224.160712 
+L 103.712834 225.702931 
+L 106.822958 226.626389 
+L 109.933082 226.541391 
+L 113.043205 226.332327 
+L 116.153329 226.929911 
+L 119.263452 226.218534 
+L 122.373576 225.685778 
+L 125.483699 224.450804 
+L 128.593823 221.370326 
+L 131.703946 218.523364 
+L 134.81407 211.294741 
+L 137.924193 203.961475 
+L 141.034317 196.702092 
+L 144.144441 190.118726 
+L 147.254564 184.559868 
+L 150.364688 178.841144 
+L 153.474811 174.968657 
+L 156.584935 172.550113 
+L 159.695058 168.130539 
+L 162.805182 162.490754 
+L 165.915305 158.316284 
+L 169.025429 152.539045 
+L 172.135552 146.147102 
+L 175.245676 134.506903 
+L 178.355799 129.260786 
+L 181.465923 124.564136 
+L 184.576047 119.40387 
+L 187.68617 110.132982 
+L 190.796294 97.91496 
+L 193.906417 93.232998 
+L 197.016541 88.666105 
+L 200.126664 80.233511 
+L 203.236788 66.495788 
+L 206.346911 58.521647 
+L 209.457035 53.720841 
+L 212.567158 51.040492 
+L 215.677282 44.161662 
+L 218.787406 36.523768 
+L 221.897529 30.627082 
+L 225.007653 35.01608 
+L 228.117776 37.560973 
+L 231.2279 41.007307 
+L 234.338023 50.930057 
+L 237.448147 60.580101 
+L 240.55827 73.43928 
+L 243.668394 85.084075 
+L 246.778517 92.333512 
+L 249.888641 98.019765 
+L 252.998765 101.211706 
+L 256.108888 101.317716 
+L 259.219012 101.580746 
+L 262.329135 102.713817 
+L 265.439259 102.479683 
+L 268.549382 107.162723 
+L 271.659506 111.448535 
+L 274.769629 116.659925 
+L 277.879753 119.449992 
+L 280.989876 121.154584 
+L 284.1 124.345561 
+L 287.210124 127.578034 
+L 290.320247 127.222819 
+L 293.430371 127.415664 
+L 296.540494 130.754215 
+L 299.650618 134.740281 
+L 302.760741 135.786611 
+L 305.870865 135.372546 
+L 308.980988 136.489382 
+L 312.091112 136.793225 
+L 315.201235 136.980179 
+L 318.311359 134.442851 
+L 321.421483 131.228944 
+L 324.531606 130.300515 
+L 327.64173 130.192275 
+L 330.751853 128.880304 
+L 333.861977 127.680884 
+L 336.9721 126.545402 
+L 340.082224 124.726807 
+L 343.192347 125.043237 
+L 346.302471 124.026325 
+L 349.412594 121.159626 
+L 352.522718 119.724411 
+L 355.632842 118.287295 
+L 358.742965 115.800529 
+L 361.853089 113.492776 
+L 364.963212 110.575635 
+L 368.073336 109.435862 
+L 371.183459 108.27514 
+L 374.293583 104.919243 
+L 377.403706 101.606636 
+L 380.51383 99.63584 
+L 383.623953 98.439795 
+L 386.734077 95.607608 
+L 389.844201 91.901745 
+L 392.954324 92.351033 
+L 396.064448 93.277018 
+L 399.174571 92.798942 
+L 402.284695 93.500119 
+L 405.394818 92.57169 
+L 408.504942 92.085177 
+L 411.615065 93.89199 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5l-line2d_32">
+    <path d="M 38.40024 259.589355 
+L 41.510364 260.500086 
+L 44.620487 261.172867 
+L 47.730611 261.944873 
+L 50.840734 262.137649 
+L 53.950858 261.947385 
+L 57.060981 260.623103 
+L 60.171105 260.355658 
+L 63.281228 257.337326 
+L 66.391352 256.0401 
+L 69.501475 249.803274 
+L 72.611599 245.877619 
+L 75.721723 241.935249 
+L 78.831846 238.319978 
+L 81.94197 232.575707 
+L 85.052093 232.286038 
+L 88.162217 229.289901 
+L 91.27234 229.092233 
+L 94.382464 226.17465 
+L 97.492587 226.592965 
+L 100.602711 226.04051 
+L 103.712834 228.149141 
+L 106.822958 225.732009 
+L 109.933082 224.273825 
+L 113.043205 225.895858 
+L 116.153329 227.222846 
+L 119.263452 225.582598 
+L 122.373576 224.594564 
+L 125.483699 221.886359 
+L 128.593823 221.370326 
+L 131.703946 217.047514 
+L 134.81407 209.744503 
+L 137.924193 204.936868 
+L 141.034317 197.792148 
+L 144.144441 190.63246 
+L 147.254564 184.994897 
+L 150.364688 178.974739 
+L 153.474811 177.624693 
+L 156.584935 176.984445 
+L 159.695058 175.063896 
+L 162.805182 173.793498 
+L 165.915305 171.145988 
+L 169.025429 167.545097 
+L 172.135552 163.906975 
+L 175.245676 155.647911 
+L 178.355799 150.313405 
+L 181.465923 141.017045 
+L 184.576047 132.811142 
+L 187.68617 126.007966 
+L 190.796294 119.434811 
+L 193.906417 112.770833 
+L 197.016541 106.73951 
+L 200.126664 103.608584 
+L 203.236788 98.592857 
+L 206.346911 94.497326 
+L 209.457035 91.015531 
+L 212.567158 86.82298 
+L 215.677282 82.521625 
+L 218.787406 79.355679 
+L 221.897529 71.270669 
+L 225.007653 73.247306 
+L 228.117776 72.896651 
+L 231.2279 73.39918 
+L 234.338023 76.668748 
+L 237.448147 85.604825 
+L 240.55827 94.958254 
+L 243.668394 104.772098 
+L 246.778517 108.902308 
+L 249.888641 114.311046 
+L 252.998765 121.191597 
+L 256.108888 125.484817 
+L 259.219012 124.376593 
+L 262.329135 125.762658 
+L 265.439259 125.350895 
+L 268.549382 127.261213 
+L 271.659506 130.474635 
+L 274.769629 131.467517 
+L 277.879753 133.980378 
+L 280.989876 135.661629 
+L 284.1 135.935163 
+L 287.210124 136.039277 
+L 290.320247 134.781837 
+L 293.430371 135.870626 
+L 296.540494 139.169796 
+L 299.650618 138.902778 
+L 302.760741 139.279691 
+L 305.870865 138.890095 
+L 308.980988 139.718967 
+L 312.091112 142.206361 
+L 315.201235 140.474476 
+L 318.311359 136.473419 
+L 321.421483 135.766812 
+L 324.531606 134.568185 
+L 327.64173 133.571211 
+L 330.751853 131.447461 
+L 333.861977 127.878408 
+L 336.9721 124.830991 
+L 340.082224 123.926395 
+L 343.192347 121.054145 
+L 346.302471 119.849878 
+L 349.412594 117.100386 
+L 352.522718 115.694138 
+L 355.632842 109.32505 
+L 358.742965 105.847811 
+L 361.853089 97.682016 
+L 364.963212 93.305087 
+L 368.073336 87.6612 
+L 371.183459 82.845023 
+L 374.293583 79.4746 
+L 377.403706 78.918057 
+L 380.51383 75.920768 
+L 383.623953 75.506097 
+L 386.734077 72.043431 
+L 389.844201 64.914129 
+L 392.954324 63.579825 
+L 396.064448 55.747724 
+L 399.174571 53.208376 
+L 402.284695 49.349989 
+L 405.394818 47.621925 
+L 408.504942 44.360064 
+L 411.615065 49.283862 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5l-line2d_33">
+    <path d="M 38.40024 209.664071 
+L 41.510364 211.787169 
+L 44.620487 212.189238 
+L 47.730611 214.522815 
+L 50.840734 218.066275 
+L 53.950858 218.639811 
+L 57.060981 218.590539 
+L 60.171105 220.024882 
+L 63.281228 217.500981 
+L 66.391352 214.437768 
+L 69.501475 211.5745 
+L 72.611599 210.084464 
+L 75.721723 208.022206 
+L 78.831846 207.271811 
+L 81.94197 209.703411 
+L 85.052093 211.000319 
+L 88.162217 212.704325 
+L 91.27234 210.538585 
+L 94.382464 208.644959 
+L 97.492587 206.383025 
+L 100.602711 209.702657 
+L 103.712834 210.543277 
+L 106.822958 210.171429 
+L 109.933082 210.973062 
+L 113.043205 216.687858 
+L 116.153329 221.49353 
+L 119.263452 219.355803 
+L 122.373576 219.67974 
+L 125.483699 226.867764 
+L 128.593823 221.370326 
+L 131.703946 217.14615 
+L 134.81407 203.698058 
+L 137.924193 196.773654 
+L 141.034317 186.453441 
+L 144.144441 181.939525 
+L 147.254564 180.365544 
+L 150.364688 178.285906 
+L 153.474811 177.576156 
+L 156.584935 173.270824 
+L 159.695058 168.184835 
+L 162.805182 163.733096 
+L 165.915305 160.561576 
+L 169.025429 158.704892 
+L 172.135552 154.340687 
+L 175.245676 151.57085 
+L 178.355799 148.82382 
+L 181.465923 143.095886 
+L 184.576047 136.129586 
+L 187.68617 133.348713 
+L 190.796294 133.837531 
+L 193.906417 127.275563 
+L 197.016541 121.462289 
+L 200.126664 114.248174 
+L 203.236788 105.392451 
+L 206.346911 95.930881 
+L 209.457035 87.855739 
+L 212.567158 91.29362 
+L 215.677282 89.004872 
+L 218.787406 85.227489 
+L 221.897529 89.559573 
+L 225.007653 92.220134 
+L 228.117776 93.485952 
+L 231.2279 98.04699 
+L 234.338023 102.28244 
+L 237.448147 132.642741 
+L 240.55827 145.120981 
+L 243.668394 143.726887 
+L 246.778517 141.731899 
+L 249.888641 136.259772 
+L 252.998765 136.291562 
+L 256.108888 141.941281 
+L 259.219012 146.924919 
+L 262.329135 146.036722 
+L 265.439259 145.464103 
+L 268.549382 168.216635 
+L 271.659506 172.504164 
+L 274.769629 174.548102 
+L 277.879753 179.036864 
+L 280.989876 179.762668 
+L 284.1 175.98141 
+L 287.210124 173.897655 
+L 290.320247 173.466076 
+L 293.430371 174.838795 
+L 296.540494 174.155778 
+L 299.650618 176.51276 
+L 302.760741 176.425822 
+L 305.870865 177.65271 
+L 308.980988 176.481718 
+L 312.091112 176.639684 
+L 315.201235 176.379833 
+L 318.311359 178.642871 
+L 321.421483 180.023648 
+L 324.531606 180.427837 
+L 327.64173 182.575377 
+L 330.751853 181.985308 
+L 333.861977 182.676596 
+L 336.9721 178.597637 
+L 340.082224 178.158724 
+L 343.192347 180.931359 
+L 346.302471 182.198829 
+L 349.412594 180.036262 
+L 352.522718 179.771578 
+L 355.632842 176.739869 
+L 358.742965 173.879508 
+L 361.853089 173.333625 
+L 364.963212 173.054945 
+L 368.073336 172.345118 
+L 371.183459 167.393916 
+L 374.293583 165.422526 
+L 377.403706 165.020693 
+L 380.51383 165.110969 
+L 383.623953 163.614593 
+L 386.734077 167.949198 
+L 389.844201 164.490091 
+L 392.954324 163.612298 
+L 396.064448 162.283154 
+L 399.174571 160.302206 
+L 402.284695 159.270203 
+L 405.394818 155.103707 
+L 408.504942 160.717774 
+L 411.615065 167.512657 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #1a66a0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="f5l-line2d_34">
+    <path d="M 131.703946 279.89976 
+L 131.703946 3.00024 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke-dasharray: 1.6,1.6; stroke-dashoffset: 0; stroke: #9aa0a8; stroke-width: 0.8"/>
+   </g>
+   <g id="f5l-line2d_35">
+    <path d="M 38.40024 221.370326 
+L 529.79976 221.370326 
+" clip-path="url(#f5l-p753dcd471c)" style="fill: none; stroke: #9aa0a8; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="f5l-patch_3">
+    <path d="M 38.40024 279.89976 
+L 529.79976 279.89976 
+" style="fill: none; stroke: #9aa0a8; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f5l-text_16">
+    <text style="font-size: 8.2px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="417.835312" y="174.829689" transform="rotate(-0 417.835312 174.829689)">AK-47 | Asiimov</text>
+   </g>
+   <g id="f5l-text_17">
+    <text style="font-size: 8.2px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="417.835312" y="149.939375" transform="rotate(-0 417.835312 149.939375)">USP-S | Kill Confirmed</text>
+   </g>
+   <g id="f5l-text_18">
+    <text style="font-size: 8.2px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="417.835312" y="125.931409" transform="rotate(-0 417.835312 125.931409)">AWP | Hyper Beast</text>
+   </g>
+   <g id="f5l-text_19">
+    <text style="font-size: 8.2px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="417.835312" y="101.923443" transform="rotate(-0 417.835312 101.923443)">AK-47 | Vulcan</text>
+   </g>
+   <g id="f5l-text_20">
+    <text style="font-size: 8.2px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="417.835312" y="77.915477" transform="rotate(-0 417.835312 77.915477)">AK-47 | Bloodsport</text>
+   </g>
+   <g id="f5l-text_21">
+    <text style="font-size: 8.2px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="417.835312" y="52.358862" transform="rotate(-0 417.835312 52.358862)">M4A1-S | Printstream</text>
+   </g>
+   <g id="f5l-text_22">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #555c66" transform="translate(136.369132 20.132855)">anúncio do CS2</text>
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #555c66" transform="translate(136.369132 31.182855)">22/03/2023</text>
+   </g>
+   <g id="f5l-patch_4">
+    <path d="M 115.690568 94.518561 
+Q 166.243193 89.962765 216.795819 85.40697 
+" style="fill: none; stroke: #1a66a0; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="f5l-text_23">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a66a0" transform="translate(44.620487 95.425787)">mercado: +40%</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a66a0" transform="translate(44.620487 107.125787)">em 28 dias</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f5l-p753dcd471c">
+   <rect x="38.40024" y="3.00024" width="491.39952" height="276.89952"/>
+  </clipPath>
+ </defs>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 280.8 331.2" class="cel f5c-m" role="img" aria-label="Linha azul do mercado e seis linhas cinza de skins. Todas sobem logo depois do anúncio, chegam a cerca de 40% a 55% acima em um mês e devolvem boa parte nos dois meses seguintes.">
+ 
+ <defs>
+  <style type="text/css">.f5c-m *{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="f5c-figure_1">
+  <g id="f5c-patch_1">
+   <path d="M 0 331.2 
+L 280.8 331.2 
+L 280.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="f5c-axes_1">
+   <g id="f5c-patch_2">
+    <path d="M 38.40024 294.29976 
+L 268.617116 294.29976 
+L 268.617116 3.00024 
+L 38.40024 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="f5c-matplotlib.axis_1">
+    <g id="f5c-xtick_1">
+     <g id="f5c-line2d_1">
+      <path d="M 38.40024 294.29976 
+L 38.40024 3.00024 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_2">
+      <defs>
+       <path id="f5c-mc018e32892" d="M 0 0 
+L 0 3 
+" style="stroke: #555c66; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#f5c-mc018e32892" x="38.40024" y="294.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f5c-text_1">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="38.40024" y="310.02476" transform="rotate(-0 38.40024 310.02476)">−30</text>
+     </g>
+    </g>
+    <g id="f5c-xtick_2">
+     <g id="f5c-line2d_3">
+      <path d="M 79.510396 294.29976 
+L 79.510396 3.00024 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_4">
+      <g>
+       <use xlink:href="#f5c-mc018e32892" x="79.510396" y="294.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f5c-text_2">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="79.510396" y="310.02476" transform="rotate(-0 79.510396 310.02476)">0</text>
+     </g>
+    </g>
+    <g id="f5c-xtick_3">
+     <g id="f5c-line2d_5">
+      <path d="M 120.620553 294.29976 
+L 120.620553 3.00024 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_6">
+      <g>
+       <use xlink:href="#f5c-mc018e32892" x="120.620553" y="294.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f5c-text_3">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="120.620553" y="310.02476" transform="rotate(-0 120.620553 310.02476)">30</text>
+     </g>
+    </g>
+    <g id="f5c-xtick_4">
+     <g id="f5c-line2d_7">
+      <path d="M 161.730709 294.29976 
+L 161.730709 3.00024 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_8">
+      <g>
+       <use xlink:href="#f5c-mc018e32892" x="161.730709" y="294.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f5c-text_4">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="161.730709" y="310.02476" transform="rotate(-0 161.730709 310.02476)">60</text>
+     </g>
+    </g>
+    <g id="f5c-xtick_5">
+     <g id="f5c-line2d_9">
+      <path d="M 202.840866 294.29976 
+L 202.840866 3.00024 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_10">
+      <g>
+       <use xlink:href="#f5c-mc018e32892" x="202.840866" y="294.29976" style="fill: #555c66; stroke: #555c66; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="f5c-text_5">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="202.840866" y="310.02476" transform="rotate(-0 202.840866 310.02476)">90</text>
+     </g>
+    </g>
+    <g id="f5c-text_6">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="153.508678" y="325.72476" transform="rotate(-0 153.508678 325.72476)">dias desde o anúncio</text>
+    </g>
+   </g>
+   <g id="f5c-matplotlib.axis_2">
+    <g id="f5c-ytick_1">
+     <g id="f5c-line2d_11">
+      <path d="M 38.40024 268.807232 
+L 268.617116 268.807232 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_12"/>
+     <g id="f5c-text_7">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="273.419732" transform="rotate(-0 34.90024 273.419732)">90</text>
+     </g>
+    </g>
+    <g id="f5c-ytick_2">
+     <g id="f5c-line2d_13">
+      <path d="M 38.40024 232.726537 
+L 268.617116 232.726537 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_14"/>
+     <g id="f5c-text_8">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="237.339037" transform="rotate(-0 34.90024 237.339037)">100</text>
+     </g>
+    </g>
+    <g id="f5c-ytick_3">
+     <g id="f5c-line2d_15">
+      <path d="M 38.40024 196.645842 
+L 268.617116 196.645842 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_16"/>
+     <g id="f5c-text_9">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="201.258342" transform="rotate(-0 34.90024 201.258342)">110</text>
+     </g>
+    </g>
+    <g id="f5c-ytick_4">
+     <g id="f5c-line2d_17">
+      <path d="M 38.40024 160.565147 
+L 268.617116 160.565147 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_18"/>
+     <g id="f5c-text_10">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="165.177647" transform="rotate(-0 34.90024 165.177647)">120</text>
+     </g>
+    </g>
+    <g id="f5c-ytick_5">
+     <g id="f5c-line2d_19">
+      <path d="M 38.40024 124.484452 
+L 268.617116 124.484452 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_20"/>
+     <g id="f5c-text_11">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="129.096952" transform="rotate(-0 34.90024 129.096952)">130</text>
+     </g>
+    </g>
+    <g id="f5c-ytick_6">
+     <g id="f5c-line2d_21">
+      <path d="M 38.40024 88.403757 
+L 268.617116 88.403757 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_22"/>
+     <g id="f5c-text_12">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="93.016257" transform="rotate(-0 34.90024 93.016257)">140</text>
+     </g>
+    </g>
+    <g id="f5c-ytick_7">
+     <g id="f5c-line2d_23">
+      <path d="M 38.40024 52.323062 
+L 268.617116 52.323062 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_24"/>
+     <g id="f5c-text_13">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="56.935562" transform="rotate(-0 34.90024 56.935562)">150</text>
+     </g>
+    </g>
+    <g id="f5c-ytick_8">
+     <g id="f5c-line2d_25">
+      <path d="M 38.40024 16.242367 
+L 268.617116 16.242367 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #e8eaed; stroke-width: 0.6; stroke-linecap: round"/>
+     </g>
+     <g id="f5c-line2d_26"/>
+     <g id="f5c-text_14">
+      <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: end; fill: #555c66" x="34.90024" y="20.854867" transform="rotate(-0 34.90024 20.854867)">160</text>
+     </g>
+    </g>
+    <g id="f5c-text_15">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: middle; fill: #555c66" x="12.22524" y="148.65" transform="rotate(-90 12.22524 148.65)">preço (semana anterior ao anúncio = 100)</text>
+    </g>
+   </g>
+   <g id="f5c-line2d_27">
+    <path d="M 38.40024 266.594351 
+L 39.770579 277.18254 
+L 41.140917 281.058873 
+L 42.511256 279.939789 
+L 43.881594 278.28553 
+L 45.251933 276.798597 
+L 46.622271 273.764104 
+L 47.99261 273.962635 
+L 49.362948 272.325086 
+L 50.733287 268.096067 
+L 52.103625 266.388921 
+L 53.473964 265.020117 
+L 54.844303 264.148386 
+L 56.214641 258.60011 
+L 57.58498 255.921385 
+L 58.955318 251.681014 
+L 60.325657 249.546653 
+L 61.695995 245.942931 
+L 63.066334 241.057931 
+L 64.436672 238.431657 
+L 65.807011 237.976386 
+L 67.177349 236.552197 
+L 68.547688 236.145288 
+L 69.918027 233.753717 
+L 71.288365 229.209275 
+L 72.658704 233.302478 
+L 74.029042 230.33842 
+L 75.399381 232.440564 
+L 76.769719 232.326997 
+L 78.140058 232.726537 
+L 79.510396 231.776884 
+L 80.880735 231.588529 
+L 82.251073 224.715627 
+L 83.621412 220.97335 
+L 84.991751 218.883439 
+L 86.362089 215.675211 
+L 87.732428 206.988003 
+L 89.102766 202.157042 
+L 90.473105 200.0516 
+L 91.843443 198.912589 
+L 93.213782 192.645895 
+L 94.58412 186.945158 
+L 95.954459 179.399336 
+L 97.324797 174.664209 
+L 98.695136 171.846529 
+L 100.065475 169.864777 
+L 101.435813 162.809208 
+L 102.806152 161.272847 
+L 104.17649 156.053318 
+L 105.546829 150.351892 
+L 106.917167 146.275357 
+L 108.287506 134.472034 
+L 109.657844 123.68535 
+L 111.028183 115.639489 
+L 112.398521 105.600642 
+L 113.76886 92.691141 
+L 115.139199 86.86147 
+L 116.509537 83.25377 
+L 117.879876 83.676428 
+L 119.250214 80.498713 
+L 120.620553 76.404933 
+L 121.990891 76.953084 
+L 123.36123 82.799725 
+L 124.731568 91.441601 
+L 126.101907 89.573015 
+L 127.472245 95.346933 
+L 128.842584 105.555056 
+L 130.212923 111.727954 
+L 131.583261 121.122497 
+L 132.9536 129.615872 
+L 134.323938 125.439508 
+L 135.694277 135.462695 
+L 137.064615 134.161992 
+L 138.434954 132.633103 
+L 139.805292 137.07808 
+L 141.175631 137.702533 
+L 142.545969 139.928025 
+L 143.916308 145.259513 
+L 145.286647 140.760847 
+L 146.656985 145.177807 
+L 148.027324 146.043176 
+L 149.397662 148.458642 
+L 150.768001 151.578673 
+L 152.138339 153.456698 
+L 153.508678 157.001222 
+L 154.879016 163.205293 
+L 156.249355 167.003368 
+L 157.619693 171.306148 
+L 158.990032 171.131651 
+L 160.360371 170.281912 
+L 161.730709 172.199884 
+L 163.101048 171.553284 
+L 164.471386 165.572621 
+L 165.841725 165.354763 
+L 167.212063 163.402336 
+L 168.582402 167.100147 
+L 169.95274 168.316734 
+L 171.323079 165.070087 
+L 172.693417 164.521971 
+L 174.063756 153.231545 
+L 175.434095 153.190733 
+L 176.804433 150.387901 
+L 178.174772 150.101728 
+L 179.54511 147.729272 
+L 180.915449 142.991698 
+L 182.285787 141.788054 
+L 183.656126 151.844195 
+L 185.026464 147.623342 
+L 186.396803 143.641366 
+L 187.767142 104.838126 
+L 189.13748 101.026043 
+L 190.507819 100.957196 
+L 191.878157 95.309744 
+L 193.248496 101.79112 
+L 194.618834 99.043562 
+L 195.989173 102.160152 
+L 197.359511 129.905596 
+L 198.72985 125.730067 
+L 200.100188 122.589758 
+L 201.470527 118.109146 
+L 202.840866 111.054648 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5c-line2d_28">
+    <path d="M 38.40024 241.644069 
+L 39.770579 243.493088 
+L 41.140917 242.971774 
+L 42.511256 245.112024 
+L 43.881594 246.48379 
+L 45.251933 247.121408 
+L 46.622271 246.658831 
+L 47.99261 246.837754 
+L 49.362948 245.83999 
+L 50.733287 244.281321 
+L 52.103625 239.6713 
+L 53.473964 236.440077 
+L 54.844303 232.904466 
+L 56.214641 229.842589 
+L 57.58498 227.374253 
+L 58.955318 225.495764 
+L 60.325657 225.051244 
+L 61.695995 225.191463 
+L 63.066334 224.750928 
+L 64.436672 225.624582 
+L 65.807011 226.251272 
+L 67.177349 226.33421 
+L 68.547688 227.08607 
+L 69.918027 227.579174 
+L 71.288365 229.567306 
+L 72.658704 230.621286 
+L 74.029042 230.860665 
+L 75.399381 231.401793 
+L 76.769719 232.571889 
+L 78.140058 232.726537 
+L 79.510396 232.557646 
+L 80.880735 226.634913 
+L 82.251073 218.639856 
+L 83.621412 211.472201 
+L 84.991751 204.697167 
+L 86.362089 196.945781 
+L 87.732428 189.216425 
+L 89.102766 183.044707 
+L 90.473105 180.321109 
+L 91.843443 179.527676 
+L 93.213782 176.060877 
+L 94.58412 172.199638 
+L 95.954459 169.177952 
+L 97.324797 165.559677 
+L 98.695136 160.135957 
+L 100.065475 155.073852 
+L 101.435813 148.316616 
+L 102.806152 141.442914 
+L 104.17649 137.14875 
+L 105.546829 132.579939 
+L 106.917167 125.197403 
+L 108.287506 116.53883 
+L 109.657844 108.142076 
+L 111.028183 100.89733 
+L 112.398521 95.560047 
+L 113.76886 86.035448 
+L 115.139199 77.736595 
+L 116.509537 73.74393 
+L 117.879876 71.862485 
+L 119.250214 71.964884 
+L 120.620553 73.592922 
+L 121.990891 77.298587 
+L 123.36123 85.878378 
+L 124.731568 93.858131 
+L 126.101907 105.639681 
+L 127.472245 116.97392 
+L 128.842584 128.433233 
+L 130.212923 137.994098 
+L 131.583261 144.634624 
+L 132.9536 149.983989 
+L 134.323938 155.007196 
+L 135.694277 155.766061 
+L 137.064615 157.192757 
+L 138.434954 158.085115 
+L 139.805292 163.337656 
+L 141.175631 167.878844 
+L 142.545969 170.826289 
+L 143.916308 174.026839 
+L 145.286647 177.055171 
+L 146.656985 179.382492 
+L 148.027324 181.445868 
+L 149.397662 181.10547 
+L 150.768001 182.278165 
+L 152.138339 185.221482 
+L 153.508678 186.956013 
+L 154.879016 188.258098 
+L 156.249355 189.687469 
+L 157.619693 190.953044 
+L 158.990032 191.826808 
+L 160.360371 192.67884 
+L 161.730709 192.070673 
+L 163.101048 191.276436 
+L 164.471386 190.564404 
+L 165.841725 190.651216 
+L 167.212063 190.778624 
+L 168.582402 191.072686 
+L 169.95274 190.65691 
+L 171.323079 188.578781 
+L 172.693417 188.789426 
+L 174.063756 188.543695 
+L 175.434095 187.08206 
+L 176.804433 185.956551 
+L 178.174772 184.193585 
+L 179.54511 182.53658 
+L 180.915449 181.730256 
+L 182.285787 180.728449 
+L 183.656126 180.624942 
+L 185.026464 179.529176 
+L 186.396803 178.864216 
+L 187.767142 177.856976 
+L 189.13748 177.659556 
+L 190.507819 178.649878 
+L 191.878157 179.318405 
+L 193.248496 179.04471 
+L 194.618834 180.914532 
+L 195.989173 181.392297 
+L 197.359511 182.016005 
+L 198.72985 181.853448 
+L 200.100188 182.192965 
+L 201.470527 180.531459 
+L 202.840866 180.530667 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5c-line2d_29">
+    <path d="M 38.40024 258.424143 
+L 39.770579 254.768732 
+L 41.140917 252.436346 
+L 42.511256 252.12997 
+L 43.881594 252.424631 
+L 45.251933 252.039482 
+L 46.622271 252.011387 
+L 47.99261 250.019638 
+L 49.362948 247.432639 
+L 50.733287 245.148441 
+L 52.103625 242.139668 
+L 53.473964 238.97383 
+L 54.844303 234.76415 
+L 56.214641 231.367975 
+L 57.58498 229.087134 
+L 58.955318 228.968786 
+L 60.325657 229.674853 
+L 61.695995 229.987037 
+L 63.066334 230.092379 
+L 64.436672 232.557911 
+L 65.807011 233.972872 
+L 67.177349 234.329625 
+L 68.547688 233.609021 
+L 69.918027 230.463428 
+L 71.288365 230.570631 
+L 72.658704 230.648416 
+L 74.029042 230.368109 
+L 75.399381 229.747024 
+L 76.769719 230.715104 
+L 78.140058 232.726537 
+L 79.510396 233.790893 
+L 80.880735 228.508183 
+L 82.251073 221.767714 
+L 83.621412 215.137084 
+L 84.991751 207.757805 
+L 86.362089 199.287353 
+L 87.732428 189.723217 
+L 89.102766 181.621029 
+L 90.473105 177.709867 
+L 91.843443 175.049993 
+L 93.213782 169.068307 
+L 94.58412 162.99293 
+L 95.954459 158.732169 
+L 97.324797 153.491416 
+L 98.695136 147.17816 
+L 100.065475 142.850774 
+L 101.435813 137.641851 
+L 102.806152 133.26077 
+L 104.17649 129.509006 
+L 105.546829 122.442671 
+L 106.917167 117.862679 
+L 108.287506 114.056175 
+L 109.657844 103.78809 
+L 111.028183 95.476033 
+L 112.398521 90.882688 
+L 113.76886 82.667166 
+L 115.139199 78.688322 
+L 116.509537 74.047945 
+L 117.879876 70.79203 
+L 119.250214 69.136827 
+L 120.620553 67.817054 
+L 121.990891 68.365656 
+L 123.36123 73.402612 
+L 124.731568 77.01182 
+L 126.101907 87.257209 
+L 127.472245 97.628934 
+L 128.842584 110.444049 
+L 130.212923 116.146394 
+L 131.583261 118.844983 
+L 132.9536 125.061024 
+L 134.323938 130.630212 
+L 135.694277 131.584866 
+L 137.064615 133.320649 
+L 138.434954 132.344735 
+L 139.805292 140.641526 
+L 141.175631 146.779826 
+L 142.545969 151.489496 
+L 143.916308 157.375459 
+L 145.286647 160.025504 
+L 146.656985 161.931163 
+L 148.027324 166.944865 
+L 149.397662 167.207593 
+L 150.768001 170.24896 
+L 152.138339 171.933087 
+L 153.508678 170.682373 
+L 154.879016 173.882662 
+L 156.249355 174.789861 
+L 157.619693 176.469613 
+L 158.990032 179.570189 
+L 160.360371 180.966139 
+L 161.730709 181.685694 
+L 163.101048 182.002795 
+L 164.471386 178.932782 
+L 165.841725 178.27879 
+L 167.212063 174.740003 
+L 168.582402 172.507567 
+L 169.95274 170.450013 
+L 171.323079 168.545557 
+L 172.693417 168.749726 
+L 174.063756 167.842321 
+L 175.434095 167.813635 
+L 176.804433 170.254297 
+L 178.174772 168.835559 
+L 179.54511 167.267448 
+L 180.915449 164.176568 
+L 182.285787 163.150744 
+L 183.656126 163.349152 
+L 185.026464 159.493241 
+L 186.396803 154.973128 
+L 187.767142 152.805729 
+L 189.13748 151.220963 
+L 190.507819 151.179011 
+L 191.878157 149.339038 
+L 193.248496 147.489199 
+L 194.618834 148.373539 
+L 195.989173 149.133737 
+L 197.359511 148.350313 
+L 198.72985 148.43723 
+L 200.100188 147.849321 
+L 201.470527 148.490438 
+L 202.840866 148.86364 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5c-line2d_30">
+    <path d="M 38.40024 273.957309 
+L 39.770579 272.948564 
+L 41.140917 267.033974 
+L 42.511256 264.4855 
+L 43.881594 265.205097 
+L 45.251933 264.669174 
+L 46.622271 263.835457 
+L 47.99261 262.679974 
+L 49.362948 259.426692 
+L 50.733287 257.773721 
+L 52.103625 255.740964 
+L 53.473964 251.22227 
+L 54.844303 248.19689 
+L 56.214641 245.891982 
+L 57.58498 242.07957 
+L 58.955318 240.30349 
+L 60.325657 239.379735 
+L 61.695995 238.433434 
+L 63.066334 238.064116 
+L 64.436672 236.034655 
+L 65.807011 233.294716 
+L 67.177349 231.44611 
+L 68.547688 231.483934 
+L 69.918027 230.660006 
+L 71.288365 230.518192 
+L 72.658704 230.999824 
+L 74.029042 232.236079 
+L 75.399381 234.44485 
+L 76.769719 233.926284 
+L 78.140058 232.726537 
+L 79.510396 232.718961 
+L 80.880735 230.283565 
+L 82.251073 227.503908 
+L 83.621412 224.078672 
+L 84.991751 217.845185 
+L 86.362089 213.229639 
+L 87.732428 209.676971 
+L 89.102766 205.691389 
+L 90.473105 201.714283 
+L 91.843443 193.802003 
+L 93.213782 187.037419 
+L 94.58412 183.803168 
+L 95.954459 179.547417 
+L 97.324797 173.838314 
+L 98.695136 166.163489 
+L 100.065475 160.583789 
+L 101.435813 155.700776 
+L 102.806152 151.07831 
+L 104.17649 146.597117 
+L 105.546829 143.796529 
+L 106.917167 137.716634 
+L 108.287506 134.957805 
+L 109.657844 132.59137 
+L 111.028183 128.756672 
+L 112.398521 126.15274 
+L 113.76886 121.739881 
+L 115.139199 117.360479 
+L 116.509537 115.302774 
+L 117.879876 111.329472 
+L 119.250214 54.202882 
+L 120.620553 29.678685 
+L 121.990891 29.942675 
+L 123.36123 16.241127 
+L 124.731568 19.246891 
+L 126.101907 30.376703 
+L 127.472245 38.473118 
+L 128.842584 69.616963 
+L 130.212923 103.483059 
+L 131.583261 109.139973 
+L 132.9536 127.537386 
+L 134.323938 131.216881 
+L 135.694277 127.621422 
+L 137.064615 129.765096 
+L 138.434954 161.9779 
+L 139.805292 165.139379 
+L 141.175631 170.032096 
+L 142.545969 176.286406 
+L 143.916308 182.437832 
+L 145.286647 184.452038 
+L 146.656985 186.506447 
+L 148.027324 189.49552 
+L 149.397662 191.20986 
+L 150.768001 190.93736 
+L 152.138339 194.944262 
+L 153.508678 196.107992 
+L 154.879016 199.840112 
+L 156.249355 202.658253 
+L 157.619693 201.831181 
+L 158.990032 202.251821 
+L 160.360371 203.095971 
+L 161.730709 201.647477 
+L 163.101048 201.586517 
+L 164.471386 202.280175 
+L 165.841725 200.836746 
+L 167.212063 200.374992 
+L 168.582402 196.641245 
+L 169.95274 196.163155 
+L 171.323079 193.027126 
+L 172.693417 190.653072 
+L 174.063756 187.209306 
+L 175.434095 185.107064 
+L 176.804433 184.720831 
+L 178.174772 182.058886 
+L 179.54511 177.847699 
+L 180.915449 175.002 
+L 182.285787 172.010574 
+L 183.656126 170.63817 
+L 185.026464 166.918669 
+L 186.396803 163.957081 
+L 187.767142 164.14573 
+L 189.13748 164.664378 
+L 190.507819 166.78347 
+L 191.878157 166.887536 
+L 193.248496 166.286359 
+L 194.618834 166.436774 
+L 195.989173 165.963908 
+L 197.359511 164.048606 
+L 198.72985 163.040062 
+L 200.100188 158.641192 
+L 201.470527 155.292783 
+L 202.840866 154.345947 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5c-line2d_31">
+    <path d="M 38.40024 269.826697 
+L 39.770579 271.010916 
+L 41.140917 267.870309 
+L 42.511256 266.393958 
+L 43.881594 265.944449 
+L 45.251933 264.450302 
+L 46.622271 264.273835 
+L 47.99261 262.556848 
+L 49.362948 261.680397 
+L 50.733287 259.234519 
+L 52.103625 256.268069 
+L 53.473964 252.214857 
+L 54.844303 248.976459 
+L 56.214641 244.755588 
+L 57.58498 240.539793 
+L 58.955318 236.394673 
+L 60.325657 235.805806 
+L 61.695995 235.427709 
+L 63.066334 235.177035 
+L 64.436672 235.796981 
+L 65.807011 235.662035 
+L 67.177349 237.284456 
+L 68.547688 238.255938 
+L 69.918027 238.16652 
+L 71.288365 237.946583 
+L 72.658704 238.575245 
+L 74.029042 237.826872 
+L 75.399381 237.266411 
+L 76.769719 235.967213 
+L 78.140058 232.726537 
+L 79.510396 229.731519 
+L 80.880735 222.126977 
+L 82.251073 214.412348 
+L 83.621412 206.775445 
+L 84.991751 199.849715 
+L 86.362089 194.001772 
+L 87.732428 187.985649 
+L 89.102766 183.911775 
+L 90.473105 181.367457 
+L 91.843443 176.718045 
+L 93.213782 170.784966 
+L 94.58412 166.393405 
+L 95.954459 160.315724 
+L 97.324797 153.591372 
+L 98.695136 141.345832 
+L 100.065475 135.826893 
+L 101.435813 130.885996 
+L 102.806152 125.457374 
+L 104.17649 115.704359 
+L 105.546829 102.850945 
+L 106.917167 97.925501 
+L 108.287506 93.121109 
+L 109.657844 84.249982 
+L 111.028183 69.797837 
+L 112.398521 61.409006 
+L 113.76886 56.358536 
+L 115.139199 53.538798 
+L 116.509537 46.302238 
+L 117.879876 38.26714 
+L 119.250214 32.0638 
+L 120.620553 36.681045 
+L 121.990891 39.358284 
+L 123.36123 42.983843 
+L 124.731568 53.422619 
+L 126.101907 63.574509 
+L 127.472245 77.102421 
+L 128.842584 89.352797 
+L 130.212923 96.979237 
+L 131.583261 102.9612 
+L 132.9536 106.319136 
+L 134.323938 106.430659 
+L 135.694277 106.707368 
+L 137.064615 107.899365 
+L 138.434954 107.653054 
+L 139.805292 112.579632 
+L 141.175631 117.088326 
+L 142.545969 122.570731 
+L 143.916308 125.505895 
+L 145.286647 127.299133 
+L 146.656985 130.656054 
+L 148.027324 134.05663 
+L 149.397662 133.682943 
+L 150.768001 133.885817 
+L 152.138339 137.397986 
+L 153.508678 141.591346 
+L 154.879016 142.69209 
+L 156.249355 142.256491 
+L 157.619693 143.431408 
+L 158.990032 143.751052 
+L 160.360371 143.947729 
+L 161.730709 141.278449 
+L 163.101048 137.897404 
+L 164.471386 136.920692 
+L 165.841725 136.806824 
+L 167.212063 135.426624 
+L 168.582402 134.164829 
+L 169.95274 132.970297 
+L 171.323079 131.057127 
+L 172.693417 131.390013 
+L 174.063756 130.320217 
+L 175.434095 127.304436 
+L 176.804433 125.794584 
+L 178.174772 124.282732 
+L 179.54511 121.666643 
+L 180.915449 119.238876 
+L 182.285787 116.170032 
+L 183.656126 114.970985 
+L 185.026464 113.7499 
+L 186.396803 110.219482 
+L 187.767142 106.734605 
+L 189.13748 104.661319 
+L 190.507819 103.403074 
+L 191.878157 100.423601 
+L 193.248496 96.525017 
+L 194.618834 96.997669 
+L 195.989173 97.97181 
+L 197.359511 97.468871 
+L 198.72985 98.206513 
+L 200.100188 97.229802 
+L 201.470527 96.717988 
+L 202.840866 98.618763 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5c-line2d_32">
+    <path d="M 38.40024 272.933124 
+L 39.770579 273.891217 
+L 41.140917 274.598986 
+L 42.511256 275.411139 
+L 43.881594 275.613941 
+L 45.251933 275.413782 
+L 46.622271 274.020632 
+L 47.99261 273.739278 
+L 49.362948 270.56398 
+L 50.733287 269.199292 
+L 52.103625 262.638123 
+L 53.473964 258.508317 
+L 54.844303 254.360927 
+L 56.214641 250.557645 
+L 57.58498 244.514646 
+L 58.955318 244.209914 
+L 60.325657 241.057965 
+L 61.695995 240.850017 
+L 63.066334 237.780706 
+L 64.436672 238.220775 
+L 65.807011 237.639591 
+L 67.177349 239.85788 
+L 68.547688 237.315046 
+L 69.918027 235.78103 
+L 71.288365 237.487416 
+L 72.658704 238.883414 
+L 74.029042 237.157865 
+L 75.399381 236.118449 
+L 76.769719 233.269406 
+L 78.140058 232.726537 
+L 79.510396 228.178919 
+L 80.880735 220.496119 
+L 82.251073 215.438466 
+L 83.621412 207.922189 
+L 84.991751 200.390165 
+L 86.362089 194.459424 
+L 87.732428 188.126191 
+L 89.102766 186.705937 
+L 90.473105 186.032393 
+L 91.843443 184.011967 
+L 93.213782 182.675503 
+L 94.58412 179.89031 
+L 95.954459 176.102157 
+L 97.324797 172.274837 
+L 98.695136 163.586265 
+L 100.065475 157.974342 
+L 101.435813 148.19453 
+L 102.806152 139.561884 
+L 104.17649 132.404912 
+L 105.546829 125.489924 
+L 106.917167 118.479389 
+L 108.287506 112.134411 
+L 109.657844 108.840663 
+L 111.028183 103.564096 
+L 112.398521 99.255579 
+L 113.76886 95.592716 
+L 115.139199 91.182134 
+L 116.509537 86.657089 
+L 117.879876 83.326499 
+L 119.250214 74.821033 
+L 120.620553 76.900464 
+L 121.990891 76.531574 
+L 123.36123 77.060237 
+L 124.731568 80.499837 
+L 126.101907 89.900629 
+L 127.472245 99.740478 
+L 128.842584 110.064685 
+L 130.212923 114.409684 
+L 131.583261 120.099701 
+L 132.9536 127.33807 
+L 134.323938 131.854557 
+L 135.694277 130.688701 
+L 137.064615 132.146847 
+L 138.434954 131.71367 
+L 139.805292 133.723333 
+L 141.175631 137.103868 
+L 142.545969 138.148384 
+L 143.916308 140.791925 
+L 145.286647 142.560608 
+L 146.656985 142.848367 
+L 148.027324 142.957895 
+L 149.397662 141.635063 
+L 150.768001 142.780474 
+L 152.138339 146.251215 
+L 153.508678 145.970312 
+L 154.879016 146.366826 
+L 156.249355 145.956968 
+L 157.619693 146.828946 
+L 158.990032 149.445696 
+L 160.360371 147.623744 
+L 161.730709 143.414615 
+L 163.101048 142.671261 
+L 164.471386 141.4103 
+L 165.841725 140.361479 
+L 167.212063 138.127285 
+L 168.582402 134.372625 
+L 169.95274 131.166729 
+L 171.323079 130.21509 
+L 172.693417 127.193471 
+L 174.063756 125.926576 
+L 175.434095 123.034098 
+L 176.804433 121.554719 
+L 178.174772 114.85441 
+L 179.54511 111.19634 
+L 180.915449 102.605887 
+L 182.285787 98.001338 
+L 183.656126 92.063944 
+L 185.026464 86.997305 
+L 186.396803 83.451605 
+L 187.767142 82.866119 
+L 189.13748 79.712958 
+L 190.507819 79.276722 
+L 191.878157 75.633982 
+L 193.248496 68.133925 
+L 194.618834 66.730232 
+L 195.989173 58.490826 
+L 197.359511 55.819421 
+L 198.72985 51.760381 
+L 200.100188 49.94245 
+L 201.470527 46.510958 
+L 202.840866 51.690815 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #d5d9de; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="f5c-line2d_33">
+    <path d="M 38.40024 220.411504 
+L 39.770579 222.645013 
+L 41.140917 223.067992 
+L 42.511256 225.522925 
+L 43.881594 229.250661 
+L 45.251933 229.854022 
+L 46.622271 229.802188 
+L 47.99261 231.311123 
+L 49.362948 228.655968 
+L 50.733287 225.433455 
+L 52.103625 222.421284 
+L 53.473964 220.85376 
+L 54.844303 218.684256 
+L 56.214641 217.894836 
+L 57.58498 220.45289 
+L 58.955318 221.817244 
+L 60.325657 223.609865 
+L 61.695995 221.331497 
+L 63.066334 219.339394 
+L 64.436672 216.95983 
+L 65.807011 220.452097 
+L 67.177349 221.336433 
+L 68.547688 220.945247 
+L 69.918027 221.788568 
+L 71.288365 227.800559 
+L 72.658704 232.856147 
+L 74.029042 230.60725 
+L 75.399381 230.948032 
+L 76.769719 238.509865 
+L 78.140058 232.726537 
+L 79.510396 228.282684 
+L 80.880735 214.135233 
+L 82.251073 206.850729 
+L 83.621412 195.99382 
+L 84.991751 191.245159 
+L 86.362089 189.589325 
+L 87.732428 187.401536 
+L 89.102766 186.654876 
+L 90.473105 182.125648 
+L 91.843443 176.775165 
+L 93.213782 172.091915 
+L 94.58412 168.755463 
+L 95.954459 166.802223 
+L 97.324797 162.211059 
+L 98.695136 159.297178 
+L 100.065475 156.407291 
+L 101.435813 150.381479 
+L 102.806152 143.052901 
+L 104.17649 140.12741 
+L 105.546829 140.641649 
+L 106.917167 133.73843 
+L 108.287506 127.622839 
+L 109.657844 120.033559 
+L 111.028183 110.717299 
+L 112.398521 100.763685 
+L 113.76886 92.2686 
+L 115.139199 95.885267 
+L 116.509537 93.477494 
+L 117.879876 89.50367 
+L 119.250214 94.061041 
+L 120.620553 96.859964 
+L 121.990891 98.191609 
+L 123.36123 102.989842 
+L 124.731568 107.445553 
+L 126.101907 139.384724 
+L 127.472245 152.511888 
+L 128.842584 151.045295 
+L 130.212923 148.946559 
+L 131.583261 143.189857 
+L 132.9536 143.223301 
+L 134.323938 149.16683 
+L 135.694277 154.409639 
+L 137.064615 153.475251 
+L 138.434954 152.872855 
+L 139.805292 176.808618 
+L 141.175631 181.319118 
+L 142.545969 183.46935 
+L 143.916308 188.191547 
+L 145.286647 188.955096 
+L 146.656985 184.977196 
+L 148.027324 182.785076 
+L 149.397662 182.331054 
+L 150.768001 183.77516 
+L 152.138339 183.056624 
+L 153.508678 185.536179 
+L 154.879016 185.44472 
+L 156.249355 186.735411 
+L 157.619693 185.503522 
+L 158.990032 185.669703 
+L 160.360371 185.396338 
+L 161.730709 187.777065 
+L 163.101048 189.229649 
+L 164.471386 189.654857 
+L 165.841725 191.914078 
+L 167.212063 191.293324 
+L 168.582402 192.020561 
+L 169.95274 187.729479 
+L 171.323079 187.26774 
+L 172.693417 190.184564 
+L 174.063756 191.517948 
+L 175.434095 189.242918 
+L 176.804433 188.96447 
+L 178.174772 185.775098 
+L 179.54511 182.765986 
+L 180.915449 182.191715 
+L 182.285787 181.898542 
+L 183.656126 181.151801 
+L 185.026464 175.943114 
+L 186.396803 173.869204 
+L 187.767142 173.446473 
+L 189.13748 173.541444 
+L 190.507819 171.96725 
+L 191.878157 176.527273 
+L 193.248496 172.888277 
+L 194.618834 171.964835 
+L 195.989173 170.56657 
+L 197.359511 168.482604 
+L 198.72985 167.396932 
+L 200.100188 163.013761 
+L 201.470527 168.919783 
+L 202.840866 176.06803 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #1a66a0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="f5c-line2d_34">
+    <path d="M 79.510396 294.29976 
+L 79.510396 3.00024 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke-dasharray: 1.6,1.6; stroke-dashoffset: 0; stroke: #9aa0a8; stroke-width: 0.8"/>
+   </g>
+   <g id="f5c-line2d_35">
+    <path d="M 38.40024 232.726537 
+L 268.617116 232.726537 
+" clip-path="url(#f5c-p17b60bc065)" style="fill: none; stroke: #9aa0a8; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="f5c-patch_3">
+    <path d="M 38.40024 294.29976 
+L 268.617116 294.29976 
+" style="fill: none; stroke: #9aa0a8; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="f5c-text_16">
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="205.581543" y="183.380667" transform="rotate(-0 205.581543 183.380667)">AK-47 Asiimov</text>
+   </g>
+   <g id="f5c-text_17">
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="205.581543" y="150.908041" transform="rotate(-0 205.581543 150.908041)">USP-S Kill Confirmed</text>
+   </g>
+   <g id="f5c-text_18">
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="205.581543" y="118.435416" transform="rotate(-0 205.581543 118.435416)">AWP Hyper Beast</text>
+   </g>
+   <g id="f5c-text_19">
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="205.581543" y="85.962791" transform="rotate(-0 205.581543 85.962791)">AK-47 Vulcan</text>
+   </g>
+   <g id="f5c-text_20">
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="205.581543" y="53.490165" transform="rotate(-0 205.581543 53.490165)">AK-47 Bloodsport</text>
+   </g>
+   <g id="f5c-text_21">
+    <text style="font-size: 7.6px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; text-anchor: start; fill: #555c66" x="205.581543" y="21.01754" transform="rotate(-0 205.581543 21.01754)">M4A1-S Printstream</text>
+   </g>
+   <g id="f5c-text_22">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #555c66" transform="translate(81.565904 20.570739)">anúncio do CS2</text>
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #555c66" transform="translate(81.565904 31.620739)">22/03/2023</text>
+   </g>
+   <g id="f5c-patch_4">
+    <path d="M 112.131492 91.277766 
+Q 114.049959 90.685679 115.968426 90.093591 
+" style="fill: none; stroke: #1a66a0; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="f5c-text_23">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a66a0" transform="translate(41.140917 100.361035)">mercado: +40%</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'IBM Plex Sans', 'DejaVu Sans'; fill: #1a66a0" transform="translate(41.140917 112.061035)">em 28 dias</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="f5c-p17b60bc065">
+   <rect x="38.40024" y="3.00024" width="230.216876" height="291.29952"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><p class="fonte">Fonte: elaboração própria com dados de Steam Community Market, histórico diário de 4.342 itens de ago/2013 a 15/jun/2026 (conjunto aberto <i>cs2-skin-market-price-history</i>).</p><p class="nota">Nota: De 30 dias antes a 90 dias depois de 22/03/2023. Skins na versão Testada em Campo, média móvel de 7 dias. Seis skins escolhidas por serem conhecidas, não por sorteio. O histórico vai até junho de 2026, é só da Steam e não inclui facas nem luvas.</p><p class="baixar"><a href="figuras/fig05.svg" download>SVG</a> · <a href="figuras/fig05.png" download>PNG</a> · <a href="https://github.com/Gleidisonjr/skinlytics">código: analises/05_cs2.py</a></p></figure>
+
+<p class="leitura"><span class="rot">Como ler</span>Tudo vale 100 na semana anterior ao anúncio. A linha azul é o mercado; as cinza são seis skins conhecidas. A alta dura um mês, e depois vem uma devolução: quem comprou no pico, no fim de abril, estava no prejuízo em junho.</p>
+
+<figure class="tab" id="tab-4"><figcaption><b>Tabela 4</b> – Seis skins conhecidas antes e depois do anúncio do CS2</figcaption><div class="rolagem" tabindex="0"><table><thead><tr><th class="e" scope="col">Skin</th><th class="d" scope="col">Semana anterior</th><th class="d" scope="col">4 semanas depois</th><th class="d" scope="col">Variação</th><th class="d" scope="col">3 meses depois</th><th class="d" scope="col">Variação</th></tr></thead><tbody><tr><td class="e">AK-47 | Bloodsport</td><td class="d">US$ 112</td><td class="d">US$ 172</td><td class="d">+54%</td><td class="d">US$ 153</td><td class="d">+37%</td></tr><tr><td class="e">AWP | Hyper Beast</td><td class="d">US$ 50</td><td class="d">US$ 72</td><td class="d">+45%</td><td class="d">US$ 61</td><td class="d">+23%</td></tr><tr><td class="e">AK-47 | Asiimov</td><td class="d">US$ 47</td><td class="d">US$ 68</td><td class="d">+45%</td><td class="d">US$ 53</td><td class="d">+14%</td></tr><tr><td class="e">M4A1-S | Printstream</td><td class="d">US$ 210</td><td class="d">US$ 297</td><td class="d">+41%</td><td class="d">US$ 315</td><td class="d">+50%</td></tr><tr><td class="e">AK-47 | Vulcan</td><td class="d">US$ 354</td><td class="d">US$ 501</td><td class="d">+41%</td><td class="d">US$ 474</td><td class="d">+34%</td></tr><tr><td class="e">USP-S | Kill Confirmed</td><td class="d">US$ 72</td><td class="d">US$ 96</td><td class="d">+34%</td><td class="d">US$ 88</td><td class="d">+22%</td></tr></tbody></table></div><p class="fonte">Fonte: elaboração própria com dados de Steam Community Market, histórico diário de 4.342 itens de ago/2013 a 15/jun/2026 (conjunto aberto <i>cs2-skin-market-price-history</i>).</p><p class="nota">Nota: Anúncio em 22/03/2023. Versão Testada em Campo; preço médio de sete dias.</p></figure>
+
+<p class="leitura"><span class="rot">O que chama atenção</span>As seis skins subiram de 34% a 54% em quatro semanas, todas perto do mercado. Um evento assim levanta tudo junto; depois cada skin segue o próprio caminho. A M4A1-S | Printstream continuou subindo, a AK-47 | Asiimov devolveu a maior parte.</p>
+
+<h2 id="outubro">E quando a regra do jogo muda? Outubro de 2025</h2>
+<p>Em 22 de outubro de 2025 a Valve passou a permitir trocar cinco skins Ocultas (a raridade mais alta entre as armas comuns) por uma faca. De repente as Ocultas tinham um uso novo. Em uma semana elas ficaram 25% mais caras, e em quatro semanas 67%. As de Nível Militar, a raridade mais comum, caíram 17% na semana. O mesmo evento fez uma parte do mercado subir e outra cair.</p>
+
+<aside class="caixa cuidado"><span class="rot">Cuidado</span><p>As seis skins foram escolhidas por serem conhecidas, não por sorteio. E um antes e depois mostra o que aconteceu em volta da data, não prova que tudo foi causado por ela.</p></aside>
+
+<p class="ponte">Até aqui, o mercado inteiro. Mas cada skin também tem o seu próprio relógio, que começa a correr no dia em que ela é lançada.</p>
+
+    <nav class="vizinhos" aria-label="Capítulos vizinhos"><a class="ant" href="04-majors.html"><small>Anterior</small><span class="num">4</span>Majors</a><a class="prox" href="06-lancamento.html"><small>Próximo</small><span class="num">6</span>Skin recém-lançada</a></nav>
+    <footer class="pe">Skinlytics · projeto de portfólio de <a href="https://github.com/Gleidisonjr/skinlytics">Gleidison Jr</a>. Análises em Python e R; o código de cada gráfico está na própria página. Dados da Steam até 15/06/2026. Não é recomendação de compra ou venda.</footer>
+  </main>
+  <aside class="sumario" aria-label="Nesta página"><p>Nesta página</p><ol><li><a href="#outubro">E quando a regra do jogo muda? Outubro de 2025</a></li></ol></aside>
+</div>
+<script src="livro.js"></script>
+</body>
+</html>
