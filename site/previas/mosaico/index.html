@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Mosaico das Skins · mercado de skins de CS2 em 1.973 ladrilhos</title>
+<meta name="description" content="Visualização interativa do mercado de skins de Counter-Strike 2: cada skin é um ladrilho e o mural se reorganiza a cada pergunta. Por Gleidison Jr.">
+<link rel="preload" href="fontes/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div id="app" class="carregando">
+  <header class="topo">
+    <a class="marca" href="#" id="marca" aria-label="Mosaico das Skins, voltar ao início">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="marca-txt"><b>Mosaico das Skins</b><small>mercado de CS2 · <span id="nSkins">1.973</span> skins</small></span>
+    </a>
+    <div class="ferramentas" id="ferramentas">
+      <div class="busca">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+        <input id="busca" type="search" placeholder="Buscar skin: Redline, Karambit…" autocomplete="off" spellcheck="false" aria-label="Buscar skin por nome" aria-controls="sugestoes">
+        <ul id="sugestoes" class="sugestoes" role="listbox" hidden></ul>
+      </div>
+      <label class="filtro"><select id="fArma" aria-label="Filtrar por arma"></select></label>
+      <label class="filtro"><select id="fRar" aria-label="Filtrar por raridade"></select></label>
+      <label class="filtro"><select id="fPreco" aria-label="Filtrar por faixa de preço"></select></label>
+      <button class="limpar" id="limpar" hidden>Limpar <span id="nDest"></span> ✕</button>
+    </div>
+    <nav class="acoes">
+      <button id="btFiltros" class="so-cel" aria-expanded="false" aria-controls="ferramentas">Buscar</button>
+      <button id="btTour">Tour</button>
+      <button id="btSobre">Sobre os dados</button>
+    </nav>
+  </header>
+
+  <aside class="lentes" id="lentes" aria-label="Lentes: escolha uma pergunta"></aside>
+
+  <main class="palco">
+    <div class="pergunta" id="blocoPergunta">
+      <button class="passo so-cel" id="ant" aria-label="Lente anterior">‹</button>
+      <div class="pergunta-txt">
+        <p class="tema" id="tema"></p>
+        <h1 id="pergunta"></h1>
+        <p class="resposta" id="resposta" aria-live="polite"></p>
+      </div>
+      <button class="passo so-cel" id="prox" aria-label="Próxima lente">›</button>
+    </div>
+    <div class="tela" id="tela">
+      <canvas id="mosaico" tabindex="0" aria-label="Mural com um ladrilho por skin. Use as setas para andar entre ladrilhos e Enter para abrir a ficha."></canvas>
+      <div class="dica" id="dica" hidden></div>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button id="zMais" aria-label="Aproximar">+</button>
+        <button id="zMenos" aria-label="Afastar">−</button>
+        <button id="zZero" aria-label="Ver o mural inteiro" title="Ver tudo">⤢</button>
+      </div>
+      <p class="como" id="como"></p>
+    </div>
+  </main>
+
+  <aside class="lado" id="lado">
+    <button class="puxador so-cel" id="puxador" aria-expanded="false" aria-label="Abrir lentes e resumo"><i></i><span>Lentes e resumo</span></button>
+    <section class="resumo" id="resumo" aria-label="Resumo da lente"></section>
+    <section class="legenda" aria-label="Legenda de raridade">
+      <h3>Cor = raridade <small>toque para destacar</small></h3>
+      <div id="legenda" class="chips"></div>
+    </section>
+    <section class="fonte" id="fonte" aria-label="Como ler e fonte"></section>
+    <div class="lentes-cel so-cel" id="lentesCel"></div>
+    <p class="assina">Projeto de dados de <b>Gleidison Jr</b> · <a href="https://github.com/Gleidisonjr/skinlytics" target="_blank" rel="noopener">código no GitHub</a></p>
+  </aside>
+
+  <aside class="ficha" id="ficha" aria-label="Ficha da skin" hidden></aside>
+
+  <div class="tour" id="tour" role="dialog" aria-label="Tour guiado" hidden></div>
+
+  <dialog class="sobre" id="sobre" aria-labelledby="sobreTit">
+    <button class="fechar" id="fechaSobre" aria-label="Fechar">✕</button>
+    <h2 id="sobreTit">Sobre os dados</h2>
+    <p class="lide">Um retrato do mercado de skins de Counter-Strike 2, com <b id="sobreN">1.973</b> skins. Cada ladrilho é uma skin; cada lente é uma pergunta respondida com contas simples: contagem, mediana, percentual e ranking.</p>
+    <div class="sobre-grade">
+      <div><h3>De onde vêm</h3>
+        <ul>
+          <li><b>Preços de hoje:</b> menor anúncio em cinco lojas (Skinport, CSFloat, Market.CSGO, Waxpeer e LIS-SKINS), coletado em <b>22/12/2026</b>.</li>
+          <li><b>Vendas:</b> Skinport, últimos 90 dias.</li>
+          <li><b>Histórico:</b> vendas diárias do Mercado da Comunidade Steam, de 2013 a <b>maio de 2026</b> (base aberta <i>cs2-skin-market-price-history</i>).</li>
+          <li><b>Catálogo e imagens:</b> ByMykel/CSGO-API (arquivos do jogo) e CDN da Steam.</li>
+          <li><b>Dólar:</b> Federal Reserve, <span id="sobreDolar"></span>.</li>
+        </ul></div>
+      <div><h3>Como cada skin entra</h3>
+        <ul>
+          <li>Cada skin é representada pela sua <b>versão comum mais vendida</b> (sem StatTrak nem Souvenir), em um desgaste só.</li>
+          <li><b>Preço</b> = mediana do menor anúncio de cada loja. <b>Vendas</b> = soma de todas as versões da skin.</li>
+          <li><b>Valorização</b> = preço mediano de maio/2026 contra maio/2021 (5 anos) ou maio/2025 (1 ano), com 10 vendas ou mais no mês.</li>
+        </ul></div>
+      <div><h3>Limites, sem rodeio</h3>
+        <ul>
+          <li>As lojas são foto de <b>um dia só</b>: preço pedido, sem taxas.</li>
+          <li>O histórico cobre <b>521 skins</b>: não tem facas, luvas nem skins de coleção sem caixa (Dragon Lore, por exemplo).</li>
+          <li>A valorização vale <b>até maio de 2026</b>. O preço da Steam em dezembro aparece bem abaixo do de maio no histórico e não sabemos se é queda real ou diferença de fonte; por isso as duas fontes nunca entram na mesma conta.</li>
+          <li>As fases do Doppler aparecem juntas, como uma skin só.</li>
+        </ul></div>
+    </div>
+    <p class="sobre-pe">Feito por <b>Gleidison Jr</b>, analista e cientista de dados. Código e scripts em <a href="https://github.com/Gleidisonjr/skinlytics" target="_blank" rel="noopener">github.com/Gleidisonjr/skinlytics</a>. Counter-Strike e as imagens das skins pertencem à Valve; este projeto não tem vínculo com a empresa.</p>
+  </dialog>
+
+  <div class="carga" id="carga"><span class="logo grande" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p>Montando o mosaico…</p></div>
+  <noscript><p class="semjs">Esta visualização precisa de JavaScript.</p></noscript>
+</div>
+<script src="js/dados.js"></script>
+<script src="js/mosaico.js"></script>
+<script src="js/lentes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
