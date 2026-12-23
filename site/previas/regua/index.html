@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Régua de Preços · o mercado de skins de CS2</title>
+<meta name="description" content="Os 10.787 itens do mercado de skins de Counter-Strike 2 em uma única régua de preços, de US$ 0,02 a US$ 10 mil. Visualização interativa por Gleidison Jr.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#busca">Ir para a busca</a>
+<header class="topo">
+  <div class="marca">
+    <svg class="marca-icone" viewBox="0 0 40 22" aria-hidden="true"><rect x="0.5" y="0.5" width="39" height="21" rx="3" fill="#FFDD3C" stroke="#15181D"/><path d="M6 1v9M12 1v5M18 1v9M24 1v5M30 1v9M36 1v5" stroke="#15181D" stroke-width="1.6"/></svg>
+    <div class="marca-texto"><strong>Régua de Preços</strong><span>o mercado de skins de CS2 em uma escala só</span></div>
+  </div>
+  <div class="busca" role="search">
+    <input id="busca" type="search" placeholder="Buscar skin: Redline, Asiimov, Karambit…" autocomplete="off" spellcheck="false" aria-label="Buscar skin pelo nome" aria-controls="busca-lista" aria-expanded="false" role="combobox">
+    <ul id="busca-lista" class="busca-lista" role="listbox" hidden></ul>
+  </div>
+  <div class="acoes">
+    <button id="bt-filtros" class="bt" aria-haspopup="dialog" aria-expanded="false"><span>Filtros</span><b id="filtros-n" hidden></b></button>
+    <button id="bt-tour" class="bt">Tour</button>
+    <button id="bt-dados" class="bt">Sobre os dados</button>
+  </div>
+  <div id="filtros" class="filtros" role="dialog" aria-label="Filtros" hidden>
+    <label>Arma ou tipo<select id="f-arma"></select></label>
+    <label>Raridade<select id="f-rar"></select></label>
+    <label>Versão<select id="f-ver"><option value="">Todas</option><option value="0">Comum</option><option value="1">StatTrak</option><option value="2">Souvenir</option></select></label>
+    <fieldset><legend>Faixa de preço (US$)</legend>
+      <input id="f-min" type="number" min="0" step="any" placeholder="de" aria-label="Preço mínimo em dólares">
+      <span>a</span>
+      <input id="f-max" type="number" min="0" step="any" placeholder="até" aria-label="Preço máximo em dólares">
+      <button id="f-aplica" class="bt bt-mini">Medir</button>
+    </fieldset>
+    <button id="f-limpa" class="bt bt-linha">Limpar filtros</button>
+  </div>
+</header>
+
+<nav class="lentes" aria-label="Lentes de análise">
+  <div id="temas" class="temas" role="tablist" aria-label="Temas"></div>
+  <div id="perguntas" class="perguntas"></div>
+</nav>
+
+<main class="corpo">
+  <section class="palco" aria-label="Visualização">
+    <div class="zoom" role="group" aria-label="Zoom da régua">
+        <button id="z-menos" class="bt-z" aria-label="Afastar">−</button>
+        <button id="z-mais" class="bt-z" aria-label="Aproximar">+</button>
+        <button id="z-tudo" class="bt-z bt-z-txt">ver tudo</button>
+      </div>
+    <div class="manchete">
+      <h1 id="pergunta">Quanto custa uma skin?</h1>
+      <p id="resposta"></p>
+    </div>
+    <div id="tela" class="tela">
+      <canvas id="cv" tabindex="0" role="img" aria-label="Régua de preços: cada ponto é um item do mercado, posicionado pelo preço em dólares. Use as setas para andar na régua, mais e menos para ampliar, zero para ver tudo."></canvas>
+      <div id="marcos" class="marcos"></div>
+      <div id="dica" class="dica" hidden></div>
+      <div id="carrega" class="carrega">carregando 10.787 itens…</div>
+    </div>
+  </section>
+
+  <aside id="painel" class="painel" aria-label="Painel">
+    <button id="puxador" class="puxador" aria-label="Abrir ou fechar o painel" aria-expanded="false"><i></i><span id="puxador-txt">Legenda e resumo</span></button>
+    <div id="painel-lente" class="painel-rolo">
+      <section class="bloco">
+        <h2 id="leg-titulo">Legenda</h2>
+        <ul id="legenda" class="legenda"></ul>
+        <p id="leg-nota" class="nota"></p>
+      </section>
+      <section class="bloco">
+        <h2>Resumo</h2>
+        <div id="mini"></div>
+      </section>
+      <section class="bloco">
+        <h2 id="sel-titulo">Faixa à vista</h2>
+        <div id="selecao" class="selecao"></div>
+      </section>
+    </div>
+    <div id="ficha" class="painel-rolo ficha" hidden></div>
+  </aside>
+</main>
+
+<div id="tour" class="tour" role="dialog" aria-label="Tour guiado" hidden>
+  <div class="tour-passo"><span id="tour-n"></span></div>
+  <h3 id="tour-t"></h3>
+  <p id="tour-p"></p>
+  <div class="tour-bts">
+    <button id="tour-pula" class="bt bt-linha">Pular</button>
+    <span class="espaco"></span>
+    <button id="tour-volta" class="bt">Voltar</button>
+    <button id="tour-vai" class="bt bt-cheio">Próximo</button>
+  </div>
+</div>
+
+<dialog id="dados" class="dados">
+  <form method="dialog"><button class="fecha" aria-label="Fechar">×</button></form>
+  <h2>Sobre os dados</h2>
+  <p class="dados-lide">Cada ponto da régua é um item que pode ser comprado: uma skin, em um estado de desgaste, na versão comum, StatTrak ou Souvenir. São <b id="d-n">10.787</b> itens de <b id="d-s">1.919</b> skins.</p>
+  <dl>
+    <dt>Preço (posição na régua)</dt>
+    <dd>Preço típico de vendas concluídas na Skinport: a mediana da janela mais curta com 3 ou mais vendas (7, 30 ou 90 dias), lida em 22/12/2026. Itens sem 3 vendas em 90 dias ficam de fora.</dd>
+    <dt>Vendas e dinheiro</dt>
+    <dd>Unidades vendidas na Skinport em 90 dias. "Dinheiro" é preço × vendas: uma estimativa do que passou por uma loja, não o mercado todo.</dd>
+    <dt>Lojas</dt>
+    <dd>Menor anúncio em cinco lojas (Skinport, CSFloat, Market.CSGO, Waxpeer e LIS-SKINS) em um único dia, 22/12/2026. É preço pedido, sem as taxas de cada loja.</dd>
+    <dt>Valorização</dt>
+    <dd>Histórico de vendas na Steam de 2013 a maio de 2026 (mediana do mês). Vale <b>até maio de 2026</b>. Não inclui facas, luvas nem skins de coleções sem caixa de armas (Dragon Lore, Howl, Redline e AWP Asiimov não têm série). "5 anos" compara maio/2021 com maio/2026 em itens com 100 ou mais vendas em cada mês e preço inicial de US$ 1 ou mais.</dd>
+    <dt>Duas fontes, duas datas</dt>
+    <dd>O preço da Steam em dezembro de 2026 é cerca de 47% do preço de maio de 2026 no histórico, e não dá para saber se é queda real ou diferença entre as fontes. Por isso a posição na régua (Skinport, dez/2026) e a valorização (Steam, até mai/2026) nunca entram na mesma conta.</dd>
+    <dt>Outros limites</dt>
+    <dd>As fases do Doppler aparecem juntas. O ano de lançamento falta em 113 itens. Mediana é o valor do meio: metade dos itens fica abaixo, metade acima.</dd>
+    <dt>Fontes</dt>
+    <dd>Skinport e lojas: coleta própria do projeto. Catálogo e imagens: ByMykel/CSGO-API (MIT), imagens da Valve. Histórico: open-data-benchmarks, vendas diárias na Steam (só resultados calculados são publicados).</dd>
+  </dl>
+  <p class="dados-autor">Feito por <b>Gleidison Jr</b>, analista e cientista de dados. Código e método em <a href="https://github.com/Gleidisonjr/skinlytics" target="_blank" rel="noopener">github.com/Gleidisonjr/skinlytics</a>. Projeto independente, sem vínculo com a Valve.</p>
+</dialog>
+
+<script src="js/nucleo.js" defer></script>
+<script src="js/painel.js" defer></script>
+</body>
+</html>
