@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skins como classe de ativo · Relatório de mercado · Skinlytics</title>
+<meta name="description" content="Relatório de mercado: skin de CS2 se comporta como investimento? Retorno, risco, comparação com S&P 500, ouro e dólar, prazo, diversificação e liquidez, com dados de 2015 a 2026.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#resumo">Pular para o conteúdo</a>
+<header class="barra">
+  <div class="miolo">
+    <a class="marca" href="#topo">Skinlytics <span>· Relatório de mercado</span></a>
+    <nav aria-label="Seções"><a href="#sumario">Sumário</a><a href="#s12">Veredito</a><a href="#riscos">Limitações</a><a href="#metodo">Método</a></nav>
+  </div>
+</header>
+<main id="topo">
+<section class="capa" aria-labelledby="titulo">
+  <div class="cabecalho">
+    <p class="rotulo">Relatório de mercado · N.º 1</p>
+    <p class="data">Dezembro de 2026 · dados até junho de 2026</p>
+  </div>
+  <h1 id="titulo">Skins como classe de ativo</h1>
+  <p class="pergunta">Skin de CS2 se comporta como investimento? Onze anos de preços, medidos com as réguas que se usam para ações, ouro e câmbio.</p>
+  <div class="capa-grade">
+    <figure class="fig" id="fig1">
+  <figcaption><span class="num">Figura 1 –</span> Índice de preços de skins de CS2 medido de duas formas, jan/2015 a mai/2026</figcaption>
+  <picture>
+    <source media="(max-width: 700px)" srcset="fig/f01_indice-m.png" width="780" height="860">
+    <img src="fig/f01_indice.png" width="1332" height="774" alt="Gráfico de linhas em escala logarítmica. O índice pela média dos retornos sobe de 100 para 400; o índice pela mediana sobe de 100 para 237. As duas linhas andam juntas até 2023 e se afastam em outubro de 2025." loading="eager">
+  </picture>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com dados do histórico de vendas do Steam Community Market (conjunto aberto open-data-benchmarks, 2013 a jun/2026).</p>
+  <p class="fonte"><b>Nota:</b> n = 235.746 pares de meses consecutivos de 3.511 itens (472 skins), só itens com um ano ou mais de mercado e preço anterior de US$ 0,50 ou mais; sem facas nem luvas. Faixas: intervalo de 95% por reamostragem de skins inteiras (400 réplicas). Média: 3,4× a 4,8×; mediana: 2,0× a 2,9×. <a href="fig/f01_indice.svg">Versão vetorial (SVG)</a>.</p>
+</figure>
+    <div class="destaques" aria-labelledby="hd">
+      <p class="rotulo" id="hd">Destaques</p>
+      <ol><li><span class="valor">4,0×</span><span class="desc">Alta do índice de jan/2015 a mai/2026 pela média dos retornos (13,0% ao ano). A skin mediana subiu 2,4×.</span></li><li><span class="valor">24%</span><span class="desc">Volatilidade anual das skins, quase o dobro dos 12% do S&P 500, para um retorno parecido (13,0% contra 14,0% ao ano).</span></li><li><span class="valor">0,03</span><span class="desc">Correlação mensal entre skins e S&P 500: na prática, zero. O mercado de skins anda por conta própria.</span></li><li><span class="valor">33%</span><span class="desc">Chance de uma skin valer menos um ano depois da compra. Com 8% de custo na venda, 44%. Em cinco anos, 20%.</span></li><li><span class="valor">2,3×</span><span class="desc">Alta do mesmo índice quando cada item pesa pelo dinheiro que negocia. Metade do ganho de 4,0× vem de itens que quase não giram.</span></li></ol>
+    </div>
+  </div>
+  <div class="capa-grade baixo">
+    <div id="resumo">
+      <p class="rotulo">Resumo</p>
+      <p>De janeiro de 2015 a maio de 2026 o preço das skins de Counter-Strike multiplicou por 4,0 na média e por 2,4 para a skin típica, o que dá 13,0% e 7,9% ao ano em dólar.
+Para quem mede em reais a conta sobe para 19,5% ao ano, e 31% disso é só o dólar que ficou mais caro.
+O retorno médio empata com o do S&P 500 (14,0% ao ano), mas com o dobro da volatilidade (24% contra 12%), queda máxima de 30% e 25 meses para voltar ao topo.
+Quem compra uma única skin e vende um ano depois perde dinheiro em 33% dos casos, antes de qualquer taxa.
+Oito itens já eliminam a maior parte do risco que dá para diversificar; o que sobra (26% ao ano) é o mercado inteiro subindo e caindo junto.
+E o retorno do índice depende de itens pouco negociados: pesando cada item pelo valor que gira, a alta cai de 4,0× para 2,3×.</p>
+<p class="veredito-curto"><b>Resposta curta.</b> Skin rende como ativo de risco e não anda junto com a bolsa, mas cobra caro para entrar e sair, não paga renda, e boa parte do ganho medido está onde há pouco dinheiro negociando. Comporta-se mais como colecionável do que como investimento.</p>
+    </div>
+    <nav id="sumario" aria-labelledby="hs">
+      <p class="rotulo" id="hs">Sumário</p>
+      <ol class="sumario"><li><a href="#s1">Quanto rendeu</a></li><li><a href="#s2">Em que moeda</a></li><li><a href="#s3">Contra o quê</a></li><li><a href="#s4">Quedas e recuperação</a></li><li><a href="#s5">Movimentos extremos</a></li><li><a href="#s6">Volatilidade</a></li><li><a href="#s7">Prazo de permanência</a></li><li><a href="#s8">Diversificação</a></li><li><a href="#s9">Raridade e tipo de arma</a></li><li><a href="#s10">Liquidez</a></li><li><a href="#s11">Previsibilidade</a></li><li><a href="#s12">Veredito</a></li><li><a href="#riscos">Riscos e limitações</a></li><li><a href="#metodo">Dados e método</a></li></ol>
+    </nav>
+  </div>
+</section>
+<section class="pagina" id="s1" aria-labelledby="h1">
+  <div class="dupla">
+    <div class="texto">
+      <p class="rotulo">1 · Retorno</p>
+      <h2 id="h1">O índice subiu 4,0× na média, mas a skin típica subiu 2,4×</h2>
+      <p>A primeira pergunta sobre qualquer ativo é quanto ele rendeu. A resposta depende de uma escolha que parece técnica e muda o número quase pela metade: resumir o mês pela <b>mediana</b> ou pela <b>média</b> dos retornos de cada item (Figura 1, na capa).</p>
+<p>Pela mediana, que descreve a skin do meio da fila, o índice foi de 100 a 237 em pouco mais de onze anos: 7,9% ao ano. Pela média, que é o que uma carteira com todas as skins teria rendido, foi a 400: 13,0% ao ano. Os dois índices têm correlação mensal de 0,98 e contam a mesma história de altas e baixas.</p>
+<p>A diferença está na cauda. Em 61% dos meses a média fica acima da mediana, porque poucas skins sobem muito e puxam a média sem mexer no meio da distribuição. Só os dois meses de outubro e novembro de 2025, quando as Ocultas passaram a poder virar faca, respondem por 27% de toda a distância entre as duas linhas.</p>
+<p class="frase"><b>Em uma frase.</b> O mercado rendeu 13,0% ao ano para quem tinha de tudo e 7,9% para a skin típica; nenhum dos dois números está errado, eles respondem a perguntas diferentes.</p>
+    </div>
+    <div class="lado"><aside class="quadro " id="q1" aria-labelledby="qt1"><p class="qtit" id="qt1"><span class="num">Quadro 1 –</span> Duas formas de medir o mesmo índice</p><div class="qc"><p><b>Vendas repetidas.</b> O índice só compara um item com ele mesmo: o preço mediano de um mês contra o do mês anterior. Assim, a entrada de skins caras ou baratas na amostra não mexe no índice. É a lógica dos índices de imóveis (Bailey, Muth e Nourse, 1963; Case e Shiller, 1987).</p>
+<p><b>Mediana encadeada.</b> Em cada mês, toma-se a mediana dos retornos de todos os itens e acumula-se. Responde: <i>o que aconteceu com a skin típica?</i></p>
+<p><b>Média por regressão.</b> A regressão de vendas repetidas estima, para cada mês, a média do logaritmo da variação. Responde: <i>quanto rendeu, em média geométrica, uma carteira com peso igual em todos os itens?</i></p>
+<p><b>O que nenhum dos dois é.</b> Uma carteira que alguém de fato teve. O índice usa peso igual por item, não desconta taxa de venda e só admite itens com um ano ou mais de mercado, depois da queda típica do preço de lançamento. A seção 10 mostra o que muda quando o peso é o dinheiro negociado.</p></div></aside></div>
+  </div>
+</section>
+<section class="pagina" id="s2" aria-labelledby="h2">
+  <div class="dupla inv">
+    <div class="texto">
+      <p class="rotulo">2 · Moeda</p>
+      <h2 id="h2">Em reais o ganho quase dobra, e 31% dele é câmbio</h2>
+      <p>Skin é cotada em dólar. Para quem ganha e gasta em reais, o retorno carrega junto a variação do câmbio, e o dólar foi de R$ 2,63 para R$ 4,98 no período.</p>
+<p>Em reais, o índice pela média multiplicou por 7,6 (19,5% ao ano) e o da skin mediana rendeu 14,2% ao ano. Em logaritmo, 31% do ganho em reais da média e 42% do ganho da mediana vieram só da alta do dólar. Não é um mérito das skins: qualquer coisa cotada em dólar teria levado o mesmo empurrão.</p>
+<p>O câmbio também não protege. A correlação entre o retorno das skins e o do dólar é de −0,13, e a volatilidade em reais (25%) é um pouco maior que em dólar (24%). E depende de quando se entra: quem começou em 2022, com o dólar já caro, perdeu 2,8 ponto ao ano para o câmbio.</p>
+<p>Descontada a inflação, sobra menos. Entre a média de 2015 e a de 2025, o índice rendeu 14,8% ao ano em reais; tirando a inflação brasileira de 69% acumulada em dez anos, ficam 8,9% ao ano (IC 95%: 7,5% a 10,1%). Para a skin mediana, 6,1%. Em dólar, o ganho real foi de 5,8% e 3,1% ao ano.</p>
+<p class="frase"><b>Em uma frase.</b> De cada R$ 100 de ganho em reais, cerca de R$ 31 vieram do dólar; em termos reais, a skin típica rendeu 6,1% ao ano entre 2015 e 2025.</p>
+    </div>
+    <div class="lado"><figure class="fig" id="fig2">
+  <figcaption><span class="num">Figura 2 –</span> Índice de skins em dólar e em reais, nominal e descontada a inflação</figcaption>
+  <picture>
+    <source media="(max-width: 700px)" srcset="fig/f03_reais-m.png" width="780" height="1320">
+    <img src="fig/f03_reais.png" width="1332" height="702" alt="Dois painéis. À esquerda, o índice em reais chega a 7,6 vezes o nível de janeiro de 2015, contra 4,0 vezes em dólar. À direita, retorno ao ano de 2015 a 2025: em reais nominal 14,8%, em reais real 8,9%, em dólar nominal 9,1%, em dólar real 5,8%." loading="lazy">
+  </picture>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com dados do histórico de vendas do Steam Community Market (conjunto aberto open-data-benchmarks, 2013 a jun/2026); câmbio do Federal Reserve (H.10); CPI dos EUA do Bureau of Labor Statistics; inflação ao consumidor do Brasil do Banco Mundial (todos via github.com/datasets).</p>
+  <p class="fonte"><b>Nota:</b> Painel (a): 136 meses, câmbio médio do mês. Painel (b): variação entre a média de 2015 e a média de 2025 (10 anos), porque a série de inflação brasileira disponível com licença aberta é anual; por isso os números do painel (b) são menores que os do período completo, que inclui a alta do fim de 2025 e de 2026. Barras: intervalo de 95% por reamostragem de skins (400); câmbio e inflação entram como observados. <a href="fig/f03_reais.svg">Versão vetorial (SVG)</a>.</p>
+</figure></div>
+  </div>
+</section>
+<section class="pagina" id="s3" aria-labelledby="h3">
+  <div class="dupla">
+    <div class="texto">
+      <p class="rotulo">3 · Referências</p>
+      <h2 id="h3">Skins renderam quase o mesmo que o S&P 500, com o dobro do risco e sem andar junto com ele</h2>
+      <p>Retorno só faz sentido comparado. Usamos o que existe com licença aberta: S&P 500 com dividendos, ouro, dólar e a inflação americana. Ibovespa, CDI, IPCA mensal e Bitcoin não entraram nesta versão: a busca por séries abertas e licenciadas foi limitada, e por isso essas comparações não aparecem.</p>
+<p>No mesmo período, o S&P 500 rendeu 14,0% ao ano e o ouro 12,1%; as skins, 13,0% pela média e 7,9% pela mediana. A diferença aparece no risco: 23,5% de volatilidade anual nas skins, contra 12,3% na bolsa americana e 11,7% no ouro. Para cada ponto de volatilidade, as skins entregaram 0,55 ponto de retorno; o S&P 500, 1,14.</p>
+<p>O que as skins têm de diferente é a independência. A correlação mensal com o S&P 500 é de 0,03 (IC 95%: −0,14 a 0,20) e continua nula em janelas de três meses (−0,07). Com o ouro é de 0,24 e com o dólar, −0,13. O preço das skins responde ao que acontece dentro do jogo, não ao ciclo financeiro.</p>
+<p class="frase"><b>Em uma frase.</b> Retorno próximo ao da bolsa americana (13% contra 14% ao ano), quase o dobro da volatilidade (24% contra 12%) e correlação zero com ela.</p>
+    </div>
+    <div class="lado"><figure class="fig" id="fig3">
+  <figcaption><span class="num">Figura 3 –</span> Skins, S&P 500, ouro, dólar e inflação dos EUA, jan/2015 a mai/2026</figcaption>
+  <picture>
+    <source media="(max-width: 700px)" srcset="fig/f02_benchmarks-m.png" width="780" height="920">
+    <img src="fig/f02_benchmarks.png" width="1260" height="774" alt="Gráfico de linhas em escala logarítmica, base 100 em janeiro de 2015. S&P 500 com dividendos termina em 4,4 vezes, skins pela média em 4,0, ouro em 3,7, dólar em reais em 1,9 e inflação dos EUA em 1,4." loading="lazy">
+  </picture>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com dados do histórico de vendas do Steam Community Market (conjunto aberto open-data-benchmarks, 2013 a jun/2026); S&P 500 e dividendos de Robert Shiller; ouro do Banco Mundial (Pink Sheet); câmbio do Federal Reserve; CPI do Bureau of Labor Statistics (via github.com/datasets, licença PDDL).</p>
+  <p class="fonte"><b>Nota:</b> 136 meses. S&P 500 e ouro são médias mensais das cotações, como o índice de skins é mediana mensal; o retorno do S&P 500 soma o dividendo do mês. Skins, S&P 500 e ouro em dólar; a linha do dólar mostra o que rendeu guardar dólar para quem mede em reais. <a href="fig/f02_benchmarks.svg">Versão vetorial (SVG)</a>.</p>
+</figure></div>
+  </div><div class="apoio um"><div class="tab larga" id="tab1">
+  <p class="tabtit"><span class="num">Tabela 1 –</span> Retorno, risco e retorno por unidade de risco, fev/2015 a mai/2026</p>
+  <div class="rola" tabindex="0" role="region" aria-label="Tabela 1: Retorno, risco e retorno por unidade de risco, fev/2015 a mai/2026"><table><thead><tr><th scope="col" class=e>Ativo</th><th scope="col">Retorno ao ano</th><th scope="col">IC 95%</th><th scope="col">Volatilidade anual</th><th scope="col">Volatilidade ajustada¹</th><th scope="col">Maior queda</th><th scope="col">Pior mês</th><th scope="col">Retorno ÷ volatilidade (IC 95%)</th><th scope="col">Excesso² ÷ volatilidade</th><th scope="col">Correlação com skins</th></tr></thead><tbody><tr class="dest"><th scope="row" class="e">Skins, média dos retornos</th><td>13,0%</td><td>2% a 25%</td><td>23,5%</td><td>17,4%</td><td>−30%</td><td>−14,3%</td><td>0,55 <span class='ici'>(0,10 a 1,15)</span></td><td>0,44</td><td>–</td></tr><tr class=""><th scope="row" class="e">Skins, mediana</th><td>7,9%</td><td>0% a 16%</td><td>22,3%</td><td>13,6%</td><td>−32%</td><td>−14,1%</td><td>0,36 <span class='ici'>(−0,01 a 0,81)</span></td><td>0,23</td><td>0,98</td></tr><tr class=""><th scope="row" class="e">S&P 500, com dividendos</th><td>14,0%</td><td>6% a 22%</td><td>12,3%</td><td>11,6%</td><td>−19%</td><td>−18,9%</td><td>1,14 <span class='ici'>(0,45 a 2,17)</span></td><td>0,92</td><td>0,03</td></tr><tr class=""><th scope="row" class="e">Ouro</th><td>12,1%</td><td>3% a 23%</td><td>11,7%</td><td>15,7%</td><td>−15%</td><td>−6,5%</td><td>1,04 <span class='ici'>(0,27 a 1,93)</span></td><td>0,81</td><td>0,24</td></tr><tr class=""><th scope="row" class="e">Dólar, em reais</th><td>5,8%</td><td>−2% a 15%</td><td>12,5%</td><td>15,2%</td><td>−23%</td><td>−8,5%</td><td>0,46 <span class='ici'>(−0,22 a 1,14)</span></td><td>0,25</td><td>−0,13</td></tr><tr class="memo"><th scope="row" class="e"><i>Memo:</i> inflação dos EUA</th><td>3,2%</td><td></td><td>1,2%</td><td></td><td>−1%</td><td>−0,7%</td><td></td><td></td><td>0,05</td></tr></tbody></table></div>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com as mesmas fontes da Figura 3.</p>
+  <p class="fonte"><b>Nota:</b> 136 retornos mensais em logaritmo; retorno ao ano composto. IC 95% por bootstrap de blocos de 12 meses (2.000 réplicas). ¹ Corrige a autocorrelação dos retornos mensais até 11 meses (Lo, 2002). ² Retorno menos 2,7% ao ano, o rendimento médio do título de 10 anos do Tesouro dos EUA no período; ver Quadro 2. Maior queda e pior mês medidos em médias mensais, o que os atenua em todos os ativos.</p>
+</div><aside class="quadro duas" id="q2" aria-labelledby="qt2"><p class="qtit" id="qt2"><span class="num">Quadro 2 –</span> Por que a tabela não traz um índice de Sharpe</p><div class="qc"><p>O índice de Sharpe divide o retorno acima da taxa livre de risco pela volatilidade. Aqui ele não pode ser calculado direito, por três motivos, e preferimos dizer isso a publicar um número com nome errado.</p>
+<p><b>1. Não há taxa livre de risco na base.</b> Juro de curto prazo (Treasury bill, CDI) não entrou nesta versão; no repositório usado para as demais séries não havia uma série aberta e licenciada. A coluna "Retorno ÷ volatilidade" não desconta nada; a coluna "Excesso" desconta o rendimento do título americano de 10 anos (2,7% ao ano), que é uma régua conservadora, não uma taxa livre de risco.</p>
+<p><b>2. A volatilidade é subestimada.</b> Preço mensal de skin é a mediana de vendas esparsas, e o S&P 500 e o ouro da base são médias mensais. Suavizar preço reduz a volatilidade medida. A coluna ajustada mostra a sensibilidade: a das skins cai para 17,4%, porque parte do ruído mensal se desfaz nos meses seguintes; a do ouro sobe para 15,7%.</p>
+<p><b>3. A razão ignora o que mais pesa em skins.</b> Custo de entrada e saída, liquidez e a ausência de renda (skin não paga dividendo nem juro) não aparecem nela.</p>
+<p>Com essas ressalvas, a diferença entre a razão das skins e a do S&P 500 é de −0,59 (IC 95%: −1,72 a 0,24). O intervalo inclui zero: onze anos são pouco para afirmar que uma é melhor que a outra, embora em 91% das réplicas o S&P 500 fique à frente.</p></div></aside></div>
+</section>
+<section class="pagina" id="s4" aria-labelledby="h4">
+  <div class="dupla inv">
+    <div class="texto">
+      <p class="rotulo">4 · Quedas</p>
+      <h2 id="h4">A pior queda foi de 30% e levou 25 meses para se desfazer</h2>
+      <p>Volatilidade é uma média; o que tira o sono é a queda. Do topo de mar/2021 ao fundo de nov/2021, o índice perdeu 30% em 8 meses e só voltou ao nível anterior em abr/2023, 25 meses depois do topo.</p>
+<p>No mesmo intervalo de onze anos, a maior queda do S&P 500 em médias mensais foi de 19% e a do ouro, de 15%. Mais revelador que a profundidade é o tempo debaixo d'água: o índice de skins passou 78% dos meses abaixo do topo anterior e 38% deles mais de 10% abaixo. No S&P 500, 50% e 12%.</p>
+<p>Por raridade, a profundidade muda pouco e a espera muda muito: Nível Militar −37% (42 meses), Restrita −31% (25 meses), Secreta −28% (42 meses), Oculta −35% (41 meses). Quem comprou uma Oculta no topo de abr/2016 esperou mais de três anos para rever o preço.</p>
+<p class="frase"><b>Em uma frase.</b> Quem entra precisa aguentar ver 30% a menos na tela e esperar dois anos; em 38% dos meses o mercado esteve mais de 10% abaixo do seu topo.</p>
+    </div>
+    <div class="lado"><figure class="fig" id="fig4">
+  <figcaption><span class="num">Figura 4 –</span> Distância do topo anterior: skins, S&P 500 e ouro, 2015 a 2026</figcaption>
+  <picture>
+    <source media="(max-width: 700px)" srcset="fig/f04_quedas-m.png" width="780" height="860">
+    <img src="fig/f04_quedas.png" width="1188" height="702" alt="Gráfico de linhas com a queda acumulada desde o topo anterior. As skins chegam a −30% em novembro de 2021 e só voltam ao topo de março de 2021 depois de 25 meses. O S&P 500 chega a −19% e o ouro a −15%." loading="lazy">
+  </picture>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com as mesmas fontes da Figura 3.</p>
+  <p class="fonte"><b>Nota:</b> Índice de skins pela média dos retornos, 136 meses. Maior queda das skins: −30% (IC 95% por reamostragem de skins: −32% a −28%). Dados mensais suavizam quedas rápidas dentro do mês. <a href="fig/f04_quedas.svg">Versão vetorial (SVG)</a>.</p>
+</figure></div>
+  </div>
+</section>
+<section class="pagina" id="s5" aria-labelledby="h5">
+  <div class="dupla">
+    <div class="texto">
+      <p class="rotulo">5 · Caudas</p>
+      <h2 id="h5">Semanas de pânico são 1.800 vezes mais comuns do que a curva normal prevê</h2>
+      <p>Modelos simples de risco supõem que os retornos seguem a curva normal. Nas skins, item a item, isso está longe de valer. Depois de dividir cada retorno semanal pelo desvio-padrão do próprio item, movimentos além de 3 desvios aparecem 5 vezes mais do que na normal, além de 4 desvios 75 vezes mais e além de 5 desvios 3.700 vezes mais (somando quedas e altas).</p>
+<p>A cauda das quedas cai com expoente 3,2, na vizinhança da "lei cúbica inversa" descrita para ações (Gopikrishnan et al., 1998). A das altas é mais pesada ainda (2,6): há mais saltos para cima do que para baixo, o mesmo fato que separa a média da mediana na seção 1.</p>
+<p>Em números do dia a dia: numa semana ruim entre cem, uma skin perde 18% ou mais; numa boa entre cem, ganha 25% ou mais.</p>
+<p>O índice agregado esconde isso. Os 136 retornos mensais do índice não rejeitam a normalidade (Jarque-Bera, p = 0,44): o risco de cauda mora no item, e se dilui na carteira.</p>
+<p class="frase"><b>Em uma frase.</b> Para uma skin isolada, uma queda de 5 desvios acontece 1 vez a cada 1.900 semanas, não 1 a cada 3,5 milhões; quem dimensiona risco pela curva normal subestima o pior caso.</p>
+    </div>
+    <div class="lado"><figure class="fig" id="fig5">
+  <figcaption><span class="num">Figura 5 –</span> Frequência de movimentos semanais extremos contra a curva normal</figcaption>
+  <picture>
+    <source media="(max-width: 700px)" srcset="fig/f05_caudas-m.png" width="780" height="900">
+    <img src="fig/f05_caudas.png" width="1188" height="720" alt="Gráfico em escala logarítmica. A frequência de quedas e altas semanais maiores que x desvios-padrão cai muito mais devagar que a curva normal: quedas de 5 desvios aparecem em 1 a cada 1.900 semanas de um item, contra 1 a cada 3,5 milhões na normal." loading="lazy">
+  </picture>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com dados do histórico de vendas do Steam Community Market (conjunto aberto open-data-benchmarks, 2013 a jun/2026).</p>
+  <p class="fonte"><b>Nota:</b> n = 1.027.735 retornos semanais de 3.129 itens (457 skins) com 52 ou mais semanas, 2015 a jun/2026; cada retorno dividido pelo desvio-padrão do próprio item. Índice de cauda de Hill (1% mais extremo): 3,2 nas quedas (IC 95% por reamostragem de skins: 3,1 a 3,5) e 2,6 nas altas (2,5 a 2,7). <a href="fig/f05_caudas.svg">Versão vetorial (SVG)</a>.</p>
+</figure></div>
+  </div>
+</section>
+<section class="pagina" id="s6" aria-labelledby="h6">
+  <div class="dupla inv">
+    <div class="texto">
+      <p class="rotulo">6 · Volatilidade</p>
+      <h2 id="h6">O risco vem em ondas curtas e não mudou com o CS2: 23% antes, 21% depois</h2>
+      <p>Uma hipótese comum é que a troca de jogo, em 2023, teria mudado o perfil de risco do mercado. Os dados diários não mostram isso.</p>
+<p>O desvio-padrão anualizado do índice diário foi de 22,9% nos 2.271 dias antes do anúncio do CS2, 25,1% entre o anúncio e o lançamento e 20,9% nos 993 dias seguintes. A diferença do retorno absoluto médio entre depois e antes é de −0,02 ponto percentual ao dia, com erro-padrão de 0,07 (p = 0,80).</p>
+<p>O que os dados mostram é agrupamento: dia agitado costuma vir depois de dia agitado. No modelo GARCH, a persistência é de 0,88, o que significa que um choque perde metade da força em 5 dias. É pouco. Em ações, choques de volatilidade costumam durar semanas ou meses.</p>
+<p>Os erros do modelo seguem uma t de Student com 2,8 graus de liberdade, outra medida das caudas gordas da seção 5. Com caudas assim, a variância de longo prazo do modelo mal existe; por isso os números desta seção são desvios realizados, não parâmetros do modelo.</p>
+<p class="frase"><b>Em uma frase.</b> O mercado tem sustos de poucos dias (meia-vida de 5 dias), e o nível de risco é o mesmo de antes do CS2: 23% contra 21% ao ano.</p>
+    </div>
+    <div class="lado"><figure class="fig" id="fig6">
+  <figcaption><span class="num">Figura 6 –</span> Volatilidade anualizada do índice diário, jan/2017 a jun/2026</figcaption>
+  <picture>
+    <source media="(max-width: 700px)" srcset="fig/f06_volatilidade-m.png" width="780" height="880">
+    <img src="fig/f06_volatilidade.png" width="1188" height="702" alt="Série de volatilidade. A volatilidade realizada em 90 dias oscila entre 7% e 48% sem mudança de patamar; a média é de 23% antes do anúncio do CS2, 25% entre anúncio e lançamento e 21% depois." loading="lazy">
+  </picture>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com dados do histórico de vendas do Steam Community Market (conjunto aberto open-data-benchmarks, 2013 a jun/2026).</p>
+  <p class="fonte"><b>Nota:</b> n = 3.453 dias. Índice diário: média aparada do retorno de itens com 90 ou mais dias de mercado. GARCH(1,1) com termo AR(1) e erros t de Student, estimado em R (fGarch): α = 0,47 (EP 0,09), β = 0,41 (EP 0,08), 2,8 graus de liberdade. A série condicional está cortada em 78% no gráfico; passa de 50% em 2,3% dos dias. Parte da volatilidade diária é ruído de composição do índice. <a href="fig/f06_volatilidade.svg">Versão vetorial (SVG)</a>.</p>
+</figure></div>
+  </div>
+</section>
+<section class="pagina" id="s7" aria-labelledby="h7">
+  <div class="dupla">
+    <div class="texto">
+      <p class="rotulo">7 · Prazo</p>
+      <h2 id="h7">Em um ano, uma skin sai no prejuízo em 33% dos casos; em cinco anos, em 20%</h2>
+      <p>Índice é média. Quem compra, compra uma skin, numa data, e vende noutra. Refizemos a conta para todas as combinações possíveis de item, mês de compra e prazo.</p>
+<p>No curto prazo é cara ou coroa: em um mês, 48% das posições valem menos que na compra. A chance de perda cai devagar com o tempo: 33% em um ano, 27% em dois, 20% em cinco. O tempo ajuda, mas não zera o risco: depois de cinco anos, uma em cada cinco skins ainda valia menos, e em 10% dos casos a perda passava de 25%.</p>
+<p>Vender custa. Com uma taxa de 8% na venda (a da Skinport; a da Steam não foi conferida e não é usada aqui), a chance de sair no prejuízo em um mês sobe para 80% e em um ano para 44%. Com a taxa, ganhar só fica mais provável que perder entre seis meses e um ano de espera.</p>
+<p>Diversificar muda mais que esperar. A carteira com todas as skins perde em 30% das janelas de um ano, em 14% das de três anos e em nenhuma das 77 janelas de cinco anos.</p>
+<p class="frase"><b>Em uma frase.</b> Uma skin comprada ao acaso tem 33% de chance de valer menos um ano depois e 44% de dar prejuízo depois da taxa; com cinco anos, 20% e 24%.</p>
+    </div>
+    <div class="lado"><figure class="fig" id="fig7">
+  <figcaption><span class="num">Figura 7 –</span> Probabilidade de vender por menos do que pagou, por prazo de permanência</figcaption>
+  <picture>
+    <source media="(max-width: 700px)" srcset="fig/f07_prazo-m.png" width="780" height="920">
+    <img src="fig/f07_prazo.png" width="1188" height="720" alt="Três curvas decrescentes. Para uma skin a preço bruto, a chance de prejuízo cai de 48% em 1 mês para 33% em 1 ano e 20% em 5 anos. Com custo de 8% na venda, de 80% para 44% e 24%. Para a carteira com todas as skins, de 43% para 30% e 0%." loading="lazy">
+  </picture>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com dados do histórico de vendas do Steam Community Market (conjunto aberto open-data-benchmarks, 2013 a jun/2026); taxa de venda de 8% lida na página da Skinport em 23/12/2026.</p>
+  <p class="fonte"><b>Nota:</b> Todas as combinações de item e mês de entrada de jan/2015 a abr/2026 (235.805 para 1 mês; 82.051 para 5 anos), com saída até mai/2026; entrada só com um ano ou mais de mercado e preço de US$ 0,50 ou mais. Barras: intervalo de 95% por bootstrap de blocos de 12 meses de entrada (1.000 réplicas), porque itens comprados no mesmo mês sobem e caem juntos. As janelas se sobrepõem; para 5 anos há só 77 meses de entrada. <a href="fig/f07_prazo.svg">Versão vetorial (SVG)</a>.</p>
+</figure></div>
+  </div><div class="apoio um"><div class="tab larga" id="tab2">
+  <p class="tabtit"><span class="num">Tabela 2 –</span> Resultado de comprar uma skin e vender depois de cada prazo</p>
+  <div class="rola" tabindex="0" role="region" aria-label="Tabela 2: Resultado de comprar uma skin e vender depois de cada prazo"><table><thead><tr><th scope="col" class=e>Prazo</th><th scope="col">Observações</th><th scope="col">Perda, preço bruto (IC 95%)</th><th scope="col">Perda, com custo de 8%</th><th scope="col">Perda, carteira com todas</th><th scope="col">Retorno mediano</th><th scope="col">10% piores casos</th><th scope="col">10% melhores casos</th><th scope="col">Chance de dobrar</th></tr></thead><tbody><tr class=""><th scope="row" class="e">1 mês</th><td>235.805</td><td>48% <span class='ici'>(44% a 52%)</span></td><td>80%</td><td>43%</td><td>+0,5%</td><td>−10%</td><td>+15%</td><td>0%</td></tr><tr class=""><th scope="row" class="e">3 meses</th><td>228.933</td><td>43% <span class='ici'>(36% a 50%)</span></td><td>63%</td><td>43%</td><td>+3%</td><td>−17%</td><td>+29%</td><td>1%</td></tr><tr class=""><th scope="row" class="e">6 meses</th><td>218.772</td><td>37% <span class='ici'>(29% a 46%)</span></td><td>54%</td><td>32%</td><td>+7%</td><td>−19%</td><td>+44%</td><td>3%</td></tr><tr class=""><th scope="row" class="e">1 ano</th><td>200.221</td><td>33% <span class='ici'>(22% a 45%)</span></td><td>44%</td><td>30%</td><td>+13%</td><td>−22%</td><td>+71%</td><td>5%</td></tr><tr class=""><th scope="row" class="e">2 anos</th><td>165.575</td><td>27% <span class='ici'>(16% a 40%)</span></td><td>34%</td><td>19%</td><td>+29%</td><td>−26%</td><td>+122%</td><td>14%</td></tr><tr class=""><th scope="row" class="e">3 anos</th><td>134.357</td><td>24% <span class='ici'>(12% a 38%)</span></td><td>29%</td><td>14%</td><td>+44%</td><td>−29%</td><td>+183%</td><td>25%</td></tr><tr class=""><th scope="row" class="e">4 anos</th><td>106.188</td><td>23% <span class='ici'>(11% a 32%)</span></td><td>27%</td><td>3%</td><td>+55%</td><td>−29%</td><td>+248%</td><td>33%</td></tr><tr class=""><th scope="row" class="e">5 anos</th><td>82.051</td><td>20% <span class='ici'>(11% a 28%)</span></td><td>24%</td><td>0%</td><td>+71%</td><td>−25%</td><td>+325%</td><td>40%</td></tr></tbody></table></div>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com as mesmas fontes da Figura 7.</p>
+  <p class="fonte"><b>Nota:</b> Retornos em dólar, sem inflação. "10% piores casos" e "10% melhores casos" são os percentis 10 e 90 do retorno acumulado. A carteira com todas as skins é o índice pela média dos retornos; em 5 anos ela nunca perdeu nesta amostra, o que é um fato de uma amostra de 11 anos, não uma garantia.</p>
+</div></div>
+</section>
+<section class="pagina" id="s8" aria-labelledby="h8">
+  <div class="dupla inv">
+    <div class="texto">
+      <p class="rotulo">8 · Diversificação</p>
+      <h2 id="h8">Oito itens bastam; o risco que sobra, de 26% ao ano, é o mercado inteiro</h2>
+      <p>Se uma skin sozinha é arriscada, quantas são precisas para diluir o risco? Sorteamos milhares de carteiras de cada tamanho e medimos a volatilidade.</p>
+<p>Uma skin isolada tem volatilidade mediana de 38% ao ano (de 29% a 73% entre os 10% mais calmos e os 10% mais agitados). Com 8 itens a carteira típica já está a menos de 10% do piso, e com 12, a menos de 5%. Daí em diante, acrescentar skins quase não reduz risco.</p>
+<p>O piso é alto: 26% ao ano. Diversificar elimina no máximo 30% da volatilidade de um item. O motivo é que as skins andam juntas: a correlação média entre dois itens quaisquer é de 0,38 (0,63 entre versões da mesma skin), um único fator comum explica 40% da variação mensal de todos os itens e o segundo fator, só 9%. Entre índices de raridade e de tipo de arma, a correlação média é de 0,91.</p>
+<p>Em termos práticos: não existe, dentro das skins, um canto que proteja do resto. Quando o mercado cai, cai inteiro.</p>
+<p class="frase"><b>Em uma frase.</b> De 38% para 26% de volatilidade em oito a doze itens, e nada além disso: o risco de mercado, um fator que explica 40% de tudo, não se diversifica com mais skins.</p>
+    </div>
+    <div class="lado"><figure class="fig" id="fig8">
+  <figcaption><span class="num">Figura 8 –</span> Volatilidade anual de carteiras de skins por número de itens</figcaption>
+  <picture>
+    <source media="(max-width: 700px)" srcset="fig/f08_diversificacao-m.png" width="780" height="940">
+    <img src="fig/f08_diversificacao.png" width="1188" height="720" alt="Curva decrescente. A volatilidade mediana cai de 38% com um item para 28% com oito e encosta no piso de 26%, a volatilidade da carteira com todos os 1.167 itens." loading="lazy">
+  </picture>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com dados do histórico de vendas do Steam Community Market (conjunto aberto open-data-benchmarks, 2013 a jun/2026).</p>
+  <p class="fonte"><b>Nota:</b> Painel balanceado de 1.167 itens (227 skins) com retorno em todos os 89 meses de jan/2019 a mai/2026. Para cada tamanho, 3.000 carteiras sorteadas sem reposição, pesos iguais rebalanceados todo mês. Piso: 26,5% (IC 95% por reamostragem de skins: 25,1% a 28,2%). Itens presentes em todo o período são os mais antigos e negociados, o que pode subestimar o risco de um item qualquer. <a href="fig/f08_diversificacao.svg">Versão vetorial (SVG)</a>.</p>
+</figure></div>
+  </div>
+</section>
+<section class="pagina" id="s9" aria-labelledby="h9">
+  <div class="cab">
+    <p class="rotulo">9 · Raridade e tipo de arma</p>
+    <h2 id="h9">Não há prêmio por raridade: todas as fatias do mercado rendem parecido, com risco parecido</h2>
+  </div>
+  <figure class="fig larga" id="fig9">
+  <figcaption><span class="num">Figura 9 –</span> Índice por raridade e relação entre risco e retorno por raridade, tipo de arma e arma</figcaption>
+  <picture>
+    <source media="(max-width: 700px)" srcset="fig/f09_fronteira-m.png" width="780" height="1600">
+    <img src="fig/f09_fronteira.png" width="2088" height="864" alt="Dois painéis. À esquerda, os índices das quatro raridades sobem juntos e terminam entre 3,1 e 3,6 vezes o nível de março de 2016. À direita, um gráfico de dispersão em que raridades e tipos de arma ficam agrupados entre 11% e 13% de retorno e 22% a 28% de volatilidade, enquanto S&P 500 e ouro ficam à esquerda, com metade do risco." loading="lazy">
+  </picture>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com dados do histórico de vendas do Steam Community Market (conjunto aberto open-data-benchmarks, 2013 a jun/2026); S&P 500 de Robert Shiller e ouro do Banco Mundial (via github.com/datasets).</p>
+  <p class="fonte"><b>Nota:</b> Janela comum de 2016-04 a 2026-05 (122 meses), a primeira em que todos os grupos têm 30 ou mais itens por mês. Retorno: média dos retornos em logaritmo, composta ao ano. As 18 armas em cinza têm 10 ou mais itens em todos os meses e são mais ruidosas. Cores de raridade seguem as do jogo. Oculta menos Nível Militar: 0,4 ponto ao ano (IC 95%: −2,7 a 3,6). <a href="fig/f09_fronteira.svg">Versão vetorial (SVG)</a>.</p>
+</figure>
+  <div class="colunas"><div><p>Na teoria de finanças, mais risco vem com mais retorno esperado, e a relação desenha uma fronteira inclinada. Nas skins a fronteira é um ponto: as quatro raridades renderam entre 11,7% e 13,5% ao ano desde 2016, com volatilidade entre 24% e 28%.</p>
+<p>A Oculta, a raridade mais cara, é a mais volátil (28%) e não rendeu mais por isso: a diferença para a Nível Militar é de 0,4 ponto ao ano, com intervalo de −2,7 a 3,6. Raridade explica o <i>nível</i> do preço de uma skin, não a <i>variação</i> dele.</p></div>
+<div><p>Por tipo de arma o quadro é o mesmo: rifles 13,2%, pistolas 12,3%, submetralhadoras 12,2% e pesadas 10,6% ao ano, com intervalos que se sobrepõem. Entre as 18 armas com amostra suficiente, a correlação de postos entre risco e retorno é de 0,00 (p = 0,99).</p>
+<p>Na mesma janela, S&P 500 e ouro entregaram 15,5% e 13,7% ao ano com 12% e 11% de volatilidade.</p>
+<p class="frase"><b>Em uma frase.</b> Escolher raridade ou tipo de arma não muda o retorno esperado nem o risco de forma mensurável: todas ficam perto de 12% ao ano e 23% de volatilidade.</p></div></div><div class="apoio um"><div class="tab " id="tab3">
+  <p class="tabtit"><span class="num">Tabela 3 –</span> Retorno e risco por raridade e por tipo de arma, abr/2016 a mai/2026</p>
+  <div class="rola" tabindex="0" role="region" aria-label="Tabela 3: Retorno e risco por raridade e por tipo de arma, abr/2016 a mai/2026"><table><thead><tr><th scope="col" class=e>Grupo</th><th scope="col">Itens</th><th scope="col">Retorno ao ano</th><th scope="col">IC 95%</th><th scope="col">Volatilidade anual</th><th scope="col">Maior queda</th><th scope="col">Retorno ÷ volatilidade</th></tr></thead><tbody><tr class=""><th scope="row" class="e">Nível Militar</th><td>1.226</td><td>11,7%</td><td>9,4% a 13,8%</td><td>25,4%</td><td>−37%</td><td>0,46</td></tr><tr class=""><th scope="row" class="e">Restrita</th><td>1.143</td><td>13,0%</td><td>11,3% a 15,1%</td><td>23,9%</td><td>−31%</td><td>0,55</td></tr><tr class=""><th scope="row" class="e">Secreta</th><td>629</td><td>13,5%</td><td>10,7% a 15,9%</td><td>23,8%</td><td>−26%</td><td>0,57</td></tr><tr class=""><th scope="row" class="e">Oculta</th><td>513</td><td>11,9%</td><td>9,1% a 14,7%</td><td>27,8%</td><td>−35%</td><td>0,43</td></tr><tr class="sep"><th scope="row" class="e">Rifles</th><td>1.277</td><td>13,2%</td><td>11,5% a 15,2%</td><td>23,8%</td><td>−28%</td><td>0,56</td></tr><tr class=""><th scope="row" class="e">Pistolas</th><td>1.192</td><td>12,3%</td><td>10,3% a 14,0%</td><td>24,9%</td><td>−33%</td><td>0,49</td></tr><tr class=""><th scope="row" class="e">Submetralhadoras</th><td>667</td><td>12,2%</td><td>8,9% a 15,9%</td><td>22,7%</td><td>−29%</td><td>0,54</td></tr><tr class=""><th scope="row" class="e">Pesadas</th><td>375</td><td>10,6%</td><td>7,0% a 13,7%</td><td>21,8%</td><td>−30%</td><td>0,49</td></tr><tr class="sep dest"><th scope="row" class="e">Todas as skins</th><td>3.511</td><td>12,4%</td><td>11,2% a 13,5%</td><td>23,5%</td><td>−30%</td><td>0,53</td></tr></tbody></table></div>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com as mesmas fontes da Figura 9.</p>
+  <p class="fonte"><b>Nota:</b> IC 95% por reamostragem de skins inteiras (300 réplicas). Os intervalos de todos os grupos se sobrepõem.</p>
+</div></div>
+</section>
+<section class="pagina" id="s10" aria-labelledby="h10">
+  <div class="cab">
+    <p class="rotulo">10 · Liquidez</p>
+    <h2 id="h10">Pesando pelo dinheiro negociado, a alta cai de 4,0× para 2,3×</h2>
+  </div>
+  <figure class="fig larga" id="fig10">
+  <figcaption><span class="num">Figura 10 –</span> Retorno por faixa de liquidez e índice ponderado pelo valor negociado</figcaption>
+  <picture>
+    <source media="(max-width: 700px)" srcset="fig/f10_liquidez-m.png" width="780" height="1480">
+    <img src="fig/f10_liquidez.png" width="2088" height="774" alt="Dois painéis. À esquerda, o retorno ao ano cai de 17,3% no quinto menos líquido para 7,5% no mais líquido. À direita, o índice ponderado pelo valor negociado fica perto de 100 até 2025 e termina em 2,3 vezes, contra 4,0 vezes do índice de peso igual." loading="lazy">
+  </picture>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com dados do histórico de vendas do Steam Community Market (conjunto aberto open-data-benchmarks, 2013 a jun/2026).</p>
+  <p class="fonte"><b>Nota:</b> Mesma amostra da Figura 1. Quintos refeitos todo mês pelo valor negociado (preço × unidades) no mês anterior; o rótulo traz a mediana desse valor. Barras: intervalo de 95% por reamostragem de skins (300). No tempo, a diferença entre os quintos extremos é de −0,72 ponto ao mês com t = −1,5 (Newey-West, 6 defasagens): grande, mas imprecisa. Classificando pelo valor médio dos 12 meses anteriores, os quintos rendem 17,0%, 19,6%, 12,9%, 9,7%, 6,4%. <a href="fig/f10_liquidez.svg">Versão vetorial (SVG)</a>.</p>
+</figure>
+  <div class="colunas"><div><p>Um índice de peso igual trata uma skin que gira US$ 500 por mês como igual a uma que gira US$ 28 mil. Para descrever preços, tudo bem. Para dizer quanto dinheiro poderia ter rendido aquilo, não.</p>
+<p>Separando os itens em cinco faixas pelo valor negociado no mês anterior, o retorno cai de forma quase monótona: 17,3% ao ano no quinto menos líquido (mediana de US$ 527 por mês) e 7,5% no mais líquido (US$ 28,3 mil por mês). Os dois quintos menos líquidos respondem por 53% do ganho do índice e por 3,8% do dinheiro negociado. O quinto mais líquido concentra 75% do giro.</p>
+<p>Com cada item pesando pelo que negocia, o índice sobe 2,3× em vez de 4,0×: 7,6% ao ano (IC 95%: 4,5% a 11,8%). Até setembro de 2025, antes da mudança das Ocultas, estava em 1,28×: dez anos de quase nada.</p></div>
+<div><p><b>Quanto disso é firme.</b> O tamanho é grande e a direção se repete com outra classificação (ver nota). Mas mês a mês a diferença oscila muito: o quinto líquido rende menos em 59% dos meses e o teste no tempo dá t = −1,5 (p = 0,13). Lemos como evidência forte de que o índice de peso igual superestima o que era realizável, não como um "prêmio de iliquidez" estabelecido.</p>
+<p><b>Sobrevivência.</b> A base tem 4.342 itens, 26% dos 16.877 itens de arma do catálogo, e todos negociam até 2026. Não sabemos como foram escolhidos. Se entraram os mais populares, o índice ignora justamente os itens que esfriaram, e o retorno verdadeiro do mercado é menor que o medido. Não há como quantificar esse viés com os dados disponíveis.</p>
+<p class="frase"><b>Em uma frase.</b> Metade do ganho do índice (53%) está em itens que somam 4% do dinheiro negociado; onde o dinheiro de fato gira, a alta foi de 7,6% ao ano, não 13,0%.</p></div></div>
+</section>
+<section class="pagina" id="s11" aria-labelledby="h11">
+  <div class="dupla">
+    <div class="texto">
+      <p class="rotulo">11 · Previsibilidade</p>
+      <h2 id="h11">O passado prevê pouco: há um efeito de momento, pequeno e que enfraquece depois de 2021</h2>
+      <p>Se desse para prever qual skin vai subir, o risco das seções anteriores importaria menos. Testamos os candidatos usuais da literatura de ações: retorno passado, liquidez e preço.</p>
+<p>Só um sobrevive, e fraco. Skins que caíram nos doze meses anteriores continuam para trás: as 20% que mais perderam rendem 0,2% ao mês no mês seguinte, contra 0,9% a 1,3% nas outras faixas. A diferença entre as pontas é de 0,8 ponto ao mês (t = 2,3).</p>
+<p>Três razões para não levar isso longe. O efeito está concentrado na ponta das perdedoras, que é a mais difícil de explorar, porque skin não se vende a descoberto. Ele perde significância na metade recente da amostra (t = 1,3 de 2021 a 2026). E 0,8 ponto ao mês é uma fração do custo de uma única venda.</p>
+<p>Liquidez e preço não preveem o retorno do mês seguinte (t de −0,7 e −0,7). O sinal da liquidez é o mesmo da seção 10, itens menos negociados rendem mais, mas mês a mês ele não se distingue de zero.</p>
+<p class="frase"><b>Em uma frase.</b> O único padrão previsível, 0,8 ponto ao mês entre ganhadoras e perdedoras, é menor que o custo de negociar e perde força depois de 2021.</p>
+    </div>
+    <div class="lado"><div class="tab " id="tab4">
+  <p class="tabtit"><span class="num">Tabela 4 –</span> O que prevê o retorno do mês seguinte (regressões de Fama-MacBeth)</p>
+  <div class="rola" tabindex="0" role="region" aria-label="Tabela 4: O que prevê o retorno do mês seguinte (regressões de Fama-MacBeth)"><table><thead><tr><th scope="col" class=e>Variável (por desvio-padrão)</th><th scope="col">Efeito no retorno mensal (p.p.)</th><th scope="col">Erro-padrão</th><th scope="col">Estatística t</th><th scope="col">Meses com sinal positivo</th></tr></thead><tbody><tr class=""><th scope="row" class="e">Retorno dos 12 meses anteriores (momento)</th><td>0,27</td><td>0,11</td><td>2,6</td><td>62%</td></tr><tr class=""><th scope="row" class="e">Retorno do último mês</th><td>0,24</td><td>0,16</td><td>1,5</td><td>47%</td></tr><tr class=""><th scope="row" class="e">Liquidez (valor negociado)</th><td>−0,12</td><td>0,18</td><td>−0,7</td><td>48%</td></tr><tr class=""><th scope="row" class="e">Preço</th><td>−0,14</td><td>0,20</td><td>−0,7</td><td>47%</td></tr><tr class="sep"><th scope="row" class="e">Momento, só 2015 a 2020</th><td>0,32</td><td>0,11</td><td>2,8</td><td>64%</td></tr><tr class=""><th scope="row" class="e">Momento, só 2021 a 2026</th><td>0,23</td><td>0,18</td><td>1,3</td><td>59%</td></tr></tbody></table></div>
+  <p class="fonte"><b>Fonte:</b> elaboração própria com dados do histórico de vendas do Steam Community Market; estimação em R (fixest), script R/09 do projeto.</p>
+  <p class="fonte"><b>Nota:</b> n = 228.008 observações de item e mês, 128 meses (set/2015 a abr/2026), 3.504 itens com mais de 13 meses, US$ 0,50 ou mais e 10 ou mais vendas no mês. Todo mês roda-se uma regressão entre itens; o coeficiente é a média dos 128 meses, com erro de Newey-West (6 defasagens). Variáveis padronizadas dentro do mês.</p>
+</div></div>
+  </div>
+</section>
+<section class="pagina" id="s12" aria-labelledby="h12">
+  <div class="cab">
+    <p class="rotulo">12 · Veredito</p>
+    <h2 id="h12">Rende como ativo de risco, mas se comporta como colecionável</h2>
+  </div>
+  <div class="colunas">
+    <div><p>Pelas réguas de retorno e risco, as skins passam: renderam acima da inflação nos dois países, de 8% a 13% ao ano em dólar, com volatilidade de ação e sem relação com a bolsa. Um ativo assim, se fosse barato de negociar, teria lugar numa carteira.</p>
+    <p>O problema está no que as réguas não medem. O retorno de 4,0× pertence a uma carteira que ninguém consegue montar em tamanho relevante: onde o dinheiro gira, a alta foi de 2,3×, e a maior parte dela veio depois de uma única mudança de regra, em outubro de 2025.</p></div>
+    <div><p>Uma skin isolada perde valor em um terço dos anos, não paga renda, e vendê-la custa mais do que qualquer padrão previsível rende. E o dono do mercado, a Valve, pode mudar as regras a qualquer momento, para cima ou para baixo.</p>
+    <p class="frase"><b>Resposta.</b> Como reserva de valor para quem gosta do item, as skins se saíram bem. Como investimento, no sentido de algo que se compra pelo retorno, falta o essencial: liquidez, custo baixo e um motivo econômico para o preço subir.</p></div>
+  </div>
+  <div class="apoio um"><div class="tab larga placar" id="tab5">
+  <p class="tabtit"><span class="num">Tabela 5 –</span> Skin se comporta como investimento? Placar dos nove critérios</p>
+  <div class="rola" tabindex="0" role="region" aria-label="Tabela 5: Skin se comporta como investimento? Placar dos nove critérios"><table><thead><tr><th scope="col" class=e>Critério</th><th scope="col">O que os dados mostram</th><th scope="col">Leitura</th></tr></thead><tbody><tr class=""><th scope="row" class="e">Retorno</th><td>13,0% ao ano na média, 7,9% na mediana, em dólar; 7,6% pesando pelo valor negociado</td><td>Sim, com ressalva</td></tr><tr class=""><th scope="row" class="e">Retorno real</th><td>6,1% a 8,9% ao ano acima da inflação brasileira (2015 a 2025)</td><td>Sim</td></tr><tr class=""><th scope="row" class="e">Risco</th><td>24% de volatilidade, queda de 30%, 25 meses para recuperar, caudas gordas no item</td><td>Alto, como ação isolada</td></tr><tr class=""><th scope="row" class="e">Relação com outros ativos</th><td>Correlação de 0,03 com o S&P 500 e 0,24 com o ouro</td><td>Ponto forte</td></tr><tr class=""><th scope="row" class="e">Diversificação interna</th><td>Piso de 26%; um fator explica 40% da variação</td><td>Fraca</td></tr><tr class=""><th scope="row" class="e">Prêmio de risco</th><td>Nenhum por raridade ou tipo de arma (diferença de 0,4 ponto, IC inclui zero)</td><td>Não</td></tr><tr class=""><th scope="row" class="e">Liquidez e custo</th><td>53% do ganho em itens com 4% do giro; 44% de chance de prejuízo em um ano com taxa de 8%</td><td>Ponto fraco</td></tr><tr class=""><th scope="row" class="e">Renda</th><td>Não paga dividendo, juro nem aluguel; todo o retorno é variação de preço</td><td>Não</td></tr><tr class=""><th scope="row" class="e">Previsibilidade</th><td>Momento de 0,8 ponto ao mês, menor que o custo de negociar</td><td>Não explorável</td></tr></tbody></table></div>
+  <p class="fonte"><b>Fonte:</b> elaboração própria; cada linha resume uma seção deste relatório.</p>
+  <p class="fonte"><b>Nota:</b> A coluna "Leitura" é interpretação do autor, não um resultado estatístico.</p>
+</div></div>
+</section>
+
+<section class="pagina" id="riscos" aria-labelledby="hr">
+  <div class="cab">
+    <p class="rotulo">Riscos e limitações</p>
+    <h2 id="hr">O que este relatório não consegue afirmar</h2>
+  </div>
+  <ol class="limites">
+    <li><b>Uma fonte de preços, sem os itens mais caros.</b> Todo o histórico vem do Steam Community Market e não inclui facas nem luvas, que estão entre os itens mais caros do jogo.</li>
+    <li><b>Seleção desconhecida da amostra.</b> A base cobre 26% dos itens de arma do catálogo e todos continuam negociando. Se os itens que esfriaram ficaram de fora, o retorno está superestimado, e não há como medir em quanto.</li>
+    <li><b>Preço não é dinheiro no bolso.</b> O saldo da Steam não pode ser sacado. Os retornos são brutos: sem taxa de venda, sem spread entre compra e venda, sem imposto e sem o custo de converter moeda. A única taxa usada, de 8%, é a da Skinport em 23/12/2026; a da Steam não foi conferida.</li>
+    <li><b>Peso igual por item.</b> O índice principal não é uma carteira investível. A versão ponderada pelo valor negociado rende 7,6% ao ano, e a diferença entre as duas, embora grande, não é estatisticamente firme no tempo (t = −1,2).</li>
+    <li><b>Só itens com um ano ou mais.</b> A queda típica do preço nas primeiras semanas depois do lançamento está fora de todas as contas. Quem compra na estreia tem resultado pior do que o mostrado aqui.</li>
+    <li><b>Preços mensais suavizados.</b> Medianas e médias do mês reduzem volatilidade, quedas e correlações medidas, nas skins e nas referências. O verdadeiro risco de curto prazo é maior.</li>
+    <li><b>Referências incompletas.</b> Sem taxa livre de risco não há índice de Sharpe; sem Ibovespa, CDI e IPCA mensal, a comparação para o investidor brasileiro fica restrita ao dólar e à inflação anual. Nada foi estimado ou inventado para preencher essas lacunas.</li>
+    <li><b>Onze anos, um regime.</b> A amostra tem um único ciclo longo e termina logo depois de uma alta de 50% em oito meses. O retorno anual medido até setembro de 2025 seria bem menor (2,7× em vez de 4,0×). Retorno passado, aqui mais do que em qualquer outro lugar, não indica retorno futuro.</li>
+    <li><b>Risco de regra.</b> A Valve define sozinha oferta, regras de troca e o que pode virar o quê. Esse risco não aparece em nenhuma medida de volatilidade.</li>
+    <li><b>Buraco nos dados.</b> O histórico diário termina em 15/06/2026; o que aconteceu depois não está no relatório.</li>
+  </ol>
+  <p class="aviso">Este relatório é um estudo de dados para portfólio. Não é recomendação de compra ou venda.</p>
+</section>
+
+<section class="pagina" id="metodo" aria-labelledby="hm">
+  <div class="cab">
+    <p class="rotulo">Dados e método</p>
+    <h2 id="hm">Como os números foram feitos</h2>
+  </div>
+  <div class="colunas">
+    <div>
+      <p><b>Preços.</b> Histórico diário de vendas do Steam Community Market, 4.342 itens de arma, de agosto de 2013 a 15 de junho de 2026 (conjunto aberto <i>open-data-benchmarks/cs2-skin-market-price-history-2013-2026</i>, sem licença declarada: publicamos só resultados calculados). Preço do mês = mediana dos dias com venda.</p>
+      <p><b>Amostra dos índices.</b> 235.746 retornos mensais de 3.511 itens (472 skins), de fevereiro de 2015 a maio de 2026. Entram pares de meses consecutivos do mesmo item, com um ano ou mais de mercado e preço anterior de US$ 0,50 ou mais; ficam fora variações de mais de dez vezes em um mês, que são erros da fonte.</p>
+      <p><b>Referências.</b> S&P 500 e dividendos (Robert Shiller), ouro (Banco Mundial), câmbio R$/US$ (Federal Reserve, H.10), CPI dos EUA (Bureau of Labor Statistics) e inflação ao consumidor do Brasil (Banco Mundial, anual), todos do repositório <i>github.com/datasets</i>, com licença PDDL ou CC BY 4.0.</p>
+    </div>
+    <div>
+      <p><b>Incerteza.</b> Intervalos de 95%. Como as várias versões de uma skin não são independentes, a reamostragem sorteia skins inteiras; em séries no tempo, blocos de 12 meses. Semente fixa.</p>
+      <p><b>Ferramentas.</b> Python (pandas, DuckDB, SciPy, statsmodels, matplotlib) para índices, reamostragens e figuras; R (fGarch, sandwich, fixest) para o GARCH e as regressões de Fama-MacBeth. Uma folha de estilo única para todas as figuras.</p>
+      <p><b>Reprodução.</b> Um script por figura na pasta <code>analises/</code>, com os resultados em JSON; todo número deste texto é lido desses arquivos pelo script que monta a página.</p>
+      <p><b>Referências citadas.</b> Bailey, Muth e Nourse (1963); Case e Shiller (1987); Fama e MacBeth (1973); Gopikrishnan et al. (1998); Lo (2002).</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="rodape">
+  <div class="miolo">
+    <p><b>Gleidison Jr.</b> · analista e cientista de dados</p>
+    <p>Projeto Skinlytics · código e dados derivados em <a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
+    <p class="peq">Counter-Strike e Steam são marcas da Valve Corporation. Este projeto não tem vínculo com a Valve.</p>
+  </div>
+</footer>
+</body>
+</html>
