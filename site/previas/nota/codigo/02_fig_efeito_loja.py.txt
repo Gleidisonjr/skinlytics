@@ -1,0 +1,23 @@
+"""02 · Figura 1: efeito de loja (modelo de efeito fixo de item estimado em 01_modelo_lojas.R), geral e por faixa de preço."""
+from estilo import *
+r = le('01_modelo_lojas'); g = pd.DataFrame(r['geral']); f = pd.DataFrame(r['por_faixa'])
+ordem = g.sort_values('dif')['loja'].tolist()
+fig, (a, b) = figura(1, 'Diferença de preço pedido pelo mesmo item em relação à CSFloat, por loja (22/12/2026)', 9.6, 5.2, ncols=2, gridspec_kw={'width_ratios': [1, 1.25], 'wspace': .32})
+for i, lj in enumerate(ordem):
+    x = g[g.loja == lj].iloc[0]
+    a.plot([x.lo, x.hi], [i, i], color=TINTA, lw=1.2, zorder=3); a.plot(x.dif, i, 'o', ms=8, color=COR[lj], mec='white', mew=1.2, zorder=4)
+    a.text(x.hi + .006, i, 'referência' if lj == 'csfloat' else pct(x.dif, 1, True), va='center', fontsize=10, fontweight=700)
+a.axvline(0, color=SEC, lw=.8); a.set_yticks(range(5), [NOME[l] for l in ordem]); a.set_ylim(-.6, 4.6); a.set_xlim(-.03, .135); a.set_xticks([0, .04, .08, .12])
+a.xaxis.set_major_formatter(lambda v, _: pct(v, 0, True)); a.grid(axis='y', visible=False)
+a.set_xlabel('Diferença em relação à CSFloat'); a.set_title('(a) Todas as faixas', loc='left', fontsize=10, color=SEC, pad=8)
+for lj in ordem:
+    d = f[f.loja == lj].set_index('recorte').loc[FAIXAS]
+    b.plot(range(4), d.dif, '-o', color=COR[lj], ms=5.5, mec='white', mew=1, lw=1.8, label=NOME[lj])
+    if lj != 'csfloat': b.fill_between(range(4), d.lo, d.hi, color=COR[lj], alpha=.13, lw=0)
+b.axhline(0, color=SEC, lw=.8); b.set_xticks(range(4), ['US$ 1–5', 'US$ 5–25', 'US$ 25–100', '> US$ 100']); b.set_xlim(-.2, 3.2)
+b.yaxis.set_major_formatter(lambda v, _: pct(v, 0, True)); b.grid(axis='x', visible=False); b.set_xlabel('Faixa de preço do item')
+b.set_title('(b) Por faixa de preço', loc='left', fontsize=10, color=SEC, pad=8)
+b.set_yticks([-.02, 0, .02, .04, .06, .08, .1, .12])
+x = g.iloc[0]
+salva(fig, 'fig1_efeito_loja', nota=f'n = {num(x["itens"])} itens ({num(x["grupos"])} skins) de US$ 1 ou mais, anunciados em 4 ou 5 lojas; menor anúncio de cada loja, entre metade e o dobro da mediana das lojas. '
+      'Modelo ln(preço) = efeito fixo de item + efeito de loja; barras e faixas: IC 95% com erro padrão agrupado por skin. Preço pedido bruto, antes de taxas.', leg=b, sub=True)

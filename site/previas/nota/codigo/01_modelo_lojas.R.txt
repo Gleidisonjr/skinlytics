@@ -1,0 +1,38 @@
+# 01 · Modelo de efeito fixo de item: quanto cada loja pede a mais (ou a menos) pelo MESMO item.
+#   ln p_il = a_i + d_l + e_il ; referência = CSFloat ; erro padrão agrupado por skin (fixest).
+# Saída: resultados/01_modelo_lojas.json (o gráfico é desenhado em 02_fig_efeito_loja.py com a folha de estilo única).
+invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
+suppressPackageStartupMessages({library(data.table); library(arrow); library(fixest); library(jsonlite)})
+setFixest_nthreads(1); setDTthreads(1)
+aqui <- if (dir.exists("derivados")) "." else "analises"
+d <- as.data.table(read_parquet(file.path(aqui, "derivados/painel.parquet")))
+d[, loja := relevel(factor(loja), "csfloat")]
+NOME <- c(csfloat = "CSFloat", lis_skins = "LIS-SKINS", waxpeer = "Waxpeer", skinport = "Skinport", market_csgo = "Market.CSGO")
+ef <- function(dd, rotulo) {
+  m <- feols(lp ~ loja | nome, dd, cluster = ~grupo_id); ct <- coeftable(m)
+  o <- data.table(recorte = rotulo, loja = sub("loja", "", rownames(ct)), b = ct[, 1], ep = ct[, 2])
+  o <- rbind(data.table(recorte = rotulo, loja = "csfloat", b = 0, ep = 0), o)
+  o[, `:=`(dif = exp(b) - 1, lo = exp(b - 1.96 * ep) - 1, hi = exp(b + 1.96 * ep) - 1, nome = NOME[loja],
+           itens = uniqueN(dd$nome), grupos = uniqueN(dd$grupo_id), linhas = nrow(dd), r2_dentro = unname(r2(m, "wr2")))]
+  o[]
+}
+p <- d[principal == TRUE & plausivel == TRUE]
+geral <- ef(p, "Todas as faixas")
+faixas <- c("US$ 1 a 5", "US$ 5 a 25", "US$ 25 a 100", "mais de US$ 100")
+por_faixa <- rbindlist(lapply(faixas, function(f) ef(p[faixa == f], f)))
+# robustez
+rob <- rbindlist(list(
+  ef(p[n_lojas == 5 & nome %in% p[, .N, by = nome][N == 5, nome]], "Só itens nas 5 lojas"),
+  ef(d[principal == TRUE], "Sem aparar anúncios isolados"),
+  ef(p[anuncios >= quantile(unique(p[, .(nome, anuncios)])$anuncios, .5)], "Metade mais anunciada"),
+  ef(d[tipo_item == "Adesivo" & mediana >= 100 & plausivel == TRUE & nome %in% d[plausivel == TRUE, .N, by = nome][N >= 4, nome]], "Adesivos (US$ 1+)"),
+  ef(d[tipo_item == "Caixa" & mediana >= 100 & plausivel == TRUE & nome %in% d[plausivel == TRUE, .N, by = nome][N >= 4, nome]], "Caixas e cápsulas (US$ 1+)")))
+# estoque: mais unidades anunciadas na própria loja -> menor preço mínimo (estatística de ordem)
+p[, lq := log1p(a_venda)]
+m4 <- feols(lp ~ loja + lq | nome, p, cluster = ~grupo_id); c4 <- coeftable(m4)
+est <- data.table(loja = sub("loja", "", rownames(c4)), b = c4[, 1], ep = c4[, 2])
+print(geral); print(por_faixa[, .(recorte, loja, dif, lo, hi, itens)]); print(rob[, .(recorte, loja, dif, lo, hi, itens)]); print(est)
+write_json(list(gerado_em = as.character(Sys.Date()), software = R.version.string, fixest = as.character(packageVersion("fixest")),
+  especificacao = "ln p_il = a_i + d_l + e_il; efeito fixo de item; referência CSFloat; erro padrão agrupado por skin; IC 95%",
+  geral = geral, por_faixa = por_faixa, robustez = rob, com_estoque = est),
+  file.path(aqui, "resultados/01_modelo_lojas.json"), auto_unbox = TRUE, digits = 6, pretty = TRUE, dataframe = "rows")

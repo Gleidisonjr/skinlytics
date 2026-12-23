@@ -1,0 +1,41 @@
+"""00 · Prepara as tabelas derivadas usadas por todas as análises da nota.
+Entrada (não alterada): dados_novos/lojas_longo, itens_hoje, dim_item, taxas_lojas, dolar_diario e a consulta direta à Steam de 22/12/2026.
+Saída: derivados/painel.parquet (item × loja) e derivados/itens.parquet (um item por linha).
+"""
+import pandas as pd, numpy as np
+from pathlib import Path
+DN = Path('/home/claude/v3/dados_novos'); SK = Path('/home/claude/skinlytics/dados'); OUT = Path(__file__).parent / 'derivados'; OUT.mkdir(exist_ok=True)
+
+l = pd.read_parquet(DN / 'lojas_longo.parquet', columns=['nome', 'tipo_item', 'loja', 'centavos', 'a_venda'])
+di = pd.read_parquet(DN / 'dim_item.parquet', columns=['nome', 'skin_id', 'grupo', 'desgaste', 'versao'])
+ih = pd.read_parquet(DN / 'itens_hoje.parquet', columns=['nome', 'raridade', 'skinport_vendas_90d', 'skinport_mediana_90d', 'steam_dia', 'steam_centavos', 'steam_anuncios'])
+sa = pd.read_parquet(SK / 'steam_agora/2026-12-22.parquet').rename(columns={'centavos': 'steam_direto_menor', 'mediana': 'steam_direto_mediana', 'vendas_24h': 'steam_direto_vendas24h'})
+
+g = l.groupby('nome').agg(tipo=('tipo_item', 'first'), n_lojas=('loja', 'size'), menor=('centavos', 'min'), maior=('centavos', 'max'),
+                          mediana=('centavos', 'median'), anuncios=('a_venda', 'sum')).reset_index()
+g = g.merge(di, on='nome', how='left').merge(ih, on='nome', how='left').merge(sa, on='nome', how='left')
+g['grupo_id'] = g['skin_id'].fillna(g['nome']).astype(str)          # unidade de agrupamento do erro: a skin (todas as versões e desgastes) ou o próprio item
+g['faixa'] = pd.cut(g['mediana'] / 100, [0, 1, 5, 25, 100, np.inf], right=False,
+                    labels=['menos de US$ 1', 'US$ 1 a 5', 'US$ 5 a 25', 'US$ 25 a 100', 'mais de US$ 100']).astype(str)
+l = l.merge(g[['nome', 'mediana', 'n_lojas', 'grupo_id', 'faixa', 'anuncios']], on='nome')
+l['lp'] = np.log(l['centavos'] / 100)
+# anúncio "plausível": entre metade e o dobro da mediana das lojas (tira anúncios isolados; mesma regra do modelo original)
+l['plausivel'] = (l['centavos'] >= l['mediana'] / 2) & (l['centavos'] <= l['mediana'] * 2)
+# medidas por item calculadas só com anúncios plausíveis
+p = l[l['plausivel']]
+gp = p.groupby('nome').agg(n_plaus=('loja', 'size'), menor_p=('centavos', 'min'), maior_p=('centavos', 'max'), dp_log=('lp', 'std')).reset_index()
+def par_tipico(x):                                                   # média de |ln p_a − ln p_b| entre todos os pares de lojas do item
+    v = x.values
+    if len(v) < 2: return np.nan
+    d = np.abs(v[:, None] - v[None, :]); return d[np.triu_indices(len(v), 1)].mean()
+gp = gp.merge(p.groupby('nome')['lp'].apply(par_tipico).rename('par_tipico').reset_index(), on='nome')
+g = g.merge(gp, on='nome', how='left')
+g['gap_bruto'] = g['maior'] / g['menor'] - 1                         # mais caro ÷ mais barato − 1, todos os anúncios
+g['gap_plaus'] = g['maior_p'] / g['menor_p'] - 1                     # idem, só anúncios plausíveis
+# amostra principal: skins de US$ 1 ou mais, com anúncio plausível em 4 ou 5 lojas
+g['principal'] = (g['tipo'] == 'Skin') & (g['mediana'] >= 100) & (g['n_plaus'] >= 4)
+l = l.merge(g[['nome', 'principal']], on='nome')
+l.to_parquet(OUT / 'painel.parquet', index=False); g.to_parquet(OUT / 'itens.parquet', index=False)
+m = g[g.principal]
+print('itens:', len(g), '| painel:', len(l), '| amostra principal:', len(m), 'itens,', m.grupo_id.nunique(), 'skins,', int((l.principal & l.plausivel).sum()), 'linhas')
+print(m.faixa.value_counts().to_dict()); print(m.n_plaus.value_counts().to_dict())

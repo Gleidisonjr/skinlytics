@@ -1,0 +1,57 @@
+"""07 · Figura 6 (análise nova): em quantas lojas cada item é anunciado (cobertura) e o que isso faz com a diferença de preço."""
+from estilo import *
+import statsmodels.formula.api as smf
+it = itens(); p = painel()
+ROT = {'Skin': 'Skins', 'Adesivo': 'Adesivos', 'Caixa': 'Caixas e cápsulas', 'Grafite': 'Grafites', 'Chaveiro de lance': 'Chaveiros de lance'}
+cob = []
+for t, r in ROT.items():
+    s = it[it.tipo == t]; v = s.n_lojas.value_counts(normalize=True)
+    cob.append({'tipo': r, 'n': len(s), **{str(k): float(v.get(k, 0)) for k in range(1, 6)}})
+loja_cob = {l: float((p[p.tipo_item == 'Skin'].loja == l).sum() / (it.tipo == 'Skin').sum()) for l in LOJAS}
+# (b) Para não confundir cobertura com QUAIS lojas anunciam, compara-se sempre o mesmo par de lojas:
+#     |ln p_a − ln p_b| por item × par = efeito fixo do par + indicadores do nº de lojas do item (+ controles); erro agrupado por skin.
+sk = it[(it.tipo == 'Skin') & (it.mediana >= 100) & (it.n_plaus >= 2)]
+q = p[p.plausivel & p.nome.isin(sk.nome)]; w = q.pivot(index='nome', columns='loja', values='lp')
+from itertools import combinations
+pares = pd.concat([pd.DataFrame({'nome': w.index, 'par': f'{x}+{y}', 'd': (w[x] - w[y]).abs().values}) for x, y in combinations(LOJAS, 2)]).dropna()
+pares = pares.merge(sk[['nome', 'n_plaus', 'grupo_id', 'mediana', 'anuncios']], on='nome'); pares['y'] = np.exp(pares.d) - 1
+pares['lpre'] = np.log(pares.mediana / 100); pares['lanu'] = np.log(pares.anuncios)
+gr = pd.factorize(pares.grupo_id)[0]
+m0 = smf.ols('y ~ C(n_plaus, Treatment(5)) + C(par)', pares).fit(cov_type='cluster', cov_kwds={'groups': gr})
+m1 = smf.ols('y ~ C(n_plaus, Treatment(5)) + C(par) + lpre + lanu', pares).fit(cov_type='cluster', cov_kwds={'groups': gr})
+base5 = float(pares[pares.n_plaus == 5].y.mean())
+def cf(m):
+    o = []
+    for k in [2, 3, 4]:
+        nm = f'C(n_plaus, Treatment(5))[T.{k}]'; ci = m.conf_int().loc[nm]
+        o.append({'n_lojas': k, 'valor': base5 + m.params[nm], 'lo': base5 + ci[0], 'hi': base5 + ci[1], 'dif_pp': 100 * m.params[nm], 'p': float(m.pvalues[nm])})
+    return o + [{'n_lojas': 5, 'valor': base5, 'lo': base5, 'hi': base5, 'dif_pp': 0.0, 'p': None}]
+itens_n = sk.n_plaus.value_counts().to_dict()
+par_fixo = [{'n_lojas': k, 'mediana': float(s.y.median()), 'n': len(s)} for k, s in pares[pares.par == 'csfloat+lis_skins'].groupby('n_plaus')]
+bruto = [{'n_lojas': int(k), 'mediana': float((np.exp(s.par_tipico) - 1).median()), 'itens': len(s)} for k, s in sk.groupby('n_plaus')]
+comp2 = q[q.nome.isin(sk[sk.n_plaus == 2].nome)].groupby('nome').loja.apply(lambda s: '+'.join(sorted(s))).value_counts(normalize=True).head(3).to_dict()
+res = {'cobertura_por_tipo': cob, 'cobertura_loja_skins': loja_cob, 'mesmo_par': cf(m0), 'mesmo_par_com_controles': cf(m1), 'media_5_lojas': base5, 'itens_por_n': {int(k): int(v) for k, v in itens_n.items()},
+       'par_csfloat_lis': par_fixo, 'sem_ajuste': bruto, 'pares_dos_itens_em_2_lojas': comp2, 'linhas_par': len(pares),
+       'skins_total': int((it.tipo == 'Skin').sum()), 'skins_5_lojas': float((it[it.tipo == 'Skin'].n_lojas == 5).mean()), 'skins_1_loja': float((it[it.tipo == 'Skin'].n_lojas == 1).mean()),
+       'todos_5_lojas': float((it.n_lojas == 5).mean()), 'todos_1_loja': float((it.n_lojas == 1).mean()), 'itens_total': len(it)}
+grava('07_cobertura', res); print(res['mesmo_par'], res['mesmo_par_com_controles'], par_fixo, bruto, comp2)
+fig, (a, b) = figura(6, 'Cobertura: em quantas lojas o item é anunciado e a diferença típica de preço entre elas (22/12/2026)', 9.6, 4.9, ncols=2, gridspec_kw={'wspace': .36, 'width_ratios': [1.15, 1]})
+TONS = ['#e3e6e9', '#c3cbd3', '#93a9bd', '#4f8fbf', DESTAQUE]
+esq = np.zeros(len(cob)); d = cob[::-1]
+for k in range(1, 6):
+    v = np.array([x[str(k)] for x in d]); a.barh(range(len(d)), v, left=esq, color=TONS[k - 1], height=.6, edgecolor='white', lw=1.5, label=f'{k} loja' + ('s' if k > 1 else ''))
+    for i, (e, w) in enumerate(zip(esq, v)):
+        if w >= .08: a.text(e + w / 2, i, f'{w * 100:.0f}', ha='center', va='center', fontsize=9, color='white' if k >= 4 else TINTA)
+    esq += v
+a.set_yticks(range(len(d)), [f"{x['tipo']}\nn = {num(x['n'])}" for x in d], fontsize=9, linespacing=1.1); a.set_xlim(0, 1); a.grid(axis='y', visible=False)
+a.xaxis.set_major_formatter(lambda v, _: f'{v * 100:.0f}%'); a.set_xlabel('Parte dos itens (%)'); a.set_title('(a) Em quantas lojas o item aparece', loc='left', fontsize=10, color=SEC, pad=8)
+for serie, rot, cor, dx in [(res['mesmo_par'], 'Mesmo par de lojas', DESTAQUE, -.09), (res['mesmo_par_com_controles'], 'Mesmo par, preço e anúncios iguais', '#D55E00', .09)]:
+    x = np.array([r['n_lojas'] for r in serie]) + dx; yv = [r['valor'] for r in serie]
+    b.errorbar(x, yv, yerr=[[r['valor'] - r['lo'] for r in serie], [r['hi'] - r['valor'] for r in serie]], fmt='o', ms=7, color=cor, mec='white', mew=1, ecolor=cor, lw=1.3, capsize=0, label=rot)
+for r in res['mesmo_par']: b.text(r['n_lojas'] - .2, r['valor'], pct(r['valor'], 0), ha='right', va='center', fontsize=9.5, fontweight=700)
+b.set_xticks([2, 3, 4, 5], [f"{k} lojas\nn = {num(itens_n[k])}" for k in [2, 3, 4, 5]], fontsize=9); b.set_xlim(1.4, 5.5)
+b.yaxis.set_major_formatter(lambda v, _: f'{v * 100:.0f}%'); b.grid(axis='x', visible=False); b.set_ylim(0, None)
+b.set_ylabel('Diferença média entre duas lojas'); b.set_title('(b) Skins de US$ 1 ou mais', loc='left', fontsize=10, color=SEC, pad=8)
+b.legend(loc='upper right', handletextpad=.3, borderaxespad=0)
+salva(fig, 'fig6_cobertura', leg=a, sub=True, nota='(a) todos os itens com anúncio em ao menos uma das cinco lojas. (b) skins de US$ 1 ou mais; regressão da diferença absoluta de preço de cada par de lojas sobre o número de lojas que anunciam o item, com efeito fixo do par '
+      '(compara sempre as mesmas duas lojas); em laranja, controlando também log do preço e log dos anúncios. Hastes: IC 95%, erro agrupado por skin; 5 lojas é a referência.')

@@ -1,0 +1,24 @@
+"""11 · Tabela 1 (comparação das cinco lojas) e Tabela 2 (os 20 itens líquidos com a maior diferença absoluta entre lojas)."""
+from estilo import *
+p = painel(); it = itens(); tx = pd.read_csv('/home/claude/v3/dados_novos/taxas_lojas.csv').set_index('loja')
+m = le('01_modelo_lojas'); g = {x['loja']: x for x in m['geral']}; b = le('10_bootstrap_ranking'); mb = le('03_loja_mais_barata')['geral_skins']
+sk_tot = int((it.tipo == 'Skin').sum()); pp = p[p.principal & p.plausivel]
+t1 = []
+for l in sorted(LOJAS, key=lambda l: g[l]['dif']):
+    s = p[(p.loja == l) & (p.tipo_item == 'Skin')]
+    t1.append({'loja': l, 'nome': NOME[l], 'skins_anunciadas': len(s), 'cobertura': len(s) / sk_tot, 'itens_todos_tipos': int((p.loja == l).sum()), 'anuncios_mediana': float(pp[pp.loja == l].a_venda.median()),
+               'dif': g[l]['dif'], 'lo': g[l]['lo'], 'hi': g[l]['hi'], 'mais_barata': mb[l], 'posicao_modal': int(np.argmax(b['prob_posicao'][l]) + 1), 'prob_posicao_modal': float(max(b['prob_posicao'][l])),
+               'taxa_venda': None if pd.isna(tx.loc[l, 'taxa_venda']) else float(tx.loc[l, 'taxa_venda']), 'taxa_regra': tx.loc[l, 'regra'], 'taxa_fonte': tx.loc[l, 'fonte_url']})
+# Tabela 2: itens líquidos = anunciados nas 5 lojas (anúncios plausíveis), 30+ vendas na Skinport em 90 dias e 50+ anúncios somados
+liq = it[(it.tipo == 'Skin') & (it.n_plaus == 5) & (it.skinport_vendas_90d >= 30) & (it.anuncios >= 50)].copy()
+liq['gap_usd'] = (liq.maior_p - liq.menor_p) / 100; top = liq.sort_values('gap_usd', ascending=False).head(20)
+w = pp.pivot(index='nome', columns='loja', values='centavos')
+t2 = []
+for _, r in top.iterrows():
+    v = w.loc[r.nome]; t2.append({'item': r.nome, 'menor_usd': r.menor_p / 100, 'loja_menor': NOME[v.idxmin()], 'maior_usd': r.maior_p / 100, 'loja_maior': NOME[v.idxmax()],
+                                  'gap_usd': r.gap_usd, 'gap_pct': r.maior_p / r.menor_p - 1, 'anuncios': int(r.anuncios), 'vendas_90d': int(r.skinport_vendas_90d)})
+res = {'tabela1': t1, 'tabela2': t2, 'criterio_liquido': 'skins com anúncio plausível nas 5 lojas, 30 ou mais vendas na Skinport em 90 dias e 50 ou mais anúncios somados', 'n_liquidos': len(liq),
+       'gap_pct_mediano_liquidos': float((liq.maior_p / liq.menor_p - 1).median()), 'gap_usd_mediano_liquidos': float(liq.gap_usd.median()),
+       'top20_loja_maior': pd.Series([x['loja_maior'] for x in t2]).value_counts().to_dict(), 'top20_loja_menor': pd.Series([x['loja_menor'] for x in t2]).value_counts().to_dict()}
+grava('11_tabelas', res)
+print(pd.DataFrame(t1).drop(columns=['taxa_regra', 'taxa_fonte']).to_string()); print(pd.DataFrame(t2).to_string()); print({k: v for k, v in res.items() if not k.startswith('tabela')})

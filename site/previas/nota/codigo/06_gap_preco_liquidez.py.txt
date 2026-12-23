@@ -1,0 +1,36 @@
+"""06 · Figura 5 (análise nova): a diferença típica entre duas lojas em função do preço e da liquidez, com curva ajustada e IC.
+Curva: MQO de diferença típica sobre spline cúbica natural do log do preço, por terço de liquidez (anúncios somados nas 5 lojas); erro agrupado por skin."""
+from estilo import *
+import statsmodels.formula.api as smf
+it = itens(); d = it[it.principal].copy()
+d['y'] = np.exp(d.par_tipico) - 1; d['lpre'] = np.log(d.mediana / 100); d['lanu'] = np.log(d.anuncios); d['lven'] = np.log1p(d.skinport_vendas_90d.fillna(0))
+d['terco'] = pd.qcut(d.anuncios, 3, labels=['Pouco anunciado', 'Médio', 'Muito anunciado']).astype(str)
+cortes = d.groupby('terco').anuncios.agg(['min', 'max']).to_dict('index')
+m = smf.ols('y ~ cr(lpre, df=4, constraints="center") * C(terco)', d).fit(cov_type='cluster', cov_kwds={'groups': pd.factorize(d.grupo_id)[0]})
+curvas = []; pontos = []
+for t in ['Pouco anunciado', 'Médio', 'Muito anunciado']:
+    s = d[d.terco == t]; xs = np.linspace(s.lpre.quantile(.01), s.lpre.quantile(.99), 40)
+    pr = m.get_prediction(pd.DataFrame({'lpre': xs, 'terco': t})).summary_frame()
+    curvas.append({'terco': t, 'x': np.exp(xs).round(3).tolist(), 'y': pr['mean'].round(5).tolist(), 'lo': pr.mean_ci_lower.round(5).tolist(), 'hi': pr.mean_ci_upper.round(5).tolist(), 'n': len(s)})
+    s = s.assign(bin=pd.qcut(s.lpre, 10)); b = s.groupby('bin', observed=True).agg(x=('lpre', 'mean'), y=('y', 'mean'), n=('y', 'size'))
+    pontos.append({'terco': t, 'x': np.exp(b.x).round(3).tolist(), 'y': b.y.round(5).tolist()})
+lin = smf.ols('y ~ lpre + lanu', d).fit(cov_type='cluster', cov_kwds={'groups': pd.factorize(d.grupo_id)[0]})
+lin2 = smf.ols('y ~ lpre + lanu + lven + C(n_plaus)', d).fit(cov_type='cluster', cov_kwds={'groups': pd.factorize(d.grupo_id)[0]})
+def co(mm, k): return {'coef': mm.params[k], 'ep': mm.bse[k], 'por_dobro_pp': 100 * mm.params[k] * np.log(2), 'ic_pp': [100 * np.log(2) * v for v in mm.conf_int().loc[k]]}
+def prev(t, x):
+    pr = m.get_prediction(pd.DataFrame({'lpre': [np.log(x)], 'terco': t})).summary_frame(); return [float(pr['mean'][0]), float(pr.mean_ci_lower[0]), float(pr.mean_ci_upper[0])]
+res = {'n': len(d), 'skins': d.grupo_id.nunique(), 'mediana_geral': float(d.y.median()), 'cortes_anuncios': cortes, 'curvas': curvas, 'pontos': pontos,
+       'linear': {'log_preco': co(lin, 'lpre'), 'log_anuncios': co(lin, 'lanu'), 'r2': lin.rsquared},
+       'linear_com_controles': {'log_preco': co(lin2, 'lpre'), 'log_anuncios': co(lin2, 'lanu'), 'log_vendas': co(lin2, 'lven'), 'r2': lin2.rsquared},
+       'previsto': {'pouco_us2': prev('Pouco anunciado', 2), 'pouco_us500': prev('Pouco anunciado', 500), 'muito_us2': prev('Muito anunciado', 2), 'muito_us500': prev('Muito anunciado', 500)}}
+grava('06_gap_preco_liquidez', res); print(res['linear'], res['previsto'])
+CT = {'Pouco anunciado': '#D55E00', 'Médio': CINZA, 'Muito anunciado': DESTAQUE}
+fig, ax = figura(5, 'Diferença típica de preço entre duas lojas conforme o preço e a liquidez do item (22/12/2026)', 8.4, 5.0)
+for c, p in zip(curvas, pontos):
+    lim = cortes[c['terco']]; rot = f"{c['terco']} ({num(lim['min'])} a {num(lim['max'])} anúncios)"
+    ax.fill_between(c['x'], c['lo'], c['hi'], color=CT[c['terco']], alpha=.16, lw=0); ax.plot(c['x'], c['y'], color=CT[c['terco']], label=rot)
+    ax.plot(p['x'], p['y'], 'o', ms=4.5, color=CT[c['terco']], mec='white', mew=.8, alpha=.9)
+ax.set_xscale('log'); ax.set_xticks([1, 3, 10, 30, 100, 300, 1000, 3000], ['1', '3', '10', '30', '100', '300', '1.000', '3.000']); ax.minorticks_off()
+ax.yaxis.set_major_formatter(lambda v, _: f'{v * 100:.0f}%'); ax.set_ylim(0, None); ax.set_xlabel('Preço mediano do item nas lojas (US$, escala logarítmica)'); ax.set_ylabel('Diferença típica entre duas lojas')
+salva(fig, 'fig5_gap_preco_liquidez', leg=ax, ncols=3, nota=f'n = {num(len(d))} itens ({num(d.grupo_id.nunique())} skins) de US$ 1 ou mais em 4 ou 5 lojas. Linhas: spline cúbica natural do log do preço (4 graus de liberdade) por terço de anúncios somados nas cinco lojas; '
+      'faixas: IC 95% com erro agrupado por skin; pontos: média por décimo de preço. Diferença típica = média das diferenças absolutas de log-preço entre os pares de lojas.')
