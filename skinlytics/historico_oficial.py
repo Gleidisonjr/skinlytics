@@ -3,7 +3,8 @@
     python -m skinlytics.historico_oficial dados saida
     python -m skinlytics.historico_oficial dados saida --repescagem
 
-A página pública de cada skin traz a mediana e as vendas de todos os desgastes e versões, na moeda que a Steam escolher.
+A página pública de cada skin traz a mediana e as vendas de todos os desgastes e versões, na moeda que a Steam escolher
+(ver skinlytics.moeda, que acha o fator para dólar).
 Lê uma página por vez, com pausa, e para se a Steam pedir. Rodar de novo continua de onde parou.
 A repescagem relê, pelo nome, só o que faltou ou ficou com 0 pontos, e anota o resultado em situacao.json:
 "vazia" (a página traz a série, sem vendas), "ausente" (a página do próprio item não traz a série) ou "sem página" (404).
@@ -54,6 +55,11 @@ def series(texto):
     if '"prices":[{' in texto and not any(achou.values()): raise PaginaRuim("há preços na página, mas nenhum foi reconhecido")
     return achou
 
+def moedas(texto, vistas=set()):
+    """Mostra no registro o que a página diz sobre moeda e câmbio, só na primeira vez que muda."""
+    for m in re.findall(r'"[A-Za-z_]*(?:[Cc]urrency|[Rr]ate|[Cc]ountry)[A-Za-z_]*":[^,{}\[\]]{1,30}', texto.replace('\\"', '"')):
+        if m not in vistas and len(vistas) < 40: vistas.add(m); print("  moeda:", m, flush=True)
+
 def le(nome, tentativas=3):
     """(endereço, séries). Página de erro ou cortada é relida; se insistir, vem (None, None) e o item continua como não lido."""
     for n in range(1, tentativas + 1):
@@ -61,16 +67,17 @@ def le(nome, tentativas=3):
         if not url: return None, {}
         try:
             achou = series(texto)
-            if achou or "queryKey" in texto: return url, achou
+            if achou or "queryKey" in texto: moedas(texto); return url, achou
             motivo = "página sem dados"
         except PaginaRuim as e: motivo = e
         print(f"  {nome}: {motivo}", flush=True)
         if n < tentativas: time.sleep(20 * n)
     return None, None
 
-def fila(dados):
+def fila(dados, com_outros=True):
     con = duckdb.connect()
     skins = con.execute(f"select list(nome order by stattrak, souvenir, nome) from '{dados}/catalogo.parquet' group by skin_id order by min(nome)").fetchall()
+    if not com_outros: return [f[0] for f in skins]
     outros = con.execute(f"""select [nome] from '{dados}/outros_itens.parquet' where tipo not in ('Adesivo', 'adesivo', 'Grafite', 'grafite')
         and lower(tipo) not like '%adesivo%' and lower(tipo) not like '%grafite%' and lower(tipo) not like '%sticker%' and lower(tipo) not like '%graffiti%' order by nome""").fetchall()
     return [f[0] for f in skins + outros]
@@ -150,7 +157,7 @@ def repescagem(todos, caderno):
         caderno.passo()
 
 def principal(dados, saida, modo=""):
-    todos, caderno = fila(dados), Caderno(saida); print(len(todos), "skins e itens na fila", flush=True)
+    todos, caderno = fila(dados, modo != "--repescagem"), Caderno(saida); print(len(todos), "skins e itens na fila", flush=True)
     try: (repescagem if modo == "--repescagem" else coleta)(todos, caderno)
     finally: caderno.grava()
 
