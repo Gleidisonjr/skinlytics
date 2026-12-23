@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que explica o preço de uma skin · Skinlytics</title>
+<meta name="description" content="Modelo hedônico para 7.378 itens de Counter-Strike 2: raridade, desgaste, float, StatTrak, estilo, idade e coleção explicam 91% da variação de preço; o que sobra é da skin.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o texto</a>
+<div class="pagina">
+
+<details class="sumario" id="sumario" open>
+<summary>Sumário</summary>
+<nav aria-label="Sumário do artigo">
+<ol>
+<li><a href="#resumo">Resumo</a></li>
+<li><a href="#s1">1 Introdução</a></li>
+<li><a href="#s2">2 Dados</a></li>
+<li><a href="#s3">3 Estratégia empírica</a></li>
+<li><a href="#s4">4 Resultados</a></li>
+<li class="nivel2"><a href="#s41">4.1 Raridade</a></li>
+<li class="nivel2"><a href="#s42">4.2 Desgaste</a></li>
+<li class="nivel2"><a href="#s43">4.3 StatTrak e Souvenir</a></li>
+<li class="nivel2"><a href="#s44">4.4 Float</a></li>
+<li class="nivel2"><a href="#s45">4.5 Estilo de acabamento</a></li>
+<li class="nivel2"><a href="#s46">4.6 Idade e escassez</a></li>
+<li class="nivel2"><a href="#s47">4.7 Baratas e caras</a></li>
+<li class="nivel2"><a href="#s48">4.8 Previsão</a></li>
+<li class="nivel2"><a href="#s49">4.9 O que o modelo não vê</a></li>
+<li><a href="#s5">5 Robustez</a></li>
+<li><a href="#s6">6 Limitações</a></li>
+<li><a href="#s7">7 Conclusão</a></li>
+<li><a href="#refs">Referências</a></li>
+<li><a href="#apendice">Apêndice: dados e código</a></li>
+</ol>
+</nav>
+</details>
+
+<main id="conteudo">
+<header class="cabeca">
+<p class="serie"><b>Skinlytics</b> · Artigo de dados · Mercado de skins de Counter-Strike 2</p>
+<h1>O que explica o preço de uma skin</h1>
+<p class="sub">Um modelo hedônico para 7.378 itens: o que o catálogo explica, o que depende do método e o que fica de fora</p>
+<p class="autoria"><b>Gleidison Jr.</b> <span>Analista e cientista de dados</span> <span>23 de dezembro de 2026</span></p>
+</header>
+
+<section class="resumo" id="resumo" aria-labelledby="h-resumo">
+<h2 id="h-resumo">Resumo</h2>
+<p>Duas skins da mesma arma podem custar US$ 0,05 e US$ 5.884. Este artigo pergunta por quê. Com os preços de venda de 7.378 itens (1.333 skins) em 22 de dezembro de 2026, uma regressão hedônica com raridade, desgaste, versão, arma e coleção explica 91% da variação do log do preço e acerta 90% fora da amostra. A raridade responde por 49% (intervalo de 95%: 47% a 51%), a coleção por 21% e a arma por 13%; cada degrau de raridade multiplica o preço por 4 a 5, até 96 vezes na Oculta.</p>
+<p>Três resultados dependem de olhar além da média. O prêmio da Nova de Fábrica encolhe de 5,0 para 2,4 vezes entre a Nível Militar e a Oculta. O StatTrak, que valia 4,8 vezes a versão comum em 2015, vale 1,4 em 2026, e o Souvenir mediano não vale prêmio nenhum (0,96 vez). O float é mais rampa do que degrau: dentro da Nova de Fábrica o preço pedido cai 12% a cada centésimo, e na fronteira de 0,07 o salto local é de 14% a 18%.</p>
+<p>Quatro análises são novas. Estilo de acabamento quase não importa depois que se compara dentro da mesma coleção. Idade e escassez importam muito: dobrar a idade da coleção vem com preço 87% maior, e coleções que não saem de caixa nem de pacote custam 7,7 vezes mais. Nas skins caras a raridade pesa menos e a idade pesa mais: do quantil de 10% ao de 90%, o multiplicador da Oculta cai de 180 para 62 vezes. Um modelo de árvores reduz o erro típico de 46% para 29%, mas 74% do erro que sobra é comum a todas as versões da mesma skin: é a arte, que nenhum campo do catálogo descreve. Tudo aqui é associação condicional; nada é efeito causal provado.</p>
+<p class="chaves"><b>Palavras-chave:</b> preços hedônicos; bens virtuais; decomposição de Shapley; regressão quantílica; regressão descontínua; validação cruzada agrupada.</p>
+</section>
+
+<section aria-labelledby="s1">
+<h2 id="s1"><span class="n">1</span>Introdução</h2>
+<p>Uma skin é uma pintura para uma arma de <i>Counter-Strike 2</i>. Não muda o jogo: quem usa a P250 Sand Dune de cinco centavos atira igual a quem usa a AWP Dragon Lore de seis mil dólares. Mesmo assim existe um mercado com milhares de itens, vendas todos os dias e preços que se espalham por cinco ordens de grandeza. A pergunta deste artigo é a mais simples que se pode fazer a esse mercado: <strong>por que uma skin custa o que custa?</strong><sup class="ch" id="ch1"><a href="#nt1" aria-label="Nota 1">1</a></sup><span class="nota" id="nt1" role="note"><span class="num">1</span>Este é um de cinco estudos do Skinlytics sobre o mercado de skins. Os outros tratam da evolução do índice de preços, de sazonalidade e eventos, de liquidez e de lojas. Aqui o assunto é só o corte transversal: a diferença de preço entre itens num mesmo dia.</span></p>
+<p>A resposta de quem joga costuma ser uma lista: raridade, desgaste, se tem contador de abates, se é antiga, se é bonita. O que falta é saber <em>quanto</em> cada item da lista pesa, se os pesos se somam ou se sobrepõem, e quanto sobra sem explicação. Para isso uso o método que a economia aplica a imóveis, carros e vinhos desde Rosen (1974): tratar o bem como um pacote de características e deixar a regressão dizer quanto o mercado paga por cada uma.</p>
+<p>O artigo faz três coisas. Primeiro, refaz com mais cuidado medidas que já circulavam no projeto: a parte da raridade no preço (49%, e não os 57% que aparecem quando ela entra sozinha), a curva de float e os prêmios de StatTrak e Souvenir. Segundo, acrescenta quatro análises que não existiam: o efeito do estilo de acabamento, o da idade e da origem da coleção, uma regressão quantílica que separa skins baratas e caras, e um exercício de previsão que compara a regressão linear com modelos de árvore. Terceiro, olha para o resíduo: o que 21 AK-47 idênticas no catálogo, com preços de US$ 43 a US$ 1.732, dizem sobre o limite desse tipo de modelo.</p>
+<dl class="gloss" aria-label="Vocabulário mínimo">
+<dt>Raridade</dt><dd>Seis graus nas armas, do mais comum ao mais raro: Consumidor, Industrial, Nível Militar, Restrita, Secreta e Oculta.</dd>
+<dt>Desgaste e float</dt><dd>Cada exemplar tem um número fixo entre 0 e 1, o float. Ele define o nome do desgaste: Nova de Fábrica (até 0,07), Pouco Usada (até 0,15), Testada em Campo (até 0,38), Bem Desgastada (até 0,45) e Veterana de Guerra.</dd>
+<dt>StatTrak e Souvenir</dt><dd>Versões especiais da mesma skin: a primeira conta abates; a segunda vem de pacotes de campeonatos e traz adesivos do torneio.</dd>
+<dt>Coleção</dt><dd>O conjunto em que a skin foi lançada. Algumas coleções saem de caixas de armas, outras de pacotes, outras de nenhum dos dois.</dd>
+</dl>
+</section>
+
+<section aria-labelledby="s2">
+<h2 id="s2"><span class="n">2</span>Dados</h2>
+<p>A base principal é um retrato de 22 de dezembro de 2026. Para cada item à venda na Skinport tomo a mediana dos preços das <em>vendas concluídas</em> nos 90 dias anteriores, em dólares. Um item é uma combinação de skin, desgaste e versão: a AK-47 Redline Testada em Campo com StatTrak é um item; sem StatTrak, outro. Ficam na amostra os itens de armas com cinco ou mais vendas na janela, mediana de pelo menos US$ 0,05 e data de lançamento conhecida. Ficam fora facas, luvas e o grau Contrabando, que seguem outra lógica de oferta. Sobram <strong>7.378 itens de 1.333 skins</strong>, em 89 coleções ou caixas.<sup class="ch" id="ch2"><a href="#nt2" aria-label="Nota 2">2</a></sup><span class="nota" id="nt2" role="note"><span class="num">2</span>Exigir cinco vendas em 90 dias tira da amostra as skins mais raras e caras, que quase não trocam de mãos. A cauda superior verdadeira é mais longa do que a mostrada aqui. A Seção 6 volta a esse ponto.</span></p>
+<p>Três bases auxiliares entram em seções específicas. O catálogo do jogo (projeto aberto CSGO-API) dá raridade, arma, coleção, estilo de acabamento, faixa de float possível e data de lançamento. O histórico diário de vendas na Steam, de 2015 a maio de 2026, permite acompanhar o prêmio do StatTrak mês a mês em 96.941 pares de itens. E 930 mil anúncios com float exato da loja LIS-SKINS, agrupados por centésimo de float, sustentam a Seção 4.4; nesse caso o preço é o <em>pedido</em>, não o de venda.</p>
+
+<div class="tabela" id="tab1">
+<p class="titulo"><b>Tabela 1 –</b> Estatísticas descritivas do preço por raridade</p>
+<div class="rola" tabindex="0" role="group" aria-label="Tabela 1"><table>
+<thead><tr>
+<th class="e">Raridade</th><th>Itens</th><th>Skins</th><th>Mediana (US$)</th><th>Média (US$)</th><th>P10 (US$)</th><th>P90 (US$)</th><th>Máximo (US$)</th><th>Abaixo de US$ 1</th><th>DP do log</th>
+</tr></thead>
+<tbody>
+<tr><td class="e">Consumidor</td><td>432</td><td>143</td><td>0,71</td><td>1,81</td><td>0,09</td><td>4,77</td><td>26</td><td>58%</td><td>1,46</td></tr>
+<tr><td class="e">Industrial</td><td>602</td><td>190</td><td>0,74</td><td>3,38</td><td>0,09</td><td>9,68</td><td>67</td><td>56%</td><td>1,77</td></tr>
+<tr><td class="e">Nível Militar</td><td>2.515</td><td>421</td><td>0,51</td><td>2,85</td><td>0,12</td><td>6,04</td><td>202</td><td>65%</td><td>1,52</td></tr>
+<tr><td class="e">Restrita</td><td>1.938</td><td>301</td><td>2,23</td><td>10,29</td><td>0,46</td><td>18,58</td><td>1.176</td><td>28%</td><td>1,42</td></tr>
+<tr><td class="e">Secreta</td><td>1.167</td><td>175</td><td>12,71</td><td>39,45</td><td>3,57</td><td>74,91</td><td>3.359</td><td>0%</td><td>1,18</td></tr>
+<tr><td class="e">Oculta</td><td>724</td><td>103</td><td>77,31</td><td>165,07</td><td>28,30</td><td>290,37</td><td>5.884</td><td>0%</td><td>0,96</td></tr>
+<tr class="sep"><td class="e">Todas</td><td>7.378</td><td>1.333</td><td>2,20</td><td>26,49</td><td>0,18</td><td>52,29</td><td>5.884</td><td>37%</td><td>2,13</td></tr>
+</tbody>
+</table>
+</div>
+<p class="arraste">Arraste a tabela para os lados para ver todas as colunas.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (coleta de 22/12/2026) e do catálogo CSGO-API.</p><p><b>Nota:</b> preço = mediana das vendas concluídas em 90 dias. P10 e P90 são os percentis 10 e 90. DP do log = desvio padrão do logaritmo natural do preço. Amostra: itens de armas com 5 ou mais vendas.</p></div>
+</div>
+
+<p>A Tabela 1 já traz duas pistas. A primeira é a assimetria: a mediana geral é US$ 2,20 e a média é US$ 26,49, doze vezes maior; 37% dos itens custam menos de um dólar e 5% custam mais de cem. Com uma distribuição assim, qualquer modelo razoável trabalha com o logaritmo do preço. A segunda pista é uma anomalia: a mediana da Nível Militar (US$ 0,51) é <em>menor</em> que a dos dois graus abaixo dela (US$ 0,71 e US$ 0,74). A raridade não ordena os preços sozinha, e a Seção 4.1 mostra por quê.</p>
+
+<figure id="fig1">
+<p class="titulo"><b>Figura 1 –</b> Distribuição do preço dos itens, no total e por raridade</p>
+<div class="quadro" tabindex="0" role="group" aria-label="Figura 1"><img src="fig/fig01_distribuicao.png" width="1628" height="1408" loading="lazy" alt="Dois painéis com o mesmo eixo horizontal de preço em escala logarítmica, de dez centavos a seis mil dólares. No de cima, histograma dos 7.378 itens, mais achatado que a curva log-normal tracejada, com mediana de 2 dólares e 20 e média de 26 dólares e 49. No de baixo, seis distribuições por raridade: Consumidor, Industrial e Nível Militar se sobrepõem abaixo de 1 dólar; Restrita tem mediana de 2,23; Secreta, 12,71; Oculta, 77,30."></div>
+<p class="arraste">Arraste a figura para os lados ou <a href="fig/fig01_distribuicao.png">abra em tela cheia</a>.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026).</p><p><b>Nota:</b> n = 7.378 itens de 1.333 skins. Em (a), classes de 0,15 em log10; a curva tracejada é a log-normal com a mesma média e variância do log. Em (b), a caixa marca os quartis e a mediana. A barra em US$ 0,05 é o piso da amostra.</p><p class="arq">Arquivos: <a href="fig/fig01_distribuicao.png">PNG</a> · <a href="fig/fig01_distribuicao.svg">SVG</a></p></div>
+</figure>
+<p>A Figura 1 responde à pergunta sobre a forma. O log do preço não é uma normal: tem curtose de −0,49 (é mais achatado que o sino) e leve assimetria à direita (0,34). O painel (b) mostra o motivo. O total é uma <em>mistura</em> de distribuições, uma por raridade, cada uma com seu centro: 56% da variância do log do preço está entre raridades e 44% dentro delas. Tratar o mercado como uma log-normal única subestima tanto a massa de itens de centavos quanto a cauda de itens caros.</p>
+<p class="achado"><span class="rot">Em uma frase</span>O preço mediano é US$ 2,20 e o médio é US$ 26,49; a distribuição não é uma log-normal, é uma mistura de seis raridades, e a raridade sozinha separa 56% da variância.</p>
+</section>
+
+<section aria-labelledby="s3">
+<h2 id="s3"><span class="n">3</span>Estratégia empírica</h2>
+<p><strong>Modelo hedônico.</strong> A especificação principal regride o log do preço do item <i>i</i> nas suas características:</p>
+<div class="eq" role="math" aria-label="Equação 1: log do preço igual a alfa, mais efeitos de raridade, desgaste, StatTrak e Souvenir, mais efeitos fixos de arma e de coleção, mais erro.">
+<math display="block"><mrow>
+<mi>ln</mi><mo>&#x2061;</mo><mspace width="0.18em"/><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo>
+<munder><mo>∑</mo><mi>r</mi></munder><msub><mi>β</mi><mi>r</mi></msub><msub><mi>R</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo>+</mo>
+<munder><mo>∑</mo><mi>w</mi></munder><msub><mi>γ</mi><mi>w</mi></msub><msub><mi>W</mi><mrow><mi>i</mi><mi>w</mi></mrow></msub><mo>+</mo>
+<mi>δ</mi><mspace width="0.15em"/><msub><mi mathvariant="normal">ST</mi><mi>i</mi></msub><mo>+</mo>
+<mi>θ</mi><mspace width="0.15em"/><msub><mi mathvariant="normal">SV</mi><mi>i</mi></msub><mo>+</mo>
+<msub><mi>μ</mi><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msub><mo>+</mo>
+<msub><mi>λ</mi><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msub><mo>+</mo>
+<msub><mi>ε</mi><mi>i</mi></msub>
+</mrow></math><span class="neq">(1)</span></div>
+<p>em que <i>R</i> são indicadores de raridade (referência: Nível Militar), <i>W</i> de desgaste (referência: Testada em Campo), ST e SV marcam StatTrak e Souvenir, <i>μ</i> é um efeito fixo para cada uma das 35 armas e <i>λ</i> um efeito fixo para cada uma das 89 coleções ou caixas. Como a variável dependente está em log, exp(<i>β</i>) é um multiplicador de preço: “uma Oculta custa tantas vezes uma Nível Militar da mesma arma e da mesma coleção”. Uma skin aparece em até 15 itens (cinco desgastes, três versões) que compartilham o mesmo erro; por isso o erro padrão é agrupado por skin, e por coleção quando a variável de interesse só varia entre coleções (Cameron; Miller, 2015).</p>
+<p><strong>Decomposição de Shapley.</strong> Dizer que “a raridade explica 57% do preço” é citar o R² de uma regressão só com raridade. Mas raridade, arma e coleção são correlacionadas, e a parte de cada uma depende da ordem em que entram. A decomposição de Shapley, também chamada LMG (Lindeman; Merenda; Gold, 1980; Grömping, 2007), tira a média sobre todas as ordens possíveis. Para <i>K</i> blocos de variáveis, a parte do bloco <i>j</i> é</p>
+<div class="eq" role="math" aria-label="Equação 2: valor de Shapley do bloco j, a média ponderada, sobre todos os subconjuntos S que não contêm j, do ganho de R quadrado ao acrescentar j a S.">
+<math display="block"><mrow>
+<msub><mi>φ</mi><mi>j</mi></msub><mo>=</mo>
+<munder><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mi>K</mi><mo>∖</mo><mo stretchy="false">{</mo><mi>j</mi><mo stretchy="false">}</mo></mrow></munder>
+<mfrac><mrow><mo fence="true" stretchy="false" lspace="0" rspace="0">|</mo><mi>S</mi><mo fence="true" stretchy="false" lspace="0" rspace="0">|</mo><mo>!</mo><mspace width="0.2em"/><mo stretchy="false">(</mo><mi>K</mi><mo>−</mo><mo fence="true" stretchy="false" lspace="0" rspace="0">|</mo><mi>S</mi><mo fence="true" stretchy="false" lspace="0" rspace="0">|</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>!</mo></mrow><mrow><mi>K</mi><mo>!</mo></mrow></mfrac>
+<mo stretchy="false">[</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>S</mi><mo>∪</mo><mo stretchy="false">{</mo><mi>j</mi><mo stretchy="false">}</mo><mo stretchy="false">)</mo><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo>
+</mrow></math><span class="neq">(2)</span></div>
+<p>As partes somam o R² do modelo completo. Com cinco blocos são 32 regressões; o intervalo de confiança vem de um bootstrap bayesiano que repondera skins inteiras (300 réplicas).</p>
+<p><strong>Regressão quantílica.</strong> A equação (1) descreve a média. Para saber se as características pesam igual nas skins baratas e nas caras, estimo os quantis condicionais (Koenker; Bassett, 1978):</p>
+<div class="eq" role="math" aria-label="Equação 3: o quantil tau do log do preço, condicional às características x, é igual a x vezes beta de tau.">
+<math display="block"><mrow>
+<msub><mi>Q</mi><mi>τ</mi></msub><mo stretchy="false">(</mo><mi>ln</mi><mo>&#x2061;</mo><mspace width="0.18em"/><msub><mi>p</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo>
+<msubsup><mi>x</mi><mi>i</mi><mo>′</mo></msubsup><mi>β</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1em"/>
+<mi>τ</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>0,10</mn><mo>;</mo><mn>0,25</mn><mo>;</mo><mn>0,50</mn><mo>;</mo><mn>0,75</mn><mo>;</mo><mn>0,90</mn><mo stretchy="false">}</mo>
+</mrow></math><span class="neq">(3)</span></div>
+<p><strong>Float.</strong> Na fronteira entre dois desgastes o item muda de nome, mas a aparência quase não muda. O salto de preço exatamente ali é, em princípio, o valor do rótulo:</p>
+<div class="eq" role="math" aria-label="Equação 4: o salto na fronteira c é o limite da média do log do preço quando o float se aproxima de c por cima, menos o limite por baixo.">
+<math display="block"><mrow>
+<msub><mi>τ</mi><mi>c</mi></msub><mo>=</mo>
+<munder><mi>lim</mi><mrow><mi>f</mi><mo>↓</mo><mi>c</mi></mrow></munder><mspace width="0.2em"/><mi mathvariant="normal">E</mi><mo stretchy="false">[</mo><mi>ln</mi><mo>&#x2061;</mo><mspace width="0.18em"/><mi>p</mi><mo>∣</mo><mi>f</mi><mo stretchy="false">]</mo><mo>−</mo>
+<munder><mi>lim</mi><mrow><mi>f</mi><mo>↑</mo><mi>c</mi></mrow></munder><mspace width="0.2em"/><mi mathvariant="normal">E</mi><mo stretchy="false">[</mo><mi>ln</mi><mo>&#x2061;</mo><mspace width="0.18em"/><mi>p</mi><mo>∣</mo><mi>f</mi><mo stretchy="false">]</mo><mo>,</mo><mspace width="1em"/>
+<mi>c</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>0,07</mn><mo>;</mo><mn>0,15</mn><mo>;</mo><mn>0,38</mn><mo>;</mo><mn>0,45</mn><mo stretchy="false">}</mo>
+</mrow></math><span class="neq">(4)</span></div>
+<p>Estimo <i>τ<sub>c</sub></i> por regressão linear local com núcleo triangular, banda de cinco centésimos e intervalo robusto com correção de viés (Calonico; Cattaneo; Titiunik, 2014), dentro da mesma família (skin × StatTrak). A leitura causal exige que os anúncios dos dois lados da fronteira sejam comparáveis. Um teste de densidade (McCrary, 2008) mostra que não são, e por isso trato o resultado como descritivo.</p>
+<p><strong>Previsão.</strong> Todo R² “fora da amostra” deste artigo vem de validação cruzada de dez dobras <em>agrupada por skin</em>: todas as versões de uma skin ficam na mesma dobra. Sem isso o modelo veria a AK-47 Redline Pouco Usada no treino e “preveria” a Testada em Campo no teste, o que é quase copiar a resposta. Comparo a regressão linear com floresta aleatória e <i>gradient boosting</i> (Friedman, 2001), nas mesmas dobras.</p>
+<p><strong>O que não é identificado.</strong> Nenhuma variação aqui é experimental. A Valve escolhe as artes mais elaboradas para as raridades altas; coleções antigas são escassas <em>e</em> têm estilos antigos. Os coeficientes são diferenças médias condicionais. Onde uma leitura causal seria tentadora, o texto diz o que a impede.</p>
+</section>
+
+<section aria-labelledby="s4">
+<h2 id="s4"><span class="n">4</span>Resultados</h2>
+
+<h3 id="s41"><span class="n">4.1</span>Raridade: metade da história</h3>
+<p>A Tabela 2 constrói o modelo em cinco passos. Só com a raridade o R² é 0,556. Desgaste e versão levam a 0,649; a arma, a 0,689. O salto vem na coluna (5), com o efeito fixo de coleção: 0,911 dentro da amostra e 0,898 fora dela. A diferença entre os dois é de 1,3 ponto: com 134 parâmetros e 7.378 observações, quase não há sobreajuste.</p>
+
+<div class="tabela" id="tab2">
+<p class="titulo"><b>Tabela 2 –</b> Regressão hedônica do log do preço</p>
+<div class="rola" tabindex="0" role="group" aria-label="Tabela 2"><table class="compacta">
+<thead><tr>
+<th class="e"> </th><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th><th>(5)</th>
+</tr></thead>
+<tbody>
+<tr class="sep"><td class="e">Raridade (ref.: Nível Militar)</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="e">Oculta</td><td>4,844***</td><td>4,967***</td><td>4,353***</td><td>4,581***</td><td>4,568***</td></tr>
+<tr><td class="e"></td><td>(0,099)</td><td>(0,096)</td><td>(0,109)</td><td>(0,096)</td><td>(0,075)</td></tr>
+<tr><td class="e">Secreta</td><td>3,070***</td><td>3,181***</td><td>2,936***</td><td>3,031***</td><td>3,045***</td></tr>
+<tr><td class="e"></td><td>(0,096)</td><td>(0,091)</td><td>(0,083)</td><td>(0,076)</td><td>(0,042)</td></tr>
+<tr><td class="e">Restrita</td><td>1,382***</td><td>1,450***</td><td>1,359***</td><td>1,400***</td><td>1,406***</td></tr>
+<tr><td class="e"></td><td>(0,092)</td><td>(0,087)</td><td>(0,078)</td><td>(0,068)</td><td>(0,034)</td></tr>
+<tr><td class="e">Industrial</td><td>0,120</td><td>−0,212</td><td>−0,326**</td><td>−1,127***</td><td>−1,314***</td></tr>
+<tr><td class="e"></td><td>(0,135)</td><td>(0,150)</td><td>(0,145)</td><td>(0,130)</td><td>(0,073)</td></tr>
+<tr><td class="e">Consumidor</td><td>0,017</td><td>−0,316**</td><td>−0,126</td><td>−1,339***</td><td>−2,048***</td></tr>
+<tr><td class="e"></td><td>(0,138)</td><td>(0,154)</td><td>(0,149)</td><td>(0,129)</td><td>(0,102)</td></tr>
+<tr class="sep"><td class="e">Desgaste (ref.: Testada em Campo)</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="e">Nova de Fábrica</td><td></td><td>1,253***</td><td>1,261***</td><td>1,280***</td><td>1,369***</td></tr>
+<tr><td class="e"></td><td></td><td>(0,035)</td><td>(0,034)</td><td>(0,028)</td><td>(0,025)</td></tr>
+<tr><td class="e">Pouco Usada</td><td></td><td>0,494***</td><td>0,495***</td><td>0,499***</td><td>0,500***</td></tr>
+<tr><td class="e"></td><td></td><td>(0,020)</td><td>(0,020)</td><td>(0,016)</td><td>(0,013)</td></tr>
+<tr><td class="e">Bem Desgastada</td><td></td><td>−0,443***</td><td>−0,514***</td><td>−0,324***</td><td>−0,169***</td></tr>
+<tr><td class="e"></td><td></td><td>(0,034)</td><td>(0,032)</td><td>(0,025)</td><td>(0,016)</td></tr>
+<tr><td class="e">Veterana de Guerra</td><td></td><td>−0,548***</td><td>−0,599***</td><td>−0,394***</td><td>−0,217***</td></tr>
+<tr><td class="e"></td><td></td><td>(0,035)</td><td>(0,033)</td><td>(0,026)</td><td>(0,018)</td></tr>
+<tr class="sep"><td class="e">Versão especial</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="e">StatTrak</td><td></td><td>−0,023</td><td>0,006</td><td>0,318***</td><td>0,372***</td></tr>
+<tr><td class="e"></td><td></td><td>(0,034)</td><td>(0,031)</td><td>(0,020)</td><td>(0,015)</td></tr>
+<tr><td class="e">Souvenir</td><td></td><td>0,623***</td><td>0,605***</td><td>0,487***</td><td>0,406***</td></tr>
+<tr><td class="e"></td><td></td><td>(0,106)</td><td>(0,098)</td><td>(0,088)</td><td>(0,073)</td></tr>
+<tr class="sep"><td class="e">Idade e origem (ref.: caixa de armas)</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="e">log(idade em anos)</td><td></td><td></td><td></td><td>0,900***</td><td></td></tr>
+<tr><td class="e"></td><td></td><td></td><td></td><td>(0,042)</td><td></td></tr>
+<tr><td class="e">Coleção de pacote</td><td></td><td></td><td></td><td>1,207***</td><td></td></tr>
+<tr><td class="e"></td><td></td><td></td><td></td><td>(0,107)</td><td></td></tr>
+<tr><td class="e">Coleção sem caixa nem pacote</td><td></td><td></td><td></td><td>2,045***</td><td></td></tr>
+<tr><td class="e"></td><td></td><td></td><td></td><td>(0,117)</td><td></td></tr>
+<tr class="sep"><td class="e">Efeito fixo de arma</td><td>Não</td><td>Não</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+<tr><td class="e">Efeito fixo de coleção ou caixa</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Sim</td></tr>
+<tr class="sep"><td class="e">Observações (itens)</td><td>7.378</td><td>7.378</td><td>7.378</td><td>7.378</td><td>7.378</td></tr>
+<tr><td class="e">Skins (grupos do erro padrão)</td><td>1.333</td><td>1.333</td><td>1.333</td><td>1.333</td><td>1.333</td></tr>
+<tr><td class="e">R²</td><td>0,556</td><td>0,649</td><td>0,689</td><td>0,779</td><td>0,911</td></tr>
+<tr><td class="e">R² fora da amostra</td><td>0,553</td><td>0,646</td><td>0,673</td><td>0,767</td><td>0,898</td></tr>
+<tr><td class="e">REQM fora da amostra (log)</td><td>1,423</td><td>1,266</td><td>1,217</td><td>1,028</td><td>0,680</td></tr>
+</tbody>
+</table>
+</div>
+<p class="arraste">Arraste a tabela para os lados para ver todas as colunas.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026) e do catálogo CSGO-API.</p><p><b>Nota:</b> variável dependente: log do preço mediano em 90 dias (US$). Erro padrão agrupado por skin entre parênteses. *** p < 0,01; ** p < 0,05; * p < 0,10. Multiplicador de preço = exp(coeficiente). R² fora da amostra e REQM (raiz do erro quadrático médio): validação cruzada de 10 dobras agrupada por skin. Na coluna (4), idade e tipo de origem só variam entre coleções; com erro agrupado por coleção o erro padrão do log da idade sobe de 0,042 para 0,148 (Seção 4.6).</p></div>
+</div>
+
+<p>Quanto disso é raridade? Depende de como se pergunta, e a Figura 2(a) mostra as três respostas. Entrando sozinha, ela explica 56%. Entrando por último, depois de tudo, acrescenta 41%. A média de Shapley sobre todas as ordens é <strong>49%</strong> (IC 95%: 47% a 51%). O número de 57% que circulava no projeto é o primeiro caso: é o teto, não a parte dela. A coleção fica com 21% e a arma com 13%, mas a arma é o bloco mais sensível à ordem: vale 24% sozinha e 2% por último, porque quase tudo o que ela sabe a coleção também sabe.</p>
+
+<figure id="fig2">
+<p class="titulo"><b>Figura 2 –</b> Decomposição do R² e escada de preços por raridade</p>
+<div class="quadro" tabindex="0" role="group" aria-label="Figura 2"><img src="fig/fig02_shapley_raridade.png" width="1628" height="1540" loading="lazy" alt="Painel (a): barras horizontais com a parte de cada bloco na variância do log do preço. Raridade 49%, com faixa de 41% a 56%; coleção ou caixa 21%; arma 13%, com faixa de 2% a 24%; desgaste 7%; StatTrak e Souvenir 1%. Painel (b): multiplicador de preço de cada raridade em relação à Nível Militar, em escala logarítmica, em três comparações. Na mesma arma e coleção: Consumidor 0,13 vez, Industrial 0,27, Restrita 4,1, Secreta 21 e Oculta 96 vezes. Sem controlar a coleção, Consumidor e Industrial ficam perto de 0,8."></div>
+<p class="arraste">Arraste a figura para os lados ou <a href="fig/fig02_shapley_raridade.png">abra em tela cheia</a>.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026).</p><p><b>Nota:</b> n = 7.378 itens de 1.333 skins. (a) Decomposição LMG/Shapley do R² de 0,911 em cinco blocos; IC 95% por bootstrap bayesiano de skins (300 réplicas). (b) exp(coeficiente) das colunas (2), (3) e (5) da Tabela 2, IC 95% com erro agrupado por skin.</p><p class="arq">Arquivos: <a href="fig/fig02_shapley_raridade.png">PNG</a> · <a href="fig/fig02_shapley_raridade.svg">SVG</a></p></div>
+</figure>
+
+<p>A Figura 2(b) traduz os coeficientes em multiplicadores. Dentro da mesma arma e da mesma coleção, uma Restrita custa 4,1 vezes uma Nível Militar (IC 95%: 3,8 a 4,4), uma Secreta custa 21 vezes (19 a 23) e uma Oculta, <strong>96 vezes</strong> (83 a 112). Cada degrau multiplica o preço por algo entre 4 e 5.</p>
+<p>A parte de baixo da escada explica a anomalia da Tabela 1. Sem controlar a coleção, Consumidor e Industrial custam quase o mesmo que a Nível Militar (0,73 e 0,81 vez). Dentro da mesma coleção custam 0,13 e 0,27. As duas coisas são verdade ao mesmo tempo. Esses dois graus só existem em coleções de mapa, que são mais antigas e mais escassas que as caixas; uma Consumidor típica vem de uma coleção cara, e uma Nível Militar típica vem de uma caixa barata. Comparar raridades sem comparar coleções mistura dois efeitos de sinais opostos.<sup class="ch" id="ch3"><a href="#nt3" aria-label="Nota 3">3</a></sup><span class="nota" id="nt3" role="note"><span class="num">3</span>É o mesmo mecanismo do paradoxo de Simpson: a relação entre raridade e preço dentro de cada coleção é monotônica, mas a composição das coleções difere entre raridades e achata a relação agregada.</span></p>
+<p class="achado"><span class="rot">Em uma frase</span>A raridade responde por 49% da variação de preço, não 57%; cada degrau multiplica o preço por 4 a 5, e a Oculta custa 96 vezes a Nível Militar da mesma arma e coleção.</p>
+
+<h3 id="s42"><span class="n">4.2</span>Desgaste: o prêmio encolhe quando a skin é rara</h3>
+<p>Na média, a Nova de Fábrica custa 3,9 vezes a Testada em Campo (IC 95%: 3,7 a 4,1) e a Pouco Usada, 1,65 vez. Abaixo da Testada em Campo o desconto é pequeno: 15% na Bem Desgastada e 19% na Veterana de Guerra. O desgaste, portanto, é assimétrico: paga-se muito para subir e perde-se pouco ao descer. Mas um número só esconde uma interação. Uma sexta especificação, que acrescenta à coluna (5) o cruzamento de desgaste e raridade (R² de 0,914; não mostrada na Tabela 2), rejeita com folga a hipótese de prêmios iguais (teste de Wald conjunto: F = 9,6; p &lt; 0,001).</p>
+
+<figure id="fig3">
+<p class="titulo"><b>Figura 3 –</b> Preço de cada desgaste em relação à Testada em Campo, por raridade</p>
+<div class="quadro" tabindex="0" role="group" aria-label="Figura 3"><img src="fig/fig03_desgaste_raridade.png" width="1628" height="968" loading="lazy" alt="Seis linhas, uma por raridade, ligando os cinco desgastes; eixo vertical em escala logarítmica com a Testada em Campo igual a 1. Na Nova de Fábrica as linhas se abrem: Nível Militar 5,0 vezes, Restrita 4,1, Industrial 3,6, Consumidor 3,2, Secreta 3,2 e Oculta 2,4. À direita da Testada em Campo todas ficam entre 0,5 e 1."></div>
+<p class="arraste">Arraste a figura para os lados ou <a href="fig/fig03_desgaste_raridade.png">abra em tela cheia</a>.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026).</p><p><b>Nota:</b> n = 7.378 itens. exp da soma dos coeficientes de desgaste e da interação desgaste × raridade: mesmos controles da coluna (5) da Tabela 2 mais as interações. Barras: IC 95% com erro agrupado por skin.</p><p class="arq">Arquivos: <a href="fig/fig03_desgaste_raridade.png">PNG</a> · <a href="fig/fig03_desgaste_raridade.svg">SVG</a></p></div>
+</figure>
+
+<p>O prêmio da Nova de Fábrica cai de 5,0 vezes na Nível Militar (4,6 a 5,4) para 3,2 na Secreta e <strong>2,4 na Oculta</strong> (2,1 a 2,7). Uma parte desse gradiente é aritmética de centavos: quando a versão Testada em Campo custa US$ 0,10, qualquer diferença vira uma razão grande. Refazendo a conta só com as 570 skins cuja Testada em Campo custa pelo menos um dólar, as raridades de Consumidor a Secreta ficam todas entre 2,9 e 3,7 vezes, sem ordem clara. O que resiste é a ponta: a Oculta continua em 2,5. Em skins que já custam centenas de dólares, o comprador paga proporcionalmente menos pela condição.</p>
+<p class="achado"><span class="rot">Em uma frase</span>A Nova de Fábrica vale 5,0 vezes a Testada em Campo numa Nível Militar e 2,4 numa Oculta; abaixo da Testada em Campo o desconto é de 15% a 19%.</p>
+
+<h3 id="s43"><span class="n">4.3</span>StatTrak e Souvenir: dois prêmios que não são o que parecem</h3>
+<p>Na coluna (5), o StatTrak acrescenta 45% ao preço (IC 95%: 41% a 50%) e o Souvenir, 50% (30% a 73%). Os dois números merecem desconfiança por motivos diferentes: o primeiro é uma foto de algo que está em queda, e o segundo não sobrevive a uma comparação mais limpa.</p>
+
+<figure id="fig4">
+<p class="titulo"><b>Figura 4 –</b> Prêmio das versões especiais: StatTrak no tempo e as duas versões hoje</p>
+<div class="quadro" tabindex="0" role="group" aria-label="Figura 4"><img src="fig/fig04_stattrak_souvenir.png" width="1628" height="1452" loading="lazy" alt="Painel (a): série mensal de 2015 a maio de 2026 da razão entre o preço do StatTrak e o da versão comum. Começa perto de 5 vezes, cai devagar até 2,5 em 2023 a 2025 e despenca para 1,4 depois de outubro de 2025. Linhas finas por raridade seguem a mesma trajetória; a Nível Militar fica acima das demais. Painel (b): razão mediana hoje na Skinport. StatTrak: 1,61 no total; 1,40 Nível Militar; 1,76 Restrita; 1,69 Secreta; 1,31 Oculta. Souvenir: 0,96 no total; 0,65 Consumidor; as demais raridades entre 0,95 e 1,05."></div>
+<p class="arraste">Arraste a figura para os lados ou <a href="fig/fig04_stattrak_souvenir.png">abra em tela cheia</a>.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com o histórico diário da Steam (jan/2015 a mai/2026, conjunto aberto de terceiros) e dados da Skinport (22/12/2026).</p><p><b>Nota:</b> (a) 96.941 pares-mês de 504 skins: StatTrak e versão comum da mesma skin e desgaste no mesmo mês, com 5 ou mais dias de venda, versão comum a US$ 0,50 ou mais e 6 meses depois do lançamento; mediana dos pares; faixa cinza: IC 95% por bootstrap de skins (300). (b) pares da mesma skin e desgaste: 2.283 de StatTrak (671 skins) e 377 de Souvenir (189 skins); IC 95% por bootstrap de skins (500).</p><p class="arq">Arquivos: <a href="fig/fig04_stattrak_souvenir.png">PNG</a> · <a href="fig/fig04_stattrak_souvenir.svg">SVG</a></p></div>
+</figure>
+
+<p><strong>StatTrak.</strong> Em 2015 a versão com contador custava em média 4,8 vezes a versão comum da mesma skin e do mesmo desgaste. O prêmio caiu devagar por dez anos, até 2,2 em 2025, e então despencou: de 2,2 em setembro de 2025 para 1,6 em novembro, e 1,4 em maio de 2026 (IC 95%: 1,37 a 1,48). A queda não é efeito de skins novas entrando na conta: num painel fixo de 172 pares que existem de 2016 a 2026 o prêmio vai de 4,2 para 1,4. O degrau coincide com a atualização de 22 de outubro de 2025, que passou a aceitar skins Ocultas no contrato de troca. É coincidência de datas; os dados mostram quando o prêmio caiu, não por quê. Em dezembro de 2026, na Skinport, o par mediano está em 1,61 vez (1,54 a 1,66), e em 14% dos pares o StatTrak custa <em>menos</em> que a versão comum.</p>
+<p><strong>Souvenir.</strong> Comparando a versão Souvenir com a versão comum da mesma skin e do mesmo desgaste, a razão mediana é <strong>0,96</strong> (0,92 a 1,03): em 54% dos pares o Souvenir é o mais barato. Na raridade Consumidor ele vale 0,65 da versão comum. O “+50%” da regressão vem de outro lugar: é uma média de logaritmos, puxada por poucos Souvenirs muito caros (a média geométrica dos pares é 1,13), e compara itens de skins diferentes. Com erro agrupado por coleção, o intervalo desse coeficiente vai de −20% a +183%. O adesivo de um campeonato pode valer muito; o rótulo Souvenir, em si, não vale nada na mediana.</p>
+<p class="achado"><span class="rot">Em uma frase</span>O StatTrak valia 4,8 vezes a versão comum em 2015 e vale 1,4 em 2026; o Souvenir mediano custa 0,96 da versão comum, ou seja, não tem prêmio.</p>
+
+<h3 id="s44"><span class="n">4.4</span>Float: mais rampa do que degrau</h3>
+<p>O desgaste da Tabela 2 é um rótulo com cinco valores. Por baixo dele há um número contínuo, o float, e o mercado enxerga o número. Para medir isso uso os anúncios da LIS-SKINS, que informam o float exato: 82.333 células (item × centésimo de float com três ou mais anúncios) de 2.936 famílias. A Figura 5(a) mostra o preço pedido ao longo do float, descontado o nível de preço de cada família.</p>
+
+<figure id="fig5">
+<p class="titulo"><b>Figura 5 –</b> Preço pedido ao longo do float e nas quatro fronteiras de desgaste</p>
+<div class="quadro" tabindex="0" role="group" aria-label="Figura 5"><img src="fig/fig05_float.png" width="1628" height="1496" loading="lazy" alt="Painel (a): curva do preço relativo, em escala logarítmica, do float 0 ao 0,80, com as cinco faixas de desgaste marcadas. O preço cai de 5,3 vezes no float 0,00 para 2,3 no 0,06, salta para 1,7 no 0,07, desce até 1 no 0,15, segue caindo devagar até 0,68 no 0,37, sobe para 0,91 no 0,38 e termina perto de 0,6. Painel (b): quatro gráficos de dispersão, um por fronteira, com retas ajustadas de cada lado. Salto de menos 14% em 0,07, mais 10% em 0,15, mais 19% em 0,38 e menos 10% em 0,45; os anúncios caem 84%, 68%, 10% e 46% logo depois de cada fronteira."></div>
+<p class="arraste">Arraste a figura para os lados ou <a href="fig/fig05_float.png">abra em tela cheia</a>.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com anúncios sem adesivo da loja LIS-SKINS (coleta de 22/12/2026).</p><p><b>Nota:</b> preço pedido, não de venda. (a) Coeficientes de indicadores de centésimo de float com efeito fixo de família (skin × StatTrak), referência 0,15 a 0,16; faixa: IC 95% com erro agrupado por skin; 82.333 células de 2.936 famílias. (b) Média por centésimo do log do preço menos a média da família na janela; retas: regressão linear local, banda de 5 centésimos; “salto” com correção de viés; “anúncios”: variação da contagem logo depois da fronteira (Poisson com efeito fixo de família).</p><p class="arq">Arquivos: <a href="fig/fig05_float.png">PNG</a> · <a href="fig/fig05_float.svg">SVG</a></p></div>
+</figure>
+
+<p>O que a curva mostra é uma rampa, e ela é mais íngreme onde o desgaste é melhor. Dentro da Nova de Fábrica o preço pedido cai <strong>11,9% a cada centésimo</strong> de float (IC 95%: 11,4% a 12,4%); na Pouco Usada, 5,8%; na Testada em Campo, 1,3%; na Bem Desgastada, 0,6%; na Veterana de Guerra, nada. Um exemplar de float 0,00 é anunciado a 5,3 vezes o preço de referência; um de 0,06, ainda Nova de Fábrica, a 2,3. Dos dois lados dessa fronteira os nomes são diferentes, mas 72% da queda entre o melhor float e a Pouco Usada acontece <em>antes</em> de o nome mudar.</p>
+
+<div class="tabela" id="tab3">
+<p class="titulo"><b>Tabela 3 –</b> Descontinuidade do preço pedido nas fronteiras de desgaste</p>
+<div class="rola" tabindex="0" role="group" aria-label="Tabela 3"><table class="justa">
+<thead><tr>
+<th class="e">Fronteira</th><th>Float</th><th>Famílias</th><th>Salto local (RD)</th><th>IC 95% robusto</th><th>Com correção de viés</th><th>Centésimos colados</th><th>Entre os desgastes inteiros</th><th>Anúncios logo depois da fronteira</th>
+</tr></thead>
+<tbody>
+<tr><td class="e">Nova de Fábrica | Pouco Usada</td><td>0,07</td><td>1.895</td><td>−17,9%</td><td>[−17,4%; −9,5%]</td><td>−13,6%</td><td>−17,4% [−21,0%; −14,8%]</td><td>−54%</td><td>−84%***</td></tr>
+<tr><td class="e">Pouco Usada | Testada em Campo</td><td>0,15</td><td>1.577</td><td>+6,6%</td><td>[+5,3%; +14,6%]</td><td>+9,8%</td><td>−4,2% [−6,2%; −2,4%]</td><td>−26%</td><td>−68%***</td></tr>
+<tr><td class="e">Testada em Campo | Bem Desgastada</td><td>0,38</td><td>1.574</td><td>+18,1%</td><td>[+14,2%; +23,8%]</td><td>+18,9%</td><td>+6,4% [+4,9%; +8,5%]</td><td>+5%</td><td>−10%**</td></tr>
+<tr><td class="e">Bem Desgastada | Veterana de Guerra</td><td>0,45</td><td>913</td><td>−9,8%</td><td>[−14,8%; −4,4%]</td><td>−9,7%</td><td>−8,5% [−11,7%; −6,0%]</td><td>−6%</td><td>−46%***</td></tr>
+</tbody>
+</table>
+</div>
+<p class="arraste">Arraste a tabela para os lados para ver todas as colunas.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com anúncios sem adesivo da LIS-SKINS (coleta de 22/12/2026).</p><p><b>Nota:</b> Salto local: regressão linear local de cada lado, núcleo triangular, banda de 5 centésimos, erro agrupado por família; o IC robusto é centrado na estimativa com correção de viés, por isso pode não conter a estimativa convencional. Centésimos colados: mediana da diferença entre o último centésimo de um desgaste e o primeiro do seguinte, na mesma família, IC 95% por bootstrap de skins. Entre os desgastes inteiros: diferença mediana entre os dois itens da mesma família. Última coluna: salto na contagem de anúncios; *** p < 0,001; ** p < 0,05.</p></div>
+</div>
+
+<p>A Tabela 3 mede o degrau que sobra. Em 0,07, de um centésimo para o seguinte, o preço pedido cai entre 14% e 18% conforme o método, contra 54% entre a Nova de Fábrica e a Pouco Usada inteiras. Em 0,45 o salto é de −9% a −10%. Em 0,15 o sinal muda com o método (de −4% a +10%), e em 0,38 o preço <em>sobe</em>: o melhor float de um desgaste pior é anunciado com prêmio sobre o pior float do desgaste melhor.</p>
+<p>Esses saltos não são o “valor do rótulo”. A última coluna da tabela mostra que logo depois de 0,07 há 84% menos anúncios do que logo antes; em 0,15, 68% menos; em 0,45, 46% menos. O vendedor não escolhe o float, mas escolhe o que fica anunciado, e o que fica encalhado de um lado não é comparável ao que gira do outro. O salto mistura rótulo, liquidez e seleção do estoque. A descontinuidade descreve bem os preços pedidos; não identifica uma causa.<sup class="ch" id="ch4"><a href="#nt4" aria-label="Nota 4">4</a></sup><span class="nota" id="nt4" role="note"><span class="num">4</span>Cortes falsos no meio dos desgastes (0,11; 0,26; 0,30; 0,60; 0,70), onde o nome não muda, dão saltos de −1,7% a +2,6%, nenhum significativo. O método não inventa degraus onde eles não existem.</span></p>
+<p class="achado"><span class="rot">Em uma frase</span>Dentro da Nova de Fábrica o preço pedido cai 12% por centésimo de float; na fronteira de 0,07 o salto local é de 14% a 18%, contra 54% entre os dois desgastes inteiros, e não pode ser lido como causa.</p>
+
+<h3 id="s45"><span class="n">4.5</span>Estilo de acabamento: quase tudo é safra <span class="nova">análise nova</span></h3>
+<p>O catálogo classifica cada pintura em um de dez estilos de acabamento, da tinta spray à pintura personalizada. É o mais próximo de uma variável “estética” que existe nos dados. A pergunta é se o mercado paga por ela.</p>
+
+<figure id="fig6">
+<p class="titulo"><b>Figura 6 –</b> Diferença de preço por estilo de acabamento, com e sem comparação dentro da coleção</p>
+<div class="quadro" tabindex="0" role="group" aria-label="Figura 6"><img src="fig/fig06_estilo.png" width="1628" height="990" loading="lazy" alt="Sete estilos de acabamento, cada um com dois pontos e intervalos. Sem controlar a coleção, todos menos o Armeiro custam de 47% a 238% a mais que a pintura personalizada. Controlando a coleção os efeitos ficam perto de zero: cor sólida mais 52%, armeiro mais 8%, hidrográfica menos 2%, pátina menos 3%, spray menos 10%, anodizada com aerógrafo menos 13%, anodizada multicolorida menos 23%."></div>
+<p class="arraste">Arraste a figura para os lados ou <a href="fig/fig06_estilo.png">abra em tela cheia</a>.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026) e do catálogo CSGO-API.</p><p><b>Nota:</b> n = 7.378 itens. Coeficientes dos indicadores de estilo acrescentados às colunas (3) e (5) da Tabela 2; referência: pintura personalizada (Custom Paint Job, 363 skins). IC 95% com erro agrupado por skin. Estilos com menos de 30 skins (Anodizada, 17; Cementada, 2) foram estimados, mas não aparecem.</p><p class="arq">Arquivos: <a href="fig/fig06_estilo.png">PNG</a> · <a href="fig/fig06_estilo.svg">SVG</a></p></div>
+</figure>
+
+<p>À primeira vista, paga muito. Comparando skins de mesma raridade, desgaste e arma (pontos vazados da Figura 6), os estilos antigos custam de 47% a 238% a mais que a pintura personalizada. Mas esses estilos se concentram nas coleções dos primeiros anos do jogo. Quando a comparação é feita dentro da mesma coleção (pontos cheios), quase tudo some: quatro dos sete estilos ficam estatisticamente iguais à referência. Sobram três efeitos: cor sólida, +52% (IC 95%: +21% a +92%); armeiro, +8% (+1% a +16%); e anodizada multicolorida, −23% (−32% a −12%).</p>
+<p>O estilo é estatisticamente significativo em conjunto (p &lt; 0,001), mas economicamente pequeno: acrescentá-lo ao modelo leva o R² de 0,911 para 0,914 e o R² fora da amostra de 0,898 para 0,900. O que parecia gosto por um tipo de acabamento era, quase todo, idade da coleção. É o tema da próxima seção.</p>
+<p class="achado"><span class="rot">Em uma frase</span>Dentro da mesma coleção, só a cor sólida (+52%) e a anodizada multicolorida (−23%) se afastam com clareza; o estilo acrescenta 0,2 ponto percentual à capacidade de previsão.</p>
+
+<h3 id="s46"><span class="n">4.6</span>Idade e escassez: de onde vem o efeito da coleção <span class="nova">análise nova</span></h3>
+<p>O efeito fixo de coleção vale 21% do R², mas é uma caixa-preta: 89 números sem interpretação. Esta seção abre a caixa. Para cada coleção tomo o efeito fixo estimado na coluna (5), isto é, quanto os seus itens custam a mais ou a menos que itens de mesma raridade, desgaste, versão e arma, e relaciono esse prêmio a duas coisas observáveis: a idade e o tipo de origem. Há três tipos. As <em>caixas de armas</em> (42) são abertas com chave. As <em>coleções de pacote</em> (19) saem de pacotes de campeonato ou de terminais. E 28 coleções não saem de nenhum recipiente do catálogo: foram distribuídas como recompensa de operações ou por tempo de jogo, e a oferta nova depende de a Valve mantê-las em circulação.</p>
+
+<figure id="fig7">
+<p class="titulo"><b>Figura 7 –</b> Prêmio de cada coleção em relação à caixa de armas mediana, por idade e tipo de origem</p>
+<div class="quadro" tabindex="0" role="group" aria-label="Figura 7"><img src="fig/fig07_idade_origem.png" width="1628" height="1078" loading="lazy" alt="Gráfico de dispersão com uma marca por coleção: idade em anos no eixo horizontal, de 0 a 14, e preço relativo em escala logarítmica no vertical, de 0,25 a mais de 100 vezes. Caixas de armas, em azul, sobem de cerca de 0,3 vez aos dois anos para 2 a 10 vezes aos treze. Coleções de pacote, em ocre, ficam acima. Coleções sem caixa nem pacote, em círculos vazados, ficam mais acima ainda: Norse e St. Marc com sete anos custam de 50 a 60 vezes; Rising Sun, Gods and Monsters, Assault e Office, com mais de onze anos, de 56 a 134 vezes. Três curvas ajustadas, uma por tipo, sobem com a idade."></div>
+<p class="arraste">Arraste a figura para os lados ou <a href="fig/fig07_idade_origem.png">abra em tela cheia</a>.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026) e do catálogo CSGO-API.</p><p><b>Nota:</b> cada marca é uma coleção ou caixa (tamanho proporcional ao número de skins; 87 das 89, as com 3 ou mais skins na amostra). Eixo vertical: exp do efeito fixo de coleção da coluna (5) da Tabela 2, relativo à mediana das caixas de armas. Curvas: regressão do efeito fixo no log da idade e no tipo de origem, uma observação por coleção (n = 89; R² = 0,56).</p><p class="arq">Arquivos: <a href="fig/fig07_idade_origem.png">PNG</a> · <a href="fig/fig07_idade_origem.svg">SVG</a></p></div>
+</figure>
+
+<p>As duas variáveis importam, e muito. No nível do item, com erro agrupado por coleção, a elasticidade do preço em relação à idade é 0,90 (erro padrão 0,15): <strong>dobrar a idade da coleção vem com preço 87% maior</strong> (IC 95%: +53% a +128%). E, na mesma idade, uma coleção de pacote custa 3,3 vezes uma caixa de armas (1,5 a 7,6), e uma coleção sem caixa nem pacote, <strong>7,7 vezes</strong> (4,0 a 14,8). As coleções Norse e St. Marc, de 2019, custam mais de 50 vezes a caixa mediana; Rising Sun e Gods and Monsters, de 2015, de 56 a 68 vezes.</p>
+<p>Há uma lição de método aqui. Idade e origem só variam entre coleções: as 7.378 observações carregam, para essas variáveis, a informação de 89. Com o erro agrupado por skin, como na Tabela 2, o erro padrão da elasticidade seria 0,042, três vezes e meia menor do que o correto. O resultado continua significativo, mas o intervalo honesto é largo.</p>
+<p>A leitura natural é de oferta: uma coleção velha e fora de circulação tem estoque fixo que só encolhe, e o preço sobe com a procura. A leitura é plausível, mas não está provada. Coleções antigas também têm as artes que viraram referência, e as recompensas de operação foram desenhadas para ser desejadas. Idade, escassez e fama chegam juntas.<sup class="ch" id="ch5"><a href="#nt5" aria-label="Nota 5">5</a></sup><span class="nota" id="nt5" role="note"><span class="num">5</span>Entre as coleções de pacote, as que saem em mais pacotes são <em>mais</em> caras (elasticidade de 0,58; p = 0,03; 19 coleções). O sinal é o contrário do que a escassez preveria e provavelmente reflete a idade: mapas antigos passaram por mais campeonatos. Não interpreto esse coeficiente.</span></p>
+<p class="achado"><span class="rot">Em uma frase</span>Dobrar a idade da coleção vem com preço 87% maior, e coleções que não saem de caixa nem de pacote custam 7,7 vezes uma caixa de armas da mesma idade.</p>
+
+<h3 id="s47"><span class="n">4.7</span>Baratas e caras: os pesos mudam ao longo da distribuição <span class="nova">análise nova</span></h3>
+<p>A regressão por mínimos quadrados dá um coeficiente por característica. A regressão quantílica dá um para cada ponto da distribuição condicional: o quantil de 10% descreve as skins que, <em>dadas as suas características</em>, estão entre as mais baratas; o de 90%, as que estão entre as mais caras. Se o mercado tratasse todas igual, as linhas da Figura 8 seriam horizontais.</p>
+
+<figure id="fig8">
+<p class="titulo"><b>Figura 8 –</b> Coeficientes da regressão quantílica hedônica em cinco quantis</p>
+<div class="quadro" tabindex="0" role="group" aria-label="Figura 8"><img src="fig/fig08_quantilica.png" width="1628" height="1144" loading="lazy" alt="Seis pequenos gráficos, cada um com o coeficiente de uma característica nos quantis 10, 25, 50, 75 e 90%, com faixa de confiança e uma linha tracejada na média. Oculta: cai de 180 vezes para 62. Nova de Fábrica: plana, de 3,8 para 3,6. Veterana de Guerra: cai de 0,83 para 0,58. StatTrak: quase plano, de 1,38 para 1,28. Idade: a elasticidade sobe de 0,55 para 1,05. Coleção sem caixa nem pacote: sobe de 3,2 para 14 vezes."></div>
+<p class="arraste">Arraste a figura para os lados ou <a href="fig/fig08_quantilica.png">abra em tela cheia</a>.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026) e do catálogo CSGO-API.</p><p><b>Nota:</b> n = 7.378 itens. Especificação da coluna (4) da Tabela 2 com indicadores de arma. Faixa: IC 95% por bootstrap bayesiano de skins (200 réplicas). Linha tracejada: coeficiente de mínimos quadrados (MQO). Os rótulos em negrito são exp(coeficiente) nos quantis de 10% e 90%, exceto na idade, em que são a própria elasticidade.</p><p class="arq">Arquivos: <a href="fig/fig08_quantilica.png">PNG</a> · <a href="fig/fig08_quantilica.svg">SVG</a></p></div>
+</figure>
+
+<p>Não são. Três padrões aparecem. Primeiro, <strong>a raridade pesa menos no topo</strong>: a Oculta vale 180 vezes a Nível Militar no quantil de 10% e 62 vezes no de 90%. Entre as skins caras para o que são, o grau de raridade diferencia menos. Segundo, <strong>idade e escassez pesam mais no topo</strong>: a elasticidade da idade quase dobra, de 0,55 para 1,05, e o prêmio das coleções sem caixa nem pacote sobe de 3,2 para 14 vezes. Terceiro, o desgaste ruim custa mais caro no topo (a Veterana de Guerra vai de 0,83 para 0,58 da Testada em Campo), enquanto o prêmio da Nova de Fábrica e o do StatTrak são os mesmos de ponta a ponta (diferença entre os quantis extremos: p = 0,41 e p = 0,14).</p>
+<p>Juntos, os padrões contam uma história coerente: na parte de baixo o preço segue a etiqueta; na parte de cima, segue o que é difícil de repor. Um modelo de média, como o da Tabela 2, é um bom resumo, mas erra de forma sistemática nas duas pontas.</p>
+<p class="achado"><span class="rot">Em uma frase</span>Do quantil de 10% ao de 90%, o multiplicador da Oculta cai de 180 para 62 vezes e a elasticidade da idade sobe de 0,55 para 1,05: nas skins caras, a etiqueta pesa menos e a escassez pesa mais.</p>
+
+<h3 id="s48"><span class="n">4.8</span>Previsão: quanto um modelo flexível melhora <span class="nova">análise nova</span></h3>
+<p>Se o modelo linear deixa de fora interações e não linearidades, um modelo que as aprende sozinho deveria prever melhor. A Tabela 4 compara três famílias, nas mesmas dez dobras agrupadas por skin, com dois conjuntos de informação: o da coluna (5) e um ampliado com tudo o que as seções anteriores mostraram importar.</p>
+
+<div class="tabela" id="tab4">
+<p class="titulo"><b>Tabela 4 –</b> Desempenho fora da amostra: regressão linear e modelos de árvore</p>
+<div class="rola" tabindex="0" role="group" aria-label="Tabela 4"><table>
+<thead><tr>
+<th class="e">Modelo</th><th>R² fora da amostra</th><th>REQM (log)</th><th>Erro típico (fator mediano)</th><th>Dentro de ±25%</th><th>Dentro de 2×</th><th>R² por dobra (mín. a máx.)</th>
+</tr></thead>
+<tbody>
+<tr class="sep"><td class="e">Mesma informação da coluna (5): raridade, desgaste, versão, arma, coleção</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="e">MQO (regressão linear)</td><td>0,898</td><td>0,680</td><td>1,46×</td><td>31%</td><td>76%</td><td>0,872 a 0,918</td></tr>
+<tr><td class="e">Floresta aleatória</td><td>0,829</td><td>0,879</td><td>1,55×</td><td>28%</td><td>68%</td><td>0,801 a 0,854</td></tr>
+<tr><td class="e">Gradient boosting</td><td>0,922</td><td>0,596</td><td>1,35×</td><td>39%</td><td>82%</td><td>0,882 a 0,938</td></tr>
+<tr class="sep"><td class="e">Atributos ampliados: + estilo, idade, faixa de float, lado, tipo de origem, n.º de pacotes</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="e">MQO (regressão linear)</td><td>0,909</td><td>0,642</td><td>1,45×</td><td>31%</td><td>78%</td><td>0,885 a 0,934</td></tr>
+<tr><td class="e">Floresta aleatória</td><td>0,895</td><td>0,689</td><td>1,40×</td><td>35%</td><td>77%</td><td>0,861 a 0,931</td></tr>
+<tr><td class="e">Gradient boosting</td><td>0,946</td><td>0,496</td><td>1,29×</td><td>45%</td><td>87%</td><td>0,932 a 0,955</td></tr>
+</tbody>
+</table>
+</div>
+<p class="arraste">Arraste a tabela para os lados para ver todas as colunas.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026) e do catálogo CSGO-API.</p><p><b>Nota:</b> n = 7.378 itens; validação cruzada de 10 dobras agrupada por skin, as mesmas para todos os modelos. REQM = raiz do erro quadrático médio do log do preço. Erro típico = exp da mediana do erro absoluto em log (1,29× quer dizer que metade das previsões erra por menos de 29%, para cima ou para baixo). Gradient boosting: 600 árvores, taxa de aprendizado 0,05, categorias tratadas como tais. Floresta aleatória: 300 árvores. Hiperparâmetros fixados antes, sem ajuste nas dobras de teste.</p></div>
+</div>
+
+<p>O <i>gradient boosting</i> ganha, mas a regressão não faz feio. Com a mesma informação, o R² fora da amostra sobe de 0,898 para 0,922. Com os atributos ampliados chega a <strong>0,946</strong>: o erro típico cai de 46% para 29%, e a parte das previsões que acerta dentro de um fator de dois sobe de 76% para 87%. A floresta aleatória, com a mesma informação, perde para a regressão linear: com 89 coleções e 35 armas como categorias, um modelo aditivo simples aproveita melhor os dados do que árvores profundas.<sup class="ch" id="ch6"><a href="#nt6" aria-label="Nota 6">6</a></sup><span class="nota" id="nt6" role="note"><span class="num">6</span>No melhor modelo, embaralhar a raridade derruba o R² em 1,38; a coleção, em 0,42; o desgaste, em 0,20; a arma, em 0,07. Nenhuma das outras dez variáveis passa de 0,02. A ordem é a mesma da decomposição de Shapley.</span></p>
+
+<figure id="fig9">
+<p class="titulo"><b>Figura 9 –</b> Preço previsto fora da amostra contra preço observado</p>
+<div class="quadro" tabindex="0" role="group" aria-label="Figura 9"><img src="fig/fig09_calibracao.png" width="1628" height="924" loading="lazy" alt="Dois gráficos de dispersão em escala log-log, com o preço previsto no eixo horizontal e o observado no vertical, de cinco centavos a seis mil dólares, e a diagonal de 45 graus. À esquerda, regressão linear: nuvem mais larga, R² de 0,898. À direita, gradient boosting: nuvem mais estreita, R² de 0,946. Em ambos, vinte pontos azuis com as médias por faixa de previsão caem sobre a diagonal."></div>
+<p class="arraste">Arraste a figura para os lados ou <a href="fig/fig09_calibracao.png">abra em tela cheia</a>.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026).</p><p><b>Nota:</b> cada ponto cinza é um dos 7.378 itens, previsto por um modelo que não viu nenhuma versão da mesma skin. Pontos azuis: média do log do preço observado em cada vigésimo da previsão. Linha cheia: previsão perfeita; tracejadas: erro de um fator de 2. Inclinação: regressão do observado no previsto.</p><p class="arq">Arquivos: <a href="fig/fig09_calibracao.png">PNG</a> · <a href="fig/fig09_calibracao.svg">SVG</a></p></div>
+</figure>
+
+<p>A Figura 9 mostra que os dois modelos são bem calibrados: as médias por faixa de previsão caem sobre a diagonal, com inclinação de 0,99 e 1,00. O modelo não erra mais nas baratas nem nas caras em média. O que diferencia os dois é a largura da nuvem, e nenhum deles a fecha.</p>
+<p class="achado"><span class="rot">Em uma frase</span>Um modelo de árvores com atributos ampliados acerta 94,6% da variação fora da amostra contra 89,8% da regressão, e reduz o erro típico de 46% para 29%.</p>
+
+<h3 id="s49"><span class="n">4.9</span>O que o modelo não vê</h3>
+<p>Sobra um erro típico de 29%. De quê? Uma decomposição simples do resíduo responde: <strong>74% da variância do erro</strong> do melhor modelo é comum a todas as versões da mesma skin. O modelo não erra porque avalia mal o desgaste ou o StatTrak de um item; erra porque a skin inteira vale mais, ou menos, do que suas características dizem. A Tabela 5 dá nome aos maiores casos.</p>
+
+<div class="tabela" id="tab5">
+<p class="titulo"><b>Tabela 5 –</b> Skins com os maiores erros de previsão</p>
+<div class="rola" tabindex="0" role="group" aria-label="Tabela 5"><table>
+<thead><tr>
+<th class="e">Skin</th><th class="e">Raridade</th><th class="e">Coleção</th><th>Versões</th><th>Preço observado (US$)</th><th>Previsto (US$)</th><th>Observado ÷ previsto</th>
+</tr></thead>
+<tbody>
+<tr class="sep"><td class="e">Valem mais do que o modelo prevê</td><td class="e"></td><td class="e"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="e">MAG-7 | Bulldozer</td><td class="e">Restrita</td><td class="e">Mirage</td><td>3</td><td>16,58</td><td>2,13</td><td>7,8×</td></tr>
+<tr><td class="e">USP-S | Road Rash</td><td class="e">Restrita</td><td class="e">Overpass</td><td>7</td><td>29,46</td><td>4,25</td><td>6,9×</td></tr>
+<tr><td class="e">AK-47 | Slate</td><td class="e">Restrita</td><td class="e">Snakebite</td><td>10</td><td>8,20</td><td>1,45</td><td>5,6×</td></tr>
+<tr><td class="e">MP7 | Fade</td><td class="e">Restrita</td><td class="e">2018 Inferno</td><td>6</td><td>12,13</td><td>2,39</td><td>5,1×</td></tr>
+<tr><td class="e">AK-47 | Fire Serpent</td><td class="e">Oculta</td><td class="e">Bravo</td><td>6</td><td>1.071,37</td><td>212,25</td><td>5,0×</td></tr>
+<tr><td class="e">AK-47 | Black Laminate</td><td class="e">Nível Militar</td><td class="e">Vertigo</td><td>4</td><td>31,22</td><td>6,86</td><td>4,5×</td></tr>
+<tr><td class="e">AK-47 | Hydroponic</td><td class="e">Secreta</td><td class="e">Rising Sun</td><td>3</td><td>1.515,10</td><td>372,28</td><td>4,1×</td></tr>
+<tr><td class="e">M4A1-S | Printstream</td><td class="e">Oculta</td><td class="e">Operation Broken Fang</td><td>9</td><td>237,53</td><td>59,32</td><td>4,0×</td></tr>
+<tr class="sep"><td class="e">Valem menos do que o modelo prevê</td><td class="e"></td><td class="e"></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="e">R8 Revolver | Amber Fade</td><td class="e">Secreta</td><td class="e">Dust 2</td><td>3</td><td>1,40</td><td>22,56</td><td>0,06×</td></tr>
+<tr><td class="e">MP5-SD | Lab Rats</td><td class="e">Restrita</td><td class="e">Blacksite</td><td>3</td><td>0,30</td><td>2,23</td><td>0,13×</td></tr>
+<tr><td class="e">P250 | Franklin</td><td class="e">Secreta</td><td class="e">Bank</td><td>3</td><td>1,95</td><td>12,71</td><td>0,15×</td></tr>
+<tr><td class="e">M4A4 | Desert-Strike</td><td class="e">Oculta</td><td class="e">Huntsman</td><td>6</td><td>35,27</td><td>193,82</td><td>0,18×</td></tr>
+<tr><td class="e">Glock-18 | Brass</td><td class="e">Restrita</td><td class="e">Dust</td><td>4</td><td>34,85</td><td>188,62</td><td>0,18×</td></tr>
+<tr><td class="e">M4A1-S | Stratosphere</td><td class="e">Secreta</td><td class="e">Ascent</td><td>5</td><td>5,84</td><td>23,09</td><td>0,25×</td></tr>
+</tbody>
+</table>
+</div>
+<p class="arraste">Arraste a tabela para os lados para ver todas as colunas.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026).</p><p><b>Nota:</b> skins com 3 ou mais versões na amostra. Observado e previsto: média geométrica entre as versões; previsão do gradient boosting com atributos ampliados, fora da amostra. Preços de uma loja num período de 90 dias; não é recomendação de compra ou de venda.</p></div>
+</div>
+
+<p>Quem conhece o jogo reconhece a lista de cima. Não há nela nada que o catálogo descreva: há pinturas que viraram referência (Printstream, Fire Serpent, Fade), skins de AK-47 que muita gente quer usar (Slate, Black Laminate) e peças valorizadas por quem monta combinações. Na lista de baixo estão skins de raridade alta em armas ou artes que quase ninguém procura. Das oito primeiras, quatro são AK-47, e isso leva ao último exercício.</p>
+
+<figure id="fig10">
+<p class="titulo"><b>Figura 10 –</b> As 21 AK-47 Ocultas, Novas de Fábrica e sem StatTrak: preço observado e previsões</p>
+<div class="quadro" tabindex="0" role="group" aria-label="Figura 10"><img src="fig/fig10_ak47.png" width="1628" height="1445" loading="lazy" alt="Lista de 21 skins de AK-47 ordenadas pelo preço observado, de 43 dólares (Legion of Anubis) a 1.732 dólares (Fire Serpent), em escala logarítmica. Para cada uma há três marcas: o preço observado, a previsão da regressão linear e a do gradient boosting. Uma linha vertical em 364 dólares marca a previsão do modelo sem coleção, igual para todas. As previsões com coleção acompanham a ordem geral, mas erram por fatores de até 3 ou 4 em casos como Jaguar, Vulcan e Leet Museo."></div>
+<p class="arraste">Arraste a figura para os lados ou <a href="fig/fig10_ak47.png">abra em tela cheia</a>.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026).</p><p><b>Nota:</b> n = 21 itens com 5 ou mais vendas em 90 dias. Previsões fora da amostra (nenhuma versão da skin no treino). MQO (5): coluna (5) da Tabela 2. Linha tracejada: previsão da coluna (3), sem efeito de coleção, idêntica para os 21 itens por construção.</p><p class="arq">Arquivos: <a href="fig/fig10_ak47.png">PNG</a> · <a href="fig/fig10_ak47.svg">SVG</a></p></div>
+</figure>
+
+<p>As 21 skins da Figura 10 são, para a regressão sem coleção, o mesmo objeto: mesma arma, mesma raridade, mesmo desgaste, mesma versão. O modelo prevê US$ 364 para todas. Os preços reais vão de <strong>US$ 43 a US$ 1.732</strong>, uma razão de 40 para 1. A coleção recupera boa parte da ordem: põe a Fire Serpent (coleção Bravo, de 2013) no topo e as skins de caixas recentes embaixo. Mas o erro quadrático médio ainda equivale a um fator de 1,6, e em casos como a Jaguar prevê quase quatro vezes o preço real. O <i>gradient boosting</i>, melhor na média, é pior justamente aqui: sem nunca ter visto a skin, ele não tem como saber que uma Vulcan vale três vezes o que as vizinhas de coleção sugerem.</p>
+<p>Esse é o limite de um modelo hedônico com dados de catálogo. Ele mede bem o preço da <em>categoria</em>; a diferença entre duas skins da mesma categoria é a arte, a história e a moda, e para isso seria preciso outra fonte de dados.</p>
+<p class="achado"><span class="rot">Em uma frase</span>74% do erro que sobra é da skin inteira, não da versão: 21 AK-47 idênticas no catálogo custam de US$ 43 a US$ 1.732.</p>
+</section>
+
+<section aria-labelledby="s5">
+<h2 id="s5"><span class="n">5</span>Robustez</h2>
+<p>A Tabela 6 refaz a coluna (5) sob outras escolhas de amostra, peso e controle.</p>
+
+<div class="tabela" id="tab6">
+<p class="titulo"><b>Tabela 6 –</b> Robustez da coluna (5): multiplicadores de preço sob outras especificações</p>
+<div class="rola" tabindex="0" role="group" aria-label="Tabela 6"><table>
+<thead><tr>
+<th class="e">Especificação</th><th>Oculta</th><th>Secreta</th><th>Nova de Fábrica</th><th>StatTrak</th><th>Souvenir</th><th>Itens</th><th>R²</th>
+</tr></thead>
+<tbody>
+<tr><td class="e">Principal, coluna (5)</td><td>96× (0,075)</td><td>21× (0,042)</td><td>3,93× (0,025)</td><td>1,45× (0,015)</td><td>1,50× (0,073)</td><td>7.378</td><td>0,911</td></tr>
+<tr><td class="e">Ponderado pelo número de vendas</td><td>109× (0,084)</td><td>21× (0,057)</td><td>3,66× (0,029)</td><td>1,57× (0,024)</td><td>1,37× (0,106)</td><td>7.378</td><td>0,922</td></tr>
+<tr><td class="e">Só itens com 30 ou mais vendas</td><td>102× (0,080)</td><td>21× (0,052)</td><td>4,11× (0,031)</td><td>1,62× (0,023)</td><td>1,30× (0,183)</td><td>3.361</td><td>0,925</td></tr>
+<tr><td class="e">Só itens de US$ 1 ou mais</td><td>49× (0,068)</td><td>11× (0,046)</td><td>2,95× (0,025)</td><td>1,41× (0,018)</td><td>1,15× (0,053)</td><td>4.627</td><td>0,888</td></tr>
+<tr><td class="e">Com facas e luvas</td><td>95× (0,072)</td><td>21× (0,044)</td><td>3,63× (0,024)</td><td>1,39× (0,015)</td><td>1,49× (0,073)</td><td>8.800</td><td>0,932</td></tr>
+<tr><td class="e">Sem Souvenir</td><td>95× (0,074)</td><td>21× (0,040)</td><td>4,18× (0,024)</td><td>1,45× (0,015)</td><td></td><td>6.811</td><td>0,925</td></tr>
+<tr><td class="e">Com efeito fixo de estilo</td><td>94× (0,075)</td><td>21× (0,042)</td><td>3,99× (0,024)</td><td>1,45× (0,016)</td><td>1,51× (0,072)</td><td>7.378</td><td>0,914</td></tr>
+<tr><td class="e">Erro agrupado por coleção</td><td>96× (0,110)</td><td>21× (0,068)</td><td>3,93× (0,044)</td><td>1,45× (0,038)</td><td>1,50× (0,323)</td><td>7.378</td><td>0,911</td></tr>
+</tbody>
+</table>
+</div>
+<p class="arraste">Arraste a tabela para os lados para ver todas as colunas.</p>
+<div class="rodape"><p><b>Fonte:</b> elaboração própria com dados da Skinport (22/12/2026) e do catálogo CSGO-API.</p><p><b>Nota:</b> exp(coeficiente); entre parênteses, o erro padrão do coeficiente em log, agrupado por skin, exceto na última linha. Oculta e Secreta: contra Nível Militar. Nova de Fábrica: contra Testada em Campo. Todas as especificações têm efeito fixo de arma e de coleção.</p></div>
+</div>
+
+<ul>
+<li><strong>Estável:</strong> o multiplicador da Secreta (21 vezes em sete das oito linhas), o da Nova de Fábrica (3,6 a 4,2, fora a linha restrita a itens de um dólar ou mais) e o do StatTrak (1,39 a 1,62). O da Oculta varia de 94 a 109 vezes entre as especificações comparáveis.</li>
+<li><strong>Sensível à amostra:</strong> restringir a itens de um dólar ou mais corta os multiplicadores de raridade pela metade (Oculta: 49 vezes). É o esperado quando se seleciona pela variável dependente: tirar os itens baratos tira justamente as Nível Militar de centavos que formam a base da comparação. O número é reportado, mas não é uma estimativa melhor.</li>
+<li><strong>Frágil:</strong> o prêmio do Souvenir vai de 1,15 a 1,51 e perde significância com erro agrupado por coleção, em linha com a Seção 4.3.</li>
+<li><strong>Shapley:</strong> a parte da raridade fica entre 41% e 56% em qualquer ordem de entrada; nenhum outro bloco passa de 24%.</li>
+<li><strong>Float:</strong> com bandas de 3 e 7 centésimos e com polinômio quadrático, o salto em 0,07 fica entre −15% e −19%, e o de 0,45 entre −9% e −11%; o sinal em 0,15 e 0,38 depende do método (Tabela 3).</li>
+<li><strong>Desgaste × raridade:</strong> o encolhimento do prêmio da Nova de Fábrica na Oculta resiste à exclusão das skins de centavos; a ordem entre as raridades mais baixas, não (Seção 4.2).</li>
+</ul>
+</section>
+
+<section aria-labelledby="s6">
+<h2 id="s6"><span class="n">6</span>Limitações</h2>
+<ul>
+<li><strong>Um dia, uma loja.</strong> O corte transversal é de 22 de dezembro de 2026 e os preços de venda são de uma loja só, a Skinport. A Seção 4.3 mostra que um prêmio pode cair pela metade em dois meses; os outros coeficientes também têm data.</li>
+<li><strong>Seleção por liquidez.</strong> Só entram itens com cinco vendas em 90 dias. As skins mais raras e caras ficam fora, o que encurta a cauda e provavelmente subestima os prêmios de idade e escassez.</li>
+<li><strong>Sem facas e luvas.</strong> Os resultados valem para armas. A Tabela 6 mostra que incluí-las muda pouco os coeficientes, mas elas não foram estudadas.</li>
+<li><strong>Float com preço pedido.</strong> A Seção 4.4 usa anúncios de uma loja numa coleta, não vendas. Exemplares de float muito baixo podem estar anunciados a preços que ninguém paga, o que exageraria a inclinação da rampa. A densidade de anúncios quebra nas fronteiras, e a descontinuidade não identifica causa.</li>
+<li><strong>Nada é causal.</strong> Raridade, coleção, estilo e idade não foram atribuídos ao acaso e vêm juntos com qualidade visual e fama, que não observo.</li>
+<li><strong>Origem das coleções.</strong> A classificação em caixa, pacote e sem recipiente vem do catálogo de hoje e junta coisas diferentes (pacotes de campeonato e terminais, por exemplo). Não sei quais coleções ainda são distribuídas; “escassez” aqui é inferida da origem e da idade, não medida em unidades existentes.</li>
+<li><strong>Modelos de árvore.</strong> Os hiperparâmetros foram fixados de antemão, sem busca. Um ajuste cuidadoso poderia melhorar o <i>gradient boosting</i> e a floresta; a comparação da Tabela 4 é um piso para eles.</li>
+<li><strong>Não verificado.</strong> O motivo da queda do StatTrak em outubro de 2025 é hipótese. O histórico da Steam é um conjunto aberto de terceiros sem licença declarada; uso só resultados agregados.</li>
+</ul>
+</section>
+
+<section aria-labelledby="s7">
+<h2 id="s7"><span class="n">7</span>Conclusão</h2>
+<p>Por que uma skin custa o que custa? A maior parte da resposta está no catálogo. Raridade, desgaste, versão, arma e coleção explicam 91% da variação do log do preço, e 90% em skins que o modelo nunca viu. A raridade é metade disso (49%), mas não é a etiqueta de preço que parece: ela só ordena os preços depois que se compara dentro da mesma coleção, e pesa menos justamente nas skins mais caras.</p>
+<p>A segunda parte da resposta é oferta. O que o efeito de coleção captura é, em grande medida, idade e origem: dobrar a idade vem com preço 87% maior, e coleções que não saem de caixa nem de pacote custam 7,7 vezes mais. Estilo de acabamento, que parecia importar, é quase todo safra. E os prêmios de versão são menores e menos estáveis do que a regressão sugere: o StatTrak perdeu dois terços do prêmio em dez anos, e o Souvenir mediano não tem prêmio.</p>
+<p>A terceira parte é o que não está no catálogo. Um modelo flexível reduz o erro típico para 29%, e três quartos do que sobra pertencem à skin inteira. Entre duas AK-47 que o catálogo descreve com as mesmas palavras, uma custa quarenta vezes a outra. Os dados de catálogo dizem quanto vale uma categoria; quanto vale uma arte específica, só o mercado diz.</p>
+<p>Dois caminhos seguem daqui. Repetir o corte transversal todo mês transformaria os coeficientes em séries e mostraria quais prêmios são estruturais e quais são de época. E juntar ao modelo medidas de atenção, como buscas, vídeos e uso por jogadores profissionais, testaria se a “fama” que o resíduo sugere pode ser medida.</p>
+</section>
+
+
+
+<section aria-labelledby="refs">
+<h2 id="refs">Referências</h2>
+<ul class="refs">
+<li>CALONICO, S.; CATTANEO, M. D.; TITIUNIK, R. Robust nonparametric confidence intervals for regression-discontinuity designs. <b>Econometrica</b>, v. 82, n. 6, p. 2295-2326, 2014.</li>
+<li>CAMERON, A. C.; MILLER, D. L. A practitioner’s guide to cluster-robust inference. <b>Journal of Human Resources</b>, v. 50, n. 2, p. 317-372, 2015.</li>
+<li>FRIEDMAN, J. H. Greedy function approximation: a gradient boosting machine. <b>The Annals of Statistics</b>, v. 29, n. 5, p. 1189-1232, 2001.</li>
+<li>GRÖMPING, U. Estimators of relative importance in linear regression based on variance decomposition. <b>The American Statistician</b>, v. 61, n. 2, p. 139-147, 2007.</li>
+<li>KOENKER, R.; BASSETT, G. Regression quantiles. <b>Econometrica</b>, v. 46, n. 1, p. 33-50, 1978.</li>
+<li>LINDEMAN, R. H.; MERENDA, P. F.; GOLD, R. Z. <b>Introduction to bivariate and multivariate analysis</b>. Glenview: Scott, Foresman, 1980.</li>
+<li>McCRARY, J. Manipulation of the running variable in the regression discontinuity design: a density test. <b>Journal of Econometrics</b>, v. 142, n. 2, p. 698-714, 2008.</li>
+<li>ROSEN, S. Hedonic prices and implicit markets: product differentiation in pure competition. <b>Journal of Political Economy</b>, v. 82, n. 1, p. 34-55, 1974.</li>
+</ul>
+<p style="font-family:var(--sans);font-size:14.5px;color:var(--sec)"><b style="color:var(--tinta)">Fontes de dados.</b> Skinport (vendas concluídas em 90 dias, coleta de 22/12/2026). LIS-SKINS (anúncios com float, coleta de 22/12/2026). ByMykel/CSGO-API (catálogo do jogo, licença MIT). open-data-benchmarks, <i>CS2 skin market price history 2013-2026</i> (histórico diário da Steam; conjunto aberto sem licença declarada, usado apenas em resultados agregados).</p>
+</section>
+
+<section aria-labelledby="apendice">
+<h2 id="apendice">Apêndice: dados e código</h2>
+<p>Cada figura e cada tabela sai de um script. Os de R usam <code>ggplot2</code> com um tema único (<code>R/00_tema.R</code>), <code>fixest</code> para as regressões, <code>quantreg</code> para os quantis e <code>rdrobust</code> para a descontinuidade; o exercício de previsão usa <code>scikit-learn</code>. A semente é fixa e todo bootstrap e toda validação cruzada reamostram skins inteiras.</p>
+<div class="tabela">
+<div class="rola"><table>
+<thead><tr><th class="e">Script</th><th class="e">O que faz</th><th class="e">Saída</th></tr></thead>
+<tbody>
+<tr><td class="e"><code>00_prepara.py</code></td><td class="e">Junta preços, catálogo, anúncios e pares de StatTrak</td><td class="e">bases derivadas</td></tr>
+<tr><td class="e"><code>R/01_distribuicao.R</code></td><td class="e">Distribuição do preço e momentos do log</td><td class="e">Figura 1, Tabela 1</td></tr>
+<tr><td class="e"><code>R/02_hedonica.R</code></td><td class="e">Regressões, validação cruzada, Shapley, interações</td><td class="e">Tabela 2, Figuras 2 e 3</td></tr>
+<tr><td class="e"><code>R/04_stattrak_souvenir.R</code></td><td class="e">Pares casados no tempo e hoje</td><td class="e">Figura 4</td></tr>
+<tr><td class="e"><code>R/05_float.R</code></td><td class="e">Curva de float, descontinuidade, densidade, cortes falsos</td><td class="e">Figura 5, Tabela 3</td></tr>
+<tr><td class="e"><code>R/06_estilo.R</code></td><td class="e">Efeito do estilo com e sem coleção</td><td class="e">Figura 6</td></tr>
+<tr><td class="e"><code>R/07_idade_origem.R</code></td><td class="e">Efeito fixo de coleção contra idade e origem</td><td class="e">Figura 7</td></tr>
+<tr><td class="e"><code>R/08_quantilica.R</code></td><td class="e">Regressão quantílica com bootstrap de skins</td><td class="e">Figura 8</td></tr>
+<tr><td class="e"><code>py/09_previsao.py</code></td><td class="e">MQO, floresta e <i>gradient boosting</i> nas mesmas dobras</td><td class="e">previsões fora da amostra</td></tr>
+<tr><td class="e"><code>R/09_previsao.R</code></td><td class="e">Calibração, maiores resíduos, AK-47</td><td class="e">Figuras 9 e 10, Tabelas 4 e 5</td></tr>
+<tr><td class="e"><code>R/10_robustez.R</code></td><td class="e">Outras amostras, pesos e controles</td><td class="e">Tabela 6</td></tr>
+</tbody></table></div>
+</div>
+<div class="fim">
+<p><b>Gleidison Jr.</b> · analista e cientista de dados</p>
+<p>Código e dados do projeto: <a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
+<p>Skinlytics não tem vínculo com a Valve nem com as lojas citadas. Este texto descreve preços; não é recomendação de compra ou de venda.</p>
+</div>
+</section>
+</main>
+</div>
+<script>
+(function () {
+  // sumário: recolhido em telas estreitas, destaque da seção visível
+  var sum = document.getElementById('sumario');
+  var largo = window.matchMedia('(min-width: 1240px)');
+  function ajusta() { sum.open = largo.matches; }
+  ajusta(); largo.addEventListener('change', ajusta);
+  var links = Array.prototype.slice.call(sum.querySelectorAll('a'));
+  var alvos = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function marca() {
+    var y = window.scrollY + 120, k = 0;
+    for (var i = 0; i < alvos.length; i++) if (alvos[i] && alvos[i].getBoundingClientRect().top + window.scrollY <= y) k = i;
+    links.forEach(function (a, i) { a.classList.toggle('ativo', i === k); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  var espera = false;
+  window.addEventListener('scroll', function () { if (!espera) { espera = true; requestAnimationFrame(function () { marca(); espera = false; }); } }, { passive: true });
+  marca();
+  sum.addEventListener('click', function (e) { if (e.target.tagName === 'A' && !largo.matches) sum.open = false; });
+})();
+</script>
+</body>
+</html>
