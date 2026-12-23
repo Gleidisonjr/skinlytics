@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogadores online · O tempo do mercado</title>
+<meta name="description" content="Quando o mercado de skins de Counter-Strike 2 se mexe, e por quê? Ciclos, calendário e eventos em um livro de análise reproduzível, com o código de cada figura.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="livro.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="index.html">O tempo do mercado</a>
+  <button class="botao-menu" type="button" aria-expanded="false" aria-controls="lateral">Capítulos</button>
+</header>
+<div class="pagina">
+  <nav class="lateral" id="lateral" aria-label="Capítulos">
+    <a class="livro" href="index.html"><strong>O tempo do mercado</strong><span>Ciclos, calendário e eventos no mercado de skins de Counter-Strike 2</span></a>
+    <ol><li><a href="index.html">Prefácio</a></li><li><a href="01-decomposicao.html"><span class="num">1</span>Tendência, calendário e surpresa</a></li><li><a href="02-calendario.html"><span class="num">2</span>O calendário</a></li><li><a href="03-eventos.html"><span class="num">3</span>Os eventos</a></li><li><a href="04-majors.html"><span class="num">4</span>Os Majors, com placebo</a></li><li><a href="05-patamares.html"><span class="num">5</span>Patamares e o ritmo da Valve</a></li><li><a href="06-jogadores.html" aria-current="page"><span class="num">6</span>Jogadores online</a></li><li><a href="07-ciclo-de-vida.html"><span class="num">7</span>O relógio de cada skin</a></li><li><a href="08-previsao.html"><span class="num">8</span>Dá para prever?</a></li><li><a href="09-ano-tipico.html"><span class="num">9</span>O ano típico</a></li><li><a href="apendice.html"><span class="num">A</span>Dados, método e limitações</a></li></ol>
+    <p class="rodape-lateral">Gleidison Jr · 2026<br><a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
+  </nav>
+  <main id="conteudo">
+    <div class="ferramentas"><button type="button" class="abre-codigo" aria-pressed="false">Mostrar todo o código</button></div>
+    <h1><span class="num">6</span>Jogadores online</h1>
+    <p class="pergunta">Quando entra mais gente no jogo, os preços sobem? E quem se mexe primeiro?</p>
+
+<p class="abre">Mais jogadores significa mais gente querendo skins, e seria estranho se isso não aparecesse nos preços. A dúvida é a direção: os jogadores chegam e os preços sobem, ou os preços sobem, viram notícia e atraem jogadores?</p>
+
+<h2 id="dados"><span class="num">6.1</span>Dados e cuidado inicial</h2>
+<p>A série de jogadores é a média mensal de usuários simultâneos do Counter-Strike na Steam, que no período vai de 234 mil a 1.118 mil. Tanto ela quanto o índice de preços crescem ao longo dos anos, e duas séries que crescem sempre parecem relacionadas. Por isso tudo é medido em <strong>variações mensais</strong>: o que importa é se um mês de alta nos jogadores vem acompanhado, ou seguido, de um mês de alta nos preços. São 136 variações, de 2015 a maio de 2026.</p>
+
+<h2 id="metodo"><span class="num">6.2</span>Duas medidas</h2>
+<p>A <strong>correlação cruzada</strong> compara a variação dos jogadores num mês com a dos preços <em>k</em> meses depois (ou antes, se <em>k</em> for negativo). O <strong>VAR</strong> (vetor autorregressivo) modela jogadores, volume e preço em conjunto, cada um explicado pelo passado dos três, e permite duas perguntas: o passado de uma série ajuda a prever outra (antecedência de Granger)? E como a série responde, ao longo de um ano, a um mês atípico na outra?</p>
+
+<details class="codigo"><summary><span class="seta" aria-hidden="true"></span>Mostrar código<span class="arq">R · 07_jogadores.R · 61 linhas</span></summary><pre class="hl" tabindex="0"><code><span class="c1"># 07 · Jogadores online e preços: quem se mexe primeiro?</span>
+<span class="c1"># Correlação cruzada das variações mensais e VAR com teste de antecedência de Granger.</span>
+<span class="c1"># Leitura: associação preditiva entre séries agregadas, não causa.</span>
+<span class="nf">source</span><span class="p">(</span><span class="s">"tema.R"</span><span class="p">);</span><span class="w"> </span><span class="nf">suppressPackageStartupMessages</span><span class="p">({</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">urca</span><span class="p">);</span><span class="w"> </span><span class="nf">library</span><span class="p">(</span><span class="n">vars</span><span class="p">)</span><span class="w"> </span><span class="p">})</span>
+
+<span class="n">m</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">le</span><span class="p">(</span><span class="s">"indice_mensal"</span><span class="p">)</span>
+<span class="n">j</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.data.table</span><span class="p">(</span><span class="nf">read_parquet</span><span class="p">(</span><span class="nf">file.path</span><span class="p">(</span><span class="n">NOVOS</span><span class="p">,</span><span class="w"> </span><span class="s">"jogadores_mensal.parquet"</span><span class="p">)))[,</span><span class="w"> </span><span class="nf">.</span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">as.Date</span><span class="p">(</span><span class="n">mes</span><span class="p">),</span><span class="w"> </span><span class="n">jogadores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">media</span><span class="p">)]</span>
+<span class="n">d</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"t"</span><span class="p">)[</span><span class="nf">order</span><span class="p">(</span><span class="n">t</span><span class="p">)]</span>
+<span class="n">d</span><span class="p">[,</span><span class="w"> </span><span class="nf">`:=`</span><span class="p">(</span><span class="n">lj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">jogadores</span><span class="p">),</span><span class="w"> </span><span class="n">lv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cumsum</span><span class="p">(</span><span class="n">dvol</span><span class="p">),</span><span class="w"> </span><span class="n">lp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cumsum</span><span class="p">(</span><span class="n">ret</span><span class="p">))]</span><span class="w">           </span><span class="c1"># níveis em log; volume e preço em base de mesmos itens</span>
+<span class="n">Y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.matrix</span><span class="p">(</span><span class="n">d</span><span class="p">[,</span><span class="w"> </span><span class="nf">.</span><span class="p">(</span><span class="n">jogadores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lj</span><span class="p">,</span><span class="w"> </span><span class="n">volume</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lv</span><span class="p">,</span><span class="w"> </span><span class="n">preco</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lp</span><span class="p">)]);</span><span class="w"> </span><span class="n">dY</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">diff</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+
+<span class="c1"># ---- 1. correlação cruzada: jogadores no mês t e preço no mês t + k (IC por bootstrap de blocos de 6 meses) ----</span>
+<span class="n">cc</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="p">(</span><span class="nf">length</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">k</span><span class="p">)],</span><span class="w"> </span><span class="n">y</span><span class="p">[(</span><span class="m">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="o">:</span><span class="nf">length</span><span class="p">(</span><span class="n">y</span><span class="p">)])</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">x</span><span class="p">[(</span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="o">:</span><span class="nf">length</span><span class="p">(</span><span class="n">x</span><span class="p">)],</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="p">(</span><span class="nf">length</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">)])</span>
+<span class="n">ks</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">-6</span><span class="o">:</span><span class="m">6</span><span class="p">;</span><span class="w"> </span><span class="n">nT</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">dY</span><span class="p">);</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">2000</span><span class="p">;</span><span class="w"> </span><span class="n">bloco</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">6</span>
+<span class="n">boot</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">replicate</span><span class="p">(</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ini</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="n">nT</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">bloco</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="nf">ceiling</span><span class="p">(</span><span class="n">nT</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">bloco</span><span class="p">),</span><span class="w"> </span><span class="n">replace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.vector</span><span class="p">(</span><span class="nf">outer</span><span class="p">(</span><span class="m">0</span><span class="o">:</span><span class="p">(</span><span class="n">bloco</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">ini</span><span class="p">,</span><span class="w"> </span><span class="n">`+`</span><span class="p">))[</span><span class="m">1</span><span class="o">:</span><span class="n">nT</span><span class="p">]</span>
+<span class="w">  </span><span class="nf">sapply</span><span class="p">(</span><span class="n">ks</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="nf">cc</span><span class="p">(</span><span class="n">dY</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="s">"jogadores"</span><span class="p">],</span><span class="w"> </span><span class="n">dY</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="s">"preco"</span><span class="p">],</span><span class="w"> </span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="p">})</span>
+<span class="n">ccf</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.table</span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ks</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">ks</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="nf">cc</span><span class="p">(</span><span class="n">dY</span><span class="p">[,</span><span class="w"> </span><span class="s">"jogadores"</span><span class="p">],</span><span class="w"> </span><span class="n">dY</span><span class="p">[,</span><span class="w"> </span><span class="s">"preco"</span><span class="p">],</span><span class="w"> </span><span class="n">k</span><span class="p">)),</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">boot</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">quantile</span><span class="p">,</span><span class="w"> </span><span class="n">.</span><span class="m">025</span><span class="p">),</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">boot</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">quantile</span><span class="p">,</span><span class="w"> </span><span class="n">.</span><span class="m">975</span><span class="p">))</span>
+
+<span class="c1"># ---- 2. as séries têm tendência comum de longo prazo? (Johansen) ----</span>
+<span class="n">jo</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ca.jo</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"trace"</span><span class="p">,</span><span class="w"> </span><span class="n">ecdet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"const"</span><span class="p">,</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">spec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"transitory"</span><span class="p">)</span>
+<span class="n">traco</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">jo</span><span class="o">@</span><span class="n">teststat</span><span class="p">[</span><span class="nf">length</span><span class="p">(</span><span class="n">jo</span><span class="o">@</span><span class="n">teststat</span><span class="p">)];</span><span class="w"> </span><span class="n">critico</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">jo</span><span class="o">@</span><span class="n">cval</span><span class="p">[</span><span class="nf">nrow</span><span class="p">(</span><span class="n">jo</span><span class="o">@</span><span class="n">cval</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">]</span><span class="w">         </span><span class="c1"># hipótese r = 0</span>
+
+<span class="c1"># ---- 3. VAR(1) em diferenças (Schwarz) e Granger com covariância robusta ----</span>
+<span class="n">p</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="nf">VARselect</span><span class="p">(</span><span class="n">dY</span><span class="p">,</span><span class="w"> </span><span class="n">lag.max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"const"</span><span class="p">)</span><span class="o">$</span><span class="n">selection</span><span class="p">[[</span><span class="s">"SC(n)"</span><span class="p">]]);</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">VAR</span><span class="p">(</span><span class="n">dY</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"const"</span><span class="p">)</span>
+<span class="n">granger</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">causa</span><span class="p">,</span><span class="w"> </span><span class="n">efeito</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">E</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">embed</span><span class="p">(</span><span class="n">dY</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">);</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">E</span><span class="p">[,</span><span class="w"> </span><span class="o">-</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="n">drop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">];</span><span class="w"> </span><span class="nf">colnames</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste0</span><span class="p">(</span><span class="nf">rep</span><span class="p">(</span><span class="nf">colnames</span><span class="p">(</span><span class="n">dY</span><span class="p">),</span><span class="w"> </span><span class="n">p</span><span class="p">),</span><span class="w"> </span><span class="s">".l"</span><span class="p">,</span><span class="w"> </span><span class="nf">rep</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">each</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+<span class="w">  </span><span class="n">eq</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E</span><span class="p">[,</span><span class="w"> </span><span class="nf">match</span><span class="p">(</span><span class="n">efeito</span><span class="p">,</span><span class="w"> </span><span class="nf">colnames</span><span class="p">(</span><span class="n">dY</span><span class="p">))],</span><span class="w"> </span><span class="n">X</span><span class="p">));</span><span class="w"> </span><span class="n">nm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">grep</span><span class="p">(</span><span class="nf">paste0</span><span class="p">(</span><span class="s">"^"</span><span class="p">,</span><span class="w"> </span><span class="n">causa</span><span class="p">,</span><span class="w"> </span><span class="s">"\\.l"</span><span class="p">),</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">eq</span><span class="p">)),</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">eq</span><span class="p">)[</span><span class="n">nm</span><span class="p">];</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">sandwich</span><span class="o">::</span><span class="nf">vcovHC</span><span class="p">(</span><span class="n">eq</span><span class="p">,</span><span class="w"> </span><span class="s">"HC1"</span><span class="p">)[</span><span class="n">nm</span><span class="p">,</span><span class="w"> </span><span class="n">nm</span><span class="p">,</span><span class="w"> </span><span class="n">drop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">];</span><span class="w"> </span><span class="n">Fs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="nf">t</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="n">nm</span><span class="p">)</span>
+<span class="w">  </span><span class="nf">c</span><span class="p">(</span><span class="bp">F</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Fs</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">pf</span><span class="p">(</span><span class="n">Fs</span><span class="p">,</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="n">nm</span><span class="p">),</span><span class="w"> </span><span class="n">eq</span><span class="o">$</span><span class="n">df.residual</span><span class="p">,</span><span class="w"> </span><span class="n">lower.tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">))</span>
+<span class="p">}</span>
+<span class="n">pares</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">CJ</span><span class="p">(</span><span class="n">causa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">colnames</span><span class="p">(</span><span class="n">dY</span><span class="p">),</span><span class="w"> </span><span class="n">efeito</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">colnames</span><span class="p">(</span><span class="n">dY</span><span class="p">))[</span><span class="n">causa</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">efeito</span><span class="p">]</span>
+<span class="n">pares</span><span class="p">[,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"F"</span><span class="p">,</span><span class="w"> </span><span class="s">"p"</span><span class="p">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">as.data.table</span><span class="p">(</span><span class="nf">t</span><span class="p">(</span><span class="nf">mapply</span><span class="p">(</span><span class="n">granger</span><span class="p">,</span><span class="w"> </span><span class="n">causa</span><span class="p">,</span><span class="w"> </span><span class="n">efeito</span><span class="p">)))][,</span><span class="w"> </span><span class="n">p_holm</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">p.adjust</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="s">"holm"</span><span class="p">)]</span>
+
+<span class="c1"># ---- 4. resposta acumulada a um choque de 1 desvio padrão (Cholesky: jogadores, volume, preço) ----</span>
+<span class="nf">set.seed</span><span class="p">(</span><span class="m">1</span><span class="p">);</span><span class="w"> </span><span class="n">ir</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">irf</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">n.ahead</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="n">ortho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">cumulative</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">boot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">runs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">500</span><span class="p">,</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">95</span><span class="p">)</span>
+<span class="n">pega</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">im</span><span class="p">,</span><span class="w"> </span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="n">rot</span><span class="p">)</span><span class="w"> </span><span class="nf">data.table</span><span class="p">(</span><span class="n">painel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rot</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="o">:</span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="n">est</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ir</span><span class="o">$</span><span class="n">irf</span><span class="p">[[</span><span class="n">im</span><span class="p">]][,</span><span class="w"> </span><span class="n">re</span><span class="p">],</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ir</span><span class="o">$</span><span class="n">Lower</span><span class="p">[[</span><span class="n">im</span><span class="p">]][,</span><span class="w"> </span><span class="n">re</span><span class="p">],</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ir</span><span class="o">$</span><span class="n">Upper</span><span class="p">[[</span><span class="n">im</span><span class="p">]][,</span><span class="w"> </span><span class="n">re</span><span class="p">])</span>
+<span class="n">irs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rbind</span><span class="p">(</span><span class="nf">pega</span><span class="p">(</span><span class="s">"jogadores"</span><span class="p">,</span><span class="w"> </span><span class="s">"preco"</span><span class="p">,</span><span class="w"> </span><span class="s">"Choque nos jogadores → preço"</span><span class="p">),</span><span class="w"> </span><span class="nf">pega</span><span class="p">(</span><span class="s">"preco"</span><span class="p">,</span><span class="w"> </span><span class="s">"jogadores"</span><span class="p">,</span><span class="w"> </span><span class="s">"Choque no preço → jogadores"</span><span class="p">))</span>
+<span class="n">irs</span><span class="p">[,</span><span class="w"> </span><span class="n">painel</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="n">painel</span><span class="p">,</span><span class="w"> </span><span class="n">levels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">unique</span><span class="p">(</span><span class="n">painel</span><span class="p">))]</span>
+<span class="c1"># terços dos meses pela variação de jogadores: o que o preço faz no mês seguinte</span>
+<span class="n">tr</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.table</span><span class="p">(</span><span class="n">dj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dY</span><span class="p">[</span><span class="o">-</span><span class="n">nT</span><span class="p">,</span><span class="w"> </span><span class="s">"jogadores"</span><span class="p">],</span><span class="w"> </span><span class="n">prox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dY</span><span class="p">[</span><span class="m">-1</span><span class="p">,</span><span class="w"> </span><span class="s">"preco"</span><span class="p">]);</span><span class="w"> </span><span class="n">tr</span><span class="p">[,</span><span class="w"> </span><span class="n">terco</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nf">cut</span><span class="p">(</span><span class="n">dj</span><span class="p">,</span><span class="w"> </span><span class="nf">quantile</span><span class="p">(</span><span class="n">dj</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="o">:</span><span class="m">3</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="n">include.lowest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"queda"</span><span class="p">,</span><span class="w"> </span><span class="s">"meio"</span><span class="p">,</span><span class="w"> </span><span class="s">"alta"</span><span class="p">))]</span>
+<span class="n">tercos</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">tr</span><span class="p">[,</span><span class="w"> </span><span class="nf">.</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.N</span><span class="p">,</span><span class="w"> </span><span class="n">media</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">prox</span><span class="p">),</span><span class="w"> </span><span class="n">ep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sd</span><span class="p">(</span><span class="n">prox</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="n">.N</span><span class="p">),</span><span class="w"> </span><span class="n">positivos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">prox</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">)),</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">terco</span><span class="p">][</span><span class="nf">order</span><span class="p">(</span><span class="n">terco</span><span class="p">)]</span>
+
+<span class="nf">grava</span><span class="p">(</span><span class="nf">list</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nT</span><span class="p">,</span><span class="w"> </span><span class="n">periodo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">range</span><span class="p">(</span><span class="n">d</span><span class="o">$</span><span class="n">t</span><span class="p">),</span><span class="w"> </span><span class="n">jogadores_min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">min</span><span class="p">(</span><span class="n">d</span><span class="o">$</span><span class="n">jogadores</span><span class="p">),</span><span class="w"> </span><span class="n">jogadores_max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">d</span><span class="o">$</span><span class="n">jogadores</span><span class="p">),</span><span class="w"> </span><span class="n">dp_jogadores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sd</span><span class="p">(</span><span class="n">dY</span><span class="p">[,</span><span class="w"> </span><span class="s">"jogadores"</span><span class="p">]),</span>
+<span class="w">           </span><span class="n">ccf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ccf</span><span class="p">,</span><span class="w"> </span><span class="n">johansen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">traco</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">traco</span><span class="p">,</span><span class="w"> </span><span class="n">critico5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">critico</span><span class="p">),</span><span class="w"> </span><span class="n">defasagens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">granger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pares</span><span class="p">,</span>
+<span class="w">           </span><span class="n">irf12</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">irs</span><span class="p">[</span><span class="n">h</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">12</span><span class="p">],</span><span class="w"> </span><span class="n">tercos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tercos</span><span class="p">,</span><span class="w"> </span><span class="n">portmanteau_p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">serial.test</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">lags.pt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"PT.adjusted"</span><span class="p">)</span><span class="o">$</span><span class="n">serial</span><span class="o">$</span><span class="n">p.value</span><span class="p">),</span><span class="w"> </span><span class="s">"07_jogadores"</span><span class="p">)</span>
+
+<span class="c1"># ---- figura ----</span>
+<span class="n">g</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">cel</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ggplot</span><span class="p">(</span><span class="n">ccf</span><span class="p">,</span><span class="w"> </span><span class="nf">aes</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">geom_hline</span><span class="p">(</span><span class="n">yintercept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">cinza</span><span class="p">,</span><span class="w"> </span><span class="n">linewidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">geom_col</span><span class="p">(</span><span class="nf">aes</span><span class="p">(</span><span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">),</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">65</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">geom_linerange</span><span class="p">(</span><span class="nf">aes</span><span class="p">(</span><span class="n">ymin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">ymax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hi</span><span class="p">),</span><span class="w"> </span><span class="n">linewidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">scale_fill_manual</span><span class="p">(</span><span class="n">values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"TRUE"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">azul</span><span class="p">,</span><span class="w"> </span><span class="s">"FALSE"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">claro</span><span class="p">),</span><span class="w"> </span><span class="n">guide</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"none"</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">scale_x_continuous</span><span class="p">(</span><span class="n">breaks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">seq</span><span class="p">(</span><span class="m">-6</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rot_eixo</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">scale_y_continuous</span><span class="p">(</span><span class="n">breaks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">seq</span><span class="p">(</span><span class="m">-.2</span><span class="p">,</span><span class="w"> </span><span class="n">.</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">.</span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rot_eixo</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">labs</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Meses entre jogadores e preço\n(positivo: jogadores vêm antes)"</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Correlação das variações mensais"</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"A. Correlação cruzada"</span><span class="p">)</span>
+<span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ggplot</span><span class="p">(</span><span class="n">irs</span><span class="p">,</span><span class="w"> </span><span class="nf">aes</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">est</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">geom_hline</span><span class="p">(</span><span class="n">yintercept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">cinza</span><span class="p">,</span><span class="w"> </span><span class="n">linewidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">geom_ribbon</span><span class="p">(</span><span class="nf">aes</span><span class="p">(</span><span class="n">ymin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="n">ymax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hi</span><span class="p">),</span><span class="w"> </span><span class="n">fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">grade</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">geom_line</span><span class="p">(</span><span class="n">colour</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">COR</span><span class="o">$</span><span class="n">azul</span><span class="p">,</span><span class="w"> </span><span class="n">linewidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">.</span><span class="m">7</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">facet_wrap</span><span class="p">(</span><span class="o">~</span><span class="n">painel</span><span class="p">,</span><span class="w"> </span><span class="n">ncol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">scale_x_continuous</span><span class="p">(</span><span class="n">breaks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">,</span><span class="w"> </span><span class="m">12</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">scale_y_continuous</span><span class="p">(</span><span class="n">breaks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">seq</span><span class="p">(</span><span class="m">-.02</span><span class="p">,</span><span class="w"> </span><span class="n">.</span><span class="m">06</span><span class="p">,</span><span class="w"> </span><span class="n">.</span><span class="m">02</span><span class="p">)),</span><span class="w"> </span><span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="nf">var_pct</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">))</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="nf">labs</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Meses depois do choque"</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Resposta acumulada"</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"B. Resposta a um choque (VAR)"</span><span class="p">)</span>
+<span class="w">  </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">cel</span><span class="p">)</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">plot_layout</span><span class="p">(</span><span class="n">heights</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1.5</span><span class="p">))</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">plot_layout</span><span class="p">(</span><span class="n">widths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1.15</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+<span class="p">}</span>
+<span class="nf">salva</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="s">"07_jogadores"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.6</span><span class="p">,</span><span class="w"> </span><span class="n">a_cel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">ccf</span><span class="p">);</span><span class="w"> </span><span class="nf">print</span><span class="p">(</span><span class="n">pares</span><span class="p">);</span><span class="w"> </span><span class="nf">print</span><span class="p">(</span><span class="n">irs</span><span class="p">[</span><span class="n">h</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">12</span><span class="p">]);</span><span class="w"> </span><span class="nf">print</span><span class="p">(</span><span class="n">tercos</span><span class="p">);</span><span class="w"> </span><span class="nf">cat</span><span class="p">(</span><span class="s">"johansen"</span><span class="p">,</span><span class="w"> </span><span class="n">traco</span><span class="p">,</span><span class="w"> </span><span class="n">critico</span><span class="p">,</span><span class="w"> </span><span class="s">"p VAR"</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+</code></pre></details><figure class="fig" id="fig-7"><figcaption><b>Figura 7</b> – Jogadores online e preços: correlação cruzada e resposta a um choque</figcaption><div class="quadro"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 532.80 331.20" class="larga f7l-m" role="img" aria-label="Painel A: barras de correlação entre a variação de jogadores e a de preços para defasagens de menos 6 a mais 6 meses; só as barras do mesmo mês e do mês seguinte são positivas e destacadas. Painel B: um choque nos jogadores leva o preço a cerca de mais 4% e fica; um choque no preço não mexe nos jogadores.">
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .f7l-m line, .f7l-m polyline, .f7l-m polygon, .f7l-m path, .f7l-m rect, .f7l-m circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .f7l-m text {
+      white-space: pre;
+    }
+    .f7l-m g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='f7l-cpMC4wMHw1MzIuODB8MC4wMHwzMzEuMjA='>
+    <rect x='0.00' y='0.00' width='532.80' height='331.20' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHwzMzEuMjA=)'>
+<rect x='-0.000000000000064' y='0.00' width='532.80' height='331.20' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='f7l-cpNDkuMzh8NTA4Ljg5fDQyLjQ0fDI3OS42Mw=='>
+    <rect x='49.38' y='42.44' width='459.51' height='237.19' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpNDkuMzh8NTA4Ljg5fDQyLjQ0fDI3OS42Mw==)'>
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHwzMzEuMjA=)'>
+</g>
+<defs>
+  <clipPath id='f7l-cpMy45OXwyNzYuMTV8NS45OHwzMjcuMjE='>
+    <rect x='3.99' y='5.98' width='272.17' height='321.24' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpMy45OXwyNzYuMTV8NS45OHwzMjcuMjE=)'>
+<rect x='3.99' y='5.98' width='272.17' height='321.24' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHwzMzEuMjA=)'>
+</g>
+<defs>
+  <clipPath id='f7l-cpMjc2LjE1fDUyMC44NHw1Ljk4fDMyNy4yMQ=='>
+    <rect x='276.15' y='5.98' width='244.69' height='321.24' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpMjc2LjE1fDUyMC44NHw1Ljk4fDMyNy4yMQ==)'>
+<rect x='276.15' y='5.98' width='244.69' height='321.24' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHwzMzEuMjA=)'>
+</g>
+<defs>
+  <clipPath id='f7l-cpNDkuMzh8MjY0LjIwfDQyLjQ0fDI3OS42Mw=='>
+    <rect x='49.38' y='42.44' width='214.81' height='237.19' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpNDkuMzh8MjY0LjIwfDQyLjQ0fDI3OS42Mw==)'>
+<polyline points='49.38,249.11 264.20,249.11 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.38,219.24 264.20,219.24 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.38,189.37 264.20,189.37 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.38,159.49 264.20,159.49 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.38,129.62 264.20,129.62 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.38,99.75 264.20,99.75 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.38,69.87 264.20,69.87 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='64.16,279.63 64.16,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='95.04,279.63 95.04,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='125.91,279.63 125.91,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='156.79,279.63 156.79,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='187.66,279.63 187.66,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='218.54,279.63 218.54,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='249.41,279.63 249.41,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<line x1='49.38' y1='189.37' x2='264.20' y2='189.37' style='stroke-width: 0.64; stroke: #9AA0A8; stroke-linecap: butt;' />
+<rect x='59.15' y='189.37' width='10.03' height='22.29' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='74.58' y='188.22' width='10.03' height='1.15' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='90.02' y='189.37' width='10.03' height='43.16' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='105.46' y='189.37' width='10.03' height='27.81' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='120.90' y='184.60' width='10.03' height='4.77' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='136.33' y='189.37' width='10.03' height='7.34' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='151.77' y='118.44' width='10.03' height='70.93' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1A66A0;' />
+<rect x='167.21' y='76.54' width='10.03' height='112.82' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1A66A0;' />
+<rect x='182.65' y='189.11' width='10.03' height='0.26' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='198.08' y='189.37' width='10.03' height='20.96' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='213.52' y='189.37' width='10.03' height='19.68' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='228.96' y='189.37' width='10.03' height='6.80' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='244.40' y='189.37' width='10.03' height='23.59' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<line x1='64.16' y1='242.25' x2='64.16' y2='141.11' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='79.60' y1='241.03' x2='79.60' y2='133.54' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='95.04' y1='255.48' x2='95.04' y2='152.45' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='110.48' y1='268.85' x2='110.48' y2='141.45' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='125.91' y1='236.08' x2='125.91' y2='146.63' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='141.35' y1='258.09' x2='141.35' y2='130.75' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='156.79' y1='162.16' x2='156.79' y2='71.02' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='172.23' y1='141.01' x2='172.23' y2='53.22' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='187.66' y1='242.03' x2='187.66' y2='137.63' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='203.10' y1='250.12' x2='203.10' y2='150.90' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='218.54' y1='245.74' x2='218.54' y2='143.30' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='233.98' y1='242.63' x2='233.98' y2='139.62' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='249.41' y1='244.90' x2='249.41' y2='135.99' style='stroke-width: 0.85; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHwzMzEuMjA=)'>
+<text x='44.45' y='252.57' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='20.50px' lengthAdjust='spacingAndGlyphs'>−0,2</text>
+<text x='44.45' y='222.69' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='20.50px' lengthAdjust='spacingAndGlyphs'>−0,1</text>
+<text x='44.45' y='192.82' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='14.56px' lengthAdjust='spacingAndGlyphs'>0,0</text>
+<text x='44.45' y='162.94' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='14.56px' lengthAdjust='spacingAndGlyphs'>0,1</text>
+<text x='44.45' y='133.07' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='14.56px' lengthAdjust='spacingAndGlyphs'>0,2</text>
+<text x='44.45' y='103.20' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='14.56px' lengthAdjust='spacingAndGlyphs'>0,3</text>
+<text x='44.45' y='73.32' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='14.56px' lengthAdjust='spacingAndGlyphs'>0,4</text>
+<polyline points='49.38,279.63 264.20,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='64.16,282.62 64.16,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='95.04,282.62 95.04,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='125.91,282.62 125.91,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='156.79,282.62 156.79,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='187.66,282.62 187.66,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='218.54,282.62 218.54,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='249.41,282.62 249.41,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<text x='64.16' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>−6</text>
+<text x='95.04' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>−4</text>
+<text x='125.91' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>−2</text>
+<text x='156.79' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='187.66' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='218.54' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='249.41' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>6</text>
+<text x='156.79' y='311.49' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='135.58px' lengthAdjust='spacingAndGlyphs'>Meses entre jogadores e preço</text>
+<text x='156.79' y='322.18' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='138.30px' lengthAdjust='spacingAndGlyphs'>(positivo: jogadores vêm antes)</text>
+<text transform='translate(15.93,161.03) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='150.06px' lengthAdjust='spacingAndGlyphs'>Correlação das variações mensais</text>
+<text x='7.97' y='20.81' style='font-size: 11.00px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='114.06px' lengthAdjust='spacingAndGlyphs'>A. Correlação cruzada</text>
+</g>
+<defs>
+  <clipPath id='f7l-cpMzIyLjEwfDUwOC44OXw0Mi40NHwxNTEuMDU='>
+    <rect x='322.10' y='42.44' width='186.79' height='108.61' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpMzIyLjEwfDUwOC44OXw0Mi40NHwxNTEuMDU=)'>
+<polyline points='322.10,142.41 508.89,142.41 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='322.10,117.55 508.89,117.55 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='322.10,93.18 508.89,93.18 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='322.10,69.29 508.89,69.29 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='322.10,45.85 508.89,45.85 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='330.59,151.05 330.59,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='373.04,151.05 373.04,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='415.49,151.05 415.49,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='457.95,151.05 457.95,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='500.40,151.05 500.40,42.44 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<line x1='322.10' y1='117.55' x2='508.89' y2='117.55' style='stroke-width: 0.64; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polygon points='330.59,91.34 344.74,58.73 358.89,51.14 373.04,49.07 387.19,48.29 401.34,47.77 415.49,47.54 429.64,47.45 443.79,47.41 457.95,47.39 472.10,47.38 486.25,47.38 500.40,47.38 500.40,93.58 486.25,93.58 472.10,93.58 457.95,93.58 443.79,93.58 429.64,93.58 415.49,93.58 401.34,93.58 387.19,93.60 373.04,93.64 358.89,94.17 344.74,97.23 330.59,123.78 ' style='stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #E8EAED;' />
+<polyline points='330.59,91.34 344.74,58.73 358.89,51.14 373.04,49.07 387.19,48.29 401.34,47.77 415.49,47.54 429.64,47.45 443.79,47.41 457.95,47.39 472.10,47.38 486.25,47.38 500.40,47.38 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt;' />
+<polyline points='500.40,93.58 486.25,93.58 472.10,93.58 457.95,93.58 443.79,93.58 429.64,93.58 415.49,93.58 401.34,93.58 387.19,93.60 373.04,93.64 358.89,94.17 344.74,97.23 330.59,123.78 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt;' />
+<polyline points='330.59,107.01 344.74,75.76 358.89,69.87 373.04,69.77 387.19,69.79 401.34,69.77 415.49,69.76 429.64,69.76 443.79,69.76 457.95,69.76 472.10,69.76 486.25,69.76 500.40,69.76 ' style='stroke-width: 1.49; stroke: #1A66A0; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHwzMzEuMjA=)'>
+</g>
+<defs>
+  <clipPath id='f7l-cpMzIyLjEwfDUwOC44OXwxNzEuMDJ8Mjc5LjYz'>
+    <rect x='322.10' y='171.02' width='186.79' height='108.61' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpMzIyLjEwfDUwOC44OXwxNzEuMDJ8Mjc5LjYz)'>
+<polyline points='322.10,270.99 508.89,270.99 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='322.10,246.13 508.89,246.13 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='322.10,221.76 508.89,221.76 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='322.10,197.87 508.89,197.87 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='322.10,174.43 508.89,174.43 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='330.59,279.63 330.59,171.02 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='373.04,279.63 373.04,171.02 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='415.49,279.63 415.49,171.02 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='457.95,279.63 457.95,171.02 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='500.40,279.63 500.40,171.02 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<line x1='322.10' y1='246.13' x2='508.89' y2='246.13' style='stroke-width: 0.64; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polygon points='330.59,246.13 344.74,240.29 358.89,239.12 373.04,238.86 387.19,238.78 401.34,238.74 415.49,238.74 429.64,238.73 443.79,238.73 457.95,238.73 472.10,238.73 486.25,238.73 500.40,238.73 500.40,274.15 486.25,274.15 472.10,274.15 457.95,274.15 443.79,274.15 429.64,274.15 415.49,274.17 401.34,274.12 387.19,274.02 373.04,274.37 358.89,274.69 344.74,269.62 330.59,246.13 ' style='stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #E8EAED;' />
+<polyline points='330.59,246.13 344.74,240.29 358.89,239.12 373.04,238.86 387.19,238.78 401.34,238.74 415.49,238.74 429.64,238.73 443.79,238.73 457.95,238.73 472.10,238.73 486.25,238.73 500.40,238.73 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt;' />
+<polyline points='500.40,274.15 486.25,274.15 472.10,274.15 457.95,274.15 443.79,274.15 429.64,274.15 415.49,274.17 401.34,274.12 387.19,274.02 373.04,274.37 358.89,274.69 344.74,269.62 330.59,246.13 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt;' />
+<polyline points='330.59,246.13 344.74,254.27 358.89,256.35 373.04,256.48 387.19,256.47 401.34,256.48 415.49,256.48 429.64,256.48 443.79,256.48 457.95,256.48 472.10,256.48 486.25,256.48 500.40,256.48 ' style='stroke-width: 1.49; stroke: #1A66A0; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHwzMzEuMjA=)'>
+</g>
+<defs>
+  <clipPath id='f7l-cpMzIyLjEwfDUwOC44OXwxNTYuNTN8MTcxLjAy'>
+    <rect x='322.10' y='156.53' width='186.79' height='14.49' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpMzIyLjEwfDUwOC44OXwxNTYuNTN8MTcxLjAy)'>
+<text x='322.10' y='164.93' style='font-size: 10.45px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='145.45px' lengthAdjust='spacingAndGlyphs'>Choque no preço → jogadores</text>
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHwzMzEuMjA=)'>
+</g>
+<defs>
+  <clipPath id='f7l-cpMzIyLjEwfDUwOC44OXwyNy45Nnw0Mi40NA=='>
+    <rect x='322.10' y='27.96' width='186.79' height='14.49' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7l-cpMzIyLjEwfDUwOC44OXwyNy45Nnw0Mi40NA==)'>
+<text x='322.10' y='36.35' style='font-size: 10.45px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='150.72px' lengthAdjust='spacingAndGlyphs'>Choque nos jogadores → preço</text>
+</g>
+<g clip-path='url(#f7l-cpMC4wMHw1MzIuODB8MC4wMHwzMzEuMjA=)'>
+<polyline points='322.10,279.63 508.89,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='330.59,282.62 330.59,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='373.04,282.62 373.04,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='415.49,282.62 415.49,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='457.95,282.62 457.95,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='500.40,282.62 500.40,279.63 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<text x='330.59' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='373.04' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>3</text>
+<text x='415.49' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>6</text>
+<text x='457.95' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>9</text>
+<text x='500.40' y='294.45' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>12</text>
+<text x='317.16' y='145.86' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>−2%</text>
+<text x='317.16' y='121.00' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='15.11px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='317.16' y='96.64' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+2%</text>
+<text x='317.16' y='72.74' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+4%</text>
+<text x='317.16' y='49.31' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+6%</text>
+<text x='317.16' y='274.44' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>−2%</text>
+<text x='317.16' y='249.58' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='15.11px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='317.16' y='225.21' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+2%</text>
+<text x='317.16' y='201.32' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+4%</text>
+<text x='317.16' y='177.88' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+6%</text>
+<text x='415.49' y='316.83' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='109.42px' lengthAdjust='spacingAndGlyphs'>Meses depois do choque</text>
+<text transform='translate(288.09,161.03) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='92.66px' lengthAdjust='spacingAndGlyphs'>Resposta acumulada</text>
+<text x='280.14' y='20.81' style='font-size: 11.00px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='161.05px' lengthAdjust='spacingAndGlyphs'>B. Resposta a um choque (VAR)</text>
+</g>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 280.80 576.00" class="cel f7c-m" role="img" aria-label="Painel A: barras de correlação entre a variação de jogadores e a de preços para defasagens de menos 6 a mais 6 meses; só as barras do mesmo mês e do mês seguinte são positivas e destacadas. Painel B: um choque nos jogadores leva o preço a cerca de mais 4% e fica; um choque no preço não mexe nos jogadores.">
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .f7c-m line, .f7c-m polyline, .f7c-m polygon, .f7c-m path, .f7c-m rect, .f7c-m circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .f7c-m text {
+      white-space: pre;
+    }
+    .f7c-m g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='f7c-cpMC4wMHwyODAuODB8MC4wMHw1NzYuMDA='>
+    <rect x='0.00' y='0.00' width='280.80' height='576.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw1NzYuMDA=)'>
+<rect x='0.000000000000032' y='0.00' width='280.80' height='576.00' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='f7c-cpNDkuOTN8MjU2Ljg5fDI3Ljk2fDUzNS4xMg=='>
+    <rect x='49.93' y='27.96' width='206.96' height='507.17' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpNDkuOTN8MjU2Ljg5fDI3Ljk2fDUzNS4xMg==)'>
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw1NzYuMDA=)'>
+</g>
+<defs>
+  <clipPath id='f7c-cpMy45OXwyNjguODR8NS45OHwyNDQuNzk='>
+    <rect x='3.99' y='5.98' width='264.86' height='238.81' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpMy45OXwyNjguODR8NS45OHwyNDQuNzk=)'>
+<rect x='3.99' y='5.98' width='264.86' height='238.81' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw1NzYuMDA=)'>
+</g>
+<defs>
+  <clipPath id='f7c-cpMy45OXwyNjguODR8MjQ0Ljc5fDU3Mi4wMQ=='>
+    <rect x='3.99' y='244.79' width='264.86' height='327.23' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpMy45OXwyNjguODR8MjQ0Ljc5fDU3Mi4wMQ==)'>
+<rect x='3.99' y='244.79' width='264.86' height='327.23' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw1NzYuMDA=)'>
+</g>
+<defs>
+  <clipPath id='f7c-cpNDkuOTN8MjU2Ljg5fDI3Ljk2fDE5Ny4yMA=='>
+    <rect x='49.93' y='27.96' width='206.96' height='169.25' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpNDkuOTN8MjU2Ljg5fDI3Ljk2fDE5Ny4yMA==)'>
+<polyline points='49.93,175.43 256.89,175.43 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,154.11 256.89,154.11 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,132.79 256.89,132.79 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,111.48 256.89,111.48 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,90.16 256.89,90.16 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,68.85 256.89,68.85 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,47.53 256.89,47.53 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='64.17,197.20 64.17,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='93.92,197.20 93.92,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='123.66,197.20 123.66,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='153.41,197.20 153.41,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='183.16,197.20 183.16,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='212.90,197.20 212.90,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='242.65,197.20 242.65,27.96 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<line x1='49.93' y1='132.79' x2='256.89' y2='132.79' style='stroke-width: 0.64; stroke: #9AA0A8; stroke-linecap: butt;' />
+<rect x='59.34' y='132.79' width='9.67' height='15.90' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='74.21' y='131.98' width='9.67' height='0.82' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='89.08' y='132.79' width='9.67' height='30.80' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='103.96' y='132.79' width='9.67' height='19.84' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='118.83' y='129.39' width='9.67' height='3.40' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='133.70' y='132.79' width='9.67' height='5.24' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='148.58' y='82.18' width='9.67' height='50.61' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1A66A0;' />
+<rect x='163.45' y='52.29' width='9.67' height='80.51' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #1A66A0;' />
+<rect x='178.32' y='132.61' width='9.67' height='0.18' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='193.20' y='132.79' width='9.67' height='14.96' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='208.07' y='132.79' width='9.67' height='14.04' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='222.94' y='132.79' width='9.67' height='4.85' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<rect x='237.81' y='132.79' width='9.67' height='16.83' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D5D9DE;' />
+<line x1='64.17' y1='170.53' x2='64.17' y2='98.36' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='79.04' y1='169.66' x2='79.04' y2='92.96' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='93.92' y1='179.97' x2='93.92' y2='106.45' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='108.79' y1='189.51' x2='108.79' y2='98.61' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='123.66' y1='166.12' x2='123.66' y2='102.30' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='138.54' y1='181.83' x2='138.54' y2='90.97' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='153.41' y1='113.38' x2='153.41' y2='48.35' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='168.28' y1='98.29' x2='168.28' y2='35.65' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='183.16' y1='170.38' x2='183.16' y2='95.88' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='198.03' y1='176.14' x2='198.03' y2='105.35' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='212.90' y1='173.02' x2='212.90' y2='99.93' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='227.78' y1='170.80' x2='227.78' y2='97.30' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<line x1='242.65' y1='172.42' x2='242.65' y2='94.71' style='stroke-width: 0.85; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw1NzYuMDA=)'>
+<text x='45.00' y='178.88' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='20.50px' lengthAdjust='spacingAndGlyphs'>−0,2</text>
+<text x='45.00' y='157.56' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='20.50px' lengthAdjust='spacingAndGlyphs'>−0,1</text>
+<text x='45.00' y='136.25' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='14.56px' lengthAdjust='spacingAndGlyphs'>0,0</text>
+<text x='45.00' y='114.93' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='14.56px' lengthAdjust='spacingAndGlyphs'>0,1</text>
+<text x='45.00' y='93.61' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='14.56px' lengthAdjust='spacingAndGlyphs'>0,2</text>
+<text x='45.00' y='72.30' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='14.56px' lengthAdjust='spacingAndGlyphs'>0,3</text>
+<text x='45.00' y='50.98' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='14.56px' lengthAdjust='spacingAndGlyphs'>0,4</text>
+<polyline points='49.93,197.20 256.89,197.20 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='64.17,200.19 64.17,197.20 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='93.92,200.19 93.92,197.20 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='123.66,200.19 123.66,197.20 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='153.41,200.19 153.41,197.20 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='183.16,200.19 183.16,197.20 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='212.90,200.19 212.90,197.20 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='242.65,200.19 242.65,197.20 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<text x='64.17' y='212.03' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>−6</text>
+<text x='93.92' y='212.03' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>−4</text>
+<text x='123.66' y='212.03' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>−2</text>
+<text x='153.41' y='212.03' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='183.16' y='212.03' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='212.90' y='212.03' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='242.65' y='212.03' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>6</text>
+<text x='153.41' y='229.06' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='135.58px' lengthAdjust='spacingAndGlyphs'>Meses entre jogadores e preço</text>
+<text x='153.41' y='239.75' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='138.30px' lengthAdjust='spacingAndGlyphs'>(positivo: jogadores vêm antes)</text>
+<text transform='translate(15.93,112.58) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='150.06px' lengthAdjust='spacingAndGlyphs'>Correlação das variações mensais</text>
+<text x='7.97' y='20.81' style='font-size: 11.00px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='114.06px' lengthAdjust='spacingAndGlyphs'>A. Correlação cruzada</text>
+</g>
+<defs>
+  <clipPath id='f7c-cpNDkuOTN8MjU2Ljg5fDI4MS4yNXwzOTguMjA='>
+    <rect x='49.93' y='281.25' width='206.96' height='116.95' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpNDkuOTN8MjU2Ljg5fDI4MS4yNXwzOTguMjA=)'>
+<polyline points='49.93,388.90 256.89,388.90 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,362.13 256.89,362.13 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,335.89 256.89,335.89 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,310.16 256.89,310.16 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,284.92 256.89,284.92 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='59.34,398.20 59.34,281.25 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='106.37,398.20 106.37,281.25 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='153.41,398.20 153.41,281.25 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='200.45,398.20 200.45,281.25 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='247.48,398.20 247.48,281.25 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<line x1='49.93' y1='362.13' x2='256.89' y2='362.13' style='stroke-width: 0.64; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polygon points='59.34,333.91 75.02,298.79 90.69,290.62 106.37,288.39 122.05,287.55 137.73,286.99 153.41,286.75 169.09,286.64 184.77,286.60 200.45,286.58 216.12,286.57 231.80,286.57 247.48,286.57 247.48,336.32 231.80,336.32 216.12,336.32 200.45,336.32 184.77,336.32 169.09,336.32 153.41,336.32 137.73,336.32 122.05,336.34 106.37,336.38 90.69,336.96 75.02,340.24 59.34,368.83 ' style='stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #E8EAED;' />
+<polyline points='59.34,333.91 75.02,298.79 90.69,290.62 106.37,288.39 122.05,287.55 137.73,286.99 153.41,286.75 169.09,286.64 184.77,286.60 200.45,286.58 216.12,286.57 231.80,286.57 247.48,286.57 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt;' />
+<polyline points='247.48,336.32 231.80,336.32 216.12,336.32 200.45,336.32 184.77,336.32 169.09,336.32 153.41,336.32 137.73,336.32 122.05,336.34 106.37,336.38 90.69,336.96 75.02,340.24 59.34,368.83 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt;' />
+<polyline points='59.34,350.78 75.02,317.13 90.69,310.78 106.37,310.67 122.05,310.70 137.73,310.67 153.41,310.67 169.09,310.67 184.77,310.67 200.45,310.67 216.12,310.67 231.80,310.67 247.48,310.67 ' style='stroke-width: 1.49; stroke: #1A66A0; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw1NzYuMDA=)'>
+</g>
+<defs>
+  <clipPath id='f7c-cpNDkuOTN8MjU2Ljg5fDQxOC4xN3w1MzUuMTI='>
+    <rect x='49.93' y='418.17' width='206.96' height='116.95' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpNDkuOTN8MjU2Ljg5fDQxOC4xN3w1MzUuMTI=)'>
+<polyline points='49.93,525.81 256.89,525.81 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,499.05 256.89,499.05 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,472.81 256.89,472.81 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,447.08 256.89,447.08 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='49.93,421.84 256.89,421.84 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='59.34,535.12 59.34,418.17 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='106.37,535.12 106.37,418.17 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='153.41,535.12 153.41,418.17 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='200.45,535.12 200.45,418.17 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<polyline points='247.48,535.12 247.48,418.17 ' style='stroke-width: 0.75; stroke: #E8EAED; stroke-linecap: butt;' />
+<line x1='49.93' y1='499.05' x2='256.89' y2='499.05' style='stroke-width: 0.64; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polygon points='59.34,499.05 75.02,492.76 90.69,491.50 106.37,491.22 122.05,491.14 137.73,491.10 153.41,491.09 169.09,491.09 184.77,491.09 200.45,491.09 216.12,491.09 231.80,491.09 247.48,491.09 247.48,529.22 231.80,529.22 216.12,529.23 200.45,529.23 184.77,529.22 169.09,529.22 153.41,529.24 137.73,529.19 122.05,529.08 106.37,529.46 90.69,529.81 75.02,524.34 59.34,499.05 ' style='stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #E8EAED;' />
+<polyline points='59.34,499.05 75.02,492.76 90.69,491.50 106.37,491.22 122.05,491.14 137.73,491.10 153.41,491.09 169.09,491.09 184.77,491.09 200.45,491.09 216.12,491.09 231.80,491.09 247.48,491.09 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt;' />
+<polyline points='247.48,529.22 231.80,529.22 216.12,529.23 200.45,529.23 184.77,529.22 169.09,529.22 153.41,529.24 137.73,529.19 122.05,529.08 106.37,529.46 90.69,529.81 75.02,524.34 59.34,499.05 ' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt;' />
+<polyline points='59.34,499.05 75.02,507.81 90.69,510.06 106.37,510.19 122.05,510.19 137.73,510.19 153.41,510.20 169.09,510.20 184.77,510.20 200.45,510.20 216.12,510.20 231.80,510.20 247.48,510.20 ' style='stroke-width: 1.49; stroke: #1A66A0; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw1NzYuMDA=)'>
+</g>
+<defs>
+  <clipPath id='f7c-cpNDkuOTN8MjU2Ljg5fDQwMy42OHw0MTguMTc='>
+    <rect x='49.93' y='403.68' width='206.96' height='14.49' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpNDkuOTN8MjU2Ljg5fDQwMy42OHw0MTguMTc=)'>
+<text x='49.93' y='412.08' style='font-size: 10.45px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='145.45px' lengthAdjust='spacingAndGlyphs'>Choque no preço → jogadores</text>
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw1NzYuMDA=)'>
+</g>
+<defs>
+  <clipPath id='f7c-cpNDkuOTN8MjU2Ljg5fDI2Ni43N3wyODEuMjU='>
+    <rect x='49.93' y='266.77' width='206.96' height='14.49' />
+  </clipPath>
+</defs>
+<g clip-path='url(#f7c-cpNDkuOTN8MjU2Ljg5fDI2Ni43N3wyODEuMjU=)'>
+<text x='49.93' y='275.16' style='font-size: 10.45px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='150.72px' lengthAdjust='spacingAndGlyphs'>Choque nos jogadores → preço</text>
+</g>
+<g clip-path='url(#f7c-cpMC4wMHwyODAuODB8MC4wMHw1NzYuMDA=)'>
+<polyline points='49.93,535.12 256.89,535.12 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='59.34,538.11 59.34,535.12 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='106.37,538.11 106.37,535.12 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='153.41,538.11 153.41,535.12 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='200.45,538.11 200.45,535.12 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<polyline points='247.48,538.11 247.48,535.12 ' style='stroke-width: 0.75; stroke: #9AA0A8; stroke-linecap: butt;' />
+<text x='59.34' y='549.95' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='106.37' y='549.95' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>3</text>
+<text x='153.41' y='549.95' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>6</text>
+<text x='200.45' y='549.95' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='5.94px' lengthAdjust='spacingAndGlyphs'>9</text>
+<text x='247.48' y='549.95' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='11.88px' lengthAdjust='spacingAndGlyphs'>12</text>
+<text x='45.00' y='392.35' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>−2%</text>
+<text x='45.00' y='365.58' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='15.11px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='45.00' y='339.34' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+2%</text>
+<text x='45.00' y='313.62' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+4%</text>
+<text x='45.00' y='288.38' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+6%</text>
+<text x='45.00' y='529.27' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>−2%</text>
+<text x='45.00' y='502.50' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='15.11px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='45.00' y='476.26' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+2%</text>
+<text x='45.00' y='450.53' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+4%</text>
+<text x='45.00' y='425.30' text-anchor='end' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='21.05px' lengthAdjust='spacingAndGlyphs'>+6%</text>
+<text x='153.41' y='566.98' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='109.42px' lengthAdjust='spacingAndGlyphs'>Meses depois do choque</text>
+<text transform='translate(15.93,408.19) rotate(-90.00)' text-anchor='middle' style='font-size: 9.90px;fill: #555C66; font-family: "IBM Plex Sans";' textLength='92.66px' lengthAdjust='spacingAndGlyphs'>Resposta acumulada</text>
+<text x='7.97' y='259.62' style='font-size: 11.00px; font-weight: bold;fill: #1A1D21; font-family: "IBM Plex Sans";' textLength='161.05px' lengthAdjust='spacingAndGlyphs'>B. Resposta a um choque (VAR)</text>
+</g>
+</g>
+</svg>
+</div><p class="fonte">Fonte: elaboração própria com dados de Steam Community Market, histórico diário de 4.342 itens de ago/2013 a 15/jun/2026 (conjunto aberto <i>cs2-skin-market-price-history</i>); jogadores: SteamCharts, média mensal de simultâneos do app 730.</p><p class="nota">Nota: n = 136 variações mensais, 2015 a mai/2026. A: IC 95% por bootstrap de blocos de 6 meses. B: VAR(1) em diferenças do log, choque de 1 desvio-padrão, ordem jogadores, volume, preço; faixa: IC 95% por bootstrap. Só séries agregadas.</p><p class="baixar"><a href="figuras/fig07.svg" download>SVG</a> · <a href="figuras/fig07.png" download>PNG</a> · <a href="https://github.com/Gleidisonjr/skinlytics">código: analises/07_jogadores.R</a></p></figure>
+
+<aside class="caixa conclusao"><span class="rot">Conclusão</span><p>Os jogadores vêm antes. A correlação é de 0,24 no mesmo mês e de 0,38 com o preço do mês seguinte (IC 95%: 0,16 a 0,46); com o preço vindo antes, nenhuma se distingue de zero. Um mês com 8% mais jogadores antecede preços 4,0% mais altos (2,0% a 5,9%).</p></aside>
+
+<h2 id="leitura"><span class="num">6.3</span>O que os testes dizem</h2>
+<p><strong>Antecedência.</strong> O passado dos jogadores ajuda a prever o preço (F = 11,7; p = < 0,001; 0,005 depois de Holm para os seis pares). O passado do preço não ajuda a prever os jogadores (p = 0,36).</p>
+<p><strong>Tamanho.</strong> Dividindo os meses em três grupos pela variação de jogadores, o mês seguinte a uma queda rende em média −2,8% e é positivo em 33% das vezes; o mês seguinte a uma alta rende +3,4% e é positivo em 71%.</p>
+<p><strong>Longo prazo.</strong> As três séries não andam presas uma à outra: o teste de cointegração de Johansen não rejeita a ausência de relação de equilíbrio (traço de 27,8 contra crítico de 34,9). A ligação é de curto prazo, de um mês para o outro, e a resposta do preço se completa em dois ou três meses.</p>
+
+<aside class="caixa cuidado"><span class="rot">Cuidado</span><p>Antecedência não é causa. Uma atualização grande traz jogadores de volta e mexe nos preços ao mesmo tempo; com dados mensais, basta que os jogadores reajam em dias e os preços em semanas para os jogadores "virem antes". Jogadores simultâneos também não são compradores. O resultado é uma associação preditiva entre agregados do mercado, e só isso.</p></aside>
+
+<p>Do mercado inteiro para a unidade: cada skin também tem um relógio próprio, que começa a correr no dia em que ela estreia.</p>
+
+    <nav class="vizinhos" aria-label="Capítulos vizinhos"><a class="ant" href="05-patamares.html"><small>Anterior</small><span class="num">5</span>Patamares e o ritmo da Valve</a><a class="prox" href="07-ciclo-de-vida.html"><small>Próximo</small><span class="num">7</span>O relógio de cada skin</a></nav>
+    <footer class="pe">Skinlytics · projeto de portfólio de <a href="https://github.com/Gleidisonjr/skinlytics">Gleidison Jr</a>. Análises em R e Python; código de cada figura na própria página. Dados da Steam até 15/06/2026. Não é recomendação de compra ou venda.</footer>
+  </main>
+  <aside class="sumario" aria-label="Nesta página"><p>Nesta página</p><ol><li><a href="#dados">Dados e cuidado inicial</a></li><li><a href="#metodo">Duas medidas</a></li><li><a href="#leitura">O que os testes dizem</a></li></ol></aside>
+</div>
+<script src="livro.js"></script>
+</body>
+</html>

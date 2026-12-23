@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O tempo do mercado</title>
+<meta name="description" content="Quando o mercado de skins de Counter-Strike 2 se mexe, e por quê? Ciclos, calendário e eventos em um livro de análise reproduzível, com o código de cada figura.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="livro.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="index.html">O tempo do mercado</a>
+  <button class="botao-menu" type="button" aria-expanded="false" aria-controls="lateral">Capítulos</button>
+</header>
+<div class="pagina">
+  <nav class="lateral" id="lateral" aria-label="Capítulos">
+    <a class="livro" href="index.html"><strong>O tempo do mercado</strong><span>Ciclos, calendário e eventos no mercado de skins de Counter-Strike 2</span></a>
+    <ol><li><a href="index.html" aria-current="page">Prefácio</a></li><li><a href="01-decomposicao.html"><span class="num">1</span>Tendência, calendário e surpresa</a></li><li><a href="02-calendario.html"><span class="num">2</span>O calendário</a></li><li><a href="03-eventos.html"><span class="num">3</span>Os eventos</a></li><li><a href="04-majors.html"><span class="num">4</span>Os Majors, com placebo</a></li><li><a href="05-patamares.html"><span class="num">5</span>Patamares e o ritmo da Valve</a></li><li><a href="06-jogadores.html"><span class="num">6</span>Jogadores online</a></li><li><a href="07-ciclo-de-vida.html"><span class="num">7</span>O relógio de cada skin</a></li><li><a href="08-previsao.html"><span class="num">8</span>Dá para prever?</a></li><li><a href="09-ano-tipico.html"><span class="num">9</span>O ano típico</a></li><li><a href="apendice.html"><span class="num">A</span>Dados, método e limitações</a></li></ol>
+    <p class="rodape-lateral">Gleidison Jr · 2026<br><a href="https://github.com/Gleidisonjr/skinlytics">github.com/Gleidisonjr/skinlytics</a></p>
+  </nav>
+  <main id="conteudo">
+    <div class="ferramentas"><button type="button" class="abre-codigo" aria-pressed="false">Mostrar todo o código</button></div>
+    <h1>Prefácio</h1>
+    <p class="abre">Preço de skin não se mexe todo dia do mesmo jeito. Há meses em que o mercado inteiro sobe, semanas em que cai junto e datas em que muda de patamar. Este livro pergunta: <strong>quando o mercado de skins de Counter-Strike 2 se mexe, e por quê?</strong></p>
+
+<p>A resposta vem de 4.184 dias de vendas na Steam, de 2015 a junho de 2026, de 145 eventos com data conferida e de dez análises encadeadas, do relógio mais lento (a tendência de onze anos) ao mais rápido (o dia seguinte a uma atualização). Cada figura traz, logo acima, o código que a produziu: clique em <em>Mostrar código</em> para ver o script em R ou em Python, exatamente como rodou.</p>
+
+<section class="resumo" aria-labelledby="resumo-t">
+<h2 id="resumo-t">O que encontramos</h2>
+<ol>
+<li><strong>O calendário existe, mas é a menor parte.</strong> Cerca de 69% da variação mensal do índice não é tendência nem época do ano. De 21 padrões de calendário testados, 6 resistem à correção para testes múltiplos; os dois grandes são janeiro (+8,1 pontos sobre a média mensal) e a liquidação de verão da Steam (−7,9% em sete dias).</li>
+<li><strong>Evento derruba por uma semana, não por um mês.</strong> Operações levam o mercado a −9% na semana e liquidações a −5%; em 28 dias a queda some. A exceção é o anúncio do CS2: +39% em 28 dias, sem volta.</li>
+<li><strong>Os Majors passam no teste de placebo, com duas ressalvas.</strong> Na semana em que o torneio começa o mercado sobe +5,0% (n = 22; p < 0,001), mas o efeito vem dos torneios até 2019 e aparece depois de uma queda nos dias anteriores.</li>
+<li><strong>Nenhuma data divide a história em duas.</strong> O teste formal não encontra quebra no ritmo de alta (p = 0,41). Os dois maiores meses da série coincidem com os dois eventos mais importantes da lista: o anúncio do CS2 e a mudança no contrato de troca de outubro de 2025.</li>
+<li><strong>Jogadores vêm antes dos preços.</strong> Um mês com 8% mais gente jogando antecede preços 4% mais altos; o caminho inverso não aparece. É associação entre séries agregadas, não causa.</li>
+<li><strong>Cada skin tem seu próprio relógio.</strong> US$ 100 na semana de estreia viram US$ 56 em quatro semanas e US$ 29 em um ano.</li>
+<li><strong>Saber tudo isso quase não ajuda a prever.</strong> Fora da amostra, o erro típico é de 6% em um mês e de 19% em doze, e nenhum modelo vence com folga a previsão de que o índice fica onde está.</li>
+</ol>
+</section>
+
+<h2 id="capitulos">Os capítulos</h2>
+<ol class="indice">
+<li><a href="01-decomposicao.html"><span class="num">1</span><b>Tendência, calendário e surpresa</b><span class="achado">Decomposição do índice e do volume: quanto cabe a cada relógio.</span></a></li>
+<li><a href="02-calendario.html"><span class="num">2</span><b>O calendário</b><span class="achado">Dia da semana, mês e liquidações, com 21 testes e correção de Holm.</span></a></li>
+<li><a href="03-eventos.html"><span class="num">3</span><b>Os eventos</b><span class="achado">Retorno anormal em torno de 145 eventos, por categoria.</span></a></li>
+<li><a href="04-majors.html"><span class="num">4</span><b>Os Majors, com placebo</b><span class="achado">Um achado suspeito posto à prova de quatro maneiras.</span></a></li>
+<li><a href="05-patamares.html"><span class="num">5</span><b>Patamares e o ritmo da Valve</b><span class="achado">Quebras estruturais e o efeito das notas de atualização sobre o volume.</span></a></li>
+<li><a href="06-jogadores.html"><span class="num">6</span><b>Jogadores online</b><span class="achado">Correlação cruzada, VAR e antecedência de Granger.</span></a></li>
+<li><a href="07-ciclo-de-vida.html"><span class="num">7</span><b>O relógio de cada skin</b><span class="achado">O derretimento do preço de estreia e o envelhecimento.</span></a></li>
+<li><a href="08-previsao.html"><span class="num">8</span><b>Dá para prever?</b><span class="achado">Cinco modelos, 77 origens, e o tamanho do erro.</span></a></li>
+<li><a href="09-ano-tipico.html"><span class="num">9</span><b>O ano típico</b><span class="achado">O calendário de um ano médio em um gráfico, e o que levar do livro.</span></a></li>
+<li><a href="apendice.html"><span class="num">A</span><b>Dados, método e limitações</b><span class="achado">Fontes, definições, o que não foi verificado e como reproduzir.</span></a></li>
+</ol>
+
+<h2 id="como-ler">Como ler</h2>
+<p>O livro fala do <strong>mercado como um todo</strong>: um índice de preços feito com as mesmas skins de um período para o outro, e o número de unidades vendidas. Não trata do preço de uma skin específica nem compara lojas.</p>
+<p>Três convenções valem para todos os capítulos. Variações estão em percentual e em dólar. Todo resultado vem com tamanho de amostra e intervalo de 95% ou p-valor. E quando um resultado não se distingue do acaso, isso é dito no texto e a barra ou o ponto fica cinza na figura.</p>
+<aside class="caixa nota"><span class="rot">Nota</span><p>Os números do texto não foram digitados. Cada script grava um arquivo de resultados e a página é montada lendo esses arquivos; se a análise muda, o texto muda junto. O histórico de preços termina em 15/06/2026.</p></aside>
+
+    <nav class="vizinhos" aria-label="Capítulos vizinhos"><span></span><a class="prox" href="01-decomposicao.html"><small>Próximo</small><span class="num">1</span>Tendência, calendário e surpresa</a></nav>
+    <footer class="pe">Skinlytics · projeto de portfólio de <a href="https://github.com/Gleidisonjr/skinlytics">Gleidison Jr</a>. Análises em R e Python; código de cada figura na própria página. Dados da Steam até 15/06/2026. Não é recomendação de compra ou venda.</footer>
+  </main>
+  <aside class="sumario" aria-label="Nesta página"><p>Nesta página</p><ol><li><a href="#resumo-t">O que encontramos</a></li><li><a href="#capitulos">Os capítulos</a></li><li><a href="#como-ler">Como ler</a></li></ol></aside>
+</div>
+<script src="livro.js"></script>
+</body>
+</html>
