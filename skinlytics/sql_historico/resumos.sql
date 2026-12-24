@@ -1,3 +1,4 @@
+-- Valores na moeda da base de origem, que não é dólar. A conversão é feita na leitura, em sql/7_historia.sql.
 create temp table vendas as
 select o.market_hash_name as nome, o.date as dia, o.price_median * 100 as centavos, o.volume as vendas, c.grupo,
   min(o.date) over (partition by o.market_hash_name) as estreia
@@ -16,7 +17,7 @@ from vendas group by 1 order by 1;
 
 -- Índice: variação mensal de cada skin, mediana entre as skins, encadeada mês a mês.
 -- Uma skin só entra depois de um ano da estreia, porque quase todas despencam logo depois do lançamento.
--- Itens abaixo de US$ 0,50 ficam fora: um centavo de diferença já seria uma variação grande.
+-- Itens abaixo de 50 centavos da moeda da base (US$ 0,36) ficam fora: um centavo de diferença já seria uma variação grande.
 create table indice_longo as
 with ativos as (
   select m.nome, m.mes, m.centavos, c.grupo from mensal m join catalogo c using (nome)

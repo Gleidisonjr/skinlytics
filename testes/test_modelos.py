@@ -34,7 +34,7 @@ def con(tmp_path):
     g([{"nome": "x ft", "centesimo": 20, "anuncios": 60, "menor": 800, "tipico": 900}], "floats.parquet")
     g([{"id": "1", "dia": "2026-12-01", "titulo": "t", "texto": "x", "link": "l"}], "noticias.parquet")
     dia = datetime.date(2026, 1, 1)
-    g([{"ano": 2026, "itens": 1, "vendas": 1, "dolares": 1}], "historia_ano.parquet")
+    g([{"ano": 2026, "itens": 1, "vendas": 1, "dolares": 13986}], "historia_ano.parquet")
     g([{"grupo": "Todas", "mes": dia, "variacao": 0.0, "indice": 100.0, "itens": 30}], "historia_indice_longo.parquet")
     g([{"nome": "x ft", "mes": dia, "centavos": 900.0, "vendas": 5}], "historia_mensal.parquet")
     g([{"grupo": None, "semana": 0, "razao": 1.0, "q1": 1.0, "q3": 1.0, "itens": 20}], "historia_lancamento.parquet")

@@ -5,3 +5,4 @@ __pycache__/
 /mercado.duckdb*
 /site/dados/
 .env
+/historico/

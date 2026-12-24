@@ -1,0 +1,32 @@
+name: Refazer as tabelas e análises
+on:
+  workflow_dispatch:
+    inputs:
+      ate: {description: Último dia que entra na conta (AAAA-MM-DD). Vazio usa tudo, default: ""}
+permissions: {contents: read}
+jobs:
+  historia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: historico, path: historico}
+      - uses: actions/checkout@v4
+        with: {ref: dados, path: dados}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q testes
+      - name: Confere o histórico
+        run: python -m skinlytics.confere_historico historico dados/catalogo.parquet
+      - name: Diário, mensal, tabelas e análises
+        env: {ATE: "${{ inputs.ate }}"}
+        run: python -m skinlytics.historia historico ${ATE:+--ate "$ATE"}
+      - run: python -m skinlytics.historia.leiame
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dados_analiticos
+          path: |
+            dados_analiticos/
+            README.md

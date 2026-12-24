@@ -1,104 +1,168 @@
-# Skinlytics
+# Skinlytics: 13 anos do mercado de skins em dados
 
 [![Testes](https://github.com/Gleidisonjr/skinlytics/actions/workflows/testes.yml/badge.svg)](https://github.com/Gleidisonjr/skinlytics/actions/workflows/testes.yml)
 [![Coleta diária](https://github.com/Gleidisonjr/skinlytics/actions/workflows/coleta.yml/badge.svg)](https://github.com/Gleidisonjr/skinlytics/actions/workflows/coleta.yml)
 
-**[Abrir o painel](https://gleidisonjr.github.io/skinlytics/)** · [Dados coletados](https://github.com/Gleidisonjr/skinlytics/tree/dados) · [Modelos SQL](skinlytics/sql/)
+Quanto custam, quanto vendem e quanto valorizaram as skins de Counter-Strike, de agosto de 2013 a dezembro de 2026.
+O projeto coleta o histórico diário de vendas da Steam, confere, converte para dólar, organiza em tabelas e responde a 28 perguntas em SQL.
 
-Quanto valem as skins de Counter-Strike 2. Um pipeline reúne 13 anos de vendas e coleta preços de cinco lojas todo dia, confere a
-qualidade e alimenta um painel interativo com 1.974 skins, sem servidor e sem API paga.
-
-[![Painel aberto na AK-47 Inheritance, com o preço em cada nível de desgaste](site/painel.png)](https://gleidisonjr.github.io/skinlytics/)
+**Python, DuckDB, SQL e GitHub Actions** · [Dicionário dos dados](DICIONARIO.md) · [Painel de preços](https://gleidisonjr.github.io/skinlytics/) ([como funciona](docs/painel.md))
 
 ## O que os dados mostram
 
-Retrato de 22/12/2026. O painel pode ter números mais novos.
+Números de dezembro de 2026, até o dia 23. "Versão" é uma skin em um nível de desgaste, normal, StatTrak ou Souvenir. "Típico" é a mediana.
 
-- **Nenhuma das 42 caixas se paga.** Na mediana, voltam 52 centavos de cada dólar, e em 95% das vezes a skin vale menos que a abertura.
-- **Skin nova despenca.** Um item comprado na semana do lançamento vale 55% do preço depois de 4 semanas e 27% depois de um ano.
-- **O preço mora nas pontas do float.** A skin quase sem uso (abaixo de 0,01) custa 5,4 vezes a Testada em Campo. No pior float possível, volta a custar 1,5 vez.
-- **Uma atualização separou o mercado.** Na semana em que cinco skins Ocultas passaram a virar faca, em outubro de 2025, elas subiram 36% e as de Nível Militar caíram 14%.
-- **CSFloat tem o menor preço em 44%** das 10.668 skins comparadas entre lojas.
+- **A maior parte custa pouco.** A versão típica custa US$ 5,60. As de menos de US$ 1 são 75% das unidades vendidas e 5,4% do dinheiro.
+- **O dinheiro se concentra.** 70% do valor do mês passou por 10% das versões. A arma que mais movimenta é a AK-47, com 14% dos US$ 872 milhões dos 12 meses até novembro de 2026.
+- **O preço típico caiu 31% em 2026.** Em 2025, subiu 24%. A conta segue as mesmas versões de dezembro a dezembro.
+- **Subir não é lucrar.** Em 12 meses, 17% das versões subiram de preço, e 11% dariam lucro depois da taxa de 15% da Steam. Outras 365 versões ficaram sem preço no fim e não entram na conta.
+- **Na estreia se paga caro.** Um ano depois, a versão típica vale 55% do preço do mês de estreia, e 78% das versões estão abaixo dele. Por isso as contas de valorização partem do 3º mês: de lá até hoje, a versão típica vale 1,21 vezes o preço daquele mês.
+- **As Ocultas e as facas.** Em outubro de 2025, cinco skins Ocultas passaram a virar faca. De setembro a dezembro, a Oculta típica subiu 59%, e as outras subiram 2,5%. Em dezembro de 2026, a Oculta típica está 4,9% acima do preço de antes.
+- **Em real a conta é outra.** As versões já vendidas em janeiro de 2015 valem 3,5 vezes o preço da época em dólar e 7,5 vezes em real.
+- **O calendário pesa pouco.** O dia mais forte é sábado, 6,7% acima da média da semana, e o mês mais forte é março, 12% acima da média do ano.
+- **StatTrak e Souvenir custam mais que a normal.** Na mesma skin e no mesmo desgaste, a StatTrak típica custa 1,31 vezes a normal, e a Souvenir, 1,64. Mesmo assim, 30% das Souvenir são mais baratas que a normal.
 
-## O que dá para fazer no painel
-
-- **Desgastar a página.** Arraste o float: o preço muda em degraus e a tela fica riscada como a skin. A cor é a da raridade dela.
-- **Abrir mil caixas de mentira** e ver o saldo cair. O sorteio usa as chances publicadas pela Valve e preços reais.
-- **Percorrer 13 anos de mercado**, com dez acontecimentos medidos semana a semana.
-- **Ver quanto sobra** de uma skin comprada no lançamento.
-- **Comparar cinco lojas** em cada skin, com histórico mensal, em dólar ou em real.
-
-## Como funciona
+## O caminho dos dados
 
 ```mermaid
 flowchart LR
-  A[Cinco lojas: vendas e anúncios] --> E[Coleta diária<br>GitHub Actions]
-  B[Steam: anúncios, notícias e jogadores] --> E
-  C[Catálogo do jogo] --> E
-  D[Banco Central: dólar] --> E
-  E -->|Parquet, branch dados| F[(DuckDB)]
-  H[13 anos de vendas na Steam] -->|resumo, uma vez| F
-  F -->|SQL e 17 checagens| G[Painel<br>GitHub Pages]
+  A[Steam: vendas por dia] -->|1. coleta| B[(branch historico)]
+  B -->|2. conferência| C[3. conversão para dólar]
+  C --> D[4. mensal]
+  E[dados_base: catálogo, lojas, câmbio e marcos] --> F
+  D --> F[5. tabelas limpas]
+  F -->|6. SQL| G[28 respostas em CSV]
+  G -->|7. frases| H[README]
 ```
 
-| Etapa | Onde | O que faz |
-|---|---|---|
-| Fontes | [`fontes.py`](skinlytics/fontes.py) | Lê cada API e respeita o limite de cada uma |
-| Coleta | [`coleta.py`](skinlytics/coleta.py) | Grava um arquivo por dia. Uma resposta incompleta não apaga a anterior |
-| Modelos | [`sql/`](skinlytics/sql/) | Oito arquivos: preparo, itens, mercado, comparações, lojas, caixas, história e float |
-| Checagens | [`qualidade.py`](skinlytics/qualidade.py) | Dezessete regras. Se uma falha, nada é publicado |
-| Painel | [`site/`](site/) | HTML, CSS e JavaScript, sem framework nem biblioteca de gráficos |
-
-## Decisões que mudaram o resultado
-
-- **O preço "de hoje" que não era de hoje.** A lista gratuita de preços da Steam trazia, em 22/12/2026, leituras de cerca de
-  18 dias antes. Por isso o preço principal passou a ser o de vendas concluídas na Skinport, e todo preço da Steam aparece com a data da leitura.
-- **Uma queda que não existiu.** A primeira versão do índice mostrava uma queda de mais de 30% até 3/12 e uma recuperação súbita no dia seguinte.
-  Eram preços errados na fonte: parte das skins aparecia a um quarto do valor. Uma regra agora descarta os dias em que as skins
-  deixam de andar juntas ([modelo](skinlytics/sql/1_preparo.sql)), e um teste garante que uma queda real do mercado não é descartada.
-- **O simulador e o SQL precisam concordar.** O valor esperado de cada caixa é calculado no banco e o sorteio roda no navegador. Em 60 mil aberturas simuladas, os dois chegaram a resultados próximos.
-- **Mediana, não média.** Uma única faca cara muda a média de um grupo inteiro.
-- **Sem amostra, sem preço.** Item com menos de três vendas em 90 dias aparece como "poucas vendas".
-- **Comparação só entre iguais.** O efeito do desgaste compara versões da mesma skin, nunca o conjunto das novas com o das gastas.
-
-## Limites
-
-- O histórico da Steam é o menor anúncio, não uma venda, e tem dias sem leitura. A Skinport não oferece histórico diário: essa série cresce a cada coleta.
-- A mediana de 90 dias inclui a última semana, então a variação mostrada é um pouco menor que a real.
-- Adesivos, padrão de pintura e float exato mudam o preço de uma unidade e não entram na conta. As taxas das lojas também não.
-- As análises são descritivas. Nada aqui é previsão ou recomendação de compra.
-
-## Rodar no seu computador
-
-```bash
-git clone https://github.com/Gleidisonjr/skinlytics && cd skinlytics
-git clone -b dados --single-branch https://github.com/Gleidisonjr/skinlytics dados
-pip install -r requirements.txt
-python -m pytest testes            # testes
-python -m skinlytics.exporta       # modelos, checagens e arquivos do painel
-python -m http.server -d site      # abra http://localhost:8000
-```
-
-`python -m skinlytics.coleta` busca os preços de hoje (cerca de 7 minutos, por causa das pausas entre consultas à Steam).
-
-## Dados coletados
+### 1. Coleta
 
 | Dado | Cobertura | Fonte |
 |---|---|---|
-| Vendas na Steam por dia | 4.342 itens, de 2013 a 15/06/2026, 1,29 bilhão de vendas | [Conjunto aberto](https://github.com/open-data-benchmarks/cs2-skin-market-price-history-2013-2026), aqui só em resumo |
-| Vendas concluídas | 21 mil itens por dia, desde 22/12/2026 | Skinport |
-| Menor anúncio em cinco lojas | 33 mil itens por dia, desde 22/12/2026 | Skinport, CSFloat, Market.CSGO, Waxpeer e LIS-SKINS |
-| Preço por float exato | Uma vez por semana | LIS-SKINS |
-| Conteúdo das 42 caixas, adesivos e agentes | Catálogo atual | CSGO-API |
-| Atualizações do jogo e jogadores online | Notícias desde 2012, jogadores desde 22/12/2026 | Steam |
+| Preço e unidades vendidas por dia | 16.524 versões de 1.974 skins, de 13/08/2013 a 23/12/2026 (33.988.860 linhas) | Páginas públicas do Mercado da Comunidade Steam |
+| Preço pedido em cinco lojas | 22/12/2026 | Skinport, CSFloat, Market.CSGO, Waxpeer e LIS-SKINS |
+| Catálogo | 1.974 skins, 20.775 versões | [CSGO-API](https://github.com/ByMykel/CSGO-API) (licença MIT) |
+| Câmbio | Dias úteis, de 2013 a 18/12/2026 | Federal Reserve, tabela H.10 |
 
-O histórico de 2013 a 2026 cobre 521 das 1.452 skins de armas, sem facas nem luvas. Entre 15/06 e 6/10/2026 não há dados.
+[`historico_oficial.py`](skinlytics/historico_oficial.py) lê uma página por vez, com pausa, e continua de onde parou. O resultado fica na branch [`historico`](https://github.com/Gleidisonjr/skinlytics/tree/historico).
 
-## Fontes e créditos
+### 2. Conferência
 
-[Skinport](https://docs.skinport.com) (vendas e anúncios), CSFloat, Market.CSGO, Waxpeer e LIS-SKINS (anúncios), [Data by TastyRock](https://tastyrock.com) (histórico da Steam), Steam (anúncios das mais vendidas),
-[CSGO-API](https://github.com/ByMykel/CSGO-API) (catálogo, licença MIT) e Banco Central do Brasil (dólar). Fonte Saira sob a [licença OFL](site/fontes/LICENCA.txt).
+[`confere_historico.py`](skinlytics/confere_historico.py) compara a coleta com o catálogo e procura versão não lida, série perdida, linha repetida, valor inválido e buraco no calendário. Se algo falta, sai com erro.
 
-Projeto de estudo, sem vínculo com a Valve. Counter-Strike, Steam e as imagens das skins pertencem à Valve Corporation.
+### 3. Moeda
+
+A Steam responde na moeda de quem lê, sem avisar: parte da coleta veio em dólar e parte em outra moeda, 1,4349 vez maior.
+A taxa foi achada nos próprios preços: em boa parte dos dias com uma única venda, o preço dividido pela taxa certa dá centavos inteiros de dólar.
+[`moeda.py`](skinlytics/moeda.py) mede a taxa em cada parte. Comparadas com outra base pública da Steam, já em dólar, as partes diferem menos de 0,01%.
+
+### 4 e 5. Tabelas
+
+[`mensal.py`](skinlytics/historia/mensal.py) junta os dias em meses e [`tabelas.sql`](skinlytics/historia/tabelas.sql) aplica as regras de limpeza. Se uma checagem falha, nada é gravado.
+
+| Tabela | Uma linha por |
+|---|---|
+| `mensal` | versão e mês: preço, unidades e dinheiro |
+| `versoes` | versão do catálogo: raridade, desgaste, tipo e estreia |
+| `cambio` | mês: reais por dólar |
+| `lojas` | versão: preço em cinco lojas em um dia |
+| `acontecimentos` | marco do jogo ou liquidação da Steam |
+| `por_dia` | dia: unidades e dinheiro do mercado inteiro |
+| `coleta` | tudo: quanto foi lido e de quando a quando |
+
+### 6. Análises
+
+Uma pergunta por arquivo SQL, uma tabela por resposta. Só contagem, soma, mediana, percentual e ranking.
+[`recalculo.py`](testes/recalculo.py) refaz as 28 respostas em pandas, por outro caminho, e compara.
+
+| Pergunta | Tabela |
+|---|---|
+| [Quanto custa e quanto vende uma skin?](skinlytics/historia/analises/01_preco_tipico.sql) | `01_preco_tipico.csv` |
+| [O dinheiro se concentra em poucas skins?](skinlytics/historia/analises/02_concentracao.sql) | `02_concentracao.csv` |
+| [Quanto dinheiro gira por mês?](skinlytics/historia/analises/03_movimento.sql) | `03_movimento.csv` |
+| [Quais são as skins mais caras?](skinlytics/historia/analises/04_mais_caras.sql) | `04_mais_caras.csv` |
+| [Quais skins vendem mais?](skinlytics/historia/analises/05_mais_vendidas.sql) | `05_mais_vendidas.csv` |
+| [Quais skins movimentam mais dinheiro?](skinlytics/historia/analises/06_maior_giro.sql) | `06_maior_giro.csv` |
+| [Quanto o preço multiplicou desde a estreia?](skinlytics/historia/analises/07_desde_a_estreia.sql) | `07_desde_a_estreia.csv` |
+| [Quais skins mais valorizaram desde a estreia?](skinlytics/historia/analises/08_maiores_altas.sql) | `08_maiores_altas.csv` |
+| [Quem mais subiu em cada ano?](skinlytics/historia/analises/09_destaques_do_ano.sql) | `09_destaques_do_ano.csv` |
+| [Qual foi o melhor e o pior ano?](skinlytics/historia/analises/10_ano_a_ano.sql) | `10_ano_a_ano.csv` |
+| [Quem guardou uma skin por um ano ganhou?](skinlytics/historia/analises/11_doze_meses.sql) | `11_doze_meses.csv` |
+| [Quão longe do próprio recorde estão as skins?](skinlytics/historia/analises/12_distancia_do_recorde.sql) | `12_distancia_do_recorde.csv` |
+| [Skin velha vale mais?](skinlytics/historia/analises/13_idade.sql) | `13_idade.csv` |
+| [Quantas skins existem e quando chegaram?](skinlytics/historia/analises/14_estreias.sql) | `14_estreias.csv` |
+| [Qual raridade valorizou mais?](skinlytics/historia/analises/15_indice_por_raridade.sql) | `15_indice_por_raridade.csv` |
+| [Que raridade fica com o dinheiro?](skinlytics/historia/analises/16_fatia_por_raridade.sql) | `16_fatia_por_raridade.csv` |
+| [StatTrak vale quanto a mais?](skinlytics/historia/analises/17_stattrak.sql) | `17_stattrak.csv` |
+| [Nova de Fábrica vale quanto a mais?](skinlytics/historia/analises/18_desgaste.sql) | `18_desgaste.csv` |
+| [E para quem paga em reais?](skinlytics/historia/analises/19_dolar_e_real.sql) | `19_dolar_e_real.csv` |
+| [Quanto as outras lojas pedem?](skinlytics/historia/analises/20_precos_nas_lojas.sql) | `20_precos_nas_lojas.csv` |
+| [Quanto o preço da mesma skin muda de loja para loja?](skinlytics/historia/analises/21_diferenca_entre_lojas.sql) | `21_diferenca_entre_lojas.csv` |
+| [Em que loja está mais barato?](skinlytics/historia/analises/22_loja_mais_barata.sql) | `22_loja_mais_barata.csv` |
+| [Quais são as mais caras à venda nas lojas?](skinlytics/historia/analises/23_mais_caras_nas_lojas.sql) | `23_mais_caras_nas_lojas.csv` |
+| [O que aconteceu com os preços em volta de cada marco?](skinlytics/historia/analises/24_acontecimentos.sql) | `24_acontecimentos.csv` |
+| [Quanto a skin cai nos meses após a estreia?](skinlytics/historia/analises/25_depois_da_estreia.sql) | `25_depois_da_estreia.csv` |
+| [Souvenir vale mais que a normal?](skinlytics/historia/analises/26_souvenir.sql) | `26_souvenir.csv` |
+| [Que arma movimenta mais dinheiro?](skinlytics/historia/analises/27_armas.sql) | `27_armas.csv` |
+| [Em que mês e dia da semana se vende mais?](skinlytics/historia/analises/28_calendario.sql) | `28_calendario.csv` |
+
+### 7. Este texto
+
+Os números deste README saem das tabelas. [`leiame.py`](skinlytics/historia/leiame.py) preenche o [modelo](docs/README.modelo.md) e para com erro se faltar algum.
+
+## Automação
+
+| Workflow | Quando roda | O que faz |
+|---|---|---|
+| [Coleta diária](.github/workflows/coleta.yml) | Todo dia, 6h23 em Brasília | Preços das lojas e da Steam, na branch `dados` |
+| [Histórico oficial](.github/workflows/historico.yml) | Manual | Coleta e confere o histórico, na branch `historico` |
+| [Refazer as tabelas e análises](.github/workflows/historia.yml) | Manual | Confere, monta tudo e guarda o resultado para baixar |
+| [Testes](.github/workflows/testes.yml) | A cada mudança | Contas, moeda, coleta e modelos |
+| [Publicar o painel](.github/workflows/publicar.yml) | Depois da coleta ou de mudança | Testa, checa e publica o painel |
+
+## Refazer do zero
+
+```bash
+git clone --single-branch https://github.com/Gleidisonjr/skinlytics && cd skinlytics
+git clone --depth 1 -b historico --single-branch https://github.com/Gleidisonjr/skinlytics historico
+git clone --depth 1 -b dados --single-branch https://github.com/Gleidisonjr/skinlytics dados
+pip install -r requirements.txt
+
+python -m pytest -q testes
+python -m skinlytics.confere_historico historico dados/catalogo.parquet
+python -m skinlytics.historia historico --ate 2026-12-23   # grava dados_analiticos/
+python -m skinlytics.historia.leiame           # preenche este README
+```
+
+## Limites
+
+- **A Steam limita o preço.** Até abril de 2017, o maior preço diário do histórico é US$ 484; de maio de 2017 em diante, US$ 2.526, e quase nada passa de US$ 2.000. Nas skins mais caras, parte da alta de 2017 pode ser só esse limite subindo. As skins que valem mais que isso quase não aparecem no histórico; para elas, veja as perguntas sobre outras lojas.
+- **O último mês vai até o dia 23.** Unidades e dinheiro dele não se comparam com os de um mês cheio. A coluna `mes_completo` avisa.
+- **A lista de skins muda todo mês.** O preço típico de um mês não serve para dizer se o mercado subiu. Para isso, as perguntas 10 e 15 seguem as mesmas versões.
+- **O mês de estreia tem preço inflado.** As perguntas 07 e 08 partem do 3º mês.
+- Uma versão entra com 6 meses de preço ou, se estreou há pouco, com 2. 15.147 das 20.775 versões do catálogo cumprem a regra.
+- Mês com menos de 3 dias de venda repete o último preço, por até 6 meses. A coluna `preco_repetido` marca esses casos.
+- O preço é o que o comprador paga. Quem vende na Steam recebe menos: a [taxa é de 15%](https://csdb.gg/trading-site/steam/). A pergunta 11 mostra as duas contas.
+- Nas skins raras, o preço do mês pode vir de poucas vendas. Por isso os rankings de preço e de alta (04, 08 e 09) e o recorde (12) só usam meses com 10 unidades ou mais e deixam Souvenir de fora. Cada tabela diz quantas versões ficaram fora.
+- Os valores em dólar e em real não descontam a inflação.
+- O preço das lojas é o pedido em um único dia, sem taxas. Não entra na mesma conta que o histórico.
+- 4.251 versões do catálogo não mostram venda na Steam, quase todas Souvenir. As 42 que não são Souvenir foram lidas uma a uma; das Souvenir, só parte, e algumas podem ter tido vendas que não aparecem aqui.
+- Adesivos e padrão de pintura mudam o preço de uma unidade e não entram na conta.
+- As análises descrevem o passado. Nada é previsão ou recomendação de compra.
+
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| [`skinlytics/`](skinlytics/) | Coleta, conferência, moeda e modelos do painel |
+| [`skinlytics/historia/`](skinlytics/historia/) | Do histórico diário às análises |
+| [`dados_base/`](dados_base/) | Tabelas de apoio: catálogo, lojas, câmbio e marcos (1,4 MB) |
+| `dados_analiticos/` | Tabelas limpas e as 28 respostas |
+| [`site/`](site/) | Painel de preços |
+| [`testes/`](testes/) | Testes automáticos |
+
+---
 
 Feito por **Gleidison Jr**: [LinkedIn](https://www.linkedin.com/in/gleidisonjr/) · [GitHub](https://github.com/Gleidisonjr)
+
+Projeto de estudo, sem vínculo com a Valve. Counter-Strike, Steam e as imagens das skins pertencem à Valve Corporation.

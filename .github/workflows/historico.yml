@@ -1,0 +1,36 @@
+name: Histórico oficial da Steam
+on:
+  workflow_dispatch:
+    inputs:
+      modo: {description: O que fazer, type: choice, options: [skins, coleta, repescagem], default: skins}
+permissions: {contents: write}
+concurrency: {group: historico, cancel-in-progress: false}
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: dados, path: dados}
+      - run: pip install -q duckdb pyarrow numpy
+      - name: Coleta e guarda a cada lote
+        env: {MODO: "${{ inputs.modo == 'repescagem' && '--repescagem' || (inputs.modo != 'coleta' && '--skins' || '') }}"}
+        run: |
+          git config --global user.name "github-actions[bot]"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          ramo=$(git ls-remote --heads "$url" historico)
+          if [ -n "$ramo" ]; then git clone -q --depth 1 -b historico "$url" historico
+          else git init -q -b historico historico; git -C historico remote add origin "$url"; fi
+          envia() {
+            rm -f historico/envia; git -C historico add -A -- ':!*.tmp'
+            git -C historico diff --cached --quiet || git -C historico commit -qm "Histórico oficial: mais um lote"
+            for n in 1 2 3; do git -C historico push -q origin historico && return 0; sleep 20; done; return 1
+          }
+          python -u -m skinlytics.historico_oficial dados historico $MODO & p=$!
+          while kill -0 $p 2>/dev/null; do sleep 20; if [ -f historico/envia ]; then envia || true; fi; done
+          r=0; wait $p || r=$?; envia; exit $r
+      - name: Confere
+        if: always()
+        continue-on-error: true
+        run: python -m skinlytics.confere_historico historico dados/catalogo.parquet

@@ -1,0 +1,20 @@
+recorte,ordem,quando,periodos,vezes_a_media,parte_acima_da_media
+mês,1,janeiro,12,0.9282,0.4167
+mês,2,fevereiro,12,1.0419,0.5
+mês,3,março,12,1.1193,0.75
+mês,4,abril,12,1.0778,0.75
+mês,5,maio,12,1.0465,0.5833
+mês,6,junho,12,0.9265,0.3333
+mês,7,julho,12,0.8816,0.25
+mês,8,agosto,12,0.9272,0.25
+mês,9,setembro,12,0.9517,0.3333
+mês,10,outubro,12,0.9539,0.4167
+mês,11,novembro,12,0.9041,0.25
+mês,12,dezembro,12,0.8826,0.4167
+dia da semana,1,segunda,696,0.9453,0.204
+dia da semana,2,terça,696,0.9106,0.0833
+dia da semana,3,quarta,696,1.0016,0.5072
+dia da semana,4,quinta,696,0.9875,0.4167
+dia da semana,5,sexta,696,1.0107,0.6307
+dia da semana,6,sábado,696,1.0672,0.7989
+dia da semana,7,domingo,696,1.045,0.7155

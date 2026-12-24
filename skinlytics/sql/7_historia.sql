@@ -1,7 +1,10 @@
 -- Treze anos de mercado, já resumidos por historico_longo.py.
-create or replace view historia_ano as from '{dados}/historia_ano.parquet';
+-- A base de origem se diz em dólar, mas não está: 1 dólar vale 1,3986 da moeda dela, em todos os anos (testes/test_moeda_historia.py).
+-- Os arquivos ficam como vieram e a conversão é feita só aqui. Índice, lançamento e variação semanal são razões e não mudam.
+create or replace macro em_dolar(valor) as valor / 1.3986;
+create or replace view historia_ano as select * replace (round(em_dolar(dolares))::bigint as dolares) from '{dados}/historia_ano.parquet';
 create or replace view historia_indice as from '{dados}/historia_indice_longo.parquet';
-create or replace view historia_mensal as from '{dados}/historia_mensal.parquet';
+create or replace view historia_mensal as select * replace (em_dolar(centavos) as centavos) from '{dados}/historia_mensal.parquet';
 create or replace view historia_lancamento as select coalesce(grupo, 'Todas') as grupo, * exclude (grupo) from '{dados}/historia_lancamento.parquet';
 create or replace view historia_semanal as from '{dados}/historia_semanal.parquet';
 

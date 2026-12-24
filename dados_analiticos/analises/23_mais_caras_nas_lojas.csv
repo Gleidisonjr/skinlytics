@@ -1,0 +1,101 @@
+posicao,nome,raridade,menor_preco,n_lojas,vendas_90d,mais_cara_da_skin
+1,AK-47 | Wild Lotus (Factory New),Oculto,11111.0,5,1,True
+2,AWP | Gungnir (Factory New),Oculto,9023.92,5,1,True
+3,AWP | Dragon Lore (Factory New),Oculto,8514.79,5,4,True
+4,AK-47 | Wild Lotus (Minimal Wear),Oculto,8261.43,4,1,False
+5,AWP | Dragon Lore (Minimal Wear),Oculto,7008.15,5,4,False
+6,★ Sport Gloves | Hedge Maze (Minimal Wear),Faca ou luva,6500.0,5,3,True
+7,AWP | Gungnir (Field-Tested),Oculto,5811.14,5,1,False
+8,M4A4 | Howl (Factory New),Contrabando,5638.44,5,6,True
+9,AK-47 | Wild Lotus (Field-Tested),Oculto,5600.0,5,4,False
+10,AWP | Dragon Lore (Field-Tested),Oculto,5180.0,5,12,False
+11,Souvenir AWP | Dragon Lore (Field-Tested),Oculto,5000.0,4,1,False
+12,★ Sport Gloves | Pandora's Box (Minimal Wear),Faca ou luva,4925.46,5,7,True
+13,AWP | Dragon Lore (Well-Worn),Oculto,4891.59,4,1,False
+14,★ Sport Gloves | Vice (Factory New),Faca ou luva,4700.0,4,2,True
+15,AK-47 | Hydroponic (Factory New),Secreto,4479.36,5,15,True
+16,M4A4 | Howl (Minimal Wear),Contrabando,4313.67,5,17,False
+17,AK-47 | Wild Lotus (Well-Worn),Oculto,4150.0,5,1,False
+18,AWP | Dragon Lore (Battle-Scarred),Oculto,3887.58,4,7,False
+19,M4A4 | Howl (Field-Tested),Contrabando,3743.54,5,19,False
+20,AK-47 | Wild Lotus (Battle-Scarred),Oculto,3600.0,5,1,False
+21,★ Sport Gloves | Hedge Maze (Field-Tested),Faca ou luva,3307.93,5,14,False
+22,★ Sport Gloves | Pandora's Box (Field-Tested),Faca ou luva,2754.73,5,21,False
+23,★ Sport Gloves | Slingshot (Factory New),Faca ou luva,2555.38,4,1,True
+24,AUG | Akihabara Accept (Factory New),Oculto,2552.97,5,2,True
+25,★ Moto Gloves | Spearmint (Minimal Wear),Faca ou luva,2450.0,5,7,True
+26,★ Sport Gloves | Superconductor (Minimal Wear),Faca ou luva,2429.0,5,1,True
+27,StatTrak™ AK-47 | Fire Serpent (Minimal Wear),Oculto,2400.0,4,5,True
+28,★ Sport Gloves | Nocts (Factory New),Faca ou luva,2400.0,5,1,True
+29,★ Sport Gloves | Pandora's Box (Well-Worn),Faca ou luva,2378.97,5,13,False
+30,M4A1-S | Knight (Factory New),Secreto,2378.41,5,5,True
+31,AWP | Medusa (Minimal Wear),Oculto,2344.0,5,5,True
+32,★ Sport Gloves | Hedge Maze (Well-Worn),Faca ou luva,2336.98,4,5,False
+33,Negev | Mjölnir (Factory New),Secreto,2293.74,5,1,True
+34,Souvenir M4A1-S | Knight (Factory New),Secreto,2225.51,5,2,False
+35,MP9 | Wild Lily (Factory New),Secreto,2223.09,5,2,True
+36,★ Specialist Gloves | Crimson Kimono (Minimal Wear),Faca ou luva,2170.05,5,14,True
+37,AK-47 | X-Ray (Factory New),Oculto,2160.34,5,3,True
+38,AWP | The Prince (Factory New),Oculto,2139.99,5,7,True
+39,Souvenir M4A1-S | Welcome to the Jungle (Factory New),Oculto,2104.22,3,1,True
+40,Souvenir M4A1-S | Knight (Minimal Wear),Secreto,2100.0,4,1,False
+41,★ Sport Gloves | Occult (Factory New),Faca ou luva,2037.1,4,1,True
+42,AWP | Medusa (Field-Tested),Oculto,1942.31,5,8,False
+43,AK-47 | Gold Arabesque (Factory New),Oculto,1925.36,5,21,True
+44,★ Butterfly Knife | Fade (Minimal Wear),Faca ou luva,1849.98,5,1,True
+45,Souvenir AK-47 | Gold Arabesque (Factory New),Oculto,1825.4,4,2,False
+46,★ Butterfly Knife | Fade (Factory New),Faca ou luva,1816.96,5,122,False
+47,AK-47 | Fire Serpent (Factory New),Oculto,1806.42,5,14,False
+48,StatTrak™ AK-47 | Wasteland Rebel (Factory New),Oculto,1785.85,3,1,True
+49,★ StatTrak™ Butterfly Knife | Lore (Factory New),Faca ou luva,1758.22,4,2,True
+50,★ Driver Gloves | King Snake (Factory New),Faca ou luva,1741.7,4,2,True
+51,★ StatTrak™ M9 Bayonet | Case Hardened (Factory New),Faca ou luva,1737.23,4,1,True
+52,★ Sport Gloves | Superconductor (Field-Tested),Faca ou luva,1719.95,5,14,False
+53,★ StatTrak™ Butterfly Knife | Fade (Factory New),Faca ou luva,1715.48,5,16,False
+54,★ Moto Gloves | Spearmint (Field-Tested),Faca ou luva,1703.95,5,3,False
+55,AWP | The Prince (Minimal Wear),Oculto,1630.55,5,2,False
+56,StatTrak™ AK-47 | Fire Serpent (Field-Tested),Oculto,1615.0,5,9,False
+57,★ Sport Gloves | Hedge Maze (Battle-Scarred),Faca ou luva,1594.26,5,9,False
+58,AWP | Medusa (Battle-Scarred),Oculto,1586.92,5,8,False
+59,AWP | Medusa (Well-Worn),Oculto,1570.0,5,3,False
+60,★ Sport Gloves | Ultra Violent (Minimal Wear),Faca ou luva,1567.46,5,18,True
+61,M4A4 | Poseidon (Factory New),Secreto,1555.82,5,15,True
+62,AK-47 | AUTOEXEC (Factory New),Oculto,1503.01,4,5,True
+63,M4A1-S | Welcome to the Jungle (Factory New),Oculto,1500.0,5,7,False
+64,★ Karambit | Fade (Minimal Wear),Faca ou luva,1500.0,4,2,True
+65,★ Butterfly Knife | Lore (Factory New),Faca ou luva,1496.15,5,7,False
+66,AK-47 | Hydroponic (Minimal Wear),Secreto,1493.68,5,20,False
+67,★ Driver Gloves | Snow Leopard (Factory New),Faca ou luva,1482.41,4,1,True
+68,★ Specialist Gloves | Cloud Chaser (Factory New),Faca ou luva,1473.76,4,1,True
+69,★ Sport Gloves | Pandora's Box (Battle-Scarred),Faca ou luva,1472.69,5,3,False
+70,Glock-18 | Fade (Minimal Wear),Restrito,1467.57,5,1,True
+71,AWP | The Prince (Well-Worn),Oculto,1461.6,3,1,False
+72,★ Karambit | Case Hardened (Factory New),Faca ou luva,1460.51,5,1,True
+73,★ Karambit | Fade (Factory New),Faca ou luva,1445.52,5,66,False
+74,AWP | The Prince (Field-Tested),Oculto,1439.25,5,6,False
+75,★ StatTrak™ Karambit | Fade (Factory New),Faca ou luva,1436.0,5,6,False
+76,★ Specialist Gloves | Emerald Web (Minimal Wear),Faca ou luva,1415.0,5,7,True
+77,★ Butterfly Knife | Ultraviolet (Factory New),Faca ou luva,1404.92,4,1,True
+78,M4A1-S | Hot Rod (Factory New),Secreto,1390.71,5,59,True
+79,AK-47 | Consequence of the Jinn (Factory New),Oculto,1377.76,3,14,True
+80,★ Specialist Gloves | Lime Polycam (Factory New),Faca ou luva,1366.13,4,3,True
+81,★ Specialist Gloves | Crimson Kimono (Field-Tested),Faca ou luva,1364.99,5,9,False
+82,AWP | Desert Hydra (Factory New),Oculto,1340.0,5,35,True
+83,Glock-18 | Fade (Factory New),Restrito,1335.6,5,27,False
+84,★ Sport Gloves | Arid (Minimal Wear),Faca ou luva,1280.93,5,3,True
+85,M4A1-S | Hot Rod (Minimal Wear),Secreto,1275.35,4,4,False
+86,★ StatTrak™ Butterfly Knife | Slaughter (Factory New),Faca ou luva,1267.41,5,5,True
+87,★ StatTrak™ Talon Knife | Case Hardened (Factory New),Faca ou luva,1222.0,4,1,True
+88,AK-47 | Gold Arabesque (Minimal Wear),Oculto,1218.93,5,14,False
+89,M4A4 | The Coalition (Factory New),Oculto,1218.04,5,5,True
+90,Souvenir AWP | Desert Hydra (Factory New),Oculto,1208.8,5,6,False
+91,★ Specialist Gloves | Crimson Kimono (Well-Worn),Faca ou luva,1201.08,5,1,False
+92,★ Driver Gloves | Crimson Weave (Minimal Wear),Faca ou luva,1194.85,5,1,True
+93,★ Specialist Gloves | Marble Fade (Factory New),Faca ou luva,1189.99,4,3,True
+94,Souvenir AK-47 | Gold Arabesque (Minimal Wear),Oculto,1167.34,5,5,False
+95,★ StatTrak™ Karambit | Lore (Factory New),Faca ou luva,1160.91,4,1,True
+96,★ Specialist Gloves | Emerald Web (Field-Tested),Faca ou luva,1151.0,5,11,False
+97,★ Butterfly Knife | Case Hardened (Factory New),Faca ou luva,1150.01,4,9,True
+98,★ Butterfly Knife | Slaughter (Factory New),Faca ou luva,1150.0,5,86,False
+99,★ Moto Gloves | Cool Mint (Minimal Wear),Faca ou luva,1150.0,5,2,True
+100,★ StatTrak™ M9 Bayonet | Lore (Factory New),Faca ou luva,1149.9,5,1,True
