@@ -1,7 +1,7 @@
 name: Publicar o painel
 on:
   workflow_dispatch:
-  push: {branches: [main], paths: [site/**, skinlytics/**]}
+  push: {branches: [main], paths: [site/**, skinlytics/**, dados_analiticos/**]}
   workflow_run: {workflows: [Coleta diária], types: [completed], branches: [main]}
 permissions: {contents: read, pages: write, id-token: write}
 concurrency: {group: pages, cancel-in-progress: true}

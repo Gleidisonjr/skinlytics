@@ -44,6 +44,7 @@ def resumo(con):
         "lancamento": lista("select grupo, semana, round(razao, 4), round(q1, 4), round(q3, 4), itens from historia_lancamento order by grupo, semana"),
         "indice": lista("select grupo, strftime(mes, '%Y-%m'), round(indice, 1), itens from historia_indice order by grupo, mes"),
         "anos": lista("select ano, vendas, dolares from historia_ano order by ano"),
+        "historico": dict(zip(("linhas", "skins", "de", "ate"), um("select linhas, skins_com_venda, primeiro_dia, ultimo_dia from historia_coleta"))),
         "eventos": lista("select dia, titulo, texto, fonte, round(variacao, 4), round(ocultas, 4), round(militares, 4) from eventos"),
     }
 
@@ -83,8 +84,8 @@ def caixas(con, lista):
                 from caixas c join caixas_chance using (caixa) join outros o on o.nome = caixa order by devolve desc""").fetchall()]
 
 
-def exporta(dados="dados", site="site/dados"):
-    con = monta(dados)
+def exporta(dados="dados", site="site/dados", analiticos="dados_analiticos"):
+    con = monta(dados, analiticos=analiticos)
     problemas = confere(con)
     if problemas:
         raise SystemExit("Nada foi publicado:\n- " + "\n- ".join(problemas))
@@ -106,7 +107,7 @@ def exporta(dados="dados", site="site/dados"):
             arma, i, versao = nomes[nome]
             armas[arma]["lojas"].setdefault(i, {})[versao] = precos
     for nome, serie in con.execute("""
-            select nome, list([datediff('month', date '2013-08-01', mes), centavos::int] order by mes) from historia_mensal group by nome""").fetchall():
+            select nome, list([datediff('month', date '2013-08-01', mes), if(centavos < 10, round(centavos, 1), round(centavos))] order by mes) from historia_mensal group by nome""").fetchall():
         if nome in nomes:
             arma, i, versao = nomes[nome]
             armas[arma]["longo"].setdefault(i, {})[versao] = serie
@@ -127,5 +128,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--dados", default="dados")
     p.add_argument("--site", default="site/dados")
+    p.add_argument("--analiticos", default="dados_analiticos")
     a = p.parse_args()
-    exporta(a.dados, a.site)
+    exporta(a.dados, a.site, a.analiticos)

@@ -175,7 +175,7 @@ async function ficha(s, d) {
   if (longo.length >= 6) {
     const mes = m => new Date(2013, 7 + m, 15), anos = [...Array(14)].map((_, i) => [(2014 + i - 2013) * 12 - 7, String(2014 + i)]).filter((_, i) => $('serie').clientWidth > 620 || i % 2 === 0);
     $('t-serie').textContent = 'Preço mediano de venda na Steam, mês a mês';
-    $('n-serie').innerHTML = 'Vendas concluídas até junho de 2026, em um <a href="https://github.com/open-data-benchmarks/cs2-skin-market-price-history-2013-2026">conjunto de dados aberto</a>.';
+    $('n-serie').textContent = `Vendas concluídas até ${data(R.historico.ate)}. Trecho pontilhado é período com poucas vendas ou nenhuma.`;
     const cur = longo.at(-1)[0] - longo[0][0] < 30 ? longo.filter((_, i) => i % Math.ceil(longo.length / 5) === 0).map(p => [p[0], mes(p[0]).toLocaleDateString('pt-BR', {month: 'short', year: '2-digit'}).replace('. de ', ' ').replace('.', '')]) : anos;
     grafico($('serie'), {pontos: longo, altura: 330, chao: 0, eixoY: v => dinheiro(v, 0), eixoX: cur, dica: i => `<b>${dinheiro(longo[i][1])}</b>${mes(longo[i][0]).toLocaleDateString('pt-BR', {month: 'long', year: 'numeric'})}`, furo: 2, esquerda: 82});
   } else {

@@ -131,7 +131,7 @@ python -m skinlytics.historia.leiame           # preenche este README
 | [`skinlytics/`](skinlytics/) | Coleta, conferência, moeda e modelos do painel |
 | [`skinlytics/historia/`](skinlytics/historia/) | Do histórico diário às análises |
 | [`dados_base/`](dados_base/) | Tabelas de apoio: catálogo, lojas, câmbio e marcos (1,4 MB) |
-| `dados_analiticos/` | Tabelas limpas e as {{perguntas.total}} respostas |
+| `dados_analiticos/` | Tabelas limpas, resumos do painel e as {{perguntas.total}} respostas |
 | [`site/`](site/) | Painel de preços |
 | [`testes/`](testes/) | Testes automáticos |
 

@@ -80,14 +80,14 @@ const Analises = (() => {
 
   /* ---------- 13 anos ---------- */
   let grupo = 'Todas', evento;
-  const botoesGrupo = (id, grupos) => $(id).innerHTML = grupos.map(g => `<button type="button" data-g="${g}">${g === 'Todas' ? '' : `<i class="cor" style="--c:${cor(g)};box-shadow:0 0 0 1px currentColor"></i>`}${g === 'Todas' ? 'Todas' : RARIDADE[g][0]}</button>`).join('');
+  const botoesGrupo = (id, grupos) => $(id).innerHTML = grupos.map(g => `<button type="button" data-g="${g}">${g === 'Todas' ? '' : `<i class="cor" style="--c:${cor(g)};box-shadow:0 0 0 1px currentColor"></i>`}${g === 'Todas' ? 'Todas' : g === 'Rara especial' ? 'Facas e luvas' : RARIDADE[g][0]}</button>`).join('');
   const nMes = m => (+m.slice(0, 4) - 2013) * 12 + +m.slice(5, 7) - 1;
   const mesLongo = m => data(m + '-15', {month: 'long', year: 'numeric'});
   function historia() {
     const l = R.indice.filter(x => x[0] === grupo), pontos = l.map(x => [nMes(x[1]), x[2]]), alvo = $('indice');
     $('grupos').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === grupo));
     const g = grafico(alvo, {pontos, altura: innerWidth < 700 ? 300 : 460, chao: 0, traco: grupo === 'Todas' ? '#14171c' : cor(grupo), refs: [[100, 'início = 100']], eixoY: v => num(v),
-      eixoX: [...Array(12)].map((_, i) => [(2016 + i - 2013) * 12, String(2016 + i)]).filter((_, i) => innerWidth > 700 || i % 2 === 0), dica: i => `<b>${num(l[i][2])}</b>${mesLongo(l[i][1])}`});
+      eixoX: [...Array(+R.historico.ate.slice(0, 4) - 2014)].map((_, i) => [(2015 + i - 2013) * 12, String(2015 + i)]).filter((_, i) => innerWidth > 700 || i % 2 === 0), dica: i => `<b>${num(l[i][2])}</b>${mesLongo(l[i][1])}`});
     // cada acontecimento vira um ponto na linha
     const NS = 'http://www.w3.org/2000/svg';
     R.eventos.forEach((e, i) => { const m = nMes(e[0]) + (+e[0].slice(8) - 1) / 30.5, b = pontos.findIndex(p => p[0] >= m); if (b < 1) return; const [p, q] = [pontos[b - 1], pontos[b]], v = p[1] + (q[1] - p[1]) * (m - p[0]) / (q[0] - p[0]);
@@ -100,12 +100,12 @@ const Analises = (() => {
     $('eventos').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); historia();
   }
   function textosHistoria() {
-    const l = R.indice.filter(x => x[0] === 'Todas'), pico = l.reduce((a, b) => b[2] > a[2] ? b : a), fundo = l.filter(x => x[1] > '2016').reduce((a, b) => b[2] < a[2] ? b : a);
-    $('p-historia').textContent = `Uma skin com mais de um ano de vida custava, em ${mesLongo(l.at(-1)[1])}, ${num(l.at(-1)[2] / 100, 1)} vezes o que custava em ${mesLongo(l[0][1])}. O topo foi em ${mesLongo(pico[1])}. Toque nos pontos para ver o que aconteceu em cada semana.`;
-    $('n-historia').textContent = 'O índice compara cada skin com ela mesma no mês anterior e usa a mediana. Uma skin só entra depois de um ano, porque quase todas caem logo após o lançamento. A semana de cada acontecimento é comparada com a anterior: a data coincide, mas isso não prova a causa. 2013 começa em agosto e 2026 vai até 15 de junho.';
+    const l = R.indice.filter(x => x[0] === 'Todas'), pico = l.reduce((a, b) => b[2] > a[2] ? b : a), antes = new Date(+l[0][1].slice(0, 4), +l[0][1].slice(5, 7) - 2, 15).toISOString().slice(0, 7); // a primeira variação parte do mês anterior
+    $('p-historia').textContent = `Uma skin com mais de um ano de vida custava, em ${mesLongo(l.at(-1)[1])}, ${num(l.at(-1)[2] / 100, 1)} vezes o que custava em ${mesLongo(antes)}. O topo foi em ${mesLongo(pico[1])}. Toque nos pontos para ver o que aconteceu em cada semana.`;
+    $('n-historia').textContent = `O índice compara cada skin com ela mesma no mês anterior e usa a mediana. Uma skin só entra depois de um ano, porque quase todas caem logo após o lançamento, e Souvenir fica fora. A semana de cada acontecimento é comparada com a anterior: a data coincide, mas isso não prova a causa. 2013 começa em agosto e ${R.historico.ate.slice(0, 4)} vai até ${data(R.historico.ate, {day: 'numeric', month: 'long'})}.`;
     const max = Math.max(...R.anos.map(a => a[2]));
-    $('anos').innerHTML = R.anos.map(([a, , d]) => `<div class="${a === 2013 || a === 2026 ? 'parcial' : ''}"><b>${d < 1e6 ? '<1' : num(d / 1e6 * (moeda === 'brl' ? R.dolar[1] : 1))}</b><i style="--h:${d / max * 78}%"></i>${innerWidth < 700 ? String(a).slice(2) : a}</div>`).join('');
-    document.querySelector('.anos figcaption').textContent = `Dinheiro movimentado por ano nas skins da base, em milhões de ${moeda === 'brl' ? 'reais' : 'dólares'}`;
+    $('anos').innerHTML = R.anos.map(([a, , d]) => `<div class="${a === 2013 || a === +R.historico.ate.slice(0, 4) ? 'parcial' : ''}"><b>${d < 1e6 ? '<1' : num(d / 1e6 * (moeda === 'brl' ? R.dolar[1] : 1))}</b><i style="--h:${d / max * 78}%"></i>${innerWidth < 700 ? String(a).slice(2) : a}</div>`).join('');
+    document.querySelector('.anos figcaption').textContent = `Dinheiro movimentado por ano na Steam, em milhões de ${moeda === 'brl' ? 'reais' : 'dólares'}`;
   }
 
   /* ---------- lançamento ---------- */
@@ -118,7 +118,7 @@ const Analises = (() => {
     $('lz-grupos').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === lzGrupo));
     const g = grafico($('lz-curva'), {pontos: l.map(x => [x[1], x[2]]), banda: l.map(x => [x[1], x[3], x[4]]), altura: 230, chao: 0, topo: 1.02, esquerda: 0, eixoY: () => '', eixoX: [[0, 'lançamento'], [26, '6 meses'], [52, '1 ano'], [104, '2 anos']]});
     g.extra.innerHTML = `<circle cx="${g.x(semana)}" cy="${g.y(p[2])}" r="11" fill="#7434dd" stroke="#fff" stroke-width="5"/>`; $('lz-curva').foca = null;
-    $('n-lancamento').textContent = `Mediana de ${num(lzTotal[lzGrupo])} itens lançados entre 2014 e 2025, na Steam. A faixa clara cobre a metade central deles.`;
+    $('n-lancamento').textContent = `Mediana de ${num(lzTotal[lzGrupo])} versões lançadas entre 2014 e 2024, na Steam, sem Souvenir. Em cada semana entram as que venderam. A faixa clara cobre a metade central delas.`;
   }
   const lzTotal = {};
 
@@ -143,7 +143,7 @@ const Analises = (() => {
 
   return {
     inicia(c) {
-      C = c; caixas(); const gs = ['Todas', 'Covert', 'Classified', 'Restricted', 'Mil-Spec Grade'];
+      C = c; caixas(); const gs = ['Todas', 'Rara especial', 'Covert', 'Classified', 'Restricted', 'Mil-Spec Grade'];
       botoesGrupo('grupos', gs.filter(g => R.indice.some(x => x[0] === g))); botoesGrupo('lz-grupos', gs.filter(g => R.lancamento.some(x => x[0] === g)));
       R.lancamento.forEach(x => { if (x[1] === 0) lzTotal[x[0]] = x[5]; });
       $('eventos').innerHTML = R.eventos.map((e, i) => `<button type="button" data-i="${i}" aria-label="${e[1]}, ${data(e[0])}">${data(e[0], {month: 'short', year: '2-digit'}).replace('. de ', ' ').replace(' de ', ' ')}</button>`).join('');

@@ -34,17 +34,18 @@ def con(tmp_path):
     g([{"nome": "x ft", "centesimo": 20, "anuncios": 60, "menor": 800, "tipico": 900}], "floats.parquet")
     g([{"id": "1", "dia": "2026-12-01", "titulo": "t", "texto": "x", "link": "l"}], "noticias.parquet")
     dia = datetime.date(2026, 1, 1)
-    g([{"ano": 2026, "itens": 1, "vendas": 1, "dolares": 13986}], "historia_ano.parquet")
-    g([{"grupo": "Todas", "mes": dia, "variacao": 0.0, "indice": 100.0, "itens": 30}], "historia_indice_longo.parquet")
-    g([{"nome": "x ft", "mes": dia, "centavos": 900.0, "vendas": 5}], "historia_mensal.parquet")
-    g([{"grupo": None, "semana": 0, "razao": 1.0, "q1": 1.0, "q3": 1.0, "itens": 20}], "historia_lancamento.parquet")
-    g([{"grupo": "Todas", "dia": dia + datetime.timedelta(d), "variacao": v, "variacao_vendas": 0.0, "itens": 400} for d, v in ((0, -.2), (10, -.3), (90, .1))], "historia_semanal.parquet")
+    g([{"ano": 2026, "vendas": 1, "dolares": 10000}], "painel/ano.parquet")
+    g([{"grupo": "Todas", "mes": dia, "variacao": 0.0, "indice": 100.0, "itens": 30}], "painel/indice.parquet")
+    g([{"nome": "x ft", "mes": dia, "preco": 9.0, "vendidas": 5, "preco_repetido": False}, {"nome": "x fn", "mes": dia, "preco": 9.0, "vendidas": 0, "preco_repetido": True}], "mensal.parquet")
+    g([{"linhas": 9, "skins_com_venda": 1, "primeiro_dia": dia, "ultimo_dia": dia}], "coleta.parquet")
+    g([{"grupo": "Todas", "semana": 0, "razao": 1.0, "q1": 1.0, "q3": 1.0, "itens": 20}], "painel/lancamento.parquet")
+    g([{"grupo": "Todas", "dia": dia + datetime.timedelta(d), "variacao": v, "variacao_vendas": 0.0, "itens": 400} for d, v in ((0, -.2), (10, -.3), (90, .1))], "painel/semanal.parquet")
     g([{"dia": "2026-12-22", "reais": 5.0}], "dolar.parquet")
     g([{"nome": "x ft", "dia": "2026-12-04", "centavos": 900, "anuncios": 1}], "steam_lista.parquet")
     g([{"nome": "x ft", "dia": "2026-12-22", "centavos": 1100}], f"steam/{HOJE}.parquet")
     g([{"nome": "x ft", "centavos": 1000, "mediana": 1000, "vendas_24h": 7}], f"steam_agora/{HOJE}.parquet")
     g([{"nome": "x ft", "dia": "2026-10-06", "centavos": 2000}, {"nome": "x ft", "dia": "2026-12-04", "centavos": 950}], "historico_steam.parquet")
-    return modelos.monta(tmp_path)
+    return modelos.monta(tmp_path, analiticos=tmp_path)
 
 
 def valor(con, sql):
@@ -91,7 +92,7 @@ def test_dia_com_parte_dos_precos_errados_e_descartado(tmp_path, con):
     preco = lambda i, dia: {26: 900, 27: 250 if i % 10 < 4 else 1000}.get(dia, 1000)
     coleta.grava([{"nome": n, "dia": f"2026-11-{d}", "centavos": preco(i, d)} for i, n in enumerate(nomes) for d in range(20, 29)],
                  tmp_path / "historico_steam.parquet")
-    novo = modelos.monta(tmp_path)
+    novo = modelos.monta(tmp_path, analiticos=tmp_path)
     assert novo.execute("select dia::varchar from dias_ruins").fetchall() == [("2026-11-27",)]
     assert valor(novo, "select count(*) from steam_dia where dia = '2026-11-26'") == (120,)
     assert valor(novo, "select count(*) from steam_dia where dia = '2026-11-27'") == (0,)
@@ -109,5 +110,5 @@ def test_preco_na_caixa_mistura_versao_comum_e_com_contador(con):
     assert valor(con, "select comum from caixa_skins where rara") == (20000,)
 
 
-def test_viradas_nao_repetem_o_mesmo_episodio(con):
-    assert [l[0] for l in con.execute("select variacao from viradas order by dia").fetchall()] == [-.3, .1]
+def test_grafico_da_skin_so_usa_preco_do_proprio_mes(con):
+    assert con.execute("select nome, centavos from historia_mensal").fetchall() == [("x ft", 900)]
