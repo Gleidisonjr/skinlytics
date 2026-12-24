@@ -20,7 +20,7 @@ jobs:
       - run: python -m pytest -q testes
       - name: Confere o histórico
         run: python -m skinlytics.confere_historico historico dados/catalogo.parquet
-      - name: Diário, mensal, tabelas e análises
+      - name: Mensal, tabelas, resumos do painel e análises
         env: {ATE: "${{ inputs.ate }}"}
         run: python -m skinlytics.historia historico ${ATE:+--ate "$ATE"}
       - run: python -m skinlytics.historia.leiame

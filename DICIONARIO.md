@@ -1,7 +1,7 @@
 # Dicionário dos dados
 
 Preços em dólar, salvo onde se diz o contrário. **Versão** é uma skin em um nível de desgaste, normal, StatTrak ou Souvenir (ex.: `AK-47 | Redline (Field-Tested)`).
-As tabelas do painel são outras: veja os [modelos SQL](skinlytics/sql/).
+As tabelas dos preços diários do painel são outras: veja os [modelos SQL](skinlytics/sql/).
 
 ## 1. Histórico da Steam (branch `historico`)
 
@@ -77,6 +77,21 @@ Só entra a versão com 6 meses de preço próprio, ou com 2 se estreou nos últ
 `coleta.parquet`: uma linha com `linhas`, `versoes_com_venda`, `skins_com_venda`, `primeiro_dia`, `ultimo_dia`, `maior_preco_ate_abril_de_2017`, `maior_preco_depois` (o limite de preço da Steam mudou nessa época), `skins_lidas` e `skins_no_catalogo`.
 
 `frases.json`: os valores que preenchem o [modelo do README](docs/README.modelo.md).
+
+### Resumos do painel (`dados_analiticos/painel/`)
+
+Feitos por [`painel.py`](skinlytics/historia/painel.py). `grupo` é a raridade em inglês, como no catálogo; `Rara especial` são facas e luvas, e `Todas` junta tudo. Sem Souvenir, menos em `ano`. Preço de partida de US$ 0,36 ou mais.
+
+| Arquivo | Uma linha por | Campos |
+|---|---|---|
+| `ano.parquet` | ano | `vendas`, `dolares` e `ate` (último dia) |
+| `indice.parquet` | grupo e mês | `variacao` (mediana contra o mês anterior), `indice` (variações encadeadas; o mês anterior ao primeiro vale 100), `itens`. Versões com mais de um ano |
+| `lancamento.parquet` | grupo e semana de vida (0 a 104) | `razao` (preço ÷ preço da primeira semana, mediana), `q1`, `q3`, `itens`. Estreias de 2014 a dezembro de 2024 |
+| `semanal.parquet` | grupo e dia | `variacao` (7 dias a partir da data contra os 7 anteriores), `variacao_vendas`, `itens` |
+
+### Pacote para páginas interativas
+
+`python -m skinlytics.historia.pacote` junta fichas, séries compactas e as 28 respostas em uma pasta `pacote/`, fora do repositório. Os formatos estão em [`pacote.md`](skinlytics/historia/pacote.md).
 
 ## 4. Respostas (`dados_analiticos/analises/`)
 
