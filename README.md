@@ -48,7 +48,7 @@ flowchart LR
 
 ### 2. Conferência
 
-[`confere_historico.py`](skinlytics/confere_historico.py) compara a coleta com o catálogo e procura versão não lida, série perdida, linha repetida, valor inválido e buraco no calendário. Se algo falta, sai com erro.
+[`confere_historico.py`](skinlytics/confere_historico.py) compara a coleta com o catálogo e procura versão não lida, série perdida, linha repetida, valor inválido e buraco no calendário. Se algo falta, sai com erro. A única exceção é a Souvenir sem venda ainda não relida, que gera aviso (ver Limites).
 
 ### 3. Moeda
 

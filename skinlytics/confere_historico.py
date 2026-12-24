@@ -3,6 +3,7 @@
     python -m skinlytics.confere_historico PASTA_HISTORICO CATALOGO [faltas.csv]
 
 Sai com erro se houver versão não lida, série perdida ou item gravado duas vezes.
+Souvenir com 0 pontos na página da skin, ainda não relida pelo próprio nome, só gera aviso (limite descrito no README).
 """
 import csv, datetime, json, pathlib, sys
 import duckdb, numpy as np
@@ -74,7 +75,7 @@ def mostra(r):
     if taxas: print(f"moeda da coleta: 1 dólar = {min(taxas)} a {max(taxas)}" + ("" if max(abs(t - 1) for t in taxas) < .003 else "  ATENÇÃO: centavos não está em dólar"))
 
 def aprovado(r):
-    return not any(f[3] != "sem venda" for f in r["faltas"]) and not r["duplicatas"] and not r["em_duas_partes"] and not r["invalidas"] and not r["contagem_diferente"]
+    return not any(f[3] != "sem venda" and not (f[3] == "0 pontos sem confirmação" and f[2]) for f in r["faltas"]) and not r["duplicatas"] and not r["em_duas_partes"] and not r["invalidas"] and not r["contagem_diferente"]
 
 if __name__ == "__main__":
     r = confere(*sys.argv[1:3]); mostra(r)
