@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skinlytics · 13 anos do mercado de skins em um tecido</title>
+<meta name="description" content="1.974 skins de Counter-Strike, 161 meses de preço, um fio para cada skin. Dourado subiu, azul caiu. Passe o mouse, toque num mês, ache a sua skin.">
+<meta property="og:title" content="Skinlytics · 13 anos do mercado de skins em um tecido">
+<meta property="og:description" content="1.974 skins, 161 meses, um fio para cada skin. Dourado subiu, azul caiu.">
+<meta property="og:image" content="previa.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body data-modo="esq">
+<canvas id="tecido" tabindex="0" role="application" aria-label="Tecido de 1.974 skins por 161 meses. Setas movem a lupa pelos fios e pelos meses, Enter abre a ficha da skin, espaço ordena pelo mês."></canvas>
+<canvas id="sobre" aria-hidden="true"></canvas>
+
+<div id="bloco">
+  <main id="dito">
+    <span id="marca">Skinlytics</span>
+    <h1 id="pergunta">13 anos de skins</h1>
+    <p id="resposta">Tecendo 13 anos de preços…</p>
+    <div id="passos"></div>
+    <div id="palco"></div>
+    <section id="passeio" hidden aria-live="polite">
+      <p id="ps-t"></p>
+      <div><span id="ps-n"></span><button type="button" id="ps-ant">anterior</button><button type="button" id="ps-seg" class="forte">seguinte</button><button type="button" id="ps-sair">sair do passeio</button></div>
+    </section>
+  </main>
+  <div id="mesa">
+    <div id="mini" hidden>
+      <div class="ff"><canvas width="168" height="126"></canvas><img alt="" hidden></div>
+      <div class="tx"><b class="nm"></b><span class="l1"></span><span class="l2"></span></div>
+      <div class="ac"><button type="button" id="mini-abrir" class="forte">abrir a ficha</button><button type="button" id="mini-ord"></button><button type="button" id="mini-fechar">soltar</button></div>
+    </div>
+    <nav id="assuntos" aria-label="Assuntos"></nav>
+    <nav id="perguntas" aria-label="Perguntas do assunto"></nav>
+    <div id="legenda">
+      <p id="leg-fala"></p>
+      <div id="leg-barra" title="passe o mouse para isolar uma faixa de cor"></div>
+      <div id="leg-esc"><span></span><span></span><span></span></div>
+    </div>
+    <div id="mais">
+      <details id="monte"><summary>monte o seu tecido</summary><div id="ajustes">
+        <label>cor <select id="s-tinta" aria-label="Cor: o que a cor mede"></select></label>
+        <label>ordem <select id="s-trama" aria-label="Ordem dos fios"></select></label>
+        <label>eixo <select id="s-fio" aria-label="Eixo: o que corre ao longo do fio"></select></label>
+      </div></details>
+      <details id="cuidado-d"><summary>leia com cuidado</summary><p id="cuidado"></p></details>
+    </div>
+    <div id="console">
+      <div id="busca-c"><input id="busca" type="search" placeholder="ache a sua skin" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="achados" aria-label="Ache a sua skin"><ul id="achados" role="listbox" hidden></ul></div>
+      <div id="moeda" role="group" aria-label="Moeda"><button type="button" data-r="0">US$</button><button type="button" data-r="1">R$</button></div>
+      <button type="button" id="bt-passeio">passeio</button>
+      <button type="button" id="bt-como">como foi feito</button>
+    </div>
+  </div>
+</div>
+
+<aside id="ficha" hidden aria-label="Ficha da skin">
+  <button type="button" id="f-fechar">fechar a ficha</button>
+  <div class="cab"><div class="ff"><canvas id="f-am" width="280" height="210"></canvas><img id="f-foto" alt="" hidden></div>
+    <div><h2 id="f-nome"></h2><p id="f-meta"></p></div></div>
+  <p id="f-hoje"></p>
+  <div class="tela"><canvas id="f-vida"></canvas></div>
+  <p id="f-rec" class="nota"></p>
+  <ul id="f-lojas"></ul>
+  <p id="f-lojas-t" class="nota"></p>
+  <div class="tela"><canvas id="f-vers"></canvas></div>
+  <p id="f-vers-t" class="nota"></p>
+</aside>
+
+<div id="dica" hidden><div class="ff"><canvas width="168" height="126"></canvas><img alt="" hidden></div><div class="tx"><b class="nm"></b><span class="l1"></span><span class="l2"></span></div></div>
+
+<dialog id="como" aria-labelledby="como-t">
+  <h2 id="como-t">Como foi feito</h2>
+  <p class="num"><b>34 milhões</b> de registros diários · <b>1.974</b> skins · <b>161</b> meses · <b>28</b> perguntas</p>
+  <p>Cada fio do tecido é uma skin; cada ponto, um mês de preço na Steam, de 13/08/2013 a 23/12/2026. A cor compara, nunca prevê: é só estatística descritiva.</p>
+  <h3>Fontes</h3>
+  <p>Histórico de vendas do Mercado da Comunidade Steam. Preço pedido em 22/12/2026 em Skinport, CSFloat, Market.CSGO, Waxpeer e LIS-SKINS. Câmbio mensal do dólar, média dos dias úteis. Fotos: catálogo do jogo, servidas pela Steam.</p>
+  <h3>Três limites</h3>
+  <ul>
+    <li>A Steam tem teto de preço: cerca de US$ 480 até abril de 2017 e de US$ 2.000 a 2.500 depois. Acima disso a skin some do histórico.</li>
+    <li>O preço é o da versão mais vendida de cada skin; o mês de estreia é inflado, e mês com menos de 3 dias de venda repete o preço anterior.</li>
+    <li>Dezembro de 2026 vai até o dia 23, e o preço das lojas é o pedido em um único dia.</li>
+  </ul>
+  <p>Portfólio de <b>Gleidison Jr</b>, analista de dados sênior. <a href="https://github.com/Gleidisonjr/skinlytics" rel="noopener">Código no GitHub</a> · <a href="https://www.linkedin.com/in/gleidisonjr/" rel="noopener">LinkedIn</a></p>
+  <p class="nota">Projeto independente, sem vínculo com a Valve ou a Steam. Counter-Strike e os nomes das skins pertencem aos seus donos.</p>
+  <button type="button" id="como-fechar" class="forte">voltar ao tecido</button>
+</dialog>
+
+<script src="js/dados.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

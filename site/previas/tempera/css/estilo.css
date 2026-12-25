@@ -1,0 +1,156 @@
+@font-face{font-family:Geologica;src:url(../fontes/geologica-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Golos Text";src:url(../fontes/golos-text-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--tinta:#10131A;--seg:#3B4252;--fio:#C9CDD6;--ouro:#C66A00;--ouro-t:#8A4B00;--azul:#0A2472;--papel:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--papel);color:var(--tinta);font:500 15px/1.4 "Golos Text",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;border-radius:2px}
+#tecido{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#tecido:focus-visible{outline-offset:-3px}
+#sobre{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+b,.forte{font-weight:700}
+.ouro{color:var(--ouro-t)}.azul{color:var(--azul)}
+
+/* ---- o bloco de texto, encaixado no triângulo vazio ---- */
+#bloco{position:fixed;left:28px;bottom:20px;z-index:2;display:flex;flex-direction:column;gap:16px;transition:opacity .16s;max-height:calc(100vh - 110px)}
+#bloco.cede{opacity:.07;pointer-events:none}
+#dito,#mesa{display:flex;flex-direction:column;gap:9px;align-items:flex-start;min-height:0}
+body[data-modo=dir] #bloco{left:auto;right:32px;align-items:flex-end}
+body[data-modo=dir] #dito,body[data-modo=dir] #mesa{align-items:flex-end;text-align:right}
+h1{margin:0;font:700 clamp(27px,2.75vw,46px)/1.04 Geologica,sans-serif;letter-spacing:-.028em;text-wrap:balance}
+#resposta{margin:0;font-size:clamp(15.5px,1.2vw,19px);line-height:1.38;color:var(--seg);text-wrap:pretty}
+#resposta b{color:var(--tinta)}
+#passos{display:flex;gap:12px;align-items:baseline;font-size:13.5px}#passos:empty{display:none}
+#passos button{color:var(--seg);border-bottom:1px solid var(--fio)}#passos button:disabled{opacity:.35;cursor:default}
+#palco{position:fixed;z-index:2;display:flex;flex-direction:column}#palco:empty,#palco[hidden]{display:none}
+#palco button{flex:1;min-height:0;display:flex;gap:12px;align-items:center;justify-content:flex-end;text-align:right;padding:4px 0}
+#palco .tx{font-size:13px}#palco .tx b{font-size:14px;white-space:normal;display:block;line-height:1.2}
+#palco .ff{height:100%;width:auto;aspect-ratio:4/3;max-height:88px}
+#palco button:hover b,#palco button:focus-visible b{text-decoration:underline}
+#palco.baixo .tx span{display:none}#palco.baixo .tx b{font-size:12.5px}
+.em-passeio #palco{display:none}
+#mais{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:flex-start}
+details{font-size:12.5px;color:var(--seg)}summary{cursor:pointer;list-style:none;border-bottom:1px dotted var(--seg);display:inline-block}summary::-webkit-details-marker{display:none}
+details p{margin:4px 0 0;max-width:420px}
+#passeio p{margin:0 0 10px;font:600 clamp(18px,1.6vw,24px)/1.25 Geologica,sans-serif;letter-spacing:-.015em;text-wrap:pretty}
+#passeio div{display:flex;gap:16px;align-items:baseline;font-size:14px;flex-wrap:wrap}
+#passeio button{border-bottom:1px solid var(--fio)}#passeio button.forte{border-bottom:2px solid var(--tinta)}#passeio button:disabled{opacity:.35}
+#ps-n{color:var(--seg)}
+.em-passeio #pergunta,.em-passeio #resposta,.em-passeio #passos{display:none}
+
+nav{display:flex;flex-wrap:wrap;gap:4px 15px}
+#assuntos button{font:650 15.5px/1.3 Geologica,sans-serif;letter-spacing:-.01em;color:var(--seg);border-bottom:3px solid transparent;padding-bottom:1px}
+#assuntos button:hover{color:var(--tinta)}
+#assuntos button[aria-pressed=true]{color:var(--tinta);border-color:var(--tinta)}
+#perguntas{gap:5px 6px}
+#perguntas button{font-size:13.5px;padding:2px 8px;border-radius:3px;color:var(--seg);background:#F1F2F5}
+#perguntas button:hover{background:#E3E5EA;color:var(--tinta)}
+#perguntas button[aria-pressed=true]{background:var(--tinta);color:#fff}
+#legenda{width:min(100%,360px);margin-top:4px}
+#leg-fala{margin:0 0 6px;font-size:14.5px;line-height:1.35}#leg-fala span{color:var(--seg)}
+#leg-barra{height:12px;border-radius:2px;cursor:ew-resize}
+#leg-esc{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--seg);margin-top:3px}
+body[data-modo=dir] #legenda{text-align:left}
+#ajustes{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--seg);margin-top:5px}
+#monte[open]{flex-basis:100%}
+select{appearance:none;border:0;border-bottom:1px solid var(--seg);background:transparent;padding:0 2px 1px;font-weight:650;color:var(--tinta);cursor:pointer;max-width:170px;text-overflow:ellipsis;border-radius:0}
+select:disabled{opacity:.45;cursor:default}
+#console{display:flex;gap:6px 15px;align-items:baseline;flex-wrap:wrap;font-size:13.5px}
+#console>button{border-bottom:1px solid var(--fio)}#console>button:hover{border-color:var(--tinta)}
+#busca-c{position:relative}
+#busca{width:118px;border:0;border-bottom:2px solid var(--tinta);padding:3px 2px;background:transparent;font-weight:600;border-radius:0;outline-offset:3px}
+#busca::placeholder{color:var(--seg);font-weight:500;opacity:1}
+#achados{position:absolute;left:0;bottom:calc(100% + 4px);width:340px;max-width:86vw;margin:0;padding:4px 0;list-style:none;background:#fff;border:1px solid var(--tinta);border-radius:3px;z-index:9;text-align:left}
+#achados li{display:flex;justify-content:space-between;gap:12px;padding:4px 10px;cursor:pointer;font-size:13.5px}
+#achados li[aria-selected=true]{background:var(--tinta);color:#fff}
+#achados li.nada{color:var(--seg);cursor:default}
+#moeda{display:flex;border:1px solid var(--tinta);border-radius:3px;overflow:hidden}
+#moeda button{padding:1px 8px;font-weight:650;font-size:12.5px}#moeda button[aria-pressed=true]{background:var(--tinta);color:#fff}
+#marca{font:800 13.5px Geologica,sans-serif;letter-spacing:-.02em;margin:0 0 -4px;display:block}
+.tingindo #tecido{cursor:progress}
+
+/* ---- ficha de bolso junto ao cursor ---- */
+#dica{position:fixed;left:0;top:0;z-index:6;display:flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--tinta);border-radius:3px;padding:5px 10px 5px 5px;pointer-events:none;width:372px;height:111px;will-change:transform}
+#dica .ff{width:132px;height:99px}#dica .tx{font-size:13px}#dica .tx .nm{font-size:15px;white-space:normal;line-height:1.15;margin-bottom:2px}
+#dica[hidden],#mini[hidden]{display:none}
+.ff{position:relative;width:84px;height:63px;flex:none;overflow:hidden;border-radius:2px;background:#F3F4F6}
+.ff canvas{width:100%;height:100%;display:block}
+.ff img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F3F4F6}
+.tx{display:flex;flex-direction:column;min-width:0;font-size:12.5px;line-height:1.3;color:var(--seg)}
+.tx .nm{font-size:13.5px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .l1{color:var(--tinta);font-weight:600;white-space:nowrap}
+.demo .l2{color:var(--tinta);font-weight:700}
+#mini{display:none}
+
+/* ---- ficha da skin ---- */
+#ficha{position:fixed;left:28px;top:92px;bottom:138px;z-index:3;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:8px;padding:0 6px 6px 4px;background:#fff;animation:nasce .45s cubic-bezier(.2,.7,.2,1)}
+#ficha[hidden]{display:none}
+@keyframes nasce{from{clip-path:inset(46% 0 46% 0);opacity:.2}to{clip-path:inset(0);opacity:1}}
+#f-fechar{align-self:flex-start;font-size:13px;border-bottom:1px solid var(--tinta)}
+.cab{display:flex;gap:14px;align-items:center}
+.cab .ff{width:140px;height:105px}
+#ficha h2{margin:0;font:700 clamp(20px,1.7vw,27px)/1.08 Geologica,sans-serif;letter-spacing:-.022em;text-wrap:balance}
+#f-meta{margin:5px 0 0;font-size:13px;color:var(--seg)}
+#f-hoje{margin:2px 0 0;font-size:15px;color:var(--seg)}#f-hoje b{font:700 24px Geologica,sans-serif;color:var(--tinta);letter-spacing:-.02em}
+#f-hoje .sobe{color:var(--ouro-t);font-weight:700}#f-hoje .cai{color:var(--azul);font-weight:700}
+.tela{width:100%}.tela canvas{display:block}
+.nota{margin:0;font-size:12px;color:var(--seg)}
+#f-lojas{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#E3E5EA;border:1px solid #E3E5EA}
+#f-lojas li{background:#fff;padding:4px 7px;display:flex;flex-direction:column;font-size:12px;color:var(--seg)}
+#f-lojas li b{font-size:13.5px;color:var(--tinta)}
+#f-lojas li.menor{background:#0A2472;color:#DCE6FA}#f-lojas li.menor b{color:#fff}
+.com-ficha #dito,.com-ficha #assuntos,.com-ficha #perguntas,.com-ficha #mais{display:none}
+
+/* ---- como foi feito ---- */
+dialog{border:1px solid var(--tinta);border-radius:4px;padding:26px 30px;max-width:580px;width:calc(100vw - 32px);color:var(--tinta);font-size:14.5px;line-height:1.45}
+dialog::backdrop{background:rgba(255,255,255,.82)}
+dialog h2{margin:0 0 6px;font:700 28px Geologica,sans-serif;letter-spacing:-.025em}
+dialog h3{margin:14px 0 2px;font:700 15px Geologica,sans-serif}
+dialog p{margin:6px 0}dialog ul{margin:4px 0;padding-left:18px}dialog li{margin:3px 0}
+dialog .num{font-size:15.5px}
+dialog a{color:var(--azul);font-weight:650}
+dialog button{margin-top:12px;border-bottom:2px solid var(--tinta)}
+
+/* ---- tela estreita: o tempo corre para baixo, o texto mora no triângulo do alto ---- */
+@media (max-width:699px){
+  #bloco{display:contents}
+  #dito{position:fixed;top:10px;right:50px;left:auto;z-index:2;align-items:flex-end;text-align:right;gap:6px;pointer-events:none;transition:opacity .16s}
+  #dito>*{pointer-events:auto}
+  body:not([data-modo=esq]) #dito{left:12px;right:12px;align-items:flex-start;text-align:left}
+  h1{font-size:22px;line-height:1.06}
+  #resposta{font-size:14px;line-height:1.32}
+  #mais{display:none}
+  #palco{position:static;flex-direction:row;gap:8px;width:100%!important;height:auto!important}#palco button{flex:1 1 0;flex-direction:column-reverse;gap:3px;align-items:flex-start;text-align:left;padding:0;min-width:0}#palco button:nth-child(n+4){display:none}
+  #palco .ff{width:100%;height:auto;max-height:none}#palco .tx{font-size:11.5px;line-height:1.2;max-width:100%}#palco .tx b{font-size:11.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  #passeio p{font-size:16.5px;margin-bottom:6px}#passeio div{justify-content:flex-end;gap:14px;font-size:13.5px}
+  #mesa{position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--tinta);padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:7px;align-items:stretch}
+  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}nav::-webkit-scrollbar{display:none}
+  nav button{flex:none;min-height:30px}
+  #assuntos{gap:0 16px}#assuntos button{font-size:15.5px}
+  #perguntas button{padding:4px 10px}
+  #legenda{width:100%;margin:0;display:grid;grid-template-columns:1fr;gap:2px}
+  #leg-fala{font-size:13px;margin:0 0 2px}#leg-fala span{display:none}
+  #leg-barra{height:10px}
+  #console{gap:6px 11px;font-size:12.5px;align-items:center;flex-wrap:nowrap}#busca-c{flex:1;min-width:0}#busca{width:100%}#marca{font-size:12px;margin:0}#console>button{white-space:nowrap}
+  #console>button,#moeda button{min-height:28px}
+  #achados{width:calc(100vw - 24px)}
+  #dica{display:none!important}
+  #mini{display:grid;grid-template-columns:84px 1fr;gap:4px 10px;align-items:center}
+  #mini .ff{width:84px;height:63px}
+  #mini .ac{grid-column:1/-1;display:flex;gap:16px;font-size:13.5px}#mini .ac button{border-bottom:1px solid var(--fio);min-height:30px}#mini .ac .forte{border-bottom:2px solid var(--tinta)}
+  .com-mini #legenda,.com-mini #perguntas{display:none}
+  #ficha{left:0;right:0;top:auto;bottom:0;width:auto!important;max-height:82vh;z-index:8;border-top:1px solid var(--tinta);padding:12px 14px 18px}
+  @keyframes nasce{from{transform:translateY(40%);opacity:.3}to{transform:none;opacity:1}}
+  .cab .ff{width:112px;height:84px}
+  .com-ficha #dito{display:flex}.com-ficha #assuntos,.com-ficha #perguntas{display:flex}
+}
+/* ---- notebook baixo (1366×650): tudo mais junto, sem papel por baixo ---- */
+@media (min-width:700px) and (max-height:760px){
+  #bloco{gap:9px;bottom:12px}#dito,#mesa{gap:6px}
+  h1{font-size:clamp(24px,2.3vw,32px)}#resposta{font-size:14.5px;line-height:1.32}
+  #marca{display:none}#legenda{margin-top:0}#leg-fala{font-size:13px;margin-bottom:4px}#leg-barra{height:9px}
+  #assuntos button{font-size:14.5px}#perguntas button{font-size:12.5px;padding:1px 7px}
+  #console{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
