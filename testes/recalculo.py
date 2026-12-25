@@ -18,7 +18,7 @@ sys.path.insert(0, str(RAIZ))
 from skinlytics.moeda import fatores  # noqa: E402
 
 RARIDADES = {"Consumer Grade": "Consumidor", "Industrial Grade": "Industrial", "Mil-Spec Grade": "Militar", "Restricted": "Restrito",
-             "Classified": "Secreto", "Covert": "Oculto", "Contraband": "Contrabando", "Rara especial": "Faca ou luva"}
+             "Classified": "Secreto", "Covert": "Oculto", "Contraband": "Contrabandeado", "Rara especial": "Faca ou luva"}
 DESGASTES = {"Factory New": "Nova de Fábrica", "Minimal Wear": "Pouco Usada", "Field-Tested": "Testada em Campo", "Well-Worn": "Bem Desgastada",
              "Battle-Scarred": "Veterana de Guerra"}
 LOJAS = ["skinport", "csfloat", "market_csgo", "waxpeer", "lis_skins"]
@@ -209,6 +209,13 @@ def calcula(pasta, ate):
     r["16"] = x.assign(parte_das_versoes=x.versoes / x.groupby("mes").versoes.transform("sum"), parte_do_dinheiro=x.dinheiro / x.groupby("mes").dinheiro.transform("sum"))
 
     r["17"], r["26"] = (por_raridade(*contra_a_normal(t), 15) for t in ("StatTrak", "Souvenir"))
+    V26, N26 = contra_a_normal("Souvenir")  # Souvenir antigas (estreia antes de maio de 2026) e novas, em separado
+    antiga, blocos = estreia[V26.index] < pd.Timestamp(2026, 5, 1), []
+    for g_, b in [("Todas", V26)] + list(V26.groupby(rar[V26.index])):
+        a_, n_ = b[antiga[b.index]].where(N26.loc[b.index][antiga[b.index]] >= 1), b[~antiga[b.index]]
+        blocos.append(pd.DataFrame({"mes": meses, "raridade": g_, "vezes_das_antigas": a_.median().where(a_.count() >= 15).values, "pares_das_antigas": a_.count().values,
+                                    "vezes_das_novas": n_.median().where(n_.count() >= 15).values}))
+    r["26"] = r["26"].merge(pd.concat(blocos), on=["mes", "raridade"])
 
     normais = {g: M[(tipo == "Normal") & (it.desgaste == g)] for g in DESGASTES}
     por_skin = {g: x.set_axis(it.skin_id[x.index]) for g, x in normais.items()}
@@ -247,6 +254,7 @@ def calcula(pasta, ate):
     x["mais_cara_da_skin"] = ~x.duplicated("skin")
     r["23"] = x.head(100).assign(posicao=range(1, 101))
 
+    com_caixa = pd.Series(pd.read_parquet(RAIZ / "dados_base/skins.parquet").drop_duplicates("skin_id").set_index("skin_id").caixa_principal.notna()[it.skin_id].values, P.index)
     linhas = []
     total = U.sum()
     for e in pd.read_csv(RAIZ / "dados_base/eventos.csv", parse_dates=["dia"]).itertuples():
@@ -254,8 +262,8 @@ def calcula(pasta, ate):
         passo = lambda n: mes + pd.DateOffset(months=n)
         de, ate_ = passo(-e.meses_antes), passo(e.meses_depois)
         v, subiu = compara_meses(M, de, ate_)
-        g = rar[v.index]
-        demais = ~g.isin(["Oculto", "Faca ou luva"])
+        g = rar[v.index].where((rar[v.index] != "Oculto") | com_caixa[v.index], "Oculto sem caixa")  # só dá faca ou luva a Oculta de coleção que sai de caixa
+        demais = ~g.isin(["Oculto", "Oculto sem caixa", "Faca ou luva"])
         w = M.loc[v.index, fim] / M.loc[v.index, de] - 1
         antes, depois = total.reindex([passo(-2), passo(-1)]).sum(min_count=2), total.reindex([mes, passo(1)]).sum(min_count=2)
         linhas.append({"dia": e.dia, "titulo": e.titulo, "de": de, "ate": ate_, "versoes": len(v), "variacao_tipica": v.median(), "parte_subiu": subiu,

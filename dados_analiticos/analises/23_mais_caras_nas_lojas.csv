@@ -1,20 +1,20 @@
 posicao,nome,raridade,menor_preco,n_lojas,vendas_90d,mais_cara_da_skin
 1,★ Sport Gloves | Hedge Maze (Factory New),Faca ou luva,27508.3,4,0,True
 2,★ Sport Gloves | Pandora's Box (Factory New),Faca ou luva,24299.99,4,0,True
-3,StatTrak™ M4A4 | Howl (Factory New),Contrabando,12232.54,5,0,True
+3,StatTrak™ M4A4 | Howl (Factory New),Contrabandeado,12232.54,5,0,True
 4,AK-47 | Wild Lotus (Factory New),Oculto,11111.0,5,1,True
 5,AWP | Gungnir (Factory New),Oculto,9023.92,5,1,True
 6,AWP | Dragon Lore (Factory New),Oculto,8514.79,5,4,True
 7,AK-47 | Wild Lotus (Minimal Wear),Oculto,8261.43,4,1,False
-8,StatTrak™ M4A4 | Howl (Minimal Wear),Contrabando,7785.88,5,0,False
+8,StatTrak™ M4A4 | Howl (Minimal Wear),Contrabandeado,7785.88,5,0,False
 9,★ Sport Gloves | Superconductor (Factory New),Faca ou luva,7749.99,4,0,True
 10,AWP | Gungnir (Minimal Wear),Oculto,7419.74,4,0,False
 11,AWP | Dragon Lore (Minimal Wear),Oculto,7008.15,5,4,False
-12,StatTrak™ M4A4 | Howl (Field-Tested),Contrabando,6854.88,4,0,False
+12,StatTrak™ M4A4 | Howl (Field-Tested),Contrabandeado,6854.88,4,0,False
 13,★ Sport Gloves | Hedge Maze (Minimal Wear),Faca ou luva,6500.0,5,3,False
 14,Souvenir AWP | Gungnir (Field-Tested),Oculto,5941.8,3,0,False
 15,AWP | Gungnir (Field-Tested),Oculto,5811.14,5,1,False
-16,M4A4 | Howl (Factory New),Contrabando,5638.44,5,6,False
+16,M4A4 | Howl (Factory New),Contrabandeado,5638.44,5,6,False
 17,AK-47 | Wild Lotus (Field-Tested),Oculto,5600.0,5,4,False
 18,AWP | Gungnir (Well-Worn),Oculto,5297.22,4,0,False
 19,AWP | Dragon Lore (Field-Tested),Oculto,5180.0,5,12,False
@@ -28,14 +28,14 @@ posicao,nome,raridade,menor_preco,n_lojas,vendas_90d,mais_cara_da_skin
 27,★ Sport Gloves | Vice (Factory New),Faca ou luva,4700.0,4,2,True
 28,AK-47 | Hydroponic (Factory New),Secreto,4479.36,5,15,True
 29,★ Butterfly Knife | Crimson Web (Factory New),Faca ou luva,4343.41,4,0,True
-30,M4A4 | Howl (Minimal Wear),Contrabando,4313.67,5,17,False
+30,M4A4 | Howl (Minimal Wear),Contrabandeado,4313.67,5,17,False
 31,AK-47 | Wild Lotus (Well-Worn),Oculto,4150.0,5,1,False
 32,★ Sport Gloves | Ultra Violent (Factory New),Faca ou luva,4031.39,4,0,True
 33,★ Specialist Gloves | Pillow Punchers (Factory New),Faca ou luva,3999.0,4,0,True
 34,AWP | Dragon Lore (Battle-Scarred),Oculto,3887.58,4,7,False
-35,M4A4 | Howl (Well-Worn),Contrabando,3820.0,4,0,False
+35,M4A4 | Howl (Well-Worn),Contrabandeado,3820.0,4,0,False
 36,★ Specialist Gloves | Emerald Web (Factory New),Faca ou luva,3757.09,5,0,True
-37,M4A4 | Howl (Field-Tested),Contrabando,3743.54,5,19,False
+37,M4A4 | Howl (Field-Tested),Contrabandeado,3743.54,5,19,False
 38,AK-47 | Wild Lotus (Battle-Scarred),Oculto,3600.0,5,1,False
 39,★ M9 Bayonet | Crimson Web (Factory New),Faca ou luva,3506.78,5,0,True
 40,★ Sport Gloves | Hedge Maze (Field-Tested),Faca ou luva,3307.93,5,14,False

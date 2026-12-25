@@ -25,7 +25,7 @@ create or replace table versoes as
 select i.nome, i.skin_id, s.arma, s.pintura,
   case i.grupo when 'Consumer Grade' then 'Consumidor' when 'Industrial Grade' then 'Industrial' when 'Mil-Spec Grade' then 'Militar'
     when 'Restricted' then 'Restrito' when 'Classified' then 'Secreto' when 'Covert' then 'Oculto' when 'Rara especial' then 'Faca ou luva'
-    when 'Contraband' then 'Contrabando' end as raridade,
+    when 'Contraband' then 'Contrabandeado' end as raridade,
   case i.desgaste when 'Factory New' then 'Nova de Fábrica' when 'Minimal Wear' then 'Pouco Usada' when 'Field-Tested' then 'Testada em Campo'
     when 'Well-Worn' then 'Bem Desgastada' when 'Battle-Scarred' then 'Veterana de Guerra' else 'Sem desgaste' end as desgaste,
   case when i.stattrak then 'StatTrak' when i.souvenir then 'Souvenir' else 'Normal' end as tipo,

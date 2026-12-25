@@ -27,7 +27,7 @@ Fotos feitas uma vez, em 22 e 23/12/2026. Somam 1,4 MB.
 | `itens_2026-12-22.parquet` | 409 KB | 33.864 itens | `nome`, `tipo_item`, `menor_centavos` (menor preço entre as lojas), `a_venda`, `skinport_vendas_90d`, `skinport_mediana_90d` | Coleta própria, branch `dados` |
 | `lojas_2026-12-22.parquet` | 634 KB | 136.217 preços | `nome`, `loja`, `centavos` (menor anúncio) | Coleta própria, branch `dados` |
 | `dolar.csv` | 60 KB | 3.344 dias úteis, até 18/12/2026 | `dia`, `reais` (por dólar) | Federal Reserve H.10, via [exchange-rates](https://github.com/datasets/exchange-rates) (domínio público) |
-| `eventos.csv` | 2 KB | 13 janelas | `dia`, `fim`, `titulo`, `meses_antes` e `meses_depois` (janela comparada), `verificacao` (em quantas fontes a data foi conferida), `fonte` | Uma fonte por linha |
+| `eventos.csv` | 2 KB | 15 janelas | `dia`, `fim`, `titulo`, `meses_antes` e `meses_depois` (janela comparada), `verificacao` (em quantas fontes a data foi conferida), `fonte` | Uma fonte por linha |
 
 ## 3. Tabelas limpas (`dados_analiticos/`)
 
@@ -51,7 +51,7 @@ Só entra a versão com 6 meses de preço próprio, ou com 2 se estreou nos últ
 | Campo | O que é |
 |---|---|
 | `nome`, `skin_id`, `arma`, `pintura` | Identificação |
-| `raridade` | Consumidor, Industrial, Militar, Restrito, Secreto, Oculto, Contrabando ou Faca ou luva |
+| `raridade` | Consumidor, Industrial, Militar, Restrito, Secreto, Oculto, Contrabandeado ou Faca ou luva (facas e luvas foram separadas das Ocultas; no jogo, faca é Oculta e luva é Extraordinária) |
 | `desgaste` | De Nova de Fábrica a Veterana de Guerra, ou Sem desgaste |
 | `tipo` | Normal, StatTrak ou Souvenir |
 | `colecao`, `caixa_principal`, `lancamento` | Origem da skin |
@@ -121,6 +121,7 @@ Quem entra em cada conta:
 | 15 | Versões com preço em janeiro de 2015; raridade com menos de 15 fica fora |
 | 18 | Só versões normais; mês com menos de 30 pares fica fora |
 | 21, 22 | Versões à venda nas cinco lojas. Faixas pelo menor preço |
+| 24 | Ocultas: só as de coleções que saem de caixa, as que dão faca ou luva no contrato de troca. As outras Ocultas ficam fora dos três grupos |
 | 23 | 3 lojas ou mais. Preço de entrada da versão: padrões raros, fases e adesivos não entram |
 
 | Coluna | O que é |
@@ -157,6 +158,8 @@ Quem entra em cada conta:
 | `vezes_normal_ate_1_dolar`, `vezes_normal_de_1_a_10`, `vezes_normal_de_10_a_100`, `vezes_normal_a_partir_de_100` | `vezes_tipico` só nos pares em que a normal custa menos de US$ 1, de 1 a 10, de 10 a 100 e US$ 100 ou mais. Vazio com menos de 15 pares |
 | `faixa` | Faixa do menor preço entre as lojas, ou `Todas` (21) |
 | `parte_ate_1_dolar`, `parte_de_1_a_10`, `parte_a_partir_de_10` | `parte_mais_barata` (22) só nas versões da faixa |
+| `vezes_das_antigas`, `pares_das_antigas` | Souvenir ÷ normal só nas Souvenir que estrearam antes de maio de 2026, com a normal a partir de US$ 1, e quantos pares (26). Em 22/05/2026 a Souvenir passou a valer no contrato de troca |
+| `vezes_das_novas` | O mesmo nas Souvenir que estrearam de maio de 2026 em diante, a qualquer preço (26) |
 | `variacao_facas_e_luvas`, `variacao_das_demais` | Mediana das facas e luvas e das que não são Ocultas nem facas ou luvas (24) |
 | `facas_e_luvas_ate_o_fim`, `demais_ate_o_fim` | O mesmo, até o mês mais recente |
 | `mes_completo` | O histórico cobre o mês até o último dia |

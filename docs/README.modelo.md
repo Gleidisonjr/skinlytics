@@ -11,17 +11,17 @@ O projeto coleta o histórico diário de vendas da Steam, confere, converte para
 
 ## O que os dados mostram
 
-{{aviso_parcial}}Números de {{mes}}, até o dia {{ultimo_dia_do_mes}}. "Skin" é a pintura de uma arma; o catálogo tem 1.974. "Versão" é uma skin em um nível de desgaste, normal, StatTrak ou Souvenir. "Típico" é a mediana. O preço de um mês só vale se houve venda em 3 dias ou mais dele.
+{{aviso_parcial}}Números de {{mes}}, até o dia {{ultimo_dia_do_mes}}. "Skin" é o visual de uma arma, faca ou luva; o catálogo tem 1.974. "Versão" é uma skin em um nível de desgaste, normal, StatTrak ou Souvenir. "Típico" é a mediana. O preço de um mês só vale se houve venda em 3 dias ou mais dele.
 
 - **A maior parte custa pouco.** A versão típica custa US$ {{01.preco_tipico}}. As de menos de US$ 1 são {{01.unidades_ate_1}} das unidades vendidas e {{01.dinheiro_ate_1}} do dinheiro.
 - **O dinheiro se concentra.** Em {{03.mes_cheio}}, {{02.topo}} do dinheiro passou por 10% das skins, somando todas as versões de cada uma. A arma que mais movimenta é a {{27.arma}}, com {{27.parte}} dos US$ {{03.dinheiro_12_meses}} milhões dos 12 meses até {{03.mes_cheio}}.
 - **O preço típico {{10.variacao}} em {{10.ano}}.** Em {{10.ano_anterior}}, {{10.variacao_anterior}}. A conta segue as mesmas versões de dezembro a dezembro.
 - **Subir não é lucrar.** Em 12 meses, {{11.subiu}} das versões subiram de preço, e {{11.lucrou}} dariam lucro depois da taxa de 15% da Steam. Outras {{11.sem_preco}} versões ficaram sem preço no fim e não entram na conta.
 - **Na estreia se paga caro.** Um ano depois, a versão típica vale {{25.um_ano}} do preço do mês de estreia, e {{25.abaixo}} das versões estão abaixo dele. Por isso as contas de valorização partem do 3º mês: de lá até hoje, a versão típica vale {{07.desde_o_3_mes}} vezes o preço daquele mês.
-- **As Ocultas e as facas.** Em 22 de outubro de 2025, cinco skins Ocultas passaram a poder ser trocadas por uma faca ou luva. De setembro a dezembro, a Oculta típica {{24.ocultas}}, as facas e luvas {{24.facas}} e as demais {{24.demais}}. Em {{mes}}, a Oculta típica está {{24.ocultas_ate_o_fim}} do preço de antes.
+- **As Ocultas e as facas.** Em 22 de outubro de 2025, cinco skins Ocultas de coleções com faca ou luva passaram a poder ser trocadas por uma delas (cinco StatTrak dão só faca StatTrak). De setembro a dezembro, a Oculta típica {{24.ocultas}}, as facas e luvas {{24.facas}} e as demais {{24.demais}}. Em {{mes}}, a Oculta típica está {{24.ocultas_ate_o_fim}} do preço de antes.
 - **Em real a conta é outra.** As versões já vendidas em janeiro de 2015 valem {{19.vezes_em_dolar}} vezes o preço da época em dólar e {{19.vezes_em_real}} vezes em real.
 - **O calendário pesa pouco.** O dia mais forte é {{28.dia}}, {{28.dia_quanto}} acima da média da semana, e o mês mais forte é {{28.mes}}, {{28.mes_quanto}} acima da média do ano.
-- **StatTrak custa mais; Souvenir, depende do preço.** Na mesma skin e no mesmo desgaste, a StatTrak típica custa {{17.vezes}} vezes a normal ({{17.acima_de_100}} quando a normal vale US$ 100 ou mais). A Souvenir custa {{26.ate_1}} vezes a normal quando a normal vale menos de US$ 1, {{26.de_1_a_10}} de US$ 1 a 10 e {{26.de_10_a_100}} de US$ 10 a 100; {{26.mais_barata}} das Souvenir são mais baratas que a normal.
+- **StatTrak custa mais; a Souvenir mudou em 2026.** Na mesma skin e no mesmo desgaste, a StatTrak típica custa {{17.vezes}} vezes a normal. A Souvenir custava {{26.antes}} do preço da normal em abril de 2026. Em 22 de maio ela passou a valer no contrato de troca e, em {{mes}}, custa {{26.agora}} (Souvenir que já existiam, normal a partir de US$ 1). A coincidência de datas não prova a causa.
 
 ## O caminho dos dados
 

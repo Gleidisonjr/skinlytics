@@ -10,17 +10,17 @@ O projeto coleta o histórico diário de vendas da Steam, confere, converte para
 
 ## O que os dados mostram
 
-Números de dezembro de 2026, até o dia 23. "Skin" é a pintura de uma arma; o catálogo tem 1.974. "Versão" é uma skin em um nível de desgaste, normal, StatTrak ou Souvenir. "Típico" é a mediana. O preço de um mês só vale se houve venda em 3 dias ou mais dele.
+Números de dezembro de 2026, até o dia 23. "Skin" é o visual de uma arma, faca ou luva; o catálogo tem 1.974. "Versão" é uma skin em um nível de desgaste, normal, StatTrak ou Souvenir. "Típico" é a mediana. O preço de um mês só vale se houve venda em 3 dias ou mais dele.
 
 - **A maior parte custa pouco.** A versão típica custa US$ 3,65. As de menos de US$ 1 são 75% das unidades vendidas e 5,4% do dinheiro.
 - **O dinheiro se concentra.** Em novembro de 2026, 53% do dinheiro passou por 10% das skins, somando todas as versões de cada uma. A arma que mais movimenta é a AK-47, com 14% dos US$ 872 milhões dos 12 meses até novembro de 2026.
 - **O preço típico caiu 32% em 2026.** Em 2025, subiu 29%. A conta segue as mesmas versões de dezembro a dezembro.
 - **Subir não é lucrar.** Em 12 meses, 16% das versões subiram de preço, e 11% dariam lucro depois da taxa de 15% da Steam. Outras 1.325 versões ficaram sem preço no fim e não entram na conta.
 - **Na estreia se paga caro.** Um ano depois, a versão típica vale 55% do preço do mês de estreia, e 78% das versões estão abaixo dele. Por isso as contas de valorização partem do 3º mês: de lá até hoje, a versão típica vale 1,10 vezes o preço daquele mês.
-- **As Ocultas e as facas.** Em 22 de outubro de 2025, cinco skins Ocultas passaram a poder ser trocadas por uma faca ou luva. De setembro a dezembro, a Oculta típica subiu 68%, as facas e luvas caíram 39% e as demais subiram 14%. Em dezembro de 2026, a Oculta típica está 6,5% acima do preço de antes.
+- **As Ocultas e as facas.** Em 22 de outubro de 2025, cinco skins Ocultas de coleções com faca ou luva passaram a poder ser trocadas por uma delas (cinco StatTrak dão só faca StatTrak). De setembro a dezembro, a Oculta típica subiu 73%, as facas e luvas caíram 39% e as demais subiram 14%. Em dezembro de 2026, a Oculta típica está 17% acima do preço de antes.
 - **Em real a conta é outra.** As versões já vendidas em janeiro de 2015 valem 3,5 vezes o preço da época em dólar e 7,7 vezes em real.
 - **O calendário pesa pouco.** O dia mais forte é sábado, 6,7% acima da média da semana, e o mês mais forte é março, 12% acima da média do ano.
-- **StatTrak custa mais; Souvenir, depende do preço.** Na mesma skin e no mesmo desgaste, a StatTrak típica custa 1,27 vezes a normal (1,05 quando a normal vale US$ 100 ou mais). A Souvenir custa 2,6 vezes a normal quando a normal vale menos de US$ 1, 1,05 de US$ 1 a 10 e 0,96 de US$ 10 a 100; 34% das Souvenir são mais baratas que a normal.
+- **StatTrak custa mais; a Souvenir mudou em 2026.** Na mesma skin e no mesmo desgaste, a StatTrak típica custa 1,27 vezes a normal. A Souvenir custava 32% do preço da normal em abril de 2026. Em 22 de maio ela passou a valer no contrato de troca e, em dezembro de 2026, custa 100% (Souvenir que já existiam, normal a partir de US$ 1). A coincidência de datas não prova a causa.
 
 ## O caminho dos dados
 

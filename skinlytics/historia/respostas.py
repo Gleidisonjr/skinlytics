@@ -94,8 +94,8 @@ def monta(pasta, con):
     poe("18", f"A Nova de Fábrica típica custa {vezes(d['Nova de Fábrica'])} a Testada em Campo da mesma skin.", (d["Nova de Fábrica"], "vezes"),
         serie("18", {x: ("vezes_a_testada_em_campo", lambda l, x=x: l["desgaste"] == x) for x in ORDEM_DESGASTE}, unidade="vezes"), "Só versões normais, sem StatTrak nem Souvenir.")
     s = todas("26")[-1]
-    poe("26", f"Depende do preço: {vezes(s['vezes_normal_ate_1_dolar'] or 0)} a normal nas de menos de US$ 1 e {vezes(s['vezes_normal_de_10_a_100'] or 0)} nas de US$ 10 a 100. {parte(s['parte_mais_barata'])} custam menos que a normal.", (s["vezes_tipico"], "vezes"),
-        por_raridade("26", "vezes_tipico", "vezes"), "Só pares com preço do próprio mês. Parte das Souvenir sem venda na Steam ficou fora.")
+    poe("26", f"As Souvenir de antes de maio de 2026 custam {parte(s['vezes_das_antigas'] or 0)} do preço da normal (normal de US$ 1 ou mais). Até abril, menos da metade.", (s["vezes_tipico"], "vezes"),
+        por_raridade("26", "vezes_tipico", "vezes"), "Só pares com preço do próprio mês. Em 22/05/2026 a Souvenir passou a valer no contrato de troca; a coincidência não prova a causa.")
 
     # ---------- dinheiro ----------
     u = t["02"][-1]

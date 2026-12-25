@@ -1,13 +1,13 @@
 -- Pergunta: O que aconteceu com os preços em volta de cada marco?
 -- Mesmas versões antes e depois, com preço do próprio mês nas duas pontas. As colunas até o fim seguem essas versões até o mês mais recente e mostram o que sobrou da variação.
--- Três grupos: Ocultas, facas e luvas, e as demais. A coincidência de datas não prova a causa.
+-- Três grupos: Ocultas que dão faca ou luva no contrato de troca (as de coleções que saem de caixa), facas e luvas, e as demais. As outras Ocultas ficam fora dos três. A coincidência de datas não prova a causa.
 with janela as (
   select *, date_trunc('month', dia)::date as mes, (date_trunc('month', dia) - to_months(meses_antes))::date as de,
     least((date_trunc('month', dia) + to_months(meses_depois))::date, (select max(mes) from mensal)) as ate
   from acontecimentos where dia < (select max(mes) from mensal)
 ), pares as (
   select j.titulo, j.dia, b.preco / a.preco - 1 as variacao, f.preco / a.preco - 1 as ate_o_fim, a.raridade,
-    case a.raridade when 'Oculto' then 'o' when 'Faca ou luva' then 'f' else 'd' end as g
+    case when a.raridade = 'Oculto' and a.caixa_principal is not null then 'o' when a.raridade = 'Oculto' then 'x' when a.raridade = 'Faca ou luva' then 'f' else 'd' end as g
   from janela j join proprio a on a.mes = j.de join proprio b on b.nome = a.nome and b.mes = j.ate
   left join proprio f on f.nome = a.nome and f.mes = (select max(mes) from mensal)
 ), vendas as (select mes, sum(vendidas) as unidades from mensal group by mes)
