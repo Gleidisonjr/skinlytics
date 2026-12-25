@@ -23,6 +23,9 @@ def abre(pasta):
     # o mês mais recente e a ficha de cada versão ao lado do preço
     c.execute("create view agora as select * from mensal join versoes using (nome) where mes = (select max(mes) from mensal)")
     c.execute("create view historico as select * from mensal join versoes using (nome)")
+    # preço do próprio mês: houve 3 dias ou mais de venda. É o que vale para "quanto custa hoje" e para comparar dois meses
+    c.execute("create view proprio as select * from historico where not preco_repetido")
+    c.execute("create view hoje as select * from proprio where mes = (select max(mes) from mensal)")
     # para rankings e recordes: preço do próprio mês com 10 unidades ou mais, sem Souvenir
     c.execute("create view firmes as select * from historico where vendidas >= 10 and not preco_repetido and tipo <> 'Souvenir'")
     c.execute("create view meses as select date_trunc('month', dia)::date as mes, max(dia) = last_day(max(dia)) as completo from por_dia group by 1")

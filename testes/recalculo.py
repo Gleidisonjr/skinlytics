@@ -77,6 +77,8 @@ def calcula(pasta, ate):
     preco_estreia = pd.Series([medido.at[n, e] for n, e in estreia.items()], P.index)
     ficha = pd.DataFrame({"nome": P.index, "skin": it.skin_id.values, "raridade": rar.values, "tipo": tipo}, P.index).rename_axis(None)
     firme = (U >= 10) & medido.notna()  # vendas bastantes e preço do próprio mês
+    M = medido  # preço do próprio mês: vale para "quanto custa hoje" e para comparar dois meses
+    UM, DM = U.where(M.notna()), D.where(M.notna())
     souvenir = tipo == "Souvenir"
     tres = estreia.map(lambda e: e + pd.DateOffset(months=2))
     preco_3 = pd.Series([medido.at[n, m] if m in meses else np.nan for n, m in tres.items()], P.index)
@@ -86,30 +88,40 @@ def calcula(pasta, ate):
     def fora(tem_preco, vale):
         return {"fora_por_souvenir": (tem_preco & souvenir).sum(), "fora_por_poucas_vendas": (tem_preco & ~souvenir & ~vale).sum()}
 
-    def por_raridade(V, minimo):
-        """Resumo mês a mês de uma divisão, no total e em cada raridade."""
+    FAIXAS = (("vezes_normal_ate_1_dolar", 0, 1), ("vezes_normal_de_1_a_10", 1, 10), ("vezes_normal_de_10_a_100", 10, 100), ("vezes_normal_a_partir_de_100", 100, np.inf))
+
+    def por_raridade(V, N, minimo):
+        """Resumo mês a mês de uma divisão, no total e em cada raridade, e por faixa de preço da normal."""
         linhas = []
         for g, b in [("Todas", V)] + list(V.groupby(rar[V.index])):
+            n = N.loc[b.index]
             x = pd.DataFrame({"mes": meses, "raridade": g, "pares": b.count().values, "vezes_tipico": b.median().values, "quarto_menor": b.quantile(.25).values,
                               "quarto_maior": b.quantile(.75).values, "parte_mais_barata": ((b < 1).sum() / b.count()).values})
+            for c, de, ate_ in FAIXAS:
+                f = b.where((n >= de) & (n < ate_))
+                x[c] = f.median().where(f.count() >= 15).values
             linhas.append(x[x.pares >= (1 if g == "Todas" else minimo)])
         return pd.concat(linhas)
 
     def contra_a_normal(qual):
-        """Preço da versão especial dividido pelo da normal da mesma skin e desgaste."""
+        """Preço da versão especial dividido pelo da normal da mesma skin e desgaste, as duas com preço do próprio mês. Devolve a divisão e o preço da normal."""
         chave = it.skin_id + "/" + it.desgaste.fillna("-")
-        normal = P[tipo == "Normal"].set_axis(chave[tipo == "Normal"])
-        especial = P[tipo == qual]
-        return especial / normal.reindex(chave[tipo == qual]).set_axis(especial.index)
+        normal = M[tipo == "Normal"].set_axis(chave[tipo == "Normal"])
+        especial = M[tipo == qual]
+        normal = normal.reindex(chave[tipo == qual]).set_axis(especial.index)
+        return especial / normal, normal.where(especial.notna())
 
     r["01"] = pd.DataFrame({
-        "mes": meses, "versoes": P.count().values, "skins": [it.skin_id[P[m].notna()].nunique() for m in meses],
-        "preco_tipico": P.median().values, "quarto_mais_barato": P.quantile(.25).values, "quarto_mais_caro": P.quantile(.75).values, "maior_preco": P.max().values,
-        "parte_versoes_ate_1_dolar": ((P < 1).sum() / P.count()).values, "parte_unidades_ate_1_dolar": (U.where(P < 1).sum() / U.sum()).values,
-        "parte_dinheiro_ate_1_dolar": (D.where(P < 1).sum() / D.sum()).values, "acima_de_100": (P >= 100).sum().values, "acima_de_1000": (P >= 1000).sum().values})
+        "mes": meses, "versoes": M.count().values, "skins": [it.skin_id[M[m].notna()].nunique() for m in meses],
+        "preco_tipico": M.median().values, "quarto_mais_barato": M.quantile(.25).values, "quarto_mais_caro": M.quantile(.75).values, "maior_preco": M.max().values,
+        "parte_versoes_ate_1_dolar": ((M < 1).sum() / M.count()).values, "parte_unidades_ate_1_dolar": (UM.where(M < 1).sum() / UM.sum()).values,
+        "parte_dinheiro_ate_1_dolar": (DM.where(M < 1).sum() / DM.sum()).values, "acima_de_100": (M >= 100).sum().values, "acima_de_1000": (M >= 1000).sum().values})
 
     topo = (P.count() * .1).round().astype(int)
-    r["02"] = pd.DataFrame({"mes": meses, "versoes_no_topo": topo.values, "parte_dos_10_por_cento": [D[m].nlargest(topo[m]).sum() / D[m].sum() for m in meses]})
+    S = D.groupby(it.skin_id.values).sum(min_count=1)  # uma linha por skin: soma de todas as versões com preço no mês
+    topo_s = (S.count() * .1).round().astype(int)
+    r["02"] = pd.DataFrame({"mes": meses, "skins_no_topo": topo_s.values, "parte_dos_10_por_cento": [S[m].nlargest(topo_s[m]).sum() / S[m].sum() for m in meses],
+                            "versoes_no_topo": topo.values, "parte_dos_10_por_cento_das_versoes": [D[m].nlargest(topo[m]).sum() / D[m].sum() for m in meses]})
 
     r["03"] = pd.DataFrame({"mes": meses, "mes_completo": completo.values, "unidades": U.sum().values, "dinheiro": D.sum().values,
                             "dinheiro_12_meses": D.sum().rolling(12).sum().values, "unidades_12_meses": U.sum().rolling(12).sum().values})
@@ -126,7 +138,7 @@ def calcula(pasta, ate):
         r[k] = x.sort_values([u, "skin"], ascending=[False, True]).head(20).assign(posicao=range(1, 21))
 
     um_ano = (estreia <= fim - pd.DateOffset(months=12)) & P[fim].notna()
-    x = pd.DataFrame({"raridade": rar, "tres": P[fim] / preco_3, "um": P[fim] / preco_estreia})[um_ano]
+    x = pd.DataFrame({"raridade": rar, "tres": M[fim] / preco_3, "um": M[fim] / preco_estreia})[um_ano & M[fim].notna()]
     linhas = []
     for g, b in [("Todas", x)] + list(x.groupby("raridade")):
         v = b[b.tres.notna()]
@@ -145,16 +157,16 @@ def calcula(pasta, ate):
     destaques, anos = [], []
     for ano in range(meses[0].year + 1, fim.year + 1):
         de, ate_ = pd.Timestamp(ano - 1, 12, 1), min(pd.Timestamp(ano, 12, 1), fim)
-        v, subiu = compara_meses(P, de, ate_)
+        v, subiu = compara_meses(M, de, ate_)
         x = ficha.assign(preco_inicial=P[de], preco_final=P[ate_], variacao=P[ate_] / P[de] - 1)
-        i, vale = (P[de] >= 1) & P[ate_].notna(), firme[de] & firme[ate_]
+        i, vale = (P[de] >= 1) & P[ate_].notna(), firme[de] & firme[ate_] & (U[de] >= 30) & (U[ate_] >= 30)
         destaques.append(uma_por_skin(x[i & vale & ~souvenir], "variacao", 10).assign(ano=ano, **fora(i, vale)))
         anos.append({"ano": ano, "de": de, "ate": ate_, "versoes": len(v), "variacao_tipica": v.median(), "parte_subiu": subiu, "incompleto": ate_.month < 12})
     r["09"], r["10"] = pd.concat(destaques), pd.DataFrame(anos)
 
     linhas = []
     for m in meses[12:]:
-        antes, depois = P[m - pd.DateOffset(months=12)].dropna(), P[m]
+        antes, depois = M[m - pd.DateOffset(months=12)].dropna(), M[m]
         depois = depois[antes.index]
         v = (depois / antes - 1).dropna()
         linhas.append({"mes": m, "versoes": len(v), "parte_subiu": (depois > antes).sum() / len(v), "parte_lucrou_depois_da_taxa": (depois > antes * 1.15).sum() / len(v),
@@ -168,7 +180,7 @@ def calcula(pasta, ate):
                             "fora_por_souvenir": P[souvenir].count().values, "fora_por_poucas_vendas": (P[~souvenir].count() - Q.count()).values}).query("versoes > 0")
 
     idade = estreia.map(lambda e: (fim.year - e.year) * 12 + fim.month - e.month)
-    x = pd.DataFrame({"raridade": rar, "preco": P[fim], "idade": pd.cut(idade, [-1, 23, 59, 95, 999], labels=["menos de 2 anos", "2 a 5 anos", "5 a 8 anos", "8 anos ou mais"]).astype(str)}).dropna()
+    x = pd.DataFrame({"raridade": rar, "preco": M[fim], "idade": pd.cut(idade, [-1, 23, 59, 95, 999], labels=["menos de 2 anos", "2 a 5 anos", "5 a 8 anos", "8 anos ou mais"]).astype(str)}).dropna()
     linhas = []
     for g, b in [("Todas", x)] + list(x.groupby("raridade")):
         ref = b.preco[b.idade == "2 a 5 anos"]
@@ -184,7 +196,7 @@ def calcula(pasta, ate):
                             "versoes_acumuladas": novas.cumsum().values, "com_preco_no_fim_do_ano": [P[min(pd.Timestamp(a, 12, 1), fim)].count() for a in novas.index]})
 
     base = pd.Timestamp(2015, 1, 1)
-    V = P.div(P[base], axis=0)
+    V = M.div(M[base], axis=0)
     linhas = []
     for g, b in [("Todas", V)] + list(V.groupby(rar)):
         linhas.append(pd.DataFrame({"mes": meses, "raridade": g, "versoes": b.count().values, "vezes_o_preco_de_2015": b.median().values}))
@@ -196,9 +208,9 @@ def calcula(pasta, ate):
     x = pd.concat(linhas).query("versoes > 0")
     r["16"] = x.assign(parte_das_versoes=x.versoes / x.groupby("mes").versoes.transform("sum"), parte_do_dinheiro=x.dinheiro / x.groupby("mes").dinheiro.transform("sum"))
 
-    r["17"], r["26"] = (por_raridade(contra_a_normal(t), 15) for t in ("StatTrak", "Souvenir"))
+    r["17"], r["26"] = (por_raridade(*contra_a_normal(t), 15) for t in ("StatTrak", "Souvenir"))
 
-    normais = {g: P[(tipo == "Normal") & (it.desgaste == g)] for g in DESGASTES}
+    normais = {g: M[(tipo == "Normal") & (it.desgaste == g)] for g in DESGASTES}
     por_skin = {g: x.set_axis(it.skin_id[x.index]) for g, x in normais.items()}
     linhas = []
     for g, nome in DESGASTES.items():
@@ -208,15 +220,13 @@ def calcula(pasta, ate):
 
     dolar = pd.read_csv(RAIZ / "dados_base/dolar.csv", parse_dates=["dia"])
     cambio = dolar.groupby(dolar.dia.dt.to_period("M").dt.to_timestamp()).reais.mean().reindex(meses)
-    em_dolar = P.div(P[base], axis=0).median()
+    em_dolar = M.div(M[base], axis=0).median()
     r["19"] = pd.DataFrame({"mes": meses, "reais_por_dolar": cambio.values, "vezes_em_dolar": em_dolar.values,
                             "vezes_em_real": (em_dolar * cambio / cambio[base]).values, "preco_tipico_em_real": (P.median() * cambio).values})
 
     lojas = pd.read_parquet(RAIZ / "dados_base/lojas_2026-12-22.parquet")
     L = (lojas[lojas.nome.isin(itens.index)].pivot(index="nome", columns="loja", values="centavos") / 100)[LOJAS]
     foto = pd.read_parquet(RAIZ / "dados_base/itens_2026-12-22.parquet").set_index("nome").reindex(L.index)
-    L = L[(foto.skinport_vendas_90d.fillna(0) > 0) | L.index.isin(P.index)]
-    foto = foto.loc[L.index]
     menor, vende = L.min(axis=1), foto.skinport_vendas_90d.fillna(0) > 0
     faca = itens.grupo[L.index] == "Rara especial"
     giro = foto.skinport_vendas_90d * foto.skinport_mediana_90d / 100
@@ -224,16 +234,18 @@ def calcula(pasta, ate):
                              "preco_tipico_com_venda": menor[i & vende].median(), "acima_de_1000": (menor[i] >= 1000).sum(),
                              "tambem_no_historico": L.index[i].isin(P.index).sum(), "dinheiro_90_dias_skinport": giro[i].sum()}
                             for g, i in (("Todas", faca | ~faca), ("Armas", ~faca), ("Facas e luvas", faca))])
-    dif = (L.max(axis=1) / menor - 1)[L.count(axis=1) >= 3]
-    r["21"] = pd.DataFrame([{"versoes": len(dif), "diferenca_tipica": dif.median(), "quarto_menor": dif.quantile(.25), "quarto_maior": dif.quantile(.75)}])
-    tres = L[L.count(axis=1) >= 3]
-    ganha = tres.eq(tres.min(axis=1), axis=0).sum()
-    r["22"] = pd.DataFrame({"loja": LOJAS, "versoes_a_venda": L.count().values, "vezes_mais_barata": ganha.values, "parte_mais_barata": (ganha / len(tres)).values})
+    cinco = L[L.count(axis=1) == 5]  # só versões nas cinco lojas, para nenhuma ganhar por ter mais itens
+    m5, dif = cinco.min(axis=1), cinco.max(axis=1) / cinco.min(axis=1) - 1
+    cortes = (("Todas", m5 >= 0), ("até US$ 1", m5 < 1), ("US$ 1 a 10", (m5 >= 1) & (m5 < 10)), ("US$ 10 ou mais", m5 >= 10))
+    r["21"] = pd.DataFrame([{"faixa": g, "versoes": i.sum(), "diferenca_tipica": dif[i].median(), "quarto_menor": dif[i].quantile(.25), "quarto_maior": dif[i].quantile(.75)} for g, i in cortes])
+    ganha = cinco.eq(m5, axis=0)
+    r["22"] = pd.DataFrame({"loja": LOJAS, "versoes_a_venda": L.count().values, "vezes_mais_barata": ganha.sum().values, "parte_mais_barata": ganha.mean().values,
+                            "parte_ate_1_dolar": ganha[m5 < 1].mean().values, "parte_de_1_a_10": ganha[(m5 >= 1) & (m5 < 10)].mean().values, "parte_a_partir_de_10": ganha[m5 >= 10].mean().values})
     x = pd.DataFrame({"nome": L.index, "raridade": itens.grupo[L.index].map(RARIDADES).values, "menor_preco": menor.values, "n_lojas": L.count(axis=1).values,
                       "vendas_90d": foto.skinport_vendas_90d.fillna(0).values, "skin": itens.skin_id[L.index].values})
-    x = x[(x.n_lojas >= 3) & (x.vendas_90d > 0)].copy()
-    x["mais_cara_da_skin"] = x.menor_preco == x.groupby("skin").menor_preco.transform("max")
-    r["23"] = x.nlargest(100, "menor_preco").assign(posicao=range(1, 101))
+    x = x[x.n_lojas >= 3].sort_values(["menor_preco", "nome"], ascending=[False, True])
+    x["mais_cara_da_skin"] = ~x.duplicated("skin")
+    r["23"] = x.head(100).assign(posicao=range(1, 101))
 
     linhas = []
     total = U.sum()
@@ -241,13 +253,16 @@ def calcula(pasta, ate):
         mes = e.dia.to_period("M").to_timestamp()
         passo = lambda n: mes + pd.DateOffset(months=n)
         de, ate_ = passo(-e.meses_antes), passo(e.meses_depois)
-        v, subiu = compara_meses(P, de, ate_)
+        v, subiu = compara_meses(M, de, ate_)
         g = rar[v.index]
-        w = P.loc[v.index, fim] / P.loc[v.index, de] - 1
+        demais = ~g.isin(["Oculto", "Faca ou luva"])
+        w = M.loc[v.index, fim] / M.loc[v.index, de] - 1
         antes, depois = total.reindex([passo(-2), passo(-1)]).sum(min_count=2), total.reindex([mes, passo(1)]).sum(min_count=2)
         linhas.append({"dia": e.dia, "titulo": e.titulo, "de": de, "ate": ate_, "versoes": len(v), "variacao_tipica": v.median(), "parte_subiu": subiu,
-                       "variacao_ocultas": v[g == "Oculto"].median(), "variacao_secretas": v[g == "Secreto"].median(), "variacao_das_outras": v[g != "Oculto"].median(),
-                       "variacao_ate_o_fim": w.median(), "ocultas_ate_o_fim": w[g == "Oculto"].median(), "outras_ate_o_fim": w[g != "Oculto"].median(), "sem_preco_no_fim": w.isna().sum(),
+                       "variacao_ocultas": v[g == "Oculto"].median(), "variacao_secretas": v[g == "Secreto"].median(),
+                       "variacao_facas_e_luvas": v[g == "Faca ou luva"].median(), "variacao_das_demais": v[demais].median(), "variacao_das_outras": v[g != "Oculto"].median(),
+                       "variacao_ate_o_fim": w.median(), "ocultas_ate_o_fim": w[g == "Oculto"].median(),
+                       "facas_e_luvas_ate_o_fim": w[g == "Faca ou luva"].median(), "demais_ate_o_fim": w[demais].median(), "outras_ate_o_fim": w[g != "Oculto"].median(), "sem_preco_no_fim": w.isna().sum(),
                        "unidades_no_mes_do_marco": total[mes] / total[de] - 1, "unidades_2_meses_contra_2_anteriores": depois / antes - 1})
     r["24"] = pd.DataFrame(linhas)
 
@@ -276,7 +291,7 @@ def calcula(pasta, ate):
 
 
 CHAVES = {"04": ["posicao"], "05": ["posicao"], "06": ["posicao"], "07": ["raridade"], "08": ["recorte", "posicao"], "09": ["ano", "posicao"], "10": ["ano"], "13": ["raridade", "idade"],
-          "14": ["ano"], "15": ["mes", "raridade"], "16": ["mes", "raridade"], "17": ["mes", "raridade"], "26": ["mes", "raridade"], "25": ["meses_depois"], "27": ["posicao"], "28": ["recorte", "ordem"], "18": ["mes", "desgaste"], "20": ["grupo"], "21": ["versoes"], "22": ["loja"],
+          "14": ["ano"], "15": ["mes", "raridade"], "16": ["mes", "raridade"], "17": ["mes", "raridade"], "26": ["mes", "raridade"], "25": ["meses_depois"], "27": ["posicao"], "28": ["recorte", "ordem"], "18": ["mes", "desgaste"], "20": ["grupo"], "21": ["faixa"], "22": ["loja"],
           "23": ["posicao"], "24": ["dia", "titulo"]}
 
 

@@ -111,9 +111,11 @@ def test_soma_de_12_meses_so_com_12_meses(respostas):
 
 def test_empate_entre_lojas_conta_para_todas():
     con = duckdb.connect()
-    con.execute("""create table lojas as select * from (values ('a', 3, 1.0, 1.0, 2.0, null, null), ('b', 3, 5.0, 4.0, 6.0, null, null), ('c', 2, 1.0, 3.0, null, null, null))
+    con.execute("""create table lojas as select * from (values ('a', 5, 0.5, 0.5, 2.0, 3.0, 3.0), ('b', 5, 50.0, 40.0, 60.0, 70.0, 70.0), ('c', 2, 1.0, 3.0, null, null, null))
         t(nome, n_lojas, skinport, csfloat, market_csgo, waxpeer, lis_skins)""")
-    assert analises.consulta(con, "22_loja_mais_barata")[1] == [("csfloat", 3, 2, 1), ("skinport", 3, 1, .5), ("market_csgo", 2, 0, 0)]
+    # só entram as versões nas cinco lojas; 'c' conta como à venda, mas não disputa
+    assert analises.consulta(con, "22_loja_mais_barata")[1][:3] == [("csfloat", 3, 2, 1, 1, None, 1), ("skinport", 3, 1, .5, 1, None, 0), ("lis_skins", 2, 0, 0, 0, None, 0)]
+    assert [l[:3] for l in analises.consulta(con, "21_diferenca_entre_lojas")[1]] == [("Todas", 2, 2.875), ("até US$ 1", 1, 5.0), ("US$ 10 ou mais", 1, .75)]
 
 
 def test_a_unica_que_subiu_aparece_no_topo(respostas):
@@ -148,7 +150,7 @@ def test_poucas_vendas_e_souvenir_ficam_fora_do_ranking(tmp_path):
     con = duckdb.connect()
     serie = "generate_series(date '2025-01-01', date '2026-12-01', interval 1 month) t(m)"
     grava(con, tmp_path / "m.parquet", f"""
-        select '{REDLINE}' as nome, m as mes, if(m > date '2025-06-01', 11, 10) as preco, 10 as vendidas, 20 as dias from {serie}
+        select '{REDLINE}' as nome, m as mes, if(m > date '2025-06-01', 11, 10) as preco, 30 as vendidas, 20 as dias from {serie}
         union all select 'AWP | Asiimov (Field-Tested)', m, if(m > date '2025-06-01', 90, 10), 9, 9 from {serie}
         union all select 'Souvenir AWP | Dragon Lore (Field-Tested)', m, if(m > date '2025-06-01', 900, 10), 50, 20 from {serie}""")
     tabelas.monta(tmp_path / "m.parquet", BASE, tmp_path)

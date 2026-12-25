@@ -89,18 +89,18 @@ def monta(pasta, con):
         "Entre as velhas há mais skins raras. Compare dentro da mesma raridade.")
     s = todas("17")[-1]
     poe("17", f"A StatTrak típica custa {vezes(s['vezes_tipico'])} a normal. Em {parte(s['parte_mais_barata'])} dos casos, custa menos.", (s["vezes_tipico"], "vezes"),
-        por_raridade("17", "vezes_tipico", "vezes"), "Compara a mesma skin no mesmo desgaste.")
+        por_raridade("17", "vezes_tipico", "vezes"), "Compara a mesma skin no mesmo desgaste, as duas com preço do próprio mês.")
     d = {l["desgaste"]: l["vezes_a_testada_em_campo"] for l in t["18"] if l["mes"] == fim}
     poe("18", f"A Nova de Fábrica típica custa {vezes(d['Nova de Fábrica'])} a Testada em Campo da mesma skin.", (d["Nova de Fábrica"], "vezes"),
         serie("18", {x: ("vezes_a_testada_em_campo", lambda l, x=x: l["desgaste"] == x) for x in ORDEM_DESGASTE}, unidade="vezes"), "Só versões normais, sem StatTrak nem Souvenir.")
     s = todas("26")[-1]
-    poe("26", f"A Souvenir típica custa {vezes(s['vezes_tipico'])} a normal. Mesmo assim, {parte(s['parte_mais_barata'])} custam menos.", (s["vezes_tipico"], "vezes"),
-        por_raridade("26", "vezes_tipico", "vezes"), "Parte das Souvenir sem venda na Steam ficou fora.")
+    poe("26", f"Depende do preço: {vezes(s['vezes_normal_ate_1_dolar'] or 0)} a normal nas de menos de US$ 1 e {vezes(s['vezes_normal_de_10_a_100'] or 0)} nas de US$ 10 a 100. {parte(s['parte_mais_barata'])} custam menos que a normal.", (s["vezes_tipico"], "vezes"),
+        por_raridade("26", "vezes_tipico", "vezes"), "Só pares com preço do próprio mês. Parte das Souvenir sem venda na Steam ficou fora.")
 
     # ---------- dinheiro ----------
     u = t["02"][-1]
-    poe("02", f"Sim: 10% das versões ficam com {parte(u['parte_dos_10_por_cento'])} do dinheiro.", (u["parte_dos_10_por_cento"], "fracao"),
-        serie("02", {"parte dos 10% que mais movimentam": ("parte_dos_10_por_cento", None)}, unidade="fracao"), "O grupo dos 10% é escolhido de novo a cada mês.")
+    poe("02", f"Sim: 10% das skins ficam com {parte(u['parte_dos_10_por_cento'])} do dinheiro.", (u["parte_dos_10_por_cento"], "fracao"),
+        serie("02", {"parte dos 10% que mais movimentam": ("parte_dos_10_por_cento", None)}, unidade="fracao"), "Cada skin soma todas as suas versões. O grupo dos 10% é escolhido de novo a cada mês.")
     cheio = [l for l in t["03"] if l["mes_completo"]][-1]
     pico = max((l for l in t["03"] if l["mes_completo"]), key=lambda l: l["dinheiro"])
     poe("03", f"{milhoes(cheio['dinheiro'])} em {mes(cheio['mes'])}. O recorde foi {mes(pico['mes'])}, com {milhoes(pico['dinheiro'])}.", (cheio["dinheiro"], "usd"),
@@ -163,9 +163,9 @@ def monta(pasta, con):
     poe("19", f"Desde janeiro de 2015, a versão típica foi a {vezes(u['vezes_em_dolar'])} o preço em dólar e a {vezes(u['vezes_em_real'])} em real.", (u["vezes_em_real"], "vezes"),
         serie("19", {"em real": ("vezes_em_real", None), "em dólar": ("vezes_em_dolar", None)}, unidade="vezes"), "Não desconta a inflação.")
     f = next(l for l in t["24"] if "viram faca" in l["titulo"])
-    poe("24", f"Quando cinco Ocultas passaram a virar faca, a Oculta típica {mudou(f['variacao_ocultas'])} e as outras {mudou(f['variacao_das_outras'], 'subiram', 'caíram')}.", (f["variacao_ocultas"], "fracao"),
+    poe("24", f"Quando cinco Ocultas passaram a virar faca ou luva, a Oculta típica {mudou(f['variacao_ocultas'])}, as facas e luvas {mudou(f['variacao_facas_e_luvas'], 'subiram', 'caíram')} e as demais {mudou(f['variacao_das_demais'], 'subiram', 'caíram')}.", (f["variacao_ocultas"], "fracao"),
         {"tipo": "marcos", "itens": [{"dia": str(l["dia"]), "nome": l["titulo"], "de": str(l["de"])[:7], "ate": str(l["ate"])[:7], "valor": l["variacao_tipica"], "unidade": "fracao", "ocultas": l["variacao_ocultas"],
-                                      "outras": l["variacao_das_outras"], "unidades_no_mes": l["unidades_no_mes_do_marco"], "ate_hoje": l["variacao_ate_o_fim"], "fonte": l["fonte"], "verificacao": l["verificacao"]} for l in t["24"]]},
+                                      "outras": l["variacao_das_outras"], "facas_e_luvas": l["variacao_facas_e_luvas"], "demais": l["variacao_das_demais"], "unidades_no_mes": l["unidades_no_mes_do_marco"], "ate_hoje": l["variacao_ate_o_fim"], "fonte": l["fonte"], "verificacao": l["verificacao"]} for l in t["24"]]},
         "As datas coincidem; isso não prova a causa.")
     u = next(l for l in t["25"] if l["meses_depois"] == 12)
     poe("25", f"Um ano depois, a versão típica vale {parte(u['vezes_desde_a_estreia'])} do preço de estreia.", (u["vezes_desde_a_estreia"], "fracao"),
@@ -184,15 +184,15 @@ def monta(pasta, con):
     poe("20", f"{usd(g['Todas']['preco_tipico_com_venda'])} pela versão típica: {usd(g['Armas']['preco_tipico_com_venda'])} nas armas e {usd(g['Facas e luvas']['preco_tipico_com_venda'])} nas facas e luvas.", (g["Todas"]["preco_tipico_com_venda"], "usd"),
         barras("20", lambda l: l["grupo"], {"preço típico": ("preco_tipico_com_venda", "usd"), "versões": ("com_venda_em_90_dias", "versoes")}), lojas)
     u = t["21"][0]
-    poe("21", f"Na loja mais cara, a versão típica custa {parte(u['diferenca_tipica'])} a mais que na mais barata.", (u["diferenca_tipica"], "fracao"),
+    poe("21", f"Na loja mais cara, a versão típica custa {parte(u['diferenca_tipica'])} a mais que na mais barata; nas de US$ 10 ou mais, {parte(t['21'][-1]['diferenca_tipica'])}.", (u["diferenca_tipica"], "fracao"),
         {"tipo": "barras", "categorias": ["um quarto fica abaixo de", "típica", "um quarto fica acima de"], "series": [{"nome": "diferença entre a loja mais cara e a mais barata", "unidade": "fracao", "valores": [u["quarto_menor"], u["diferenca_tipica"], u["quarto_maior"]]}]}, lojas)
     a = t["22"][0]
     poe("22", f"{LOJA[a['loja']]}: tem o menor preço em {parte(a['parte_mais_barata'])} das versões.", (a["parte_mais_barata"], "fracao"),
-        barras("22", lambda l: LOJA[l["loja"]], {"parte das vezes com o menor preço": ("parte_mais_barata", "fracao"), "versões à venda": ("versoes_a_venda", "versoes")}), f"{lojas} Empate conta para as duas.")
+        barras("22", lambda l: LOJA[l["loja"]], {"parte das vezes com o menor preço": ("parte_mais_barata", "fracao"), "versões à venda": ("versoes_a_venda", "versoes")}), f"{lojas} Só versões à venda nas cinco lojas. Empate conta para as duas. A mais barata muda com o preço da skin.")
     a = t["23"][0]
     unicas = [l for l in t["23"] if l["mais_cara_da_skin"]][:20]
     poe("23", f"{com_desgaste(a['nome'])}: a partir de {usd(a['menor_preco'])}.", (a["menor_preco"], "usd"),
-        {"tipo": "ranking", "itens": [{**i, "posicao": p} for p, i in enumerate(versoes(unicas, "menor_preco", "usd", "n_lojas", "vendas_90d"), 1)]}, f"{lojas} Uma versão por skin.")
+        {"tipo": "ranking", "itens": [{**i, "posicao": p} for p, i in enumerate(versoes(unicas, "menor_preco", "usd", "n_lojas", "vendas_90d"), 1)]}, f"{lojas} Uma versão por skin, em três lojas ou mais. Padrões raros, fases e adesivos não entram.")
 
     tema = {k: nome for nome, ks in TEMAS.items() for k in ks}
     return [{"id": n[:2], "arquivo": n, "pergunta": p, "tema": tema[n[:2]], **r[n[:2]]} for n, p in perguntas().items()]

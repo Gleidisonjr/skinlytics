@@ -11,17 +11,17 @@ O projeto coleta o histórico diário de vendas da Steam, confere, converte para
 
 ## O que os dados mostram
 
-{{aviso_parcial}}Números de {{mes}}, até o dia {{ultimo_dia_do_mes}}. "Versão" é uma skin em um nível de desgaste, normal, StatTrak ou Souvenir. "Típico" é a mediana.
+{{aviso_parcial}}Números de {{mes}}, até o dia {{ultimo_dia_do_mes}}. "Skin" é a pintura de uma arma; o catálogo tem 1.974. "Versão" é uma skin em um nível de desgaste, normal, StatTrak ou Souvenir. "Típico" é a mediana. O preço de um mês só vale se houve venda em 3 dias ou mais dele.
 
 - **A maior parte custa pouco.** A versão típica custa US$ {{01.preco_tipico}}. As de menos de US$ 1 são {{01.unidades_ate_1}} das unidades vendidas e {{01.dinheiro_ate_1}} do dinheiro.
-- **O dinheiro se concentra.** {{02.topo}} do valor do mês passou por 10% das versões. A arma que mais movimenta é a {{27.arma}}, com {{27.parte}} dos US$ {{03.dinheiro_12_meses}} milhões dos 12 meses até {{03.mes_cheio}}.
+- **O dinheiro se concentra.** Em {{03.mes_cheio}}, {{02.topo}} do dinheiro passou por 10% das skins, somando todas as versões de cada uma. A arma que mais movimenta é a {{27.arma}}, com {{27.parte}} dos US$ {{03.dinheiro_12_meses}} milhões dos 12 meses até {{03.mes_cheio}}.
 - **O preço típico {{10.variacao}} em {{10.ano}}.** Em {{10.ano_anterior}}, {{10.variacao_anterior}}. A conta segue as mesmas versões de dezembro a dezembro.
 - **Subir não é lucrar.** Em 12 meses, {{11.subiu}} das versões subiram de preço, e {{11.lucrou}} dariam lucro depois da taxa de 15% da Steam. Outras {{11.sem_preco}} versões ficaram sem preço no fim e não entram na conta.
 - **Na estreia se paga caro.** Um ano depois, a versão típica vale {{25.um_ano}} do preço do mês de estreia, e {{25.abaixo}} das versões estão abaixo dele. Por isso as contas de valorização partem do 3º mês: de lá até hoje, a versão típica vale {{07.desde_o_3_mes}} vezes o preço daquele mês.
-- **As Ocultas e as facas.** Em outubro de 2025, cinco skins Ocultas passaram a virar faca. De setembro a dezembro, a Oculta típica {{24.ocultas}}, e as outras {{24.outras}}. Em {{mes}}, a Oculta típica está {{24.ocultas_ate_o_fim}} do preço de antes.
+- **As Ocultas e as facas.** Em 22 de outubro de 2025, cinco skins Ocultas passaram a poder ser trocadas por uma faca ou luva. De setembro a dezembro, a Oculta típica {{24.ocultas}}, as facas e luvas {{24.facas}} e as demais {{24.demais}}. Em {{mes}}, a Oculta típica está {{24.ocultas_ate_o_fim}} do preço de antes.
 - **Em real a conta é outra.** As versões já vendidas em janeiro de 2015 valem {{19.vezes_em_dolar}} vezes o preço da época em dólar e {{19.vezes_em_real}} vezes em real.
 - **O calendário pesa pouco.** O dia mais forte é {{28.dia}}, {{28.dia_quanto}} acima da média da semana, e o mês mais forte é {{28.mes}}, {{28.mes_quanto}} acima da média do ano.
-- **StatTrak e Souvenir custam mais que a normal.** Na mesma skin e no mesmo desgaste, a StatTrak típica custa {{17.vezes}} vezes a normal, e a Souvenir, {{26.vezes}}. Mesmo assim, {{26.mais_barata}} das Souvenir são mais baratas que a normal.
+- **StatTrak custa mais; Souvenir, depende do preço.** Na mesma skin e no mesmo desgaste, a StatTrak típica custa {{17.vezes}} vezes a normal ({{17.acima_de_100}} quando a normal vale US$ 100 ou mais). A Souvenir custa {{26.ate_1}} vezes a normal quando a normal vale menos de US$ 1, {{26.de_1_a_10}} de US$ 1 a 10 e {{26.de_10_a_100}} de US$ 10 a 100; {{26.mais_barata}} das Souvenir são mais baratas que a normal.
 
 ## O caminho dos dados
 
@@ -115,11 +115,11 @@ python -m skinlytics.historia.leiame           # preenche este README
 - **A lista de skins muda todo mês.** O preço típico de um mês não serve para dizer se o mercado subiu. Para isso, as perguntas 10 e 15 seguem as mesmas versões.
 - **O mês de estreia tem preço inflado.** As perguntas 07 e 08 partem do 3º mês.
 - Uma versão entra com 6 meses de preço ou, se estreou há pouco, com 2. {{14.versoes}} das 20.775 versões do catálogo cumprem a regra.
-- Mês com menos de 3 dias de venda repete o último preço, por até 6 meses. A coluna `preco_repetido` marca esses casos.
-- O preço é o que o comprador paga. Quem vende na Steam recebe menos: a [taxa é de 15%](https://csdb.gg/trading-site/steam/). A pergunta 11 mostra as duas contas.
+- Mês com menos de 3 dias de venda repete o último preço, por até 6 meses. A coluna `preco_repetido` marca esses casos. O preço repetido serve para somar dinheiro e desenhar a série; as fotos do mês e as comparações entre dois meses (01, 07, 10, 11, 13, 15, 17, 18, 19, 24 e 26) usam só o preço do próprio mês.
+- O preço é o que o comprador paga. Quem vende na Steam recebe menos: a [taxa é de 15%](https://csdb.gg/trading-site/steam/). A pergunta 11 mostra as duas contas. O dinheiro da venda fica como saldo da carteira Steam.
 - Nas skins raras, o preço do mês pode vir de poucas vendas. Por isso os rankings de preço e de alta (04, 08 e 09) e o recorde (12) só usam meses com 10 unidades ou mais e deixam Souvenir de fora. Cada tabela diz quantas versões ficaram fora.
 - Os valores em dólar e em real não descontam a inflação.
-- O preço das lojas é o pedido em um único dia, sem taxas. Não entra na mesma conta que o histórico.
+- O preço das lojas é o pedido em um único dia, sem taxas de depósito ou de saque. Não entra na mesma conta que o histórico. São cinco lojas; Buff163, YouPin e DMarket ficaram de fora. As comparações entre lojas (21 e 22) usam só versões à venda nas cinco. No ranking das mais caras (23), padrões raros, fases de Doppler e adesivos não entram.
 - 4.251 versões do catálogo não mostram venda na Steam, quase todas Souvenir. As 42 que não são Souvenir foram lidas uma a uma; das Souvenir, só parte, e algumas podem ter tido vendas que não aparecem aqui.
 - Adesivos e padrão de pintura mudam o preço de uma unidade e não entram na conta.
 - As análises descrevem o passado. Nada é previsão ou recomendação de compra.

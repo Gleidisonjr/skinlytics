@@ -61,7 +61,7 @@ Só entra a versão com 6 meses de preço próprio, ou com 2 se estreou nos últ
 
 `cambio.parquet`: `mes` e `reais_por_dolar` (média dos dias úteis).
 
-`lojas.parquet`: uma linha por versão, em 22/12/2026. Preço pedido. Só versões com venda na Skinport em 90 dias ou presentes no histórico.
+`lojas.parquet`: uma linha por versão de skin com anúncio em alguma das cinco lojas, em 22/12/2026. Preço pedido.
 
 | Campo | O que é |
 |---|---|
@@ -102,9 +102,12 @@ Quem entra em cada conta:
 
 | Perguntas | Recorte |
 |---|---|
-| 01 | Todas as versões com preço no mês. A lista muda todo mês; para tendência, use 10 e 15 |
+| 01 | Todas as versões com preço do próprio mês. A lista muda todo mês; para tendência, use 10 e 15 |
+| 01, 07, 10, 11, 13, 15, 17, 18, 19, 24, 26 | Só preço do próprio mês (3 dias ou mais de venda), nunca o repetido. Nas comparações, nas duas pontas |
+| 02 | Por skin: soma de todas as versões. A conta por versão fica nas colunas `versoes_no_topo` e `parte_dos_10_por_cento_das_versoes` |
 | 04, 08, 09, 12 | Só meses com 10 unidades ou mais e preço do próprio mês, sem Souvenir. Nas comparações, a regra vale para os dois meses |
 | 04, 08, 09 | Uma versão por skin, a mais bem colocada |
+| 09 | 30 unidades ou mais nos dois meses |
 | 05, 06 | Soma de todas as versões da skin, inclusive StatTrak e Souvenir |
 | 07, 08 | Estreia há 12 meses ou mais. Partem do 3º mês, porque o mês de estreia tem preço inflado |
 | 09 | Preço inicial de US$ 1 ou mais |
@@ -117,8 +120,8 @@ Quem entra em cada conta:
 | 28 | Anos e semanas completos. O dia é o que a Steam informa, em UTC |
 | 15 | Versões com preço em janeiro de 2015; raridade com menos de 15 fica fora |
 | 18 | Só versões normais; mês com menos de 30 pares fica fora |
-| 21, 22 | Versões à venda em 3 lojas ou mais |
-| 23 | 3 lojas ou mais e venda na Skinport em 90 dias |
+| 21, 22 | Versões à venda nas cinco lojas. Faixas pelo menor preço |
+| 23 | 3 lojas ou mais. Preço de entrada da versão: padrões raros, fases e adesivos não entram |
 
 | Coluna | O que é |
 |---|---|
@@ -147,8 +150,15 @@ Quem entra em cada conta:
 | `parte_dinheiro_ate_1_dolar` | Parte do dinheiro que passa por versões de menos de US$ 1 |
 | `acima_de_100` | Versões a partir de US$ 100 |
 | `acima_de_1000` | Versões a partir de US$ 1.000 |
-| `versoes_no_topo` | Quantas versões formam os 10% com mais dinheiro |
+| `skins_no_topo` | Quantas skins formam os 10% com mais dinheiro |
 | `parte_dos_10_por_cento` | Parte do dinheiro que passa por elas |
+| `versoes_no_topo` | Quantas versões formam os 10% com mais dinheiro |
+| `parte_dos_10_por_cento_das_versoes` | Parte do dinheiro que passa por essas versões |
+| `vezes_normal_ate_1_dolar`, `vezes_normal_de_1_a_10`, `vezes_normal_de_10_a_100`, `vezes_normal_a_partir_de_100` | `vezes_tipico` só nos pares em que a normal custa menos de US$ 1, de 1 a 10, de 10 a 100 e US$ 100 ou mais. Vazio com menos de 15 pares |
+| `faixa` | Faixa do menor preço entre as lojas, ou `Todas` (21) |
+| `parte_ate_1_dolar`, `parte_de_1_a_10`, `parte_a_partir_de_10` | `parte_mais_barata` (22) só nas versões da faixa |
+| `variacao_facas_e_luvas`, `variacao_das_demais` | Mediana das facas e luvas e das que não são Ocultas nem facas ou luvas (24) |
+| `facas_e_luvas_ate_o_fim`, `demais_ate_o_fim` | O mesmo, até o mês mais recente |
 | `mes_completo` | O histórico cobre o mês até o último dia |
 | `unidades` | Unidades vendidas no período |
 | `dinheiro_12_meses` | Soma dos últimos 12 meses; vazio até haver 12 |

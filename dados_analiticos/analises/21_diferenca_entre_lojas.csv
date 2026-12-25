@@ -1,2 +1,5 @@
-versoes,diferenca_tipica,quarto_menor,quarto_maior
-15011,0.2864,0.1553,0.862
+faixa,versoes,diferenca_tipica,quarto_menor,quarto_maior
+Todas,12363,0.2925,0.1617,0.8731
+até US$ 1,4193,0.8276,0.2208,4.4
+US$ 1 a 10,3390,0.2886,0.164,0.6832
+US$ 10 ou mais,4780,0.2112,0.1426,0.3907

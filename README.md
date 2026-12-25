@@ -10,17 +10,17 @@ O projeto coleta o histórico diário de vendas da Steam, confere, converte para
 
 ## O que os dados mostram
 
-Números de dezembro de 2026, até o dia 23. "Versão" é uma skin em um nível de desgaste, normal, StatTrak ou Souvenir. "Típico" é a mediana.
+Números de dezembro de 2026, até o dia 23. "Skin" é a pintura de uma arma; o catálogo tem 1.974. "Versão" é uma skin em um nível de desgaste, normal, StatTrak ou Souvenir. "Típico" é a mediana. O preço de um mês só vale se houve venda em 3 dias ou mais dele.
 
-- **A maior parte custa pouco.** A versão típica custa US$ 5,60. As de menos de US$ 1 são 75% das unidades vendidas e 5,4% do dinheiro.
-- **O dinheiro se concentra.** 70% do valor do mês passou por 10% das versões. A arma que mais movimenta é a AK-47, com 14% dos US$ 872 milhões dos 12 meses até novembro de 2026.
-- **O preço típico caiu 31% em 2026.** Em 2025, subiu 24%. A conta segue as mesmas versões de dezembro a dezembro.
-- **Subir não é lucrar.** Em 12 meses, 17% das versões subiram de preço, e 11% dariam lucro depois da taxa de 15% da Steam. Outras 365 versões ficaram sem preço no fim e não entram na conta.
-- **Na estreia se paga caro.** Um ano depois, a versão típica vale 55% do preço do mês de estreia, e 78% das versões estão abaixo dele. Por isso as contas de valorização partem do 3º mês: de lá até hoje, a versão típica vale 1,21 vezes o preço daquele mês.
-- **As Ocultas e as facas.** Em outubro de 2025, cinco skins Ocultas passaram a virar faca. De setembro a dezembro, a Oculta típica subiu 59%, e as outras subiram 2,5%. Em dezembro de 2026, a Oculta típica está 4,9% acima do preço de antes.
-- **Em real a conta é outra.** As versões já vendidas em janeiro de 2015 valem 3,5 vezes o preço da época em dólar e 7,5 vezes em real.
+- **A maior parte custa pouco.** A versão típica custa US$ 3,65. As de menos de US$ 1 são 75% das unidades vendidas e 5,4% do dinheiro.
+- **O dinheiro se concentra.** Em novembro de 2026, 53% do dinheiro passou por 10% das skins, somando todas as versões de cada uma. A arma que mais movimenta é a AK-47, com 14% dos US$ 872 milhões dos 12 meses até novembro de 2026.
+- **O preço típico caiu 32% em 2026.** Em 2025, subiu 29%. A conta segue as mesmas versões de dezembro a dezembro.
+- **Subir não é lucrar.** Em 12 meses, 16% das versões subiram de preço, e 11% dariam lucro depois da taxa de 15% da Steam. Outras 1.325 versões ficaram sem preço no fim e não entram na conta.
+- **Na estreia se paga caro.** Um ano depois, a versão típica vale 55% do preço do mês de estreia, e 78% das versões estão abaixo dele. Por isso as contas de valorização partem do 3º mês: de lá até hoje, a versão típica vale 1,10 vezes o preço daquele mês.
+- **As Ocultas e as facas.** Em 22 de outubro de 2025, cinco skins Ocultas passaram a poder ser trocadas por uma faca ou luva. De setembro a dezembro, a Oculta típica subiu 68%, as facas e luvas caíram 39% e as demais subiram 14%. Em dezembro de 2026, a Oculta típica está 6,5% acima do preço de antes.
+- **Em real a conta é outra.** As versões já vendidas em janeiro de 2015 valem 3,5 vezes o preço da época em dólar e 7,7 vezes em real.
 - **O calendário pesa pouco.** O dia mais forte é sábado, 6,7% acima da média da semana, e o mês mais forte é março, 12% acima da média do ano.
-- **StatTrak e Souvenir custam mais que a normal.** Na mesma skin e no mesmo desgaste, a StatTrak típica custa 1,31 vezes a normal, e a Souvenir, 1,64. Mesmo assim, 30% das Souvenir são mais baratas que a normal.
+- **StatTrak custa mais; Souvenir, depende do preço.** Na mesma skin e no mesmo desgaste, a StatTrak típica custa 1,27 vezes a normal (1,05 quando a normal vale US$ 100 ou mais). A Souvenir custa 2,6 vezes a normal quando a normal vale menos de US$ 1, 1,05 de US$ 1 a 10 e 0,96 de US$ 10 a 100; 34% das Souvenir são mais baratas que a normal.
 
 ## O caminho dos dados
 
@@ -141,11 +141,11 @@ python -m skinlytics.historia.leiame           # preenche este README
 - **A lista de skins muda todo mês.** O preço típico de um mês não serve para dizer se o mercado subiu. Para isso, as perguntas 10 e 15 seguem as mesmas versões.
 - **O mês de estreia tem preço inflado.** As perguntas 07 e 08 partem do 3º mês.
 - Uma versão entra com 6 meses de preço ou, se estreou há pouco, com 2. 15.147 das 20.775 versões do catálogo cumprem a regra.
-- Mês com menos de 3 dias de venda repete o último preço, por até 6 meses. A coluna `preco_repetido` marca esses casos.
-- O preço é o que o comprador paga. Quem vende na Steam recebe menos: a [taxa é de 15%](https://csdb.gg/trading-site/steam/). A pergunta 11 mostra as duas contas.
+- Mês com menos de 3 dias de venda repete o último preço, por até 6 meses. A coluna `preco_repetido` marca esses casos. O preço repetido serve para somar dinheiro e desenhar a série; as fotos do mês e as comparações entre dois meses (01, 07, 10, 11, 13, 15, 17, 18, 19, 24 e 26) usam só o preço do próprio mês.
+- O preço é o que o comprador paga. Quem vende na Steam recebe menos: a [taxa é de 15%](https://csdb.gg/trading-site/steam/). A pergunta 11 mostra as duas contas. O dinheiro da venda fica como saldo da carteira Steam.
 - Nas skins raras, o preço do mês pode vir de poucas vendas. Por isso os rankings de preço e de alta (04, 08 e 09) e o recorde (12) só usam meses com 10 unidades ou mais e deixam Souvenir de fora. Cada tabela diz quantas versões ficaram fora.
 - Os valores em dólar e em real não descontam a inflação.
-- O preço das lojas é o pedido em um único dia, sem taxas. Não entra na mesma conta que o histórico.
+- O preço das lojas é o pedido em um único dia, sem taxas de depósito ou de saque. Não entra na mesma conta que o histórico. São cinco lojas; Buff163, YouPin e DMarket ficaram de fora. As comparações entre lojas (21 e 22) usam só versões à venda nas cinco. No ranking das mais caras (23), padrões raros, fases de Doppler e adesivos não entram.
 - 4.251 versões do catálogo não mostram venda na Steam, quase todas Souvenir. As 42 que não são Souvenir foram lidas uma a uma; das Souvenir, só parte, e algumas podem ter tido vendas que não aparecem aqui.
 - Adesivos e padrão de pintura mudam o preço de uma unidade e não entram na conta.
 - As análises descrevem o passado. Nada é previsão ou recomendação de compra.

@@ -39,7 +39,7 @@ create or replace table cambio as
 select date_trunc('month', dia)::date as mes, avg(reais) as reais_por_dolar from '{base}/dolar.csv'
 where dia >= (select min(mes) from mensal) group by 1 order by 1;
 
--- Foto das lojas em um dia: preço pedido. Entram versões com venda na Skinport em 90 dias ou presentes no histórico.
+-- Foto das lojas em um dia: preço pedido. Entram todas as versões de skin do catálogo com anúncio em alguma das cinco lojas.
 create or replace table lojas as
 select h.nome, h.menor_centavos / 100 as menor_preco, h.a_venda::int as a_venda, coalesce(h.skinport_vendas_90d, 0) as vendas_90d,
   h.skinport_mediana_90d / 100 as mediana_90d, p.* exclude (nome),
@@ -47,7 +47,7 @@ select h.nome, h.menor_centavos / 100 as menor_preco, h.a_venda::int as a_venda,
 from '{base}/itens_2026-12-22.parquet' h join versoes v using (nome)
 left join (pivot (select nome, loja, centavos / 100 as preco from '{base}/lojas_2026-12-22.parquet')
   on loja in ('skinport', 'csfloat', 'market_csgo', 'waxpeer', 'lis_skins') using max(preco) group by nome) p using (nome)
-where h.tipo_item = 'Skin' and h.menor_centavos is not null and (coalesce(h.skinport_vendas_90d, 0) > 0 or v.no_historico)
+where h.tipo_item = 'Skin' and h.menor_centavos is not null
 order by h.nome;
 
 create or replace table acontecimentos as select * from '{base}/eventos.csv' order by dia, titulo;
