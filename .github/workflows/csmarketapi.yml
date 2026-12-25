@@ -1,0 +1,12 @@
+name: Testar o CSMarketAPI
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Até quando vai o histórico e quanto custa
+        env: {CSMARKETAPI_KEY: "${{ secrets.CSMARKETAPI_KEY }}"}
+        run: python3 -m skinlytics.csmarketapi teste
