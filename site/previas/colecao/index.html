@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skinlytics, a coleção: 1.974 skins de Counter-Strike na bancada</title>
+<meta name="description" content="13 anos do mercado de skins de Counter-Strike numa bancada só: 1.974 skins que se arrumam sozinhas a cada pergunta. Portfólio de Gleidison Jr, analista de dados sênior.">
+<meta property="og:title" content="Skinlytics, a coleção">
+<meta property="og:description" content="1.974 skins, 34 milhões de registros, 28 perguntas. Troque uma palavra e a coleção inteira se arruma.">
+<meta property="og:image" content="previa.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDEFF1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/colecao.css">
+</head>
+<body>
+<canvas id="bancada" tabindex="0" role="img" aria-label="Bancada com as 1.974 skins"></canvas>
+
+<header id="topo">
+  <a class="marca" href="./" aria-label="Skinlytics, a coleção: voltar ao começo">Skinlytics<span>a coleção</span></a>
+  <div class="ferr">
+    <div class="busca" role="search">
+      <label class="oculto" for="busca">Ache a sua skin</label>
+      <input id="busca" type="search" placeholder="ache a sua skin" autocomplete="off" spellcheck="false" aria-controls="achados" aria-expanded="false" role="combobox">
+      <ul id="achados" role="listbox" hidden></ul>
+    </div>
+    <button id="moeda" type="button" aria-label="Trocar entre dólar e real"><b data-m="usd">US$</b><b data-m="brl">R$</b></button>
+    <button id="passeio" type="button">passeio</button>
+    <button id="sobre" type="button">como foi feito</button>
+  </div>
+</header>
+
+<main id="comando">
+  <h1 class="oculto">Skinlytics: a coleção de skins de Counter-Strike</h1>
+  <div id="frase-cx"><p id="frase"></p></div>
+  <div id="texto">
+    <p id="pergunta" hidden></p>
+    <p id="resposta" aria-live="polite"></p>
+    <p id="aviso" hidden></p>
+  </div>
+  <canvas id="fita" hidden aria-hidden="true"></canvas>
+</main>
+
+<nav id="assuntos" aria-label="Perguntas prontas por assunto"></nav>
+<div id="lista" hidden></div>
+
+<div id="rodape">
+  <div id="legenda" role="group" aria-label="Raridades: toque para filtrar"></div>
+  <button id="laco" type="button" aria-pressed="false" title="Laço: desenhe em volta de um punhado de skins (ou segure Shift e arraste)">laço</button>
+</div>
+
+<aside id="punhado" hidden aria-live="polite"></aside>
+<aside id="ficha" hidden aria-label="Ficha da skin"></aside>
+<div id="dica" hidden></div>
+<div id="bilhete" hidden role="status"></div>
+<div id="roda" hidden role="listbox"></div>
+
+<dialog id="feito" aria-labelledby="feito-t">
+  <h2 id="feito-t">Como foi feito</h2>
+  <p><b>34 milhões</b> de registros diários de preço e venda da Steam, de 13/08/2013 a 23/12/2026, viraram <b>1.974 skins</b> e <b>28 perguntas</b> respondidas só com contagem, mediana e comparação.</p>
+  <p class="lim"><b>Três limites.</b> A Steam tem teto de preço (perto de US$ 2 mil): o que vale mais quase não aparece. Na bancada cada skin é uma versão só, a mais vendida; as frases contam as 15.147 versões. Dezembro de 2026 vai até o dia 23.</p>
+  <p>Fontes: histórico de preços do Mercado da Comunidade Steam, catálogo de itens do jogo, anúncios de cinco lojas em 22/12/2026 e câmbio mensal. Fotos: CDN da Steam.</p>
+  <p>Feito por <b>Gleidison Jr</b>, analista de dados sênior. <a href="https://github.com/Gleidisonjr/skinlytics" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/gleidisonjr/" rel="noopener">LinkedIn</a></p>
+  <p class="mini">Projeto de portfólio, sem vínculo com a Valve. Counter-Strike e as imagens das skins pertencem à Valve.</p>
+  <form method="dialog"><button>fechar</button></form>
+</dialog>
+
+<noscript><p style="padding:2rem">Esta página precisa de JavaScript para arrumar a coleção.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
