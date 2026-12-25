@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skinlytics · 13 anos do mercado de skins de Counter-Strike</title>
+<meta name="description" content="1.974 skins como gotas de tinta, de 2013 a 2026. Puxe uma gota e o mercado inteiro volta no tempo com ela. 28 perguntas respondidas com 34 milhões de registros.">
+<meta property="og:title" content="Skinlytics · 13 anos do mercado de skins de Counter-Strike">
+<meta property="og:description" content="Puxe uma gota e o mercado inteiro volta no tempo com ela. 1.974 skins, 28 perguntas, 34 milhões de registros.">
+<meta property="og:image" content="previa.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fontes/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tinta.css">
+</head>
+<body>
+<canvas id="cena" tabindex="0" role="application" aria-label="Gráfico: cada gota é uma skin. Setas esquerda e direita mudam o mês, espaço dá play, barra abre a busca."></canvas>
+
+<header id="cab">
+  <nav id="assuntos" aria-label="Assuntos"></nav>
+  <h1 id="pergunta"></h1>
+  <p id="frase" aria-live="polite"></p>
+</header>
+
+<div id="lado">
+  <div id="buscaCx">
+    <label class="so-leitor" for="busca">Ache a sua skin</label>
+    <input id="busca" type="search" placeholder="ache a sua skin" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="achados" aria-autocomplete="list">
+    <ul id="achados" role="listbox" hidden></ul>
+  </div>
+  <div id="miudos">
+    <button id="moeda" type="button" aria-label="Trocar moeda"><span data-m="usd">US$</span><span data-m="brl">R$</span></button>
+    <button id="bPasseio" type="button">passeio</button>
+    <button id="bFeito" type="button">como foi feito</button>
+  </div>
+</div>
+<div id="legenda" role="group" aria-label="Raridade: toque para isolar"></div>
+<p id="bilhete" hidden></p>
+
+<div id="palco" hidden></div>
+<button id="play" type="button" aria-pressed="false" aria-label="dar play no tempo"><i></i></button>
+<p id="convite" hidden>segure uma gota e arraste:<br>o tempo vai junto</p>
+<p id="recado" role="status" hidden></p>
+
+<aside id="ficha" hidden aria-label="Ficha da skin"></aside>
+
+<dialog id="feito" aria-labelledby="feitoT">
+  <h2 id="feitoT">Como foi feito</h2>
+  <p class="tres"><span><b>34 milhões</b> de registros diários</span><span><b>1.974</b> skins</span><span><b>28</b> perguntas</span></p>
+  <p>Preço e unidades vendidas por dia nas páginas públicas do Mercado da Comunidade Steam, de 13/08/2013 a 23/12/2026. Preço pedido em Skinport, CSFloat, Market.CSGO, Waxpeer e LIS-SKINS em 22/12/2026. Câmbio do Federal Reserve. Tudo respondido em SQL, só com contagem e mediana.</p>
+  <ol>
+    <li>A Steam não mostra preço acima de uns US$ 2 mil: as mais caras só aparecem nas lojas.</li>
+    <li>O mês de estreia tem preço inflado; as contas partem do 3º mês.</li>
+    <li>Mês com menos de 3 dias de venda repete o preço anterior (gota vazada). Dezembro de 2026 vai até o dia 23.</li>
+  </ol>
+  <p>Feito por <b>Gleidison Jr</b>, analista de dados sênior. <a href="https://github.com/Gleidisonjr/skinlytics" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/gleidisonjr/" target="_blank" rel="noopener">LinkedIn</a></p>
+  <p class="fino">Projeto de estudo, sem vínculo com a Valve. Counter-Strike, Steam e as imagens das skins pertencem à Valve Corporation; as fotos vêm do CDN da Steam.</p>
+  <form method="dialog"><button type="submit">fechar</button></form>
+</dialog>
+
+<noscript><p style="padding:24px">Esta página é um gráfico interativo e precisa de JavaScript.</p></noscript>
+<script src="js/dados.js"></script>
+<script src="js/vistas.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
