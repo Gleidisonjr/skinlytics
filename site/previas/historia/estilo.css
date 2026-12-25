@@ -266,3 +266,4 @@ th[scope=row]{width:52px;text-align:left}
 @media(max-width:760px){.tp-1{display:none}.tp{padding-bottom:0}}
 
 .tp{margin-bottom:34px}
+.resto b small{display:block;font-weight:500;color:var(--c);font-size:13px}

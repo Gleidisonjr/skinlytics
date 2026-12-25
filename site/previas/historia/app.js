@@ -12,7 +12,7 @@ const mesT = s => MES[+s.slice(5) - 1] + ' de ' + s.slice(0, 4);
 const pc = x => (x > 0 ? '+' : x < 0 ? '−' : '') + br(Math.abs(x * 100)) + '%';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
-const COR = { 'Consumidor': '#7e8c94', 'Industrial': '#2aa9c9', 'Militar': '#2456e6', 'Restrito': '#702daa', 'Secreto': '#c04cc6', 'Oculto': '#cf3a31', 'Faca ou luva': '#b98a0c', 'Contrabando': '#8a5a12' };
+const COR = { 'Consumidor': '#7e8c94', 'Industrial': '#2aa9c9', 'Militar': '#2456e6', 'Restrito': '#702daa', 'Secreto': '#c04cc6', 'Oculto': '#cf3a31', 'Faca ou luva': '#b98a0c', 'Contrabandeado': '#8a5a12' };
 const PRE = 'https://community.akamai.steamstatic.com/economy/image/';
 const cel = () => innerWidth <= 760;
 const parado = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -132,7 +132,7 @@ function cap1(D, A) {
   }
   { // raridade: vendas × dinheiro
     const td = D.rar.reduce((a, b) => a + b[1], 0), tu = D.rar.reduce((a, b) => a + b[2], 0), L = [...D.rar].reverse(), f = L[0];
-    sec(1, { id: 'raridade', cls: 'lado', q: TX.raridade.q, r: TX.raridade.r({ un: br(f[2] / tu * 100, 1), din: br(f[1] / td * 100) }),
+    sec(1, { id: 'raridade', cls: 'lado', nota: TX.raridade.nota, q: TX.raridade.q, r: TX.raridade.r({ un: br(f[2] / tu * 100, 1), din: br(f[1] / td * 100) }),
       des: g => {
         const c = cel(), W = g.clientWidth, H = c ? 470 : 540, e = H - 50, bl = c ? 44 : 110, m = c ? 104 : 170, xa = m, xb = W - m - bl, z = c ? 13 : 17; let ya = 34, yb = 34, o = '';
         L.forEach(([r, d, u]) => {
@@ -170,7 +170,7 @@ function cap2(D) {
     const T = TX.caras, C = D.caras, mx = C[0].p, hb = 190, tp = k => (k.t !== 'Normal' ? k.t + ' · ' : '') + k.d;
     const pd = (k, i) => `<div class="pd">${foto(k, k.n, '512fx384f')}<div><b>${k.n}</b><small>${tp(k)}</small><strong${i === 0 ? ' data-n="cara"' : ''}>US$ ${br(k.p)}</strong></div><div class="deg cy" style="height:${Math.round(k.p / mx * hb)}px;--i:${[0, 3, 6][i]}">${i + 1}</div></div>`;
     sec(2, { id: 'caras', q: T.q, r: T.r({ nome: C[0].n, desgaste: C[0].d, preco: br(C[0].p) }), nota: T.nota,
-      des: g => { g.innerHTML = `<div class="podio">${pd(C[1], 1)}${pd(C[0], 0)}${pd(C[2], 2)}</div><div class="resto">${C.slice(3).map((k, i) => `<div><span>${i + 4}º</span>${foto(k, k.n)}<b>${k.n}</b><strong>US$ ${br(k.p)}</strong></div>`).join('')}</div>`; } });
+      des: g => { g.innerHTML = `<div class="podio">${pd(C[1], 1)}${pd(C[0], 0)}${pd(C[2], 2)}</div><div class="resto">${C.slice(3).map((k, i) => `<div><span>${i + 4}º</span>${foto(k, k.n)}<b>${k.n}<small>${tp(k)}</small></b><strong>US$ ${br(k.p)}</strong></div>`).join('')}</div>`; } });
   }
   { // desgaste
     let at = 0; const T = TX.desgaste, N = ['Nova de Fábrica', 'Pouco Usada', 'Testada em Campo', 'Bem Desgastada', 'Veterana de Guerra'];
@@ -188,12 +188,19 @@ function cap2(D) {
         r.innerHTML = frase(k);
       } });
   }
-  { // StatTrak e Souvenir, por faixa de preço da normal
-    const T = TX.tipos, Z = D.tipos, st = Z.stattrak.filter(x => x), mx = Math.max(...Z.stattrak.filter(x => x), ...Z.souvenir.filter(x => x));
-    sec(2, { id: 'tipos', cls: 'lado', q: T.q, r: T.r({ stMin: br((Math.min(...st) - 1) * 100), stMax: br((Math.max(...st) - 1) * 100), soAte1: br(Z.souvenir[0], 1) }), nota: T.nota({ st: br(Z.pares_st), so: br(Z.pares_so) }),
+  { // Souvenir ÷ normal mês a mês (só as Souvenir que já existiam antes de maio de 2026, normal de US$ 1 ou mais); StatTrak em uma frase
+    const T = TX.tipos, Z = D.tipos, n = Z.meses.length, ia = Z.meses.indexOf('2026-04'), u = n - 1, im = Z.meses.indexOf('2026-05');
+    sec(2, { id: 'tipos', cls: 'lado', q: T.q, r: T.r({ abr: br(Z.souvenir[ia] * 100), hoje: br(Z.souvenir[u] * 100), st: br((Z.stattrak - 1) * 100) }), nota: T.nota,
       des: g => {
-        const barra = (v, cor, n) => v ? `<div class="tr"><i class="cx" style="width:${v / mx * 74}%;background:${cor}"></i><strong>${br(v, v >= 2 ? 1 : 2)}×<small>${n}</small></strong></div>` : `<div class="tr sem"><i style="width:3px;background:#e4e7ec"></i><strong>${T.poucos}<small>${n}</small></strong></div>`;
-        g.innerHTML = `<div class="tp" role="img" aria-label="Preço dividido pelo da normal, por faixa de preço da normal. ${Z.faixas.map((f, i) => `${f}: StatTrak ${Z.stattrak[i] ? br(Z.stattrak[i], 2) : 'sem dado'}, Souvenir ${Z.souvenir[i] ? br(Z.souvenir[i], 2) : 'sem dado'}`).join('; ')}"><p class="tp-l"><span>normal de</span><span>quantas vezes o preço da normal</span></p>${Z.faixas.map((f, i) => `<div class="tp-f" style="--i:${i * 2}"><b>${f}</b><div>${barra(Z.stattrak[i], '#cf6a1c', T.st)}${Z.souvenir[i] ? barra(Z.souvenir[i], '#b98a0c', T.so) : ''}</div></div>`).join('')}<i class="tp-1" style="left:calc(${cel() ? '0px' : '150px'} + (100% - ${cel() ? '0px' : '150px'}) * ${1 / mx * .74})"><span>1× = normal</span></i></div>`;
+        const c = cel(), W = g.clientWidth, H = c ? 300 : 400, r = c ? 70 : 96, t = 56, b = H - 30, X = i => i / (n - 1) * (W - r), Y = v => b - v / 1.15 * (b - t), z = c ? 13 : 16, ev = X(im + 21 / 31), pts = Z.souvenir.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ');
+        const pt = (i, an, dx, dy) => `<circle cx="${X(i)}" cy="${Y(Z.souvenir[i])}" r="6" fill="#b98a0c" stroke="#fff" stroke-width="2"/><text x="${X(i) + dx}" y="${Y(Z.souvenir[i]) + dy}" text-anchor="${an}" font-size="${z + 3}" class="f8">US$ ${br(Z.souvenir[i] * 100)}</text>`;
+        g.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Preço da Souvenir quando a normal custa 100 dólares, mês a mês: ${Z.meses.map((m, i) => mesT(m) + ' ' + br(Z.souvenir[i] * 100)).join('; ')}">
+<line x1="0" x2="${W - r}" y1="${Y(1)}" y2="${Y(1)}" stroke="#9aa3af" stroke-dasharray="4 4"/><text class="e" x="0" y="${Y(1) - 8}" font-size="${z - 1}">${T.normal}</text>
+<line x1="${ev}" x2="${ev}" y1="22" y2="${b}" stroke="#14171c" stroke-width="1.5"/><text x="${c ? W - 2 : ev}" y="14" font-size="${z - 1}" class="f8" text-anchor="${c ? 'end' : 'middle'}">${c ? T.marcoC : T.marco}</text>
+<polyline class="tz" pathLength="1" points="${pts}" fill="none" stroke="#b98a0c" stroke-width="${c ? 3.5 : 4.5}" stroke-linejoin="round"/>
+<g class="ap" style="--d:1500ms">${pt(ia, c ? 'end' : 'middle', 0, 30)}${pt(u, 'start', 12, 22)}</g>
+<line x1="0" x2="${W - r}" y1="${b}" y2="${b}" stroke="#14171c" stroke-width="1.5"/>${Z.meses.map((m, i) => (c ? i % 6 === 0 : i % 3 === 0) ? `<text class="e" x="${X(i)}" y="${b + 20}" font-size="${z - 2}" text-anchor="${i === 0 ? 'start' : 'middle'}">${MES[+m.slice(5) - 1]} ${m.slice(2, 4)}</text>` : '').join('')}</svg>`;
+        dica($('svg', g), e => { const q = g.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - q.left) / (q.width - r) * (n - 1)))); return `<b>${mesT(Z.meses[i])}</b>: US$ ${br(Z.souvenir[i] * 100)}<br>${br(Z.pares[i])} pares Souvenir e normal`; });
       } });
   }
 }
@@ -348,10 +355,10 @@ function busca(D, anoAtual, anosC) {
       }
       ficha(g);
     } });
-  const mostraFicha = i => { const s = B.skins[i], n = B.M - s[4], pm = {}; for (let m = 0; m < n; m++) { const v = U[off[i] + m]; if (v) pm[rot(s[4] + m)] = v; } atual = { n: rotulo(s), r: s[2], f: s[3], d: B.desg[s[5]], pm, so: s[7] }; ficha(d.g); };
+  const mostraFicha = i => { const s = B.skins[i], n = B.M - s[4], pm = {}; for (let m = 0; m < n; m++) { const v = U[off[i] + m]; if (v) pm[rot(s[4] + m)] = v; } atual = { n: rotulo(s), r: s[2], f: s[3], d: B.desg[s[5]], pm, so: s[7], loja: s[8] }; ficha(d.g); };
   function ficha(g) {
     const k = atual, ks = Object.keys(k.pm).sort(), el = $('.ficha', g), cab = `<h4>${esc(k.n)}</h4><p class="rr"><i style="background:${COR[k.r]}"></i>${k.r}${k.so ? '' : ' · ' + k.d}</p>`;
-    if (!ks.length) { el.innerHTML = `<div>${foto(k, k.n, '512fx384f', 'gd')}</div><div>${cab}<p>${k.so ? T.soSouvenir : T.semPreco}</p></div>`; return; }
+    if (!ks.length) { el.innerHTML = `<div>${foto(k, k.n, '512fx384f', 'gd')}</div><div>${cab}<p>${k.so ? T.soSouvenir : T.semPreco}${k.loja ? ' ' + T.loja(usd(k.loja)) : ''}</p></div>`; return; }
     const u = ks[ks.length - 1], ult = k.pm[u], mx = Math.max(...ks.map(m => k.pm[m])), kmx = ks.find(m => k.pm[m] === mx), anos = u === HOJE ? anosC.filter(a => k.pm[a + '-12']) : []; if (!anos.includes(anoB)) anoB = anos.includes(anoAtual()) ? anoAtual() : anos[0];
     const idx = m => (+m.slice(0, 4) - 2013) * 12 + +m.slice(5) - 8, i0 = idx(ks[0]), i1 = Math.max(idx(HOJE), i0 + 1), W = 560, H = 150, X = m => (idx(m) - i0) / (i1 - i0) * W, Y = v => 126 - v / mx * 108;
     let pt = '', ant = null, sos = ''; ks.forEach((m, j) => { const liga = ant !== null && idx(m) === ant + 1; pt += (liga ? 'L' : 'M') + X(m).toFixed(1) + ',' + Y(k.pm[m]).toFixed(1); if (!liga && (j === ks.length - 1 || idx(ks[j + 1]) !== idx(m) + 1)) sos += `<circle cx="${X(m)}" cy="${Y(k.pm[m])}" r="1.6" fill="#2456e6"/>`; ant = idx(m); });
@@ -359,7 +366,7 @@ function busca(D, anoAtual, anosC) {
     el.innerHTML = `<div>${foto(k, k.n, '512fx384f', 'gd')}</div><div>${cab}
 <div class="nums"><div><strong data-n="busca_preco">${usd(ult)}</strong>${u === HOJE ? T.hoje : T.ultimo + ' ' + mesT(u)}</div><div><strong>${usd(mx)}</strong>${mx >= 1600 ? TX.famosas.teto : T.recorde + ' ' + mesT(kmx)}</div><div><strong>${pc(ult / mx - 1)}</strong>${T.contra}</div></div>
 <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Preço de ${esc(k.n)} de ${mesT(ks[0])} a ${mesT(u)}"><path d="${pt}" fill="none" stroke="#2456e6" stroke-width="2.5" stroke-linejoin="round"/>${sos}<circle cx="${X(kmx)}" cy="${Y(mx)}" r="4" fill="#fff" stroke="#14171c" stroke-width="2"/><circle cx="${X(u)}" cy="${Y(ult)}" r="5" fill="#2456e6"/><line x1="0" x2="${W}" y1="126" y2="126" stroke="#14171c"/><text class="e" x="0" y="145" font-size="14">${ks[0].slice(0, 4)}</text><text class="e" x="${W}" y="145" font-size="14" text-anchor="end">2026</text></svg>
-${anos.length ? `<p class="cem">${teto ? `<span data-n="busca_cem">${T.teto}</span>` : T.cem({ ano: anoB, valor: br(v), cor: v >= 100 ? 'var(--sobe)' : 'var(--cai)' })}</p>${chips(anos, anos.indexOf(anoB), 'anos', 'Ano da compra')}` : `<p class="cem">${u === HOJE ? T.semAno : T.semHoje}</p>`}</div>`;
+${anos.length ? `<p class="cem">${teto ? `<span data-n="busca_cem">${T.teto}</span>` : T.cem({ ano: anoB, valor: br(v), cor: v >= 100 ? 'var(--sobe)' : 'var(--cai)' })}</p>${chips(anos, anos.indexOf(anoB), 'anos', 'Ano da compra')}` : `<p class="cem"><span data-n="busca_cem">${u === HOJE ? T.semAno : ult >= 1600 ? T.acimaTeto : T.semHoje}</span>${u !== HOJE && k.loja ? ' ' + T.loja(usd(k.loja)) : ''}</p>`}</div>`;
     const ch = $('.chips', el); if (ch) ligaChips(ch, i => { anoB = anos[i]; ficha(g); $$('button', $('.chips', el))[i].focus(); });
     const sv = $('svg', el); dica(sv, e => { const r = sv.getBoundingClientRect(), i = i0 + Math.round((e.clientX - r.left) / r.width * (i1 - i0)), m = ks.find(x => idx(x) === i); return m ? `<b>${mesT(m)}</b>: ${usd(k.pm[m])}` : ''; });
   }

@@ -14,7 +14,8 @@ window.TX = {
     nota: 'As 14 que mais movimentaram de dezembro de 2025 a novembro de 2026, em milhões de dólares. Cada modelo de faca ou luva conta separado. A foto é da skin que mais gira em cada uma. Fonte: análise 27.' },
   raridade: {
     q: 'Quem vende muito é quem fatura muito?',
-    r: d => `Não. <b>Facas e luvas</b> são <b data-n="faca_un">${d.un}%</b> das vendas e ficam com <b data-n="faca_din">${d.din}%</b> do dinheiro. As skins comuns fazem o contrário.` },
+    r: d => `Não. <b>Facas e luvas</b> são <b data-n="faca_un">${d.un}%</b> das vendas e ficam com <b data-n="faca_din">${d.din}%</b> do dinheiro. As skins comuns fazem o contrário.`,
+    nota: 'Dezembro de 2025 a novembro de 2026. Facas e luvas foram separadas das Ocultas.' },
   concentracao: {
     q: 'E o dinheiro se espalha entre as skins?',
     r: d => `Pouco. De cada 100 skins, <b>10</b> ficam com <b data-n="conc">${d.parte}%</b> do dinheiro.`,
@@ -25,21 +26,21 @@ window.TX = {
     nota: d => `${d.total} versões (skin, desgaste e tipo) com venda na Steam em dezembro de 2026. A foto é da mais negociada de cada faixa. Fonte: tabela mensal e lojas.` },
   caras: {
     q: 'E as mais caras?',
-    r: d => `Luvas. Uma <b>${d.nome}</b> ${d.desgaste} é anunciada por <b>US$ ${d.preco}</b>.`,
+    r: d => `Luvas. Um par de <b>${d.nome}</b> ${d.desgaste} é anunciado por <b>US$ ${d.preco}</b>.`,
     nota: 'Menor preço pedido entre cinco lojas em 22/12/2026, uma versão por skin, só as que estão em três lojas ou mais. É anúncio, não venda. Padrões raros, fases como Ruby e adesivos valem mais e não entram. Fonte: análise 23.' },
   desgaste: {
     q: 'Por que a mesma skin tem vários preços?',
     r: d => `A mesma pintura, cinco estados. Uma <b>${d.nome}</b> Nova de Fábrica custa <b data-n="desg">${d.vezes} vezes</b> a Veterana de Guerra.`,
     nota: d => `Oito skins conhecidas, escolha nossa. Preço na Steam em dezembro de 2026. No conjunto, a Nova de Fábrica típica custa ${d.tipico} vezes a Testada em Campo (análise 18).` },
   tipos: {
-    q: 'E as versões especiais, quanto a mais?',
-    r: d => `A <b>StatTrak</b>, que conta as eliminações, custa de <b data-n="st_min">${d.stMin}%</b> a <b data-n="st_max">${d.stMax}%</b> a mais. A <b>Souvenir</b>, de campeonato, só dispara nas skins de centavos: <b data-n="so_ate1">${d.soAte1} vezes</b> a normal. De US$ 1 para cima, custa quase o mesmo.`,
-    nota: d => `Preço típico dividido pelo da versão normal da mesma skin e desgaste, por faixa de preço da normal. ${d.st} pares StatTrak e ${d.so} Souvenir com venda em dezembro de 2026; acima de US$ 100 há poucas Souvenir para comparar. Fonte: análises 17 e 26.`,
-    st: 'StatTrak', so: 'Souvenir', poucos: 'poucos pares' },
+    q: 'Quanto custa a Souvenir quando a normal custa US$ 100?',
+    r: d => `Até abril de 2026, menos da metade: <b data-n="so_abr">US$ ${d.abr}</b>. Em 22 de maio ela passou a valer no contrato de troca, e em dezembro custa <b data-n="so_hoje">US$ ${d.hoje}</b>. Já a <b>StatTrak</b>, que conta as eliminações, custa cerca de <b data-n="st">${d.st}%</b> a mais que a normal.`,
+    marco: '22 de maio: Souvenir passa a valer no contrato de troca', marcoC: '22 de maio: vale no contrato de troca', normal: 'preço da normal: US$ 100',
+    nota: 'Souvenir ÷ normal da mesma skin e desgaste. Só Souvenir de antes de maio de 2026 e normal de US$ 1 ou mais. A coincidência não prova a causa. Fonte: análises 17 e 26.' },
   anos: {
     q: 'Em que anos as skins subiram?',
     r: d => `Em <b>${d.sub} de ${d.n}</b>. Ficaram quase paradas em <b>${d.parados}</b>. O melhor foi <b>${d.max}</b>, com <b data-n="ano_max">${d.vmax}</b>; o pior é <b>${d.min}</b>, com <b data-n="ano_min">${d.vmin}</b>.`,
-    nota: 'Mudança do preço típico da mesma versão, de dezembro a dezembro, com venda nos dois meses. Cinza: menos de 2% para cima ou para baixo. 2026 vai até 23 de dezembro. Fonte: análise 10.' },
+    nota: 'Preço típico da mesma versão, de dezembro a dezembro; cinza é menos de 2%. Em 2026 a Valve baniu 960 mil contas de robôs (março) e liberou Souvenir no contrato de troca (maio): a data coincide, não prova a causa. Fonte: análise 10.' },
   calendario: {
     q: 'E dentro do ano, tem mês bom?',
     r: d => `Tem padrão, não regra: <b>${d.bom}</b> subiu em <b data-n="mes_bom">${d.nbom} dos 13</b> anos; <b>${d.ruins}</b>, só em <b data-n="mes_ruim">${d.nruim}</b>.`,
@@ -52,13 +53,13 @@ window.TX = {
     q: 'Uma regra do jogo mexe no preço?',
     r: d => `Muito. Em 22 de outubro de 2025 o jogo passou a trocar cinco skins <b>Ocultas</b> por uma <b>faca ou luva</b>. As Ocultas subiram e as facas e luvas caíram: US$ 100 nelas viraram <b data-n="fa_dez">US$ ${d.faDez}</b> em dezembro de 2025 e <b data-n="fa_hoje">US$ ${d.faHoje}</b> um ano depois.`,
     marco: '22 de outubro: a troca começa', oculto: 'Ocultas', facas: 'Facas e luvas', demais: 'as demais', base: 'US$ 100 em set de 2025',
-    nota: d => `Preço típico de ${d.o} versões Ocultas, ${d.f} de faca ou luva e ${d.d} das demais, sempre as mesmas, com venda em todos os meses. Setembro de 2025 vale US$ 100. A coincidência de datas não prova a causa. Fonte: tabela mensal.` },
+    nota: d => `Preço típico de ${d.o} versões Ocultas de coleções com faca ou luva, ${d.f} de faca ou luva e ${d.d} das demais, sempre as mesmas. Cinco StatTrak dão só faca StatTrak. Setembro de 2025 vale US$ 100. A coincidência não prova a causa.` },
   cap4aviso: 'Isto conta o que já aconteceu. Não é recomendação de compra.',
   cem: {
     q: 'E se você tivesse guardado US$ 100 em uma skin?',
     r: d => `US$ 100 em cada uma destas oito famosas, em dezembro de <b>${d.ano}</b>. Em dezembro de 2026, <b>${d.g} de ${d.n}</b> valem mais; a <b>${d.nome}</b> viraria <b data-n="cem">US$ ${d.valor}</b>. A versão típica do mercado, <b data-n="tipica">US$ ${d.tipica}</b>.`,
     tipica: 'Versão típica', tipicaSub: 'todo o mercado', marca: 'os US$ 100 da compra', teto: 'comprada no teto da Steam, fora da conta', semPreco: 'ainda não tinha preço',
-    nota: 'Oito skins famosas, escolha nossa: por serem as famosas de hoje, renderam mais que o comum. Preço da Steam, antes da taxa de 15%; o dinheiro da venda vira saldo da carteira Steam. Não é recomendação de compra. Fonte: tabela mensal.' },
+    nota: 'Oito famosas, escolha nossa: renderam mais que o comum. Preço da Steam, antes da taxa de 15%; a venda vira saldo da carteira. Doppler mistura fases e Case Hardened, padrões: os raros valem muito mais. Não é recomendação de compra.' },
   doze: {
     q: 'Guardar por um ano costuma dar certo?',
     r: d => `Depende do ano, e a taxa pesa. Nos últimos 12 meses, <b>${d.subiu}</b> de cada 10 versões subiu e só <b>${d.lucrou}</b> daria lucro depois da taxa de 15% da Steam. Depois da taxa, a maioria lucrou em só <b data-n="anos_lucro">${d.anos} dos ${d.n}</b> anos.`,
@@ -82,9 +83,9 @@ window.TX = {
   sua: {
     q: 'E a sua skin?',
     r: 'Procure entre as <b>1.974</b>. O preço, a vida dela e quanto renderiam US$ 100.',
-    nota: 'Preço mensal na Steam da versão normal mais negociada de cada skin. Mês sem venda fica em branco. Compra perto do teto de preço da Steam (US$ 380 até 2016, cerca de US$ 2 mil depois) fica fora da conta dos US$ 100.',
+    nota: 'Preço mensal na Steam da versão normal mais negociada de cada skin; mês sem venda fica em branco. Compra perto do teto da Steam (US$ 400 até abril de 2017, perto de US$ 2 mil depois) fica fora da conta dos US$ 100.',
     hoje: 'dezembro de 2026', ultimo: 'último mês com venda,', recorde: 'recorde,', contra: 'contra o recorde', semPintura: 'sem pintura',
-    teto: 'Comprada nesse ano, ela estava no teto de preço da Steam: a conta dos US$ 100 não vale.', semAno: 'Ainda não tem um dezembro para comparar.', semHoje: 'Sem venda em dezembro de 2026: não dá para fazer a conta dos US$ 100.',
+    teto: 'Comprada nesse ano, ela estava no teto de preço da Steam: a conta dos US$ 100 não vale.', semAno: 'Ainda não tem um dezembro para comparar.', semHoje: 'Sem venda suficiente na Steam em dezembro de 2026.', acimaTeto: 'Hoje ela vale mais que o teto de preço da Steam, por isso quase não aparece lá.', loja: d => `Nas lojas, a partir de <b data-n="busca_loja">${d}</b> (anúncio de 22/12/2026).`,
     semPreco: 'Sem venda suficiente na Steam para desenhar a história.', soSouvenir: 'Só existe em versão Souvenir, que não entra nesta busca.',
     cem: d => `US$ 100 nela em dezembro de <b>${d.ano}</b> seriam <b data-n="busca_cem" style="color:${d.cor}">US$ ${d.valor}</b> em dezembro de 2026.`,
     nada: 'Nenhuma skin com esse nome.' },
@@ -97,7 +98,7 @@ window.TX = {
     q: 'Quanto muda a mesma skin de uma loja para outra?',
     r: d => `A mesma <b>${d.nome}</b> sai por <b>${d.min}</b> na ${d.lmin} e por ${d.max} na ${d.lmax}: <b data-n="mesma">${d.dif}%</b> a mais. No caso típico de US$ 10 ou mais, a diferença é de <b data-n="dif">${d.tipica}%</b>.`,
     barata: 'mais barata',
-    nota: 'Sete das oito famosas, no mesmo desgaste em todas as lojas; a Karambit Doppler ficou de fora por não ter dado em duas delas. Menor anúncio de cada loja em 22/12/2026. Fonte: análise 21.' },
+    nota: 'Sete das oito famosas, no mesmo desgaste em todas as lojas; a Karambit Doppler ficou de fora porque duas lojas separam as fases. Menor anúncio de cada loja em 22/12/2026. Fonte: análise 21.' },
   fim: {
     f1: d => `Em 13 anos passaram US$ ${d.total} bilhões pela Steam. Em ${d.mes}, 10% das skins ficaram com ${d.conc}% do dinheiro.`,
     f2: d => `US$ 100 pagos na estreia viram US$ ${d.m6} em seis meses, no caso típico.`,
