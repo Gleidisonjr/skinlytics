@@ -351,7 +351,7 @@ function busca(D, anoAtual, anosC) {
   let B = null, U = null, off = null, carregando = null, sel = -1, achados = [], atual = null, anoB = anoAtual();
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const rotulo = s => s[1] ? s[0] + ' ' + s[1] : `${s[0]} (${T.semPintura})`;
-  const carrega = () => carregando || (carregando = Promise.all([J('dados/busca.json'), fetch('dados/busca.bin').then(r => r.arrayBuffer())]).then(([j, b]) => {
+  const carrega = () => carregando || (carregando = Promise.all([J('dados/busca.json?v=23d466cf'), fetch('dados/busca.bin?v=23d466cf').then(r => r.arrayBuffer())]).then(([j, b]) => {
     B = j; U = new Float32Array(b); const M = j.meses[1]; let o = 0; off = j.skins.map(s => { const d = o; o += M - s[4]; return d; });
     B.nomes = j.skins.map(s => norm(s[0] + ' ' + s[1])); B.M = M; B.y0 = +j.meses[0].slice(0, 4); B.m0 = +j.meses[0].slice(5) - 1; document.documentElement.dataset.busca = j.skins.length;
   }));
@@ -437,8 +437,8 @@ function cap5(D) {
 }
 
 /* ───────── partida ───────── */
-J('dados/abre.json').then(A => {
+J('dados/abre.json?v=23d466cf').then(A => {
   corrida(A);
-  return Promise.all([1, 2, 3, 4, 5].map(i => J(`dados/c${i}.json`))).then(c => { cap1(c[0], A); cap2(c[1]); cap3(c[2]); cap4(c[3]); cap5(c[4]); rola(); document.documentElement.dataset.ok = 1; if (location.hash.length > 1) { const e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); } });
+  return Promise.all([1, 2, 3, 4, 5].map(i => J(`dados/c${i}.json?v=23d466cf`))).then(c => { cap1(c[0], A); cap2(c[1]); cap3(c[2]); cap4(c[3]); cap5(c[4]); rola(); document.documentElement.dataset.ok = 1; if (location.hash.length > 1) { const e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); } });
 }).catch(e => { console.error(e); document.documentElement.dataset.erro = 1; $('#topo .leg').textContent = 'Não foi possível carregar os dados. Recarregue a página.'; });
 })();
