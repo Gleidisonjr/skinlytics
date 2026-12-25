@@ -36,7 +36,7 @@
 <header id="topo">
   <div class="abre-t">
     <h1>Skins de Counter-Strike já movimentaram <span class="nb"><em data-n="total">US$ 7,3 bilhões</em>.</span></h1>
-    <p class="sub">Skin é a pintura de uma arma do jogo. Não muda a partida e se vende por dinheiro de verdade. Aqui estão <b>13 anos</b> desse mercado na Steam: <b>1.974 skins</b>, <b>34 milhões</b> de registros de preço.</p>
+    <p class="sub">Skin é a pintura de uma arma do jogo. Não muda a partida, e se compra e se vende. Aqui estão <b>13 anos</b> desse mercado na Steam: <b>1.974 skins</b>, <b>34 milhões</b> de registros de preço.</p>
     <p class="autor">Por <a href="https://www.linkedin.com/in/gleidisonjr/">Gleidison Jr</a>, analista de dados</p>
   </div>
   <div class="abre-g">
@@ -49,11 +49,11 @@
 <main>
 <section class="cap" id="c1"><p class="cap-n">Capítulo 1</p><h2>Tanto dinheiro assim faz das skins um mercado de verdade.</h2></section>
 <div id="g1" class="corpo"></div>
-<section class="cap" id="c2"><p class="cap-n">Capítulo 2</p><h2>Nesse mercado tem skin de centavos e skin pelo preço de um carro.</h2></section>
+<section class="cap" id="c2"><p class="cap-n">Capítulo 2</p><h2>Tem skin de centavos e skin de milhares de dólares.</h2></section>
 <div id="g2" class="corpo"></div>
 <section class="cap" id="c3"><p class="cap-n">Capítulo 3</p><h2>E nenhum desses preços fica parado.</h2></section>
 <div id="g3" class="corpo"></div>
-<section class="cap" id="c4"><p class="cap-n">Capítulo 4</p><h2>Se o preço sobe e desce, vale a pena guardar uma skin?</h2></section>
+<section class="cap" id="c4"><p class="cap-n">Capítulo 4</p><h2>Se o preço sobe e desce, vale a pena guardar uma skin?</h2><p class="cap-s">Isto conta o que já aconteceu. Não é recomendação de compra.</p></section>
 <div id="g4" class="corpo"></div>
 <section class="cap" id="c5"><p class="cap-n">Capítulo 5</p><h2>Decidiu comprar? A loja muda a conta.</h2></section>
 <div id="g5" class="corpo"></div>
@@ -61,23 +61,24 @@
 <section class="fim" id="fim">
   <p class="cap-n">Para lembrar</p>
   <ol class="tres">
-    <li><b>É grande e concentrado.</b> <span id="f1">Poucas skins ficam com quase todo o dinheiro.</span></li>
+    <li><b>É grande e concentrado.</b> <span id="f1">Poucas skins ficam com a maior parte do dinheiro.</span></li>
     <li><b>O preço cai logo depois da estreia.</b> <span id="f2">Quem compra no lançamento costuma pagar mais.</span></li>
-    <li><b>Guardar deu certo por anos, mas não é garantia.</b> <span id="f3">2026 foi o pior ano da série.</span></li>
+    <li><b>Guardar por muito tempo rendeu. Por um ano, na maioria das vezes não.</b> <span id="f3">A taxa de 15% da Steam come o ganho na maior parte dos anos.</span></li>
   </ol>
   <div class="feito">
     <div>
       <h3>Como foi feito</h3>
-      <p><b>34 milhões</b> de registros diários de preço da Steam, de 13/08/2013 a 23/12/2026, para <b>1.974 skins</b>. Coleta própria, conferida contra o catálogo. <b>28 análises</b> em SQL; os números desta página são refeitos por um segundo cálculo antes de publicar.</p>
+      <p><b>34 milhões</b> de registros de preço da Steam, de 13/08/2013 a 23/12/2026, para <b>1.974 skins</b>. Coleta própria, conferida contra o catálogo. <b>28 análises</b> em SQL; os números desta página são refeitos por um segundo cálculo antes de publicar.</p>
       <p class="links"><a href="https://github.com/Gleidisonjr/skinlytics">Código e dados no GitHub</a><a href="https://www.linkedin.com/in/gleidisonjr/">Gleidison Jr no LinkedIn</a></p>
     </div>
     <div>
       <h3>Limites</h3>
       <ul>
-        <li>A Steam tem teto de preço, perto de US$ 2 mil. Skin acima disso fica fora das contas de valorização.</li>
-        <li>Dezembro de 2026 vai até o dia 23: vale para preço, não para volume.</li>
-        <li>Preço das lojas é preço pedido em 22/12/2026, não preço de venda.</li>
-        <li>O passado não promete nada. Isto não é recomendação de compra.</li>
+        <li>A Steam tem teto de preço, perto de US$ 2 mil. As skins mais caras quase não aparecem no histórico dela.</li>
+        <li id="l-steam">Preço da Steam é o que o comprador paga. Quem vende paga 15% de taxa e recebe saldo da carteira Steam.</li>
+        <li>"Dezembro de 2026" é o preço típico de 1 a 23/12: vale para preço, não para volume. Preço das lojas é anúncio de 22/12/2026, não venda.</li>
+        <li>Skin é a pintura; versão é a skin em um desgaste, normal, StatTrak ou Souvenir. Mês sem venda não tem preço.</li>
+        <li>Valores sem descontar a inflação. O passado não promete nada: isto não é recomendação de compra.</li>
       </ul>
     </div>
   </div>
@@ -86,6 +87,7 @@
 </main>
 <div id="dica" role="status" aria-live="polite"></div>
 <noscript><p style="padding:24px;max-width:40em;margin:auto">Os gráficos desta página precisam de JavaScript.</p></noscript>
+<script src="textos.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
