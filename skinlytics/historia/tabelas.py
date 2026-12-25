@@ -4,7 +4,7 @@ import pathlib
 import duckdb
 
 SQL = pathlib.Path(__file__).parent / "tabelas.sql"
-TABELAS = ("versoes", "mensal", "cambio", "lojas", "acontecimentos")
+TABELAS = ("versoes", "mensal", "cambio", "lojas", "acontecimentos", "externos", "conferencia_externos")
 
 CHECAGENS = {
     "versão repetida no mês": "select count(*) - count(distinct (nome, mes)) from mensal",

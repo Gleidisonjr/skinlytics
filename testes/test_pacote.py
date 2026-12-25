@@ -38,7 +38,7 @@ def test_ficha_usa_uma_versao_so(pasta):
 
 def test_28_respostas_prontas_para_a_tela(pasta):
     p = json.loads((pasta / "analises.json").read_text(encoding="utf-8"))
-    assert [a["id"] for a in p["analises"]] == [f"{i:02}" for i in range(1, 29)]
+    assert [a["id"] for a in p["analises"]] == [f"{i:02}" for i in range(1, 30)]
     ids = {s["id"] for s in json.loads((pasta / "skins.json").read_text(encoding="utf-8"))["skins"]}
     for a in p["analises"]:
         assert a["resposta"].endswith(".") and len(a["resposta"]) < 150 and "\n" not in a["aviso"], a["id"]

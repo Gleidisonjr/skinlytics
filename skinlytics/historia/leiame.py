@@ -40,6 +40,7 @@ def frases(pasta="dados_analiticos"):
     with duckdb.connect() as con:
         r = con.execute(f"from '{pasta}/coleta.parquet'")
         coleta = dict(zip([d[0] for d in r.description], r.fetchall()[0]))
+        conferencia = con.execute(f"select median(razao_tipica), min(razao_tipica), max(razao_tipica) from '{pasta}/conferencia_externos.parquet'").fetchone()
     ultimo = coleta["ultimo_dia"]
     falta = coleta["skins_no_catalogo"] - coleta["skins_lidas"]
     ano, anterior = t["10"][-1], t["10"][-2]
@@ -86,6 +87,9 @@ def frases(pasta="dados_analiticos"):
         "25.abaixo": parte(um_ano["parte_abaixo_da_estreia"]),
         "26.antes": parte(next((l["vezes_das_antigas"] for l in todas("26") if l["mes"] == "2026-04-01"), 0) or 0),
         "26.agora": parte(todas("26")[-1]["vezes_das_antigas"] or 0),
+        "29.versoes": numero(len({l["nome"] for l in t["29"]})),
+        "29.com_fonte": numero(len({l["nome"] for l in t["29"] if l["origem"] not in ("Steam", "Lojas")})),
+        "29.razao": parte(conferencia[0] or 0), "29.razao_min": parte(conferencia[1] or 0), "29.razao_max": parte(conferencia[2] or 0),
         "27.arma": t["27"][0]["arma"],
         "27.parte": parte(t["27"][0]["parte_do_dinheiro"]),
         "28.dia": maior("dia da semana")["quando"],

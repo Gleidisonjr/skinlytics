@@ -72,6 +72,17 @@ Só entra a versão com 6 meses de preço próprio, ou com 2 se estreou nos últ
 
 `acontecimentos.parquet`: igual a `dados_base/eventos.csv`.
 
+`externos.parquet`: igual a `dados_base/precos_externos.csv`, o resumo mensal feito por [`externos.py`](skinlytics/historia/externos.py). Só versões que passam do teto de preço da Steam (cerca de US$ 1.800).
+
+| Campo | O que é |
+|---|---|
+| `origem` | De onde vem o ponto: `Buff163` (outras fontes podem entrar) |
+| `nome`, `mes` | Versão e primeiro dia do mês |
+| `preco` | Mediana do menor anúncio de cada dia, em dólar pelo câmbio médio do mês (`dados_base/cambio_externos.csv`: `mes`, `moeda_por_dolar`) |
+| `dias`, `anuncios` | Dias com anúncio no mês (mínimo 10) e quantidade típica de anúncios; vazio quando a fonte não informa |
+
+`conferencia_externos.parquet`: `origem`, `mes`, `versoes`, `razao_tipica`, `quarto_menor` e `quarto_maior` da divisão anúncio de fora ÷ preço da Steam, nas versões de US$ 10 ou mais com 30 vendas ou mais na Steam no mês.
+
 `por_dia.parquet`: `dia`, `unidades` e `dinheiro` de todas as versões do catálogo, inclusive as que não têm meses suficientes para entrar no `mensal`.
 
 `coleta.parquet`: uma linha com `linhas`, `versoes_com_venda`, `skins_com_venda`, `primeiro_dia`, `ultimo_dia`, `maior_preco_ate_abril_de_2017`, `maior_preco_depois` (o limite de preço da Steam mudou nessa época), `skins_lidas` e `skins_no_catalogo`.
@@ -122,6 +133,7 @@ Quem entra em cada conta:
 | 18 | Só versões normais; mês com menos de 30 pares fica fora |
 | 21, 22 | Versões à venda nas cinco lojas. Faixas pelo menor preço |
 | 24 | Ocultas: só as de coleções que saem de caixa, as que dão faca ou luva no contrato de troca. As outras Ocultas ficam fora dos três grupos |
+| 29 | Versões com menor anúncio de US$ 1.800 ou mais em 3 lojas, ou acima disso na fonte de fora. Um ponto por versão, mês e origem; origens diferentes não se emendam |
 | 23 | 3 lojas ou mais. Preço de entrada da versão: padrões raros, fases e adesivos não entram |
 
 | Coluna | O que é |
@@ -222,6 +234,8 @@ Quem entra em cada conta:
 | `versoes_a_venda` | Versões à venda na loja |
 | `vezes_mais_barata` | Vezes em que tem o menor preço; empate conta para todas as empatadas |
 | `menor_preco` | Menor preço entre as lojas |
+| `origem` | `Steam`, `Buff163` ou `Lojas` (29) |
+| `tipo_de_preco` | `venda` (Steam) ou `anúncio` (Buff163 e lojas) |
 | `n_lojas` | Lojas com a versão à venda |
 | `vendas_90d` | Vendas na Skinport em 90 dias |
 | `mais_cara_da_skin` | É a versão mais cara daquela skin |

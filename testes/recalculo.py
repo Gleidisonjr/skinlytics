@@ -1,4 +1,4 @@
-"""Refaz os números das 28 análises por outro caminho e confere com os CSVs.
+"""Refaz os números das 29 análises por outro caminho e confere com os CSVs.
 
     pip install pandas
     python testes/recalculo.py PASTA [--ate AAAA-MM-DD] [--analises dados_analiticos/analises]
@@ -295,11 +295,18 @@ def calcula(pasta, ate):
         for o, x in grupos:
             linhas.append({"recorte": recorte, "ordem": o, "periodos": len(x), "vezes_a_media": x.median(), "parte_acima_da_media": (x > 1).mean()})
     r["28"] = pd.DataFrame(linhas)
+    ext = pd.read_csv(RAIZ / "dados_base/precos_externos.csv", parse_dates=["mes"])
+    ext = ext[ext.nome.isin(itens.index)]
+    caras = set(ext.nome) | set(L.index[(L.count(axis=1) >= 3) & (menor >= 1800)])
+    steam = M.loc[M.index.isin(caras), M.columns >= ext.mes.min()].rename_axis("nome").reset_index().melt("nome", var_name="mes", value_name="preco").dropna().assign(origem="Steam", tipo_de_preco="venda")
+    loja = pd.DataFrame({"nome": L.index, "mes": fim, "preco": menor.values, "origem": "Lojas", "tipo_de_preco": "anúncio"})[(L.count(axis=1) >= 3).values]
+    x = pd.concat([steam, ext.assign(tipo_de_preco="anúncio")[["nome", "mes", "preco", "origem", "tipo_de_preco"]], loja[loja.nome.isin(caras)]])
+    r["29"] = x.assign(raridade=itens.grupo[x.nome].map(RARIDADES).values)
     return r
 
 
 CHAVES = {"04": ["posicao"], "05": ["posicao"], "06": ["posicao"], "07": ["raridade"], "08": ["recorte", "posicao"], "09": ["ano", "posicao"], "10": ["ano"], "13": ["raridade", "idade"],
-          "14": ["ano"], "15": ["mes", "raridade"], "16": ["mes", "raridade"], "17": ["mes", "raridade"], "26": ["mes", "raridade"], "25": ["meses_depois"], "27": ["posicao"], "28": ["recorte", "ordem"], "18": ["mes", "desgaste"], "20": ["grupo"], "21": ["faixa"], "22": ["loja"],
+          "14": ["ano"], "15": ["mes", "raridade"], "16": ["mes", "raridade"], "17": ["mes", "raridade"], "26": ["mes", "raridade"], "25": ["meses_depois"], "27": ["posicao"], "28": ["recorte", "ordem"], "18": ["mes", "desgaste"], "20": ["grupo"], "21": ["faixa"], "29": ["nome", "mes", "origem"], "22": ["loja"],
           "23": ["posicao"], "24": ["dia", "titulo"]}
 
 

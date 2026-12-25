@@ -50,4 +50,13 @@ left join (pivot (select nome, loja, centavos / 100 as preco from '{base}/lojas_
 where h.tipo_item = 'Skin' and h.menor_centavos is not null
 order by h.nome;
 
+-- Preços de fora da Steam para as versões que passam do teto dela (resumo mensal feito por externos.py). É anúncio, não venda: nunca emendar com o mensal.
+create or replace table externos as
+select origem, nome, mes::date as mes, preco::double as preco, dias::int as dias, anuncios::double as anuncios
+from read_csv('{base}/precos_externos.csv', header = true) semi join versoes using (nome) order by origem, nome, mes;
+
+-- Fonte de fora ÷ Steam, mês a mês, onde as duas têm preço: serve para dizer quanto as duas diferem.
+create or replace table conferencia_externos as
+select origem, mes::date as mes, versoes::int as versoes, razao_tipica, quarto_menor, quarto_maior from read_csv('{base}/conferencia_externos.csv', header = true) order by origem, mes;
+
 create or replace table acontecimentos as select * from '{base}/eventos.csv' order by dia, titulo;

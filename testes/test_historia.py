@@ -85,7 +85,7 @@ def respostas(tmp_path_factory):
 
 
 def test_toda_pergunta_tem_resposta(respostas):
-    assert len(analises.perguntas()) == 28 and all(respostas.values())
+    assert len(analises.perguntas()) == 29 and all(respostas.values())
     assert all(p.endswith("?") for p in analises.perguntas().values())
 
 

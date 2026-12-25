@@ -1,4 +1,4 @@
-"""As 28 respostas resumidas para tela: pergunta, frase curta, dado pronto para desenhar e aviso de uma linha.
+"""As 29 respostas resumidas para tela: pergunta, frase curta, dado pronto para desenhar e aviso de uma linha.
 
 Tudo sai dos CSVs de dados_analiticos/analises. As frases escolhem as palavras pelo sinal do número, para seguirem verdadeiras quando o dado muda."""
 import pathlib
@@ -11,7 +11,7 @@ ORDEM_DESGASTE = ["Nova de Fábrica", "Pouco Usada", "Testada em Campo", "Bem De
 ORDEM_IDADE = ["menos de 2 anos", "2 a 5 anos", "5 a 8 anos", "8 anos ou mais"]
 LOJA = {"skinport": "Skinport", "csfloat": "CSFloat", "market_csgo": "Market.CSGO", "waxpeer": "Waxpeer", "lis_skins": "LIS-SKINS"}
 TEMAS = {"preço": ("01", "04", "13", "17", "18", "26"), "dinheiro": ("02", "03", "05", "06", "16", "27", "28"),
-         "valorização": ("07", "08", "09", "10", "11", "12", "15", "19", "24", "25"), "catálogo": ("14",), "lojas": ("20", "21", "22", "23")}
+         "valorização": ("07", "08", "09", "10", "11", "12", "15", "19", "24", "25"), "catálogo": ("14",), "lojas": ("20", "21", "22", "23", "29")}
 TETO = "A Steam limita o preço: o que vale mais que cerca de US$ 2.000 quase não aparece."
 FIXAS = "Segue as mesmas versões do começo ao fim, então a chegada de skins novas não muda a conta."
 POUCAS = "Só versões com 10 vendas ou mais no mês, sem Souvenir."
@@ -193,6 +193,15 @@ def monta(pasta, con):
     unicas = [l for l in t["23"] if l["mais_cara_da_skin"]][:20]
     poe("23", f"{com_desgaste(a['nome'])}: a partir de {usd(a['menor_preco'])}.", (a["menor_preco"], "usd"),
         {"tipo": "ranking", "itens": [{**i, "posicao": p} for p, i in enumerate(versoes(unicas, "menor_preco", "usd", "n_lojas", "vendas_90d"), 1)]}, f"{lojas} Uma versão por skin, em três lojas ou mais. Padrões raros, fases e adesivos não entram.")
+
+    hoje29 = sorted((l for l in t["29"] if l["origem"] == "Lojas"), key=lambda l: -l["preco"])
+    fora = {l["nome"] for l in t["29"] if l["origem"] != "Steam" and l["origem"] != "Lojas"}
+    a, unicas, vistas = hoje29[0], [], set()
+    for l in hoje29:
+        if info[l["nome"]]["skin"] not in vistas and len(unicas) < 20:
+            vistas.add(info[l["nome"]]["skin"]); unicas.append({**l, "posicao": len(unicas) + 1})
+    poe("29", f"Bem mais que o teto de US$ 1.800: {com_desgaste(a['nome'])} é anunciada por {usd(a['preco'])}.", (a["preco"], "usd"),
+        {"tipo": "ranking", "itens": versoes(unicas, "preco", "usd")}, f"{lojas} {len(fora)} versões têm também o anúncio mensal do Buff163 de 2021 a 2024; de 2024 a 2026 não há dado.")
 
     tema = {k: nome for nome, ks in TEMAS.items() for k in ks}
     return [{"id": n[:2], "arquivo": n, "pergunta": p, "tema": tema[n[:2]], **r[n[:2]]} for n, p in perguntas().items()]
