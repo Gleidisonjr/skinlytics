@@ -1,5 +1,6 @@
 duckdb>=1.4,<3
 pyarrow>=17
 numpy>=2
+pandas>=2
 brotli>=1.1
 pytest>=8
