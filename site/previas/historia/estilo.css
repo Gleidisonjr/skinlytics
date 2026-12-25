@@ -267,3 +267,5 @@ th[scope=row]{width:52px;text-align:left}
 
 .tp{margin-bottom:34px}
 .resto b small{display:block;font-weight:500;color:var(--c);font-size:13px}
+#fora .dg{display:block;font-size:13px;color:var(--c);line-height:1.3}
+#fora .x small{display:block;margin:2px 0 0;white-space:nowrap;line-height:1.4}

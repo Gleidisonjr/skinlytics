@@ -172,6 +172,26 @@ function cap2(D) {
     sec(2, { id: 'caras', q: T.q, r: T.r({ nome: C[0].n, desgaste: C[0].d, preco: br(C[0].p) }), nota: T.nota,
       des: g => { g.innerHTML = `<div class="podio">${pd(C[1], 1)}${pd(C[0], 0)}${pd(C[2], 2)}</div><div class="resto">${C.slice(3).map((k, i) => `<div><span>${i + 4}º</span>${foto(k, k.n)}<b>${k.n}<small>${tp(k)}</small></b><strong>US$ ${br(k.p)}</strong></div>`).join('')}</div>`; } });
   }
+  { // as que não cabem na Steam: Buff163 (2021 a 2024), lacuna, lojas (dez/2026). Nunca uma linha só.
+    const T = TX.fora, Fo = D.fora, M = Fo.meses, k0 = Fo.skins.find(k => k.n.includes('Dragon Lore')) || Fo.skins[0], ip0 = k0.b.indexOf(Math.max(...k0.b));
+    const idx = m => (+m.slice(0, 4) - 2021) * 12 + +m.slice(5) - 1, i0 = idx(M[0]) - 1, i1 = idx(HOJE), mesL = m => MC[+m.slice(5) - 1] + ' de ' + m.slice(0, 4);
+    sec(2, { id: 'fora', q: T.q, r: T.r({ nome: k0.n, desgaste: k0.d, ini: br(k0.b[0]), mesIni: mesL(M[0]), pico: br(k0.b[ip0]), mesPico: mesL(M[ip0]), hoje: br(k0.hoje) }), nota: T.nota(),
+      des: g => {
+        g.innerHTML = '<div class="gr"></div>';
+        Fo.skins.forEach((k, j) => {
+          const mx = Math.max(...k.b, k.hoje), ip = k.b.indexOf(Math.max(...k.b)), X = i => (i - i0) / (i1 - i0) * 248 + 4, Y = v => 112 - v / mx * 92, d = document.createElement('div'); d.className = 'mi';
+          const pt = k.b.map((v, i) => (i ? 'L' : 'M') + X(idx(M[i])).toFixed(1) + ',' + Y(v).toFixed(1)).join(''), xa = X(idx(M[M.length - 1])), xb = X(i1);
+          d.innerHTML = foto(k, k.n) + `<b>${k.n}</b><small class="dg">${k.t && k.t !== 'Normal' && !k.d.startsWith(k.t) ? k.t + ' · ' : ''}${k.d}</small><span class="x">US$ ${br(k.hoje)}<small style="color:var(--c)">${T.pico} US$ ${br(k.b[ip])}</small></span><svg viewBox="0 0 260 134" role="img" aria-label="${k.n} ${k.d}: US$ ${br(k.b[0])} no Buff163 em ${mesT(M[0])}, pico de US$ ${br(k.b[ip])} em ${mesT(M[ip])}, US$ ${br(k.b[k.b.length - 1])} em ${mesT(M[M.length - 1])}; sem dado até novembro de 2026; US$ ${br(k.hoje)} nas lojas em dezembro de 2026">${j < 1 ? '<defs><pattern id="hach" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#d5d9e0" stroke-width="2"/></pattern></defs>' : ''}
+<rect class="ap" x="${xa + 5}" y="16" width="${xb - xa - 12}" height="96" fill="url(#hach)"/>${j < 1 ? `<text class="e" x="${(xa + xb) / 2}" y="68" font-size="12" text-anchor="middle">${T.vazio}</text>` : ''}
+<line x1="0" x2="260" y1="${Y(Fo.teto)}" y2="${Y(Fo.teto)}" stroke="#cf3a31" stroke-dasharray="4 3"/>${j < 1 ? `<text x="2" y="${Y(Fo.teto) - 4}" font-size="11.5" fill="#cf3a31" style="fill:#cf3a31">${T.teto}</text>` : ''}
+<path class="tz" pathLength="1" d="${pt}" fill="none" stroke="#b98a0c" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(idx(M[ip]))}" cy="${Y(k.b[ip])}" r="3.5" fill="#fff" stroke="#14171c" stroke-width="2"/>
+<circle class="ap" style="--d:1200ms" cx="${xb}" cy="${Y(k.hoje)}" r="5.5" fill="#14171c"/><line x1="0" x2="260" y1="112" y2="112" stroke="#14171c"/>
+<text class="e" x="${X(idx(M[0]))}" y="130" font-size="13">${T.buff}, 2021 a 2024</text><text class="e" x="260" y="130" font-size="13" text-anchor="end">${j < 1 ? T.lojas : 'lojas'}</text></svg>`;
+          $('.gr', g).append(d); const v = $('svg', d);
+          dica(v, e => { const r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 260, i = Math.round((x - 4) / 248 * (i1 - i0) + i0), m = M.findIndex(q => idx(q) === i); return x > xb - 14 ? `<b>${k.n}</b><br>lojas, 22/12/2026: US$ ${br(k.hoje)}` : m >= 0 ? `<b>${mesT(M[m])}</b>, Buff163: US$ ${br(k.b[m])}` : i > idx(M[M.length - 1]) ? T.vazio : ''; });
+        });
+      } });
+  }
   { // desgaste
     let at = 0; const T = TX.desgaste, N = ['Nova de Fábrica', 'Pouco Usada', 'Testada em Campo', 'Bem Desgastada', 'Veterana de Guerra'];
     const frase = k => T.r({ nome: k.n, vezes: br(k.p[0] / k.p[4], 1) });
@@ -355,11 +375,12 @@ function busca(D, anoAtual, anosC) {
       }
       ficha(g);
     } });
-  const mostraFicha = i => { const s = B.skins[i], n = B.M - s[4], pm = {}; for (let m = 0; m < n; m++) { const v = U[off[i] + m]; if (v) pm[rot(s[4] + m)] = v; } atual = { n: rotulo(s), r: s[2], f: s[3], d: B.desg[s[5]], pm, so: s[7], loja: s[8] }; ficha(d.g); };
+  const mostraFicha = i => { const s = B.skins[i], n = B.M - s[4], pm = {}; for (let m = 0; m < n; m++) { const v = U[off[i] + m]; if (v) pm[rot(s[4] + m)] = v; } atual = { n: rotulo(s), r: s[2], f: s[3], d: B.desg[s[5]], pm, so: s[7], loja: s[8], fora: B.fora[i] }; ficha(d.g); };
   function ficha(g) {
     const k = atual, ks = Object.keys(k.pm).sort(), el = $('.ficha', g), cab = `<h4>${esc(k.n)}</h4><p class="rr"><i style="background:${COR[k.r]}"></i>${k.r}${k.so ? '' : ' · ' + k.d}</p>`;
     if (!ks.length) { el.innerHTML = `<div>${foto(k, k.n, '512fx384f', 'gd')}</div><div>${cab}<p>${k.so ? T.soSouvenir : T.semPreco}${k.loja ? ' ' + T.loja(usd(k.loja)) : ''}</p></div>`; return; }
     const u = ks[ks.length - 1], ult = k.pm[u], mx = Math.max(...ks.map(m => k.pm[m])), kmx = ks.find(m => k.pm[m] === mx), anos = u === HOJE ? anosC.filter(a => k.pm[a + '-12']) : []; if (!anos.includes(anoB)) anoB = anos.includes(anoAtual()) ? anoAtual() : anos[0];
+    if (k.loja && (u !== HOJE || ult >= 1600) && (k.fora || ult >= 1600 || k.loja >= 1800)) return fichaAcima(el, k, ks, cab);
     const idx = m => (+m.slice(0, 4) - 2013) * 12 + +m.slice(5) - 8, i0 = idx(ks[0]), i1 = Math.max(idx(HOJE), i0 + 1), W = 560, H = 150, X = m => (idx(m) - i0) / (i1 - i0) * W, Y = v => 126 - v / mx * 108;
     let pt = '', ant = null, sos = ''; ks.forEach((m, j) => { const liga = ant !== null && idx(m) === ant + 1; pt += (liga ? 'L' : 'M') + X(m).toFixed(1) + ',' + Y(k.pm[m]).toFixed(1); if (!liga && (j === ks.length - 1 || idx(ks[j + 1]) !== idx(m) + 1)) sos += `<circle cx="${X(m)}" cy="${Y(k.pm[m])}" r="1.6" fill="#2456e6"/>`; ant = idx(m); });
     const c = anoB && k.pm[anoB + '-12'], teto = c && noTeto(c, ult, anoB), v = c ? ult / c * 100 : 0;
@@ -369,6 +390,21 @@ function busca(D, anoAtual, anosC) {
 ${anos.length ? `<p class="cem">${teto ? `<span data-n="busca_cem">${T.teto}</span>` : T.cem({ ano: anoB, valor: br(v), cor: v >= 100 ? 'var(--sobe)' : 'var(--cai)' })}</p>${chips(anos, anos.indexOf(anoB), 'anos', 'Ano da compra')}` : `<p class="cem"><span data-n="busca_cem">${u === HOJE ? T.semAno : ult >= 1600 ? T.acimaTeto : T.semHoje}</span>${u !== HOJE && k.loja ? ' ' + T.loja(usd(k.loja)) : ''}</p>`}</div>`;
     const ch = $('.chips', el); if (ch) ligaChips(ch, i => { anoB = anos[i]; ficha(g); $$('button', $('.chips', el))[i].focus(); });
     const sv = $('svg', el); dica(sv, e => { const r = sv.getBoundingClientRect(), i = i0 + Math.round((e.clientX - r.left) / r.width * (i1 - i0)), m = ks.find(x => idx(x) === i); return m ? `<b>${mesT(m)}</b>: ${usd(k.pm[m])}` : ''; });
+  }
+  // skin acima do teto da Steam: o número principal é o das lojas; Steam e Buff163 são trechos separados e rotulados, nunca uma linha só
+  function fichaAcima(el, k, ks, cab) {
+    const u = ks[ks.length - 1], fo = k.fora || {}, fk = Object.keys(fo).sort(), idx = m => (+m.slice(0, 4) - 2013) * 12 + +m.slice(5) - 8, i0 = idx(ks[0]), i1 = idx(HOJE), W = 560, H = 170;
+    const mx = Math.max(k.loja, ...ks.map(m => k.pm[m]), ...fk.map(m => fo[m])), X = m => (idx(m) - i0) / (i1 - i0) * (W - 8) + 4, Y = v => 136 - v / mx * 112, pf = fk.length ? fk.reduce((a, b) => fo[b] > fo[a] ? b : a) : null;
+    const cam = (o, q) => { let p = '', ant = null; q.forEach(m => { p += (ant !== null && idx(m) === ant + 1 ? 'L' : 'M') + X(m).toFixed(1) + ',' + Y(o[m]).toFixed(1); ant = idx(m); }); return p; };
+    el.innerHTML = `<div>${foto(k, k.n, '512fx384f', 'gd')}</div><div>${cab}
+<div class="nums"><div><strong data-n="busca_preco">${usd(k.loja)}</strong>${T.nasLojas}</div>${pf ? `<div><strong>${usd(fo[pf])}</strong>${T.picoBuff} ${mesT(pf)}</div>` : ''}<div><strong>${usd(k.pm[u])}</strong>${T.ultSteam} ${mesT(u)}</div></div>
+<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(k.n)}: Steam até ${mesT(u)}${fk.length ? `, Buff163 de ${mesT(fk[0])} a ${mesT(fk[fk.length - 1])}` : ''} e lojas em dezembro de 2026, em trechos separados">
+<path d="${cam(k.pm, ks)}" fill="none" stroke="#2456e6" stroke-width="2.5" stroke-linejoin="round"/><text x="${X(ks[0])}" y="${Math.max(12, Y(Math.max(...ks.map(m => k.pm[m]))) - 10)}" font-size="13" style="fill:#2456e6" class="f8">${T.steam}</text>
+${fk.length ? `<path d="${cam(fo, fk)}" fill="none" stroke="#b98a0c" stroke-width="2.5" stroke-linejoin="round"/><text x="${X(fk[fk.length - 1])}" y="${Math.max(12, Y(fo[pf]) - 8)}" text-anchor="end" font-size="13" style="fill:#8a6508" class="f8">${T.buff}</text>` : ''}
+<circle cx="${X(HOJE)}" cy="${Y(k.loja)}" r="5.5" fill="#14171c"/><text x="${X(HOJE) - 9}" y="${Y(k.loja) + 4}" text-anchor="end" font-size="13" class="f8">${T.lojas}</text>
+<line x1="0" x2="${W}" y1="136" y2="136" stroke="#14171c"/><text class="e" x="0" y="156" font-size="14">${ks[0].slice(0, 4)}</text><text class="e" x="${W}" y="156" font-size="14" text-anchor="end">2026</text></svg>
+<p class="cem"><span data-n="busca_cem">${T.acimaTeto}</span></p></div>`;
+    const sv = $('svg', el); dica(sv, e => { const r = sv.getBoundingClientRect(), i = i0 + Math.round(((e.clientX - r.left) / r.width * W - 4) / (W - 8) * (i1 - i0)), m = ks.find(x => idx(x) === i), f = fk.find(x => idx(x) === i); return i >= i1 - 1 ? `lojas, 22/12/2026: ${usd(k.loja)}` : (m || f) ? `<b>${mesT(m || f)}</b>${m ? '<br>Steam: ' + usd(k.pm[m]) : ''}${f ? '<br>Buff163: ' + usd(fo[f]) : ''}` : ''; });
   }
   document.addEventListener('ano', e => { anoB = e.detail; ficha(d.g); });
 }

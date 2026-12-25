@@ -28,6 +28,11 @@ window.TX = {
     q: 'E as mais caras?',
     r: d => `Luvas. Um par de <b>${d.nome}</b> ${d.desgaste} é anunciado por <b>US$ ${d.preco}</b>.`,
     nota: 'Menor preço pedido entre cinco lojas em 22/12/2026, uma versão por skin, só as que estão em três lojas ou mais. É anúncio, não venda. Padrões raros, fases como Ruby e adesivos valem mais e não entram. Fonte: análise 23.' },
+  fora: {
+    q: 'Quanto valem as que não cabem na Steam?',
+    r: d => `Bem mais que o teto de US$ 1.800. Uma <b>${d.nome}</b> ${d.desgaste} era anunciada por <b data-n="fora_ini">US$ ${d.ini}</b> no Buff163 em ${d.mesIni}, chegou a <b data-n="fora_pico">US$ ${d.pico}</b> em ${d.mesPico} e, em dezembro de 2026, sai por <b data-n="fora_hoje">US$ ${d.hoje}</b> nas lojas.`,
+    buff: 'Buff163', lojas: 'lojas, dez de 2026', teto: 'teto da Steam', vazio: 'sem dado', pico: 'pico até 2024:',
+    nota: d => `Por regra: as oito mais caras de dez/2026 com anúncio no Buff163 em todos os meses de ago/2021 a jan/2024, pelo câmbio do mês. De fev/2024 a nov/2026 não há dado. Buff163 e lojas são mercados diferentes. Fonte: análise 29.` },
   desgaste: {
     q: 'Por que a mesma skin tem vários preços?',
     r: d => `A mesma pintura, cinco estados. Uma <b>${d.nome}</b> Nova de Fábrica custa <b data-n="desg">${d.vezes} vezes</b> a Veterana de Guerra.`,
@@ -84,7 +89,7 @@ window.TX = {
     q: 'E a sua skin?',
     r: 'Procure entre as <b>1.974</b>. O preço, a vida dela e quanto renderiam US$ 100.',
     nota: 'Preço mensal na Steam da versão normal mais negociada de cada skin; mês sem venda fica em branco. Compra perto do teto da Steam (US$ 400 até abril de 2017, perto de US$ 2 mil depois) fica fora da conta dos US$ 100.',
-    hoje: 'dezembro de 2026', ultimo: 'último mês com venda,', recorde: 'recorde,', contra: 'contra o recorde', semPintura: 'sem pintura',
+    hoje: 'dezembro de 2026', ultimo: 'último mês com venda,', recorde: 'recorde,', contra: 'contra o recorde', semPintura: 'sem pintura', nasLojas: 'nas lojas, anúncio de 22/12/2026', picoBuff: 'pico no Buff163,', ultSteam: 'último na Steam,', steam: 'Steam (venda)', buff: 'Buff163 (anúncio)', lojas: 'lojas',
     teto: 'Comprada nesse ano, ela estava no teto de preço da Steam: a conta dos US$ 100 não vale.', semAno: 'Ainda não tem um dezembro para comparar.', semHoje: 'Sem venda suficiente na Steam em dezembro de 2026.', acimaTeto: 'Hoje ela vale mais que o teto de preço da Steam, por isso quase não aparece lá.', loja: d => `Nas lojas, a partir de <b data-n="busca_loja">${d}</b> (anúncio de 22/12/2026).`,
     semPreco: 'Sem venda suficiente na Steam para desenhar a história.', soSouvenir: 'Só existe em versão Souvenir, que não entra nesta busca.',
     cem: d => `US$ 100 nela em dezembro de <b>${d.ano}</b> seriam <b data-n="busca_cem" style="color:${d.cor}">US$ ${d.valor}</b> em dezembro de 2026.`,
