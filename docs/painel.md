@@ -57,7 +57,7 @@ flowchart LR
 
 | Dado | Cobertura | Fonte |
 |---|---|---|
-| Vendas na Steam por dia | 16.524 versões de 1.974 skins, de 13/08/2013 a 23/12/2026 | Coleta própria, branch [`historico`](https://github.com/Gleidisonjr/skinlytics/tree/historico) |
+| Vendas na Steam por dia | 16.530 versões de 1.974 skins, de 13/08/2013 a 23/12/2026 | Coleta própria, branch [`historico`](https://github.com/Gleidisonjr/skinlytics/tree/historico) |
 | Vendas concluídas | 21 mil itens por dia, desde 22/12/2026 | Skinport |
 | Menor anúncio em cinco lojas | 33 mil itens por dia, desde 22/12/2026 | Skinport, CSFloat, Market.CSGO, Waxpeer e LIS-SKINS |
 | Preço por float exato | Uma vez por semana | LIS-SKINS |

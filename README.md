@@ -40,7 +40,7 @@ flowchart LR
 
 | Dado | Cobertura | Fonte |
 |---|---|---|
-| Preço e unidades vendidas por dia | 16.524 versões de 1.974 skins, de 13/08/2013 a 23/12/2026 (33.988.860 linhas) | Páginas públicas do Mercado da Comunidade Steam |
+| Preço e unidades vendidas por dia | 16.530 versões de 1.974 skins, de 13/08/2013 a 23/12/2026 (33.988.950 linhas) | Páginas públicas do Mercado da Comunidade Steam |
 | Preço pedido em cinco lojas | 22/12/2026 | Skinport, CSFloat, Market.CSGO, Waxpeer e LIS-SKINS |
 | Catálogo | 1.974 skins, 20.775 versões | [CSGO-API](https://github.com/ByMykel/CSGO-API) (licença MIT) |
 | Câmbio | Dias úteis, de 2013 a 18/12/2026 | Federal Reserve, tabela H.10 |
@@ -50,7 +50,7 @@ flowchart LR
 
 ### 2. Conferência
 
-[`confere_historico.py`](skinlytics/confere_historico.py) compara a coleta com o catálogo e procura versão não lida, série perdida, linha repetida, valor inválido e buraco no calendário. Se algo falta, sai com erro. A única exceção é a Souvenir sem venda ainda não relida, que gera aviso (ver Limites).
+[`confere_historico.py`](skinlytics/confere_historico.py) compara a coleta com o catálogo e procura versão não lida, série perdida, linha repetida, valor inválido e buraco no calendário. Se algo falta, sai com erro.
 
 ### 3. Moeda
 
@@ -145,13 +145,13 @@ python -m skinlytics.historia.leiame           # preenche este README
 - **O último mês vai até o dia 23.** Unidades e dinheiro dele não se comparam com os de um mês cheio. A coluna `mes_completo` avisa.
 - **A lista de skins muda todo mês.** O preço típico de um mês não serve para dizer se o mercado subiu. Para isso, as perguntas 10 e 15 seguem as mesmas versões.
 - **O mês de estreia tem preço inflado.** As perguntas 07 e 08 partem do 3º mês.
-- Uma versão entra com 6 meses de preço ou, se estreou há pouco, com 2. 15.147 das 20.775 versões do catálogo cumprem a regra.
+- Uma versão entra com 6 meses de preço ou, se estreou há pouco, com 2. 15.148 das 20.775 versões do catálogo cumprem a regra.
 - Mês com menos de 3 dias de venda repete o último preço, por até 6 meses. A coluna `preco_repetido` marca esses casos. O preço repetido serve para somar dinheiro e desenhar a série; as fotos do mês e as comparações entre dois meses (01, 07, 10, 11, 13, 15, 17, 18, 19, 24 e 26) usam só o preço do próprio mês.
 - O preço é o que o comprador paga. Quem vende na Steam recebe menos: a [taxa é de 15%](https://csdb.gg/trading-site/steam/). A pergunta 11 mostra as duas contas. O dinheiro da venda fica como saldo da carteira Steam.
 - Nas skins raras, o preço do mês pode vir de poucas vendas. Por isso os rankings de preço e de alta (04, 08 e 09) e o recorde (12) só usam meses com 10 unidades ou mais e deixam Souvenir de fora. Cada tabela diz quantas versões ficaram fora.
 - Os valores em dólar e em real não descontam a inflação.
 - O preço das lojas é o pedido em um único dia, sem taxas de depósito ou de saque. Não entra na mesma conta que o histórico. São cinco lojas; Buff163, YouPin e DMarket ficaram de fora. As comparações entre lojas (21 e 22) usam só versões à venda nas cinco. No ranking das mais caras (23), padrões raros, fases de Doppler e adesivos não entram.
-- 4.251 versões do catálogo não mostram venda na Steam, quase todas Souvenir. As 42 que não são Souvenir foram lidas uma a uma; das Souvenir, só parte, e algumas podem ter tido vendas que não aparecem aqui.
+- 4.233 versões do catálogo não mostram venda na Steam: 4.191 são Souvenir e 42 não são. Todas foram lidas duas vezes, a segunda pelo próprio nome.
 - Adesivos e padrão de pintura mudam o preço de uma unidade e não entram na conta.
 - As análises descrevem o passado. Nada é previsão ou recomendação de compra.
 

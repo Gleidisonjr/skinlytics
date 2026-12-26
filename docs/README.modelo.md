@@ -51,7 +51,7 @@ flowchart LR
 
 ### 2. Conferência
 
-[`confere_historico.py`](skinlytics/confere_historico.py) compara a coleta com o catálogo e procura versão não lida, série perdida, linha repetida, valor inválido e buraco no calendário. Se algo falta, sai com erro. A única exceção é a Souvenir sem venda ainda não relida, que gera aviso (ver Limites).
+[`confere_historico.py`](skinlytics/confere_historico.py) compara a coleta com o catálogo e procura versão não lida, série perdida, linha repetida, valor inválido e buraco no calendário. Se algo falta, sai com erro.
 
 ### 3. Moeda
 
@@ -124,7 +124,7 @@ python -m skinlytics.historia.leiame           # preenche este README
 - Nas skins raras, o preço do mês pode vir de poucas vendas. Por isso os rankings de preço e de alta (04, 08 e 09) e o recorde (12) só usam meses com 10 unidades ou mais e deixam Souvenir de fora. Cada tabela diz quantas versões ficaram fora.
 - Os valores em dólar e em real não descontam a inflação.
 - O preço das lojas é o pedido em um único dia, sem taxas de depósito ou de saque. Não entra na mesma conta que o histórico. São cinco lojas; Buff163, YouPin e DMarket ficaram de fora. As comparações entre lojas (21 e 22) usam só versões à venda nas cinco. No ranking das mais caras (23), padrões raros, fases de Doppler e adesivos não entram.
-- 4.251 versões do catálogo não mostram venda na Steam, quase todas Souvenir. As 42 que não são Souvenir foram lidas uma a uma; das Souvenir, só parte, e algumas podem ter tido vendas que não aparecem aqui.
+- 4.233 versões do catálogo não mostram venda na Steam: 4.191 são Souvenir e 42 não são. Todas foram lidas duas vezes, a segunda pelo próprio nome.
 - Adesivos e padrão de pintura mudam o preço de uma unidade e não entram na conta.
 - As análises descrevem o passado. Nada é previsão ou recomendação de compra.
 
